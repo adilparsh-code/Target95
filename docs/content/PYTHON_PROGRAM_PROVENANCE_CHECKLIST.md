@@ -12,6 +12,10 @@
 | ISC12-PY-T01 | Tuples | Tuple Statistics | REQUIRES MANUAL REVIEW | NOT RECORDED |
 | ISC12-PY-T02 | Tuples | Merge Two Tuples and Find Common Values | REQUIRES MANUAL REVIEW | NOT RECORDED |
 
+## Review execution note
+
+The five assignment IDs and required category distribution were cross-checked against the current implementation module. This is an implementation inventory check, not a source comparison. No assignment is marked cleared; author/source/license evidence remains outstanding for all five rows.
+
 ## Evidence required for each practical
 
 Record the author of the problem statement, algorithm, source code, sample input and output; any source used for factual checking; the exact URL/publication and license or permission where applicable; the reviewer and date; and any independent rewriting performed.

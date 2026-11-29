@@ -129,7 +129,7 @@ Existing ACE / StudentGlobalSearch UI
 
 ## Next implementation task
 
-After Phase 2 CI is green, proceed to Phase 3 only after a web-search provider is explicitly selected. Keep provider credentials server-only, send no student identity or learning history externally, and do not integrate or deploy the UI until the internal API has passed review.
+Phase 3 adds a provider-neutral adapter; a live upstream remains gated on an explicitly selected provider and its matching environment configuration. Keep provider credentials server-only and send no student identity or learning history externally. Phase 4 reuses the existing StudentGlobalSearch component and is gated on Phase 3 checks.
 
 
 ## Phase 3 — provider-neutral external adapter

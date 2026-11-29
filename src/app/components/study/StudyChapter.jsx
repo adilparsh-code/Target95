@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
-import { getStudyChapters, resolveStudyChapter } from "../../../lib/studyCenter";
+import { getStudyChapterList, getChapterMetadata } from "@/lib/content";
 import { sanitizeText } from "../../../lib/mocktest";
 import useStudyProgress from "../../hooks/useStudyProgress";
 import useRecentlyViewed from "../../hooks/useRecentlyViewed";
@@ -19,7 +19,6 @@ import {
 } from "../../../lib/study/chapterSections.mjs";
 import ChapterSection from "../ChapterSection";
 import ChapterContentEngine from "../content/ChapterContentEngine";
-import { classIXJavaChapters } from "../../data/javaCurriculum";
 
 import {
   BookOpenIcon,
@@ -33,13 +32,8 @@ import SegmentedProgress from "./SegmentedProgress";
 import QuestionSection from "./QuestionSection";
 
 export default function StudyChapter({ slug, markdownContent = null, questionBank = null, className = null }) {
-  const chapters = useMemo(() => {
-    if (className === "ICSE IX") {
-      return classIXJavaChapters.map((item) => resolveStudyChapter(item.slug)).filter(Boolean);
-    }
-    return getStudyChapters() || [];
-  }, [className]);
-  const chapter = useMemo(() => resolveStudyChapter(slug), [slug]);
+  const chapters = useMemo(() => getStudyChapterList({ className }), [className]);
+  const chapter = useMemo(() => getChapterMetadata(slug), [slug]);
 
   const [search, setSearch] = useState("");
   const { progress, updateProgress } = useStudyProgress();

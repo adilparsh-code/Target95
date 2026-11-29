@@ -40,3 +40,19 @@ test("Java chapter navigation recognises canonical and legacy study slugs", () =
   assert.match(layout, /prevChapter\.routeSlug \|\| prevChapter\.canonicalSlug \|\| prevChapter\.slug/);
   assert.match(layout, /nextChapter\.routeSlug \|\| nextChapter\.canonicalSlug \|\| nextChapter\.slug/);
 });
+
+
+test("unified study chapter selectors preserve board, class and subject filters", () => {
+  const source = readFileSync(new URL("../src/lib/content/index.js", import.meta.url), "utf8");
+  const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
+  assert.match(source, /export function getStudyChapterList\(filters = \{\}\)/);
+  assert.match(source, /matchesStudyChapterFilters\(chapter, filters\)/);
+  assert.match(source, /chapterBoard !== normalizedBoard/);
+  assert.match(source, /chapterClass !== normalizedClass/);
+  assert.match(source, /chapterSubject\.includes\(normalizedSubject\)/);
+  assert.match(source, /getStudyChapterList\(filters\)/);
+  assert.match(search, /getStudyChapterList\(cisceFilters\)/);
+  assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
+  assert.match(search, /if \(!questionBoard \|\| questionBoard !== String\(activeBoard\)\.toUpperCase\(\)\)/);
+  assert.match(search, /questionClass !== cisceFilters\.className\.toUpperCase\(\)/);
+});

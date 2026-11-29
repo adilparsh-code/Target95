@@ -125,6 +125,7 @@ test("toUnifiedQuestion preserves fields required by unified global search", () 
     chapterTitle: "For Loop",
     subject: "Computer Applications",
     board: "ICSE",
+    class: "ICSE X",
     type: "output",
     difficulty: "Medium",
     tags: ["iteration"],
@@ -135,5 +136,6 @@ test("toUnifiedQuestion preserves fields required by unified global search", () 
   assert.equal(question.chapterSlug, "for-loop");
   assert.equal(question.chapterTitle, "For Loop");
   assert.equal(question.board, "ICSE");
+  assert.equal(question.class, "ICSE X");
   assert.equal(question.subject, "Computer Applications");
 });

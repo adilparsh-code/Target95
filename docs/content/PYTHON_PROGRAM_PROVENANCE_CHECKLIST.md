@@ -16,6 +16,10 @@
 
 The five assignment IDs and required category distribution were cross-checked against the current implementation module. This is an implementation inventory check, not a source comparison. No assignment is marked cleared; author/source/license evidence remains outstanding for all five rows.
 
+## Inventory verification note
+
+The five assignment IDs and Strings 1 / Lists 2 / Tuples 2 distribution were checked against the current data module. This is an implementation inventory check, not a source comparison. Author, source publication, license/permission and reviewer evidence remain unrecorded; none of the five entries is cleared.
+
 ## Evidence required for each practical
 
 Record the author of the problem statement, algorithm, source code, sample input and output; any source used for factual checking; the exact URL/publication and license or permission where applicable; the reviewer and date; and any independent rewriting performed.

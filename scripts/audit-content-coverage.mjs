@@ -15,8 +15,6 @@ const { chapters, questions } = getCatalog();
 
 const clean = (value) => String(value ?? "").trim();
 const keyOf = (values) => values.map((value) => clean(value) || "Unclassified").join(" | ");
-const types = new Set();
-const difficulties = new Set();
 const chapterRows = [];
 const rollups = new Map();
 
@@ -36,8 +34,6 @@ for (const chapter of chapters) {
   for (const question of chapterQuestions) {
     const type = clean(question.type) || "Unclassified";
     const difficulty = clean(question.difficulty) || "Unclassified";
-    types.add(type);
-    difficulties.add(difficulty);
     typeCounts[type] = (typeCounts[type] || 0) + 1;
     difficultyCounts[difficulty] = (difficultyCounts[difficulty] || 0) + 1;
 

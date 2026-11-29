@@ -151,9 +151,13 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         const external = Array.isArray(payload.webResults)
           ? payload.webResults.map(toExternalItem).filter(Boolean).slice(0, MAX_RESULTS_PER_LANE)
           : [];
+        const safeWebStatus = new Set(["ok", "empty", "provider_unconfigured", "provider_unavailable", "provider_timeout", "provider_invalid_response"]);
+        const resolvedWebStatus = safeWebStatus.has(payload.webStatus)
+          ? payload.webStatus
+          : (external.length ? "ok" : "provider_unavailable");
         setInternalResults(firstParty);
         setWebResults(external);
-        setWebStatus(payload.webStatus || (external.length ? "ok" : "provider_unconfigured"));
+        setWebStatus(resolvedWebStatus);
         setRequestStatus("success");
         setSelectedIndex(-1);
       } catch (error) {

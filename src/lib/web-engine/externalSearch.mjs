@@ -109,11 +109,11 @@ export function createExternalSearchAdapter({
 
   return async function searchExternalWeb(rawQuery) {
     if (typeof rawQuery !== "string") return { ok: false, status: "invalid_query", results: [] };
-    const normalisedQuery = rawQuery.replace(/\\s+/g, " ").trim();
+    const normalisedQuery = rawQuery.replace(/\s+/g, " ").trim();
     if (!normalisedQuery || normalisedQuery.length > EXTERNAL_SEARCH_LIMITS.queryChars) {
       return { ok: false, status: "invalid_query", results: [] };
     }
-    const query = normalisedQuery.replace(/\\s+/g, " ");
+    const query = normalisedQuery.replace(/\s+/g, " ");
     if (!apiKey || apiKey.length > 4096) return { ok: false, status: "provider_unconfigured", results: [] };
 
     const controller = new AbortController();

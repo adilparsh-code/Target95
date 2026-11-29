@@ -232,7 +232,7 @@ test("QuestionSection View All is in-page and no longer links back to the same c
   const javaPage = read("src/app/Java/[chapter]/page.jsx");
   assert.match(javaPage, /getChapterPageData\(slug\)/, "Java chapter route uses the shared chapter data resolver");
   assert.doesNotMatch(javaPage, /getQuestionBankChapter\(slug\)/, "question-bank access stays behind the shared resolver");
-  assert.match(read("src/lib/content/index.js"), /questions\s*=\s*getQuestionBankChapter\(slug\)/, "shared resolver owns chapter question-bank access");
+  assert.match(read("src/lib/content/server.js"), /questions\s*=\s*getQuestionBankChapter\(slug\)/, "server-only resolver owns chapter question-bank access");
 });
 
 // ---- Manual Study Status override (current chapter visit) -------------------

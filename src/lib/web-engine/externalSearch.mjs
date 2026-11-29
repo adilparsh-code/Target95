@@ -113,7 +113,7 @@ export function createExternalSearchAdapter({
     if (!normalisedQuery || normalisedQuery.length > EXTERNAL_SEARCH_LIMITS.queryChars) {
       return { ok: false, status: "invalid_query", results: [] };
     }
-    const query = normalisedQuery;
+    const query = normalisedQuery.replace(/\\s+/g, " ");
     if (!apiKey || apiKey.length > 4096) return { ok: false, status: "provider_unconfigured", results: [] };
 
     const controller = new AbortController();

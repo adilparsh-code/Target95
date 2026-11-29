@@ -70,6 +70,7 @@ export const CONTENT_STATUS = Object.freeze({
  * @property {string} [slug]            stable question URL/search identifier
  * @property {string} [subject]
  * @property {string|null} [board]
+ * @property {string} [class]          syllabus class label (e.g. ICSE X, ISC XI)
  * @property {string} [chapterTitle]
  * @property {string} chapterId        primary unified chapter id (see identity model)
  * @property {string[]} chapterIds     every canonical chapter route this question belongs to

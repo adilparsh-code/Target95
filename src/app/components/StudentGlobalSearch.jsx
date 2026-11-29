@@ -39,10 +39,13 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const cbseClassNumber = Number(String(activeClass?.id || activeClass || "").match(/(9|10|11|12)$/)?.[1] || 0);
   const cbseSubjectCode = String(activeSubject || (cbseClassNumber <= 10 ? "402" : "083"));
   
+  const activeSubjectFilter = typeof activeSubject === "string"
+    ? activeSubject
+    : activeSubject?.id || activeSubject?.name || activeSubject?.label || null;
   const cisceFilters = {
     board: activeBoard || null,
     className: typeof activeClass === "string" ? activeClass : activeClass?.name || activeClass?.label || null,
-    subject: activeSubject || null,
+    subject: activeSubjectFilter,
   };
   const chapters = useMemo(() => {
     if (isCBSEContext && cbseClassNumber && cbseSubjectCode) {
@@ -119,7 +122,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     // Search practice questions with board/class filtering
     const searchableQuestions = isCBSEContext
       ? getCBSEPracticeQuestions(cbseClassNumber, cbseSubjectCode)
-      : getQuestions({ board: activeBoard, className: cisceFilters.className, subject: activeSubject });
+      : getQuestions({ board: activeBoard, className: cisceFilters.className, subject: cisceFilters.subject });
     searchableQuestions.forEach((q, idx) => {
       const searchText = [
         q.title,
@@ -133,26 +136,6 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         .toLowerCase();
 
       if (searchText.includes(term)) {
-        // Filter by board if personalization is active
-        if (activeBoard && !isCBSEContext) {
-          const questionBoard = String(q.board || "").toUpperCase();
-          if (!questionBoard || questionBoard !== String(activeBoard).toUpperCase()) {
-            return;
-          }
-        }
-        if (cisceFilters.className && !isCBSEContext) {
-          const questionClass = String(q.class || "").toUpperCase();
-          if (!questionClass || questionClass !== cisceFilters.className.toUpperCase()) {
-            return;
-          }
-        }
-        if (activeSubject && !isCBSEContext) {
-          const questionSubject = String(q.subject || "").toLowerCase();
-          if (!questionSubject.includes(String(activeSubject).toLowerCase())) {
-            return;
-          }
-        }
-
         const resolvedQuestionChapter = q.chapterSlug ? getChapterMetadata(q.chapterSlug) : null;
 
         matched.push({

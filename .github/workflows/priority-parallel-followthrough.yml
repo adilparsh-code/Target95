@@ -1,0 +1,35 @@
+name: Priority Parallel Follow-through
+
+on:
+  push:
+    branches:
+      - work/priority-parallel-followthrough
+  pull_request:
+    branches:
+      - refactor/dual-data-patterns
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run complete unit suite
+        run: npm test
+      - name: Run ESLint
+        run: npm run lint
+      - name: Run academic and content validators
+        run: |
+          npm run validate:data
+          npm run audit:content-coverage
+      - name: Build production application
+        env:
+          NODE_OPTIONS: --max-old-space-size=7168
+        run: npm run build

@@ -13,8 +13,8 @@ const json = (body, status, headers = {}) => Response.json(body, {
   },
 });
 
-export function createSearchPostHandler({ getSession, getDb, search, logger = console }) {
-  if (typeof getSession !== "function" || typeof getDb !== "function" || typeof search !== "function") {
+export function createSearchPostHandler({ getSession, getDb, search, searchExternal = async () => ({ ok: false, status: "provider_unconfigured", results: [] }), logger = console }) {
+  if (typeof getSession !== "function" || typeof getDb !== "function" || typeof search !== "function" || typeof searchExternal !== "function") {
     throw new TypeError("Search route dependencies are required.");
   }
 
@@ -78,12 +78,33 @@ export function createSearchPostHandler({ getSession, getDb, search, logger = co
         status: "internal_only",
       });
 
+      let webResults = [];
+      let webStatus = "provider_unconfigured";
+      try {
+        const external = await searchExternal(input.query);
+        if (external?.ok === true && Array.isArray(external.results)) {
+          const combined = buildSearchResponse({
+            query: input.query,
+            internalResults: [],
+            webResults: external.results,
+            status: "web_only",
+          });
+          webResults = combined.webResults;
+          webStatus = webResults.length ? "ok" : "empty";
+        } else {
+          webStatus = external?.status || "provider_unavailable";
+        }
+      } catch {
+        webStatus = "provider_unavailable";
+      }
+
       return json({
         ok: true,
-        status: "internal_only",
+        status: "ok",
         query: safe.query,
         internalResults: safe.internalResults,
-        webResults: [],
+        webResults,
+        webStatus,
       }, 200, {
         "X-RateLimit-Limit": "30",
         "X-RateLimit-Remaining": String(rate.remaining),

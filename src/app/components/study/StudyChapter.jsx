@@ -215,7 +215,7 @@ export default function StudyChapter({ slug, markdownContent = null, questionBan
     );
   }
 
-  const currentIndex = chapters.findIndex((c) => c.slug === slug);
+  const currentIndex = chapters.findIndex((c) => c.slug === slug || c.routeSlug === slug || c.canonicalSlug === slug);
   const prevChapter = currentIndex > 0 ? chapters[currentIndex - 1] : null;
   const nextChapter = currentIndex < chapters.length - 1 ? chapters[currentIndex + 1] : null;
 

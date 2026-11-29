@@ -297,7 +297,8 @@ test("returns only allow-listed internal DTO fields and never answer, explanatio
     assert.equal(serialized.includes(privateValue), false);
   }
   assert.deepEqual(body.webResults, []);
-  assert.equal(body.status, "internal_only");
+  assert.equal(body.status, "ok");
+  assert.equal(body.webStatus, "provider_unconfigured");
 });
 
 test("returns a generic unavailable response when internal search fails", async () => {

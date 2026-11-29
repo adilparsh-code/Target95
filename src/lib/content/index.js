@@ -26,15 +26,19 @@ export function getChapter(slugOrId) {
 
 /** Board-aware chapter list used by student study navigation. */
 export function getStudyChapterList({ className = null } = {}) {
-  if (className === "ICSE IX") {
-    return getStudyChapters({ class: "IX", board: "ICSE" });
-  }
-  return getStudyChapters();
+  const legacyChapters = getStudyChapters();
+  const selected = className === "ICSE IX"
+    ? legacyChapters.filter((chapter) => String(chapter.class || chapter.canonicalMetadata?.class || "").toUpperCase() === "IX")
+    : legacyChapters;
+  return selected.map((chapter) => ({ ...chapter, routeSlug: chapter.canonicalSlug || chapter.slug }));
 }
 
 export function getChapterMetadata(slug) {
   if (!slug || typeof slug !== "string") return null;
-  return resolveStudyChapter(slug);
+  const resolved = resolveStudyChapter(slug);
+  if (!resolved) return null;
+  const canonical = getChapter(slug);
+  return { ...resolved, routeSlug: canonical?.slug || resolved.canonicalSlug || slug, canonicalChapter: canonical };
 }
 
 export function getQuestions({ chapter, type, difficulty } = {}) {

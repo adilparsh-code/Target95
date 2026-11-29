@@ -93,7 +93,6 @@ export function toUnifiedQuestion(raw, { chapterId, chapterIds = [], source = 'u
     chapterSlug: asText(raw.chapterSlug) || asText(raw.chapter),
     chapterId: primaryChapterId,
     chapterIds: associatedChapterIds,
-    chapterSlug: asText(raw.chapterSlug) || asText(raw.chapter),
     type,
     difficulty: normalizeDifficulty(raw.difficulty),
     question: asText(raw.question) || asText(raw.prompt),

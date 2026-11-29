@@ -114,11 +114,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     // Search practice questions with board/class filtering
     const searchableQuestions = isCBSEContext
       ? getCBSEPracticeQuestions(cbseClassNumber, cbseSubjectCode)
-      : getQuestions({}).filter((question) => {
-          if (!activeBoard) return true;
-          const chapter = getChapter(question.chapterId);
-          return !question.board || String(question.board).toUpperCase() === String(activeBoard).toUpperCase();
-        });
+      : getQuestions({});
     searchableQuestions.forEach((q, idx) => {
       const searchText = [
         q.title,

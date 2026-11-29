@@ -71,15 +71,23 @@ Do not describe the Java/Python library as fully copyright-cleared until the unr
 - Then audit the five ISC XII Python assignments and the remaining Python content.
 - Keep all changes on this audit branch / associated pull request; do not merge or deploy to production as part of this audit.
 
-## ISC Class XII Python assignment gap — verified against 2028 syllabus
+## ISC Class XII Python implementation — verified on current audit branch
 
-The repository's ISC Class XII academic alignment document records the CISCE minimum as **5 Python assignments**: one Strings, two Lists and two Tuples. The current student content file `src/app/data/iscXIIJavaPythonContent.js` contains a general Python theory/practice section, including five programming-style practice prompts, but this is not a five-assignment practical register with the prescribed category distribution, full problem statements, algorithms, source code, sample input/output and validation. Do not count those five prompts as the five practical assignments.
+The earlier scope-gap note below this heading is superseded by implementation added after the original baseline. The current audit branch contains a dedicated module at `src/app/data/iscXIIJavaPythonPracticalAssignments.js` with five student-facing Python practicals:
 
-### Current findings
-- Existing section key: `python` (Programming in Python), with 3 linked SVG diagrams.
-- Existing practice array: 14 mixed items (tracing, debugging, programming, MCQ and reasoning); the 5 programming-type items are practice questions, not five formally distributed practical assignments.
-- Official category target to implement and validate: Strings 1, Lists 2, Tuples 2.
-- The 20 Java practical assignments are separately stored in `src/app/data/iscXIIJavaPracticalAssignments.js`; their completeness does not satisfy the separate Python minimum.
+| ID | Category | Assignment |
+|---|---|---|
+| ISC12-PY-S01 | Strings | Analyse a Sentence |
+| ISC12-PY-L01 | Lists | Search and Count an Element |
+| ISC12-PY-L02 | Lists | Sort a List Using Bubble Sort |
+| ISC12-PY-T01 | Tuples | Tuple Statistics |
+| ISC12-PY-T02 | Tuples | Merge Two Tuples and Find Common Values |
 
-### Release action
-Create a separate Python practical data module with exactly five original, syllabus-aligned assignments distributed Strings 1 / Lists 2 / Tuples 2. Each assignment should include its own objective, algorithm, Python 3 source, sample input, expected output, edge cases and tests. Validate each program with automated execution and verify the renderer exposes the five practicals as a distinct practical section. Record the author/source evidence for each item. No similarity scan or legal copyright clearance has been performed; this audit is a scope finding, not a legal conclusion.
+The observed distribution is Strings 1 / Lists 2 / Tuples 2. The module contains objective, algorithm outline, Python 3 source, sample input/output and concepts for each practical. The assignment module and runtime test are included in PR #115's changed-file list. This is an implementation-completeness finding only; it does not establish authorship, originality, similarity clearance or copyright permission.
+
+### Remaining Python evidence work
+- Confirm author and source history for each prompt, algorithm, code sample and expected output.
+- Compare distinctive phrasing and sample construction against any known source material available to the project.
+- Record creator/reviewer/date and permitted source/license evidence where third-party material was consulted.
+- Do not mark any item cleared until evidence supports that decision.
+

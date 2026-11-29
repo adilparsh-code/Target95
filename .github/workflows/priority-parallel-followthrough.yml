@@ -25,10 +25,41 @@ jobs:
         run: npm test
       - name: Run ESLint
         run: npm run lint
-      - name: Run academic and content validators
+      - name: Run academic data validation
+        run: npm run validate:data
+      - name: Generate chapter-wise content coverage report
+        run: npm run audit:content-coverage > target95-content-coverage.json
+      - name: Add content coverage summary to workflow
         run: |
-          npm run validate:data
-          npm run audit:content-coverage
+          node <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("target95-content-coverage.json", "utf8"));
+          const lines = [
+            "## Target95 content coverage",
+            "",
+            "| Metric | Count |",
+            "|---|---:|",
+            `| Chapters | ${report.totals.chapters} |`,
+            `| Questions | ${report.totals.questions} |`,
+            `| Chapter count mismatches | ${report.totals.missingCatalogCount} |`,
+            `| Missing answer fields | ${report.totals.missingAnswers} |`,
+            `| Invalid MCQ answer indexes | ${report.totals.invalidMcq} |`,
+            "",
+            "| Board | Class | Subject | Chapters | Questions | Authored | Stub | Missing | Missing answers | Invalid MCQs |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            ...report.groups.map((group) =>
+              `| ${group.board} | ${group.className} | ${group.subject} | ${group.chapters} | ${group.questions} | ${group.authored} | ${group.stub} | ${group.missing} | ${group.missingAnswers} | ${group.invalidMcq} |`
+            ),
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          NODE
+      - name: Upload chapter-wise coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: target95-content-coverage-report
+          path: target95-content-coverage.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Build production application
         env:
           NODE_OPTIONS: --max-old-space-size=7168

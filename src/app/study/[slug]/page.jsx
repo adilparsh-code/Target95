@@ -3,7 +3,7 @@ import Footer from "../../components/Footer";
 import StudyChapter from "../../components/study/StudyChapter";
 import { notFound } from "next/navigation";
 import { getStudyChapters } from "../../../lib/studyCenter";
-import { getChapterPageData } from "../../../lib/content";
+import { getChapterPageData } from "../../../lib/content/server";
 
 export async function generateStaticParams() {
   const chapters = getStudyChapters() || [];

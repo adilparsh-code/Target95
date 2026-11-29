@@ -113,3 +113,27 @@ test("broad question-bank questions remain available to every granular sibling c
   assert.equal(findings.some((finding) => finding.code === "chapter.no-questions"), false);
   assert.equal(findings.some((finding) => finding.code === "question.orphan"), false);
 });
+
+
+test("toUnifiedQuestion preserves fields required by unified global search", () => {
+  const question = toUnifiedQuestion({
+    id: "search-q1",
+    title: "Loop output question",
+    question: "What is printed by this loop?",
+    chapter: "loops",
+    chapterSlug: "for-loop",
+    chapterTitle: "For Loop",
+    subject: "Computer Applications",
+    board: "ICSE",
+    type: "output",
+    difficulty: "Medium",
+    tags: ["iteration"],
+  }, { chapterId: "for-loop", chapterIds: ["for-loop"] });
+
+  assert.equal(question.title, "Loop output question");
+  assert.equal(question.slug, "search-q1");
+  assert.equal(question.chapterSlug, "for-loop");
+  assert.equal(question.chapterTitle, "For Loop");
+  assert.equal(question.board, "ICSE");
+  assert.equal(question.subject, "Computer Applications");
+});

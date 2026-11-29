@@ -1,6 +1,6 @@
 # Java and Python Content Provenance Register
 
-**Status:** Initial audit in progress  
+**Status:** Technical inventory and selected asset inspection recorded; originality/provenance clearance pending  
 **Branch:** `audit/java-python-originality`  
 **Audit baseline:** PR #110 head `f15897dcb122742871e976e0a53842b0ab76132f`  
 **Purpose:** Record what has and has not been checked before the Target95 release. This is an engineering/editorial audit record, not a legal opinion or copyright-clearance certificate.
@@ -16,6 +16,20 @@
 | Java content tests | `test/java-content-2028.test.mjs` | Checks syllabus coverage, assignment counts and selected regressions. It is not a plagiarism or similarity test. | Reviewed |
 | Java runtime tests | `test/isc-xii-java-practicals-runtime.test.mjs` | Compiles and executes the 20 ICSE X and 20 ISC XII Java samples against their declared outputs. The latest confirmed CI run #1009 passed the validation job, including unit tests and build, for commit `65902c3e514782290a169a462711813b711832fe`. It does not establish originality. | Latest CI execution PASSED on `65902c3` |
 | Java/Python diagrams | `public/visuals/icse-java/` | Directory inventory on the audit branch contains 46 SVG files (41 Java-prefixed and 5 Python-prefixed). Six lesson-linked Java SVGs were opened and inspected; their markup is self-contained vector artwork with labels/examples consistent with nearby lessons. The README says the assets are designed as version-controlled SVGs but gives no per-file author, creation date, source or license. | 6/46 visually inspected; creator/source/license evidence NOT RECORDED for all 46 |
+
+## Python practical implementation — verified on audit branch
+
+The current implementation module `src/app/data/iscXIIJavaPythonPracticalAssignments.js` contains exactly five assignments with these identifiers and categories:
+
+| ID | Category | Assignment |
+|---|---|---|
+| ISC12-PY-S01 | Strings | Analyse a Sentence |
+| ISC12-PY-L01 | Lists | Search and Count an Element |
+| ISC12-PY-L02 | Lists | Sort a List Using Bubble Sort |
+| ISC12-PY-T01 | Tuples | Tuple Statistics |
+| ISC12-PY-T02 | Tuples | Merge Two Tuples and Find Common Values |
+
+The distribution is Strings 1 / Lists 2 / Tuples 2. The current Python runtime test checks the distribution and executes all five published sample runs. Implementation completeness is distinct from provenance clearance; author/source/license evidence remains unrecorded.
 
 ## 2. Legitimate reference boundary
 

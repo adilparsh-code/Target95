@@ -8,7 +8,7 @@ import { register } from "node:module";
 import { pathToFileURL } from "node:url";
 
 const root = process.cwd();
-register(pathToFileURL(path.join(root, "scripts/lib/alias-loader.mjs")));
+register(pathToFileURL(path.join(root, "test/helpers/extensionlessLoader.mjs")));
 
 const { getCatalog } = await import(pathToFileURL(path.join(root, "src/lib/content/staticSource.js")));
 const { chapters, questions } = getCatalog();

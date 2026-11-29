@@ -119,7 +119,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     // Search practice questions with board/class filtering
     const searchableQuestions = isCBSEContext
       ? getCBSEPracticeQuestions(cbseClassNumber, cbseSubjectCode)
-      : getQuestions({});
+      : getQuestions({ board: activeBoard, className: cisceFilters.className, subject: activeSubject });
     searchableQuestions.forEach((q, idx) => {
       const searchText = [
         q.title,

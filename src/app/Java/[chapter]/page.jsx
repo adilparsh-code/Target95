@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import StudyChapter from "../../components/study/StudyChapter";
 import { getStudyChapters } from "@/lib/studyCenter";
-import { getChapterPageData } from "@/lib/content";
+import { getChapterPageData } from "@/lib/content/server";
 import { javaChapters as canonicalChapters } from "../../data/javaCurriculum";
 
 export function generateStaticParams() {

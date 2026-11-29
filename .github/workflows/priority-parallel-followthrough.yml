@@ -1,0 +1,66 @@
+name: Priority Parallel Follow-through
+
+on:
+  push:
+    branches:
+      - work/priority-parallel-followthrough
+  pull_request:
+    branches:
+      - refactor/dual-data-patterns
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run complete unit suite
+        run: npm test
+      - name: Run ESLint
+        run: npm run lint
+      - name: Run academic data validation
+        run: npm run validate:data
+      - name: Generate chapter-wise content coverage report
+        run: npm run audit:content-coverage > target95-content-coverage.json
+      - name: Add content coverage summary to workflow
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("target95-content-coverage.json", "utf8"));
+          const lines = [
+            "## Target95 content coverage",
+            "",
+            "| Metric | Count |",
+            "|---|---:|",
+            `| Chapters | ${report.totals.chapters} |`,
+            `| Questions | ${report.totals.questions} |`,
+            `| Chapter count mismatches | ${report.totals.missingCatalogCount} |`,
+            `| Missing answer fields | ${report.totals.missingAnswers} |`,
+            `| Invalid MCQ answer indexes | ${report.totals.invalidMcq} |`,
+            "",
+            "| Board | Class | Subject | Chapters | Questions | Authored | Stub | Missing | Missing answers | Invalid MCQs |",
+            "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",
+            ...report.groups.map((group) =>
+              `| ${group.board} | ${group.className} | ${group.subject} | ${group.chapters} | ${group.questions} | ${group.authored} | ${group.stub} | ${group.missing} | ${group.missingAnswers} | ${group.invalidMcq} |`
+            ),
+          ];
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          NODE
+      - name: Upload chapter-wise coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: target95-content-coverage-report
+          path: target95-content-coverage.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Build production application
+        env:
+          NODE_OPTIONS: --max-old-space-size=7168
+        run: npm run build

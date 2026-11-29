@@ -26,7 +26,7 @@ test("student consumers read chapters and questions through the unified content 
   const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
   const chapter = readFileSync(new URL("../src/app/components/study/StudyChapter.jsx", import.meta.url), "utf8");
   assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
-  assert.match(search, /getQuestions\(\{\}\)/);
+  assert.match(search, /getQuestions\(\{ board: activeBoard, className: cisceFilters\.className, subject: cisceFilters.subject \}\)/);
   assert.doesNotMatch(search, /practiceQuestions|searchStudyContent|getStudyChapters|resolveStudyChapter/);
   assert.match(chapter, /getStudyChapterList\(\{ className \}\)/);
   assert.match(chapter, /getChapterMetadata\(slug\)/);
@@ -53,6 +53,5 @@ test("unified study chapter selectors preserve board, class and subject filters"
   assert.match(source, /getStudyChapterList\(filters\)/);
   assert.match(search, /getStudyChapterList\(cisceFilters\)/);
   assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
-  assert.match(search, /if \(!questionBoard \|\| questionBoard !== String\(activeBoard\)\.toUpperCase\(\)\)/);
-  assert.match(search, /questionClass !== cisceFilters\.className\.toUpperCase\(\)/);
+  assert.doesNotMatch(search, /questionBoard|questionClass|questionSubject/);
 });

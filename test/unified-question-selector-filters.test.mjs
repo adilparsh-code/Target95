@@ -15,7 +15,7 @@ test("unified question selector owns board, class and subject filtering", () => 
 });
 
 test("ACE passes CISCE academic filters into the unified question selector", () => {
-  assert.match(globalSearch, /getQuestions\(\{ board: activeBoard, className: cisceFilters\.className, subject: activeSubject \}\)/);
+  assert.match(globalSearch, /getQuestions\(\{ board: activeBoard, className: cisceFilters\.className, subject: cisceFilters.subject \}\)/);
 });
 
 test("CBSE search continues to use its dedicated syllabus-aware question provider", () => {

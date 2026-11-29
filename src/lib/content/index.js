@@ -7,6 +7,7 @@ import { validateCatalog } from "@/content/validate.mjs";
 import { getCatalog } from "./staticSource";
 import { questionBelongsToChapter } from "@/content/normalize.mjs";
 import { resolveStudyChapter, getStudyChapters } from "@/lib/studyCenter";
+import { classIXJavaChapters } from "@/app/data/javaCurriculum";
 import { getMarkdownChapterContent } from "@/lib/markdownContent";
 import getQuestionBankChapter from "@/lib/questionBankAdapter";
 import { getChapterBySlug as getRichChapterBySlug } from "@/app/data/chapter-content";
@@ -26,11 +27,16 @@ export function getChapter(slugOrId) {
 
 /** Board-aware chapter list used by student study navigation. */
 export function getStudyChapterList({ className = null } = {}) {
-  const legacyChapters = getStudyChapters();
-  const selected = className === "ICSE IX"
-    ? legacyChapters.filter((chapter) => String(chapter.class || chapter.canonicalMetadata?.class || "").toUpperCase() === "IX")
-    : legacyChapters;
-  return selected.map((chapter) => ({ ...chapter, routeSlug: chapter.canonicalSlug || chapter.slug }));
+  if (className === "ICSE IX") {
+    return classIXJavaChapters.map((item) => {
+      const resolved = resolveStudyChapter(item.slug);
+      return resolved ? { ...resolved, routeSlug: item.slug } : null;
+    }).filter(Boolean);
+  }
+  return getStudyChapters().map((chapter) => ({
+    ...chapter,
+    routeSlug: chapter.canonicalSlug || chapter.slug,
+  }));
 }
 
 export function getChapterMetadata(slug) {

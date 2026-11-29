@@ -7,7 +7,7 @@ This register makes each program auditable. "NOT RECORDED" means the inspected s
 
 | Program ID | Board/Class | Program | Provenance review | Evidence record |
 |---|---|---|---|---|
-| x-prog-01 | ICSE Class X | Marks Analysis using an Array | REQUIRES MANUAL REVIEW | NOT RECORDED |
+| x-prog-01 | ICSE Class X | Marks Analysis using an Array | REQUIRES MANUAL REVIEW | Author/source/license evidence not yet recorded |
 | x-prog-02 | ICSE Class X | Largest and Smallest Element | REQUIRES MANUAL REVIEW | NOT RECORDED |
 | x-prog-03 | ICSE Class X | Count Even and Odd Elements | REQUIRES MANUAL REVIEW | NOT RECORDED |
 | x-prog-04 | ICSE Class X | Linear Search | REQUIRES MANUAL REVIEW | NOT RECORDED |
@@ -47,6 +47,10 @@ This register makes each program auditable. "NOT RECORDED" means the inspected s
 | ISC12-I01 | ISC Class XII | Abstract Class and Method Overriding | REQUIRES MANUAL REVIEW | NOT RECORDED |
 | ISC12-I02 | ISC Class XII | Protected Member in Multilevel Inheritance | REQUIRES MANUAL REVIEW | NOT RECORDED |
 | ISC12-I03 | ISC Class XII | Object Class and toString() Overriding | REQUIRES MANUAL REVIEW | NOT RECORDED |
+
+## Review execution note
+
+A source-level inventory confirms all 40 IDs are present in the current data modules. This is an inventory check, not a per-program comparison against source publications. No program is marked cleared. Author/source/license evidence remains outstanding for all 40 rows.
 
 ## Required evidence for each program
 

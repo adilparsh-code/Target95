@@ -108,9 +108,12 @@ export function createExternalSearchAdapter({
   if (typeof fetchImpl !== "function") throw new TypeError("A fetch implementation is required.");
 
   return async function searchExternalWeb(rawQuery) {
-    const query = boundedText(rawQuery, EXTERNAL_SEARCH_LIMITS.queryChars);
-    if (!query) return { ok: false, status: "invalid_query", results: [] };
-    if (query.length > EXTERNAL_SEARCH_LIMITS.queryChars) return { ok: false, status: "invalid_query", results: [] };
+    if (typeof rawQuery !== "string") return { ok: false, status: "invalid_query", results: [] };
+    const normalisedQuery = rawQuery.replace(/\\s+/g, " ").trim();
+    if (!normalisedQuery || normalisedQuery.length > EXTERNAL_SEARCH_LIMITS.queryChars) {
+      return { ok: false, status: "invalid_query", results: [] };
+    }
+    const query = normalisedQuery;
     if (!apiKey || apiKey.length > 4096) return { ok: false, status: "provider_unconfigured", results: [] };
 
     const controller = new AbortController();

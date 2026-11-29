@@ -6,7 +6,7 @@ import { getPracticeUrl as buildPracticeUrl } from "@/lib/practiceUrls";
 import { validateCatalog } from "@/content/validate.mjs";
 import { getCatalog } from "./staticSource";
 import { questionBelongsToChapter } from "@/content/normalize.mjs";
-import { resolveStudyChapter } from "@/lib/studyCenter";
+import { resolveStudyChapter, getStudyChapters } from "@/lib/studyCenter";
 import { getMarkdownChapterContent } from "@/lib/markdownContent";
 import getQuestionBankChapter from "@/lib/questionBankAdapter";
 import { getChapterBySlug as getRichChapterBySlug } from "@/app/data/chapter-content";
@@ -22,6 +22,19 @@ export function getChapter(slugOrId) {
   const { chapters, aliasIndex } = getCatalog();
   const id = aliasIndex.get(slugOrId) || slugOrId;
   return chapters.find((chapter) => chapter.id === id) || null;
+}
+
+/** Board-aware chapter list used by student study navigation. */
+export function getStudyChapterList({ className = null } = {}) {
+  if (className === "ICSE IX") {
+    return getStudyChapters({ class: "IX", board: "ICSE" });
+  }
+  return getStudyChapters();
+}
+
+export function getChapterMetadata(slug) {
+  if (!slug || typeof slug !== "string") return null;
+  return resolveStudyChapter(slug);
 }
 
 export function getQuestions({ chapter, type, difficulty } = {}) {

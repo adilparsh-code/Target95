@@ -15,7 +15,7 @@
 | ISC Class XII Java/Python theory | `src/app/data/iscXIIJavaPythonContent.js` | Java/Python lesson explanations, worked examples, diagrams and mixed practice items are present. The file is a substantial content module (approximately 79 KB) and no complete per-section author/source trail is recorded. | Requires section-by-section provenance review |
 | Java content tests | `test/java-content-2028.test.mjs` | Checks syllabus coverage, assignment counts and selected regressions. It is not a plagiarism or similarity test. | Reviewed |
 | Java runtime tests | `test/isc-xii-java-practicals-runtime.test.mjs` | Compiles and executes the 20 ICSE X and 20 ISC XII Java samples against their declared outputs. The latest confirmed CI run #1009 passed the validation job, including unit tests and build, for commit `65902c3e514782290a169a462711813b711832fe`. It does not establish originality. | Latest CI execution PASSED on `65902c3` |
-| Java diagrams | `public/visuals/icse-java/` (referenced by lesson data) | Six referenced SVG files were opened and inspected by content: array traversal, substring immutability, linear search, binary search, bubble sort and recursion call-stack diagrams. The markup is self-contained vector artwork and captions align with nearby teaching examples. Repository content alone does not establish who created them or whether any external reference/inspiration was used. | Visual content inspected; creator/source/license evidence NOT RECORDED |
+| Java/Python diagrams | `public/visuals/icse-java/` | Directory inventory on the audit branch contains 46 SVG files (41 Java-prefixed and 5 Python-prefixed). Six lesson-linked Java SVGs were opened and inspected; their markup is self-contained vector artwork with labels/examples consistent with nearby lessons. The README says the assets are designed as version-controlled SVGs but gives no per-file author, creation date, source or license. | 6/46 visually inspected; creator/source/license evidence NOT RECORDED for all 46 |
 
 ## 2. Legitimate reference boundary
 
@@ -70,6 +70,10 @@ Do not describe the Java/Python library as fully copyright-cleared until the unr
 - Complete the theory and SVG provenance inventory.
 - Then audit the five ISC XII Python assignments and the remaining Python content.
 - Keep all changes on this audit branch / associated pull request; do not merge or deploy to production as part of this audit.
+
+## Python practical implementation — cross-check
+
+The current module `src/app/data/iscXIIJavaPythonPracticalAssignments.js` contains exactly five assignment records: ISC12-PY-S01, ISC12-PY-L01, ISC12-PY-L02, ISC12-PY-T01 and ISC12-PY-T02. The inspected categories follow Strings 1 / Lists 2 / Tuples 2. This confirms the implementation described in the academic alignment document. It does not establish program-specific authorship or copyright clearance.
 
 ## ISC Class XII Python implementation — verified on current audit branch
 

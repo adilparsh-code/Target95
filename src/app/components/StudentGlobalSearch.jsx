@@ -46,7 +46,8 @@ function safeExternalHref(value) {
 }
 
 function toInternalItem(item) {
-  const href = typeof item.href === "string" && item.href.startsWith("/") && !item.href.startsWith("//") ? item.href : null;
+  if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+  const href = typeof item.href === "string" && item.href.startsWith("/") && !item.href.startsWith("//") && !item.href.includes("\\\\") ? item.href : null;
   if (!href || !item.id || !item.title) return null;
   return {
     id: item.id,
@@ -59,6 +60,7 @@ function toInternalItem(item) {
 }
 
 function toExternalItem(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return null;
   const href = safeExternalHref(item.url);
   if (!href || !item.title) return null;
   return {

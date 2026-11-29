@@ -308,3 +308,52 @@ test("returns a generic unavailable response when internal search fails", async 
   assert.equal(response.status, 503);
   assert.equal((await response.text()).includes("private source detail"), false);
 });
+
+
+test("keeps internal results when external search is unconfigured or fails", async () => {
+  const { handler: unconfigured } = makeHandler({
+    searchExternal: async () => ({ ok: false, status: "provider_unconfigured", results: [] }),
+  });
+  const unconfiguredResponse = await unconfigured(requestFor(validBody));
+  assert.equal(unconfiguredResponse.status, 200);
+  const unconfiguredBody = await unconfiguredResponse.json();
+  assert.equal(unconfiguredBody.internalResults.length, 1);
+  assert.deepEqual(unconfiguredBody.webResults, []);
+  assert.equal(unconfiguredBody.webStatus, "provider_unconfigured");
+
+  const { handler: failure } = makeHandler({
+    searchExternal: async () => { throw new Error("vendor private detail"); },
+  });
+  const failureResponse = await failure(requestFor(validBody));
+  assert.equal(failureResponse.status, 200);
+  const failureBody = await failureResponse.json();
+  assert.equal(failureBody.internalResults.length, 1);
+  assert.deepEqual(failureBody.webResults, []);
+  assert.equal(failureBody.webStatus, "provider_unavailable");
+  assert.equal(JSON.stringify(failureBody).includes("vendor private detail"), false);
+});
+
+test("returns validated external citations in a distinct lane", async () => {
+  const { handler } = makeHandler({
+    searchExternal: async (query) => ({
+      ok: true,
+      status: "ok",
+      results: [{
+        title: "Java reference",
+        url: "https://docs.example.org/java",
+        snippet: "External reference",
+        score: 0.9,
+        citation: { label: "untrusted.example", url: "javascript:alert(1)" },
+      }],
+    }),
+  });
+  const response = await handler(requestFor(validBody));
+  const body = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.internalResults.length, 1);
+  assert.equal(body.webResults.length, 1);
+  assert.equal(body.webResults[0].domain, "docs.example.org");
+  assert.equal(body.webResults[0].url, "https://docs.example.org/java");
+  assert.equal(body.webResults[0].citation, undefined);
+  assert.equal(body.webStatus, "ok");
+});

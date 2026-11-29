@@ -107,3 +107,17 @@ export function getCatalogFindings() {
   const { chapters, questions } = getCatalog();
   return validateCatalog({ chapters, questions });
 }
+
+
+/** Study-note search projection exposed through the shared content boundary. */
+export function searchStudyChapters(query, { className = null } = {}) {
+  const term = String(query || "").trim().toLowerCase();
+  const chapters = getStudyChapterList({ className });
+  if (!term) return chapters;
+  return chapters.filter((chapter) => {
+    const study = chapter.studyData || {};
+    const examples = Array.isArray(study.examples) ? study.examples : Object.values(study.examples || {}).flat();
+    const searchable = [chapter.title, chapter.slug, study.intro, study.summary, ...(study.concepts || []), ...(study.definitions || []), ...(study.notes || []), ...(study.tips || []), ...(study.mistakes || []), ...(study.learningObjectives || []), ...(study.importantExamPoints || []), ...(study.commonMistakes || []), ...(study.quickRevision || []), ...(study.relatedTopics || []), ...(study.faqs || []).flatMap((item) => [item.question, item.answer]), ...examples.flatMap((item) => [item?.title, item?.code])].filter(Boolean).join(" ").toLowerCase();
+    return searchable.includes(term);
+  });
+}

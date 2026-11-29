@@ -91,7 +91,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       matched.push({
         id: `chapter-${chapter.slug}`,
         title: chapter.title,
-        description: chapter.description || "",
+        description: chapter.description || chapter.studyData?.intro || "",
         href: chapterHref,
         type: "chapter",
         chapter: chapter.slug,
@@ -117,7 +117,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       : getQuestions({}).filter((question) => {
           if (!activeBoard) return true;
           const chapter = getChapter(question.chapterId);
-          return !chapter?.board || String(chapter.board).toUpperCase() === String(activeBoard).toUpperCase();
+          return !question.board || String(question.board).toUpperCase() === String(activeBoard).toUpperCase();
         });
     searchableQuestions.forEach((q, idx) => {
       const searchText = [
@@ -134,8 +134,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       if (searchText.includes(term)) {
         // Filter by board if personalization is active
         if (activeBoard && !isCBSEContext) {
-          const questionBoard = q.board || (q.subject === 'python' ? 'cbse' : 'cisce');
-          if (questionBoard !== activeBoard) {
+          const questionBoard = q.board || (q.subject === 'python' ? 'CBSE' : 'ICSE');
+          if (String(questionBoard).toUpperCase() !== String(activeBoard).toUpperCase()) {
             return;
           }
         }

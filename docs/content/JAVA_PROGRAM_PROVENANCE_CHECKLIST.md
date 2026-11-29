@@ -52,6 +52,10 @@ This register makes each program auditable. "NOT RECORDED" means the inspected s
 
 A source-level inventory confirms all 40 IDs are present in the current data modules. This is an inventory check, not a per-program comparison against source publications. No program is marked cleared. Author/source/license evidence remains outstanding for all 40 rows.
 
+## Inventory verification note
+
+The current audit-branch data modules were checked and contain all 40 listed program IDs. This validates checklist coverage only. The author, source publication, license/permission and reviewer evidence are still unrecorded, so none of the 40 entries is cleared.
+
 ## Required evidence for each program
 
 For every row, record:

@@ -105,7 +105,7 @@ const summary = {
     questions: questions.length,
     missingCatalogCount,
     missingAnswers: totalMissingAnswers,
-    invalidMcq,
+    invalidMcq: totalInvalidMcq,
   },
   groups: [...rollups.values()].sort((a, b) => keyOf([a.board, a.className, a.subject]).localeCompare(keyOf([b.board, b.className, b.subject]))),
   chapterRows: chapterRows.sort((a, b) => keyOf([a.board, a.className, a.subject, a.chapter]).localeCompare(keyOf([b.board, b.className, b.subject, b.chapter]))),

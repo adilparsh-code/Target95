@@ -25,7 +25,7 @@ test("searchStudyContent does not throw for chapters whose examples are grouped 
 test("student consumers read chapters and questions through the unified content API", () => {
   const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
   const chapter = readFileSync(new URL("../src/app/components/study/StudyChapter.jsx", import.meta.url), "utf8");
-  assert.match(search, /searchStudyChapters\(term\)/);
+  assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
   assert.match(search, /getQuestions\(\{\}\)/);
   assert.doesNotMatch(search, /practiceQuestions|searchStudyContent|getStudyChapters|resolveStudyChapter/);
   assert.match(chapter, /getStudyChapterList\(\{ className \}\)/);

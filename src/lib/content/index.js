@@ -36,6 +36,17 @@ function matchesStudyChapterFilters(chapter, { board = null, className = null, s
   return true;
 }
 
+function matchesQuestionFilters(question, { board = null, className = null, subject = null } = {}) {
+  const normalizedBoard = String(board || "").toUpperCase();
+  const normalizedClass = String(className || "").toUpperCase();
+  const normalizedSubject = String(subject || "").trim().toLowerCase();
+
+  if (normalizedBoard && String(question.board || "").toUpperCase() !== normalizedBoard) return false;
+  if (normalizedClass && String(question.class || "").toUpperCase() !== normalizedClass) return false;
+  if (normalizedSubject && !String(question.subject || "").toLowerCase().includes(normalizedSubject)) return false;
+  return true;
+}
+
 export function getStudyChapterList(filters = {}) {
   const { className = null } = filters;
   const chapters = className === "ICSE IX"
@@ -63,14 +74,21 @@ export function getChapterMetadata(slug) {
   };
 }
 
-export function getQuestions({ chapter, type, difficulty } = {}) {
+/**
+ * Return questions from the unified catalog, applying academic filters at the
+ * content boundary so callers do not each reimplement board/class/subject checks.
+ * Existing chapter/type/difficulty selectors remain backward-compatible.
+ */
+export function getQuestions({ chapter, type, difficulty, board, className, subject } = {}) {
   const { questions, aliasIndex } = getCatalog();
   const chapterId = chapter ? aliasIndex.get(chapter) || chapter : null;
+  const filters = { board, className, subject };
   return questions.filter(
     (question) =>
       (!chapterId || questionBelongsToChapter(question, chapterId)) &&
       (!type || question.type === type) &&
-      (!difficulty || question.difficulty === difficulty),
+      (!difficulty || question.difficulty === difficulty) &&
+      matchesQuestionFilters(question, filters),
   );
 }
 

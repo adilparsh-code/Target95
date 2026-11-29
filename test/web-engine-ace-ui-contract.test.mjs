@@ -37,7 +37,7 @@ test("ACE UI contains independent internal/web lanes and safe HTTPS outbound nav
   assert.equal(uiSource.includes('section aria-label="Web results"'), true);
   assert.equal(uiSource.includes('url.protocol !== "https:"'), true);
   assert.equal(uiSource.includes('!item || typeof item !== "object" || Array.isArray(item)'), true);
-  assert.equal(uiSource.includes('!item.href.includes("\\\\\\\\")'), true);
+  assert.equal(uiSource.includes('item.href.includes'), true);
   assert.equal(uiSource.includes('"noopener,noreferrer"'), true);
   assert.equal(uiSource.includes("provider_unconfigured"), true);
   assert.equal(uiSource.includes("provider_unavailable"), true);

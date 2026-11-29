@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MagnifyingGlassIcon, XMarkIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 
@@ -11,6 +10,7 @@ const typeIcons = {
   question: "❓",
   subject: "📘",
   document: "📄",
+  web: "🌐",
 };
 const typeColors = {
   topic: "text-blue-600 bg-blue-50",
@@ -46,12 +46,14 @@ function safeExternalHref(value) {
 }
 
 function toInternalItem(item) {
+  const href = typeof item.href === "string" && item.href.startsWith("/") && !item.href.startsWith("//") ? item.href : null;
+  if (!href || !item.id || !item.title) return null;
   return {
     id: item.id,
     type: item.type,
     title: item.title,
     description: item.snippet || "",
-    href: item.href,
+    href,
     lane: "internal",
   };
 }
@@ -142,7 +144,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         if (cancelled) return;
 
         const firstParty = Array.isArray(payload.internalResults)
-          ? payload.internalResults.map(toInternalItem).filter((item) => item.id && item.title && item.href).slice(0, MAX_RESULTS_PER_LANE)
+          ? payload.internalResults.map(toInternalItem).filter(Boolean).slice(0, MAX_RESULTS_PER_LANE)
           : [];
         const external = Array.isArray(payload.webResults)
           ? payload.webResults.map(toExternalItem).filter(Boolean).slice(0, MAX_RESULTS_PER_LANE)
@@ -167,7 +169,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       cancelled = true;
       controller.abort();
     };
-  }, [debouncedQuery, isOpen, personalization?.board, personalization?.class, personalization?.subject]);
+  }, [debouncedQuery, isOpen, personalization?.board, typeof personalization?.class === "string" ? personalization.class : personalization?.class?.id, typeof personalization?.subject === "string" ? personalization.subject : personalization?.subject?.id || personalization?.subject?.code]);
 
   const openResult = (item) => {
     if (!item) return;
@@ -199,6 +201,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
 
   const renderResult = (item, index) => (
     <button
+      id={`target95-search-result-${index}`}
+      aria-current={index === selectedIndex ? "true" : undefined}
       key={item.id}
       type="button"
       onClick={() => openResult(item)}

@@ -81,7 +81,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     const matched = searchOfficeContent(term);
     const searchResults = isCBSEContext
       ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
-      : { chapters: chapters.filter((chapter) => [chapter.title, chapter.slug, ...(chapter.studyData?.concepts || [])].join(" ").toLowerCase().includes(term)) };
+      : { chapters: searchStudyChapters(term) };
     
     // Convert chapter results to search results
     searchResults.chapters.forEach((chapter) => {

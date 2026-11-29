@@ -22,17 +22,33 @@ export function getChapter(slugOrId) {
 }
 
 /** Board-aware chapter list used by student study navigation. */
-export function getStudyChapterList({ className = null } = {}) {
-  if (className === "ICSE IX") {
-    return classIXJavaChapters.map((item) => {
-      const resolved = resolveStudyChapter(item.slug);
-      return resolved ? { ...resolved, routeSlug: item.slug } : null;
-    }).filter(Boolean);
-  }
-  return getStudyChapters().map((chapter) => ({
-    ...chapter,
-    routeSlug: chapter.canonicalSlug || chapter.slug,
-  }));
+function matchesStudyChapterFilters(chapter, { board = null, className = null, subject = null } = {}) {
+  const chapterBoard = String(chapter.board || chapter.canonicalMetadata?.board || "").toUpperCase();
+  const chapterClass = String(chapter.class || chapter.canonicalMetadata?.class || "").toUpperCase();
+  const chapterSubject = String(chapter.subject || chapter.canonicalMetadata?.subject || "").toLowerCase();
+  const normalizedBoard = String(board || "").toUpperCase();
+  const normalizedClass = String(className || "").toUpperCase();
+  const normalizedSubject = String(subject || "").toLowerCase();
+
+  if (normalizedBoard && chapterBoard !== normalizedBoard) return false;
+  if (normalizedClass && chapterClass !== normalizedClass) return false;
+  if (normalizedSubject && !chapterSubject.includes(normalizedSubject)) return false;
+  return true;
+}
+
+export function getStudyChapterList(filters = {}) {
+  const { className = null } = filters;
+  const chapters = className === "ICSE IX"
+    ? classIXJavaChapters.map((item) => {
+        const resolved = resolveStudyChapter(item.slug);
+        return resolved ? { ...resolved, routeSlug: item.slug } : null;
+      }).filter(Boolean)
+    : getStudyChapters().map((chapter) => ({
+        ...chapter,
+        routeSlug: chapter.canonicalSlug || chapter.slug,
+      }));
+
+  return chapters.filter((chapter) => matchesStudyChapterFilters(chapter, filters));
 }
 
 export function getChapterMetadata(slug) {
@@ -70,9 +86,9 @@ export function getCatalogFindings() {
 }
 
 /** Study-note search projection exposed through the shared content boundary. */
-export function searchStudyChapters(query, { className = null } = {}) {
+export function searchStudyChapters(query, filters = {}) {
   const term = String(query || "").trim().toLowerCase();
-  const chapters = getStudyChapterList({ className });
+  const chapters = getStudyChapterList(filters);
   if (!term) return chapters;
   return chapters.filter((chapter) => {
     const study = chapter.studyData || {};

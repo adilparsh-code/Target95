@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { register } from "node:module";
 import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
 
 let studyCenter;
 
@@ -18,4 +19,24 @@ test("searchStudyContent does not throw for chapters whose examples are grouped 
     assert.doesNotThrow(() => studyCenter.searchStudyContent(term, {}), term);
   }
   assert.ok(studyCenter.searchStudyContent("loop", {}).chapters.length > 0);
+});
+
+
+test("student consumers read chapters and questions through the unified content API", () => {
+  const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
+  const chapter = readFileSync(new URL("../src/app/components/study/StudyChapter.jsx", import.meta.url), "utf8");
+  assert.match(search, /searchStudyChapters\(term\)/);
+  assert.match(search, /getQuestions\(\{\}\)/);
+  assert.doesNotMatch(search, /practiceQuestions|searchStudyContent|getStudyChapters|resolveStudyChapter/);
+  assert.match(chapter, /getStudyChapterList\(\{ className \}\)/);
+  assert.match(chapter, /getChapterMetadata\(slug\)/);
+  assert.doesNotMatch(chapter, /getStudyChapters|resolveStudyChapter|classIXJavaChapters/);
+});
+
+test("Java chapter navigation recognises canonical and legacy study slugs", () => {
+  const chapter = readFileSync(new URL("../src/app/components/study/StudyChapter.jsx", import.meta.url), "utf8");
+  const layout = readFileSync(new URL("../src/app/components/ChapterLayout.jsx", import.meta.url), "utf8");
+  assert.match(chapter, /c\.slug === slug \|\| c\.routeSlug === slug \|\| c\.canonicalSlug === slug/);
+  assert.match(layout, /prevChapter\.routeSlug \|\| prevChapter\.canonicalSlug \|\| prevChapter\.slug/);
+  assert.match(layout, /nextChapter\.routeSlug \|\| nextChapter\.canonicalSlug \|\| nextChapter\.slug/);
 });

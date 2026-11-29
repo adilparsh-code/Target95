@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getChapters, getQuestions, getChapter } from "@/lib/content";
+import { getStudyChapterList, searchStudyChapters, getQuestions, getChapterMetadata } from "@/lib/content";
 import { getCBSEChapters } from "../data/cbse/chapters";
 import { getCBSEPracticeQuestions } from "../data/cbse/question-bank-2026-27";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
@@ -43,7 +43,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     if (isCBSEContext && cbseClassNumber && cbseSubjectCode) {
       return getCBSEChapters(cbseClassNumber, cbseSubjectCode);
     }
-    return getChapters({ subject: "java" });
+    return getStudyChapterList();
   }, [activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   useEffect(() => {
@@ -81,13 +81,13 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     const matched = searchOfficeContent(term);
     const searchResults = isCBSEContext
       ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
-      : { chapters: chapters.filter((chapter) => [chapter.title, chapter.slug, ...(chapter.topics || [])].join(" ").toLowerCase().includes(term)) };
+      : { chapters: chapters.filter((chapter) => [chapter.title, chapter.slug, ...(chapter.studyData?.concepts || [])].join(" ").toLowerCase().includes(term)) };
     
     // Convert chapter results to search results
     searchResults.chapters.forEach((chapter) => {
       const chapterHref = isCBSEContext
         ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
-        : `/Java/${chapter.slug}`;
+        : `/Java/${chapter.routeSlug || chapter.canonicalSlug || chapter.slug}`;
       matched.push({
         id: `chapter-${chapter.slug}`,
         title: chapter.title,
@@ -97,7 +97,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         chapter: chapter.slug,
       });
 
-      (isCBSEContext ? chapter.learningObjectives || [] : chapter.topics || []).forEach((concept, idx) => {
+      (isCBSEContext ? chapter.learningObjectives || [] : chapter.studyData?.concepts || []).forEach((concept, idx) => {
         if (String(concept).toLowerCase().includes(term)) {
           matched.push({
             id: `concept-${chapter.slug}-${idx}`,
@@ -140,15 +140,15 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
           }
         }
 
-        const resolvedQuestionChapter = q.chapterId ? getChapter(q.chapterId) : null;
+        const resolvedQuestionChapter = q.chapterSlug ? getChapterMetadata(q.chapterSlug) : null;
 
         matched.push({
-          id: `question-${q.slug || idx}`,
-          title: q.title,
+          id: `question-${q.id || q.slug || idx}`,
+          title: q.title || q.question,
           description: `${q.chapterSlug || q.chapterId || "Question"} · ${q.difficulty} · ${q.type}`,
           href: isCBSEContext
             ? `/practice/setup?board=CBSE&class=${cbseClassNumber}&subjectCode=${encodeURIComponent(cbseSubjectCode)}`
-            : resolvedQuestionChapter ? `/Java/${resolvedQuestionChapter.slug}` : "/question-bank",
+            : resolvedQuestionChapter ? `/Java/${resolvedQuestionChapter.canonicalSlug || resolvedQuestionChapter.slug}` : "/question-bank",
           type: "question",
           chapter: q.chapter,
           difficulty: q.difficulty,

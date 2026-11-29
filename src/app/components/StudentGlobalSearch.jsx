@@ -39,12 +39,17 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const cbseClassNumber = Number(String(activeClass?.id || activeClass || "").match(/(9|10|11|12)$/)?.[1] || 0);
   const cbseSubjectCode = String(activeSubject || (cbseClassNumber <= 10 ? "402" : "083"));
   
+  const cisceFilters = {
+    board: activeBoard || null,
+    className: typeof activeClass === "string" ? activeClass : activeClass?.name || activeClass?.label || null,
+    subject: activeSubject || null,
+  };
   const chapters = useMemo(() => {
     if (isCBSEContext && cbseClassNumber && cbseSubjectCode) {
       return getCBSEChapters(cbseClassNumber, cbseSubjectCode);
     }
-    return getStudyChapterList();
-  }, [activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
+    return getStudyChapterList(cisceFilters);
+  }, [activeBoard, activeClass, activeSubject, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
@@ -81,7 +86,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     const matched = searchOfficeContent(term);
     const searchResults = isCBSEContext
       ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
-      : { chapters: searchStudyChapters(term) };
+      : { chapters: searchStudyChapters(term, cisceFilters) };
     
     // Convert chapter results to search results
     searchResults.chapters.forEach((chapter) => {
@@ -130,8 +135,20 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       if (searchText.includes(term)) {
         // Filter by board if personalization is active
         if (activeBoard && !isCBSEContext) {
-          const questionBoard = q.board || (q.subject === 'python' ? 'CBSE' : 'ICSE');
-          if (String(questionBoard).toUpperCase() !== String(activeBoard).toUpperCase()) {
+          const questionBoard = String(q.board || "").toUpperCase();
+          if (!questionBoard || questionBoard !== String(activeBoard).toUpperCase()) {
+            return;
+          }
+        }
+        if (cisceFilters.className && !isCBSEContext) {
+          const questionClass = String(q.class || "").toUpperCase();
+          if (!questionClass || questionClass !== cisceFilters.className.toUpperCase()) {
+            return;
+          }
+        }
+        if (activeSubject && !isCBSEContext) {
+          const questionSubject = String(q.subject || "").toLowerCase();
+          if (!questionSubject.includes(String(activeSubject).toLowerCase())) {
             return;
           }
         }

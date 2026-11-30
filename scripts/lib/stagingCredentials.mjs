@@ -18,11 +18,36 @@ export function credentialsPath(env = process.env) {
   } catch {
     throw new Error("Unable to determine the repository root; refusing to store staging credentials.");
   }
-  repoRoot = path.resolve(repoRoot);
-  if (target === repoRoot || target.startsWith(`${repoRoot}${path.sep}`)) {
+  try {
+    repoRoot = fs.realpathSync.native(path.resolve(repoRoot));
+  } catch {
+    throw new Error("Unable to resolve the repository root; refusing to store staging credentials.");
+  }
+
+  // Resolve the target itself, or its nearest existing parent plus the missing suffix.
+  // This catches symlinked parents that look outside the worktree lexically but point inside it.
+  let existing = target;
+  const suffix = [];
+  while (!fs.existsSync(existing)) {
+    const parent = path.dirname(existing);
+    if (parent === existing) {
+      throw new Error("Unable to resolve the credentials path; refusing to store staging credentials.");
+    }
+    suffix.unshift(path.basename(existing));
+    existing = parent;
+  }
+
+  let canonicalTarget;
+  try {
+    canonicalTarget = path.resolve(fs.realpathSync.native(existing), ...suffix);
+  } catch {
+    throw new Error("Unable to resolve the credentials path; refusing to store staging credentials.");
+  }
+
+  if (canonicalTarget === repoRoot || canonicalTarget.startsWith(`${repoRoot}${path.sep}`)) {
     throw new Error("Refusing to keep credentials inside the repository. Set STAGING_CREDENTIALS_FILE to a path outside it.");
   }
-  return target;
+  return canonicalTarget;
 }
 
 export function readCredentials(file) {

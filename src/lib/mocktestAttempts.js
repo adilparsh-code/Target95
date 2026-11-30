@@ -30,7 +30,7 @@ export const CONTENT_ID_PREFIX = "ce:";
 export const isContentQuestionId = (id) => String(id).startsWith(CONTENT_ID_PREFIX);
 
 const VALID_BOARDS = new Set(["ICSE", "ISC", "CBSE"]);
-const VALID_MODES = new Set(["exam", "practice"]);
+const VALID_MODES = new Set(["exam", "practice", "revision"]);
 const SAFE_SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/i;
 
 export function normalizeCBSEQuestion(question) {
@@ -260,6 +260,7 @@ export function gradeAttempt(attempt, rawAnswers, { nowMs = Date.now(), resolveC
   const totalQuestions = questions.length;
   const attempted = totalQuestions - unanswered;
   const startedAtMs = Number(attempt?.startedAtMs) || nowMs;
+  const isTimed = config.mode === "exam";
   const totalTime = config.duration * 60;
   const elapsed = Math.max(0, Math.round((nowMs - startedAtMs) / 1000));
 
@@ -276,11 +277,10 @@ export function gradeAttempt(attempt, rawAnswers, { nowMs = Date.now(), resolveC
     totalMarks,
     percentage: totalQuestions ? Math.round((correct / totalQuestions) * 100) : 0,
     accuracy: attempted ? Math.round((correct / attempted) * 100) : 0,
-    timeTaken: Math.min(elapsed, totalTime),
-    totalTime,
-    // Late submissions are graded and flagged, never rejected: the flag is for display and
-    // analytics. The recorded time is capped at the test duration.
-    lateSubmission: elapsed > totalTime + SUBMIT_GRACE_SECONDS,
+    timeTaken: isTimed ? Math.min(elapsed, totalTime) : elapsed,
+    totalTime: isTimed ? totalTime : null,
+    // Practice and revision are untimed; only exam attempts can be late or capped.
+    lateSubmission: isTimed && elapsed > totalTime + SUBMIT_GRACE_SECONDS,
     reveal: buildReveal(questions),
   };
 }

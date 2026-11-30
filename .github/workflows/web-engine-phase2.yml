@@ -36,3 +36,5 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=7168
         run: npm run build
+      - name: Check MockTest bundle privacy
+        run: npm run check:mocktest-bundle

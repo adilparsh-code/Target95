@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 
 /**
@@ -11,7 +12,13 @@ import crypto from "node:crypto";
  */
 export function credentialsPath(env = process.env) {
   const target = path.resolve(env.STAGING_CREDENTIALS_FILE || path.join(os.homedir(), ".target95-staging", "test-accounts.json"));
-  const repoRoot = path.resolve(process.cwd());
+  let repoRoot;
+  try {
+    repoRoot = execFileSync("git", ["rev-parse", "--show-toplevel"], { cwd: process.cwd(), encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    throw new Error("Unable to determine the repository root; refusing to store staging credentials.");
+  }
+  repoRoot = path.resolve(repoRoot);
   if (target === repoRoot || target.startsWith(`${repoRoot}${path.sep}`)) {
     throw new Error("Refusing to keep credentials inside the repository. Set STAGING_CREDENTIALS_FILE to a path outside it.");
   }

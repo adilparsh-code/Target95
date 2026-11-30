@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { register } from "node:module";
 import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
 import { createFakeDb, fakeServerTimestamp } from "./helpers/fakeFirestore.mjs";
 
 let service;
@@ -157,6 +158,16 @@ test("local (unsaved) results are marked so the result page can say they were no
 });
 
 // ---------- drafts and sessions ----------
+
+test("mock test player page does not expose the global search control", async () => {
+  const source = await import("node:fs").then(({ readFileSync }) => readFileSync(new URL("../src/app/components/Navbar.jsx", import.meta.url), "utf8"));
+  assert.match(source, /isMockTestPlayer = pathname === "\\/mock-test\\/player"/);
+  assert.match(source, /!isMockTestPlayer && <button/);
+  assert.match(source, /!isMockTestPlayer && searchOpen/);
+  const searchSource = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
+  assert.match(searchSource, /href: "\/mock-test", \/\/ Never link search results to answer-bearing chapter pages/);
+  assert.doesNotMatch(searchSource, /href: q\.chapterSlugResolved \? `\/Java\//);
+});
 
 test("fresh start: server questions are used, no draft, no notice", async () => {
   const server = makeServer();

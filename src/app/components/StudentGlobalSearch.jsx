@@ -163,7 +163,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
           id: `question-${q.id}`,
           title: truncate(q.question, QUESTION_TITLE_MAX),
           description: `${q.chapterTitle || q.chapterSlug} · ${q.difficulty} · ${q.type}`,
-          href: q.chapterSlugResolved ? `/Java/${q.chapterSlugResolved}` : "/question-bank",
+          href: "/mock-test", // Never link search results to answer-bearing chapter pages.
           type: "question",
           chapter: q.chapterSlugResolved || q.chapterSlug,
           difficulty: q.difficulty,

@@ -329,10 +329,13 @@ test("time left is reported from the server clock for timed modes and omitted fo
   const ctx = newTestContext();
   const timed = await startCe(ctx, "alice", { duration: 30, mode: "exam" });
   const practice = await startCe(ctx, "alice", { duration: 30, mode: "practice" });
+  const revision = await startCe(ctx, "alice", { duration: 30, mode: "revision" });
   const t = await service.getAttemptForResume({ ...ctx, uid: "alice", attemptId: timed.attemptId, nowMs: timed.startedAtMs + 600_000 });
   assert.equal(t.body.timeLeftSeconds, 30 * 60 - 600);
   const p = await service.getAttemptForResume({ ...ctx, uid: "alice", attemptId: practice.attemptId });
   assert.equal(p.body.timeLeftSeconds, null);
+  const r = await service.getAttemptForResume({ ...ctx, uid: "alice", attemptId: revision.attemptId });
+  assert.equal(r.body.timeLeftSeconds, null);
 });
 
 test("no questions available returns 404 and writes nothing", async () => {

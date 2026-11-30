@@ -158,6 +158,13 @@ test("local (unsaved) results are marked so the result page can say they were no
 
 // ---------- drafts and sessions ----------
 
+test("mock test player page does not expose the global search control", async () => {
+  const source = await import("node:fs").then(({ readFileSync }) => readFileSync(new URL("../src/app/components/Navbar.jsx", import.meta.url), "utf8"));
+  assert.match(source, /isMockTestPlayer = pathname === "\\/mock-test\\/player"/);
+  assert.match(source, /!isMockTestPlayer && <button/);
+  assert.match(source, /!isMockTestPlayer && searchOpen/);
+});
+
 test("fresh start: server questions are used, no draft, no notice", async () => {
   const server = makeServer();
   const started = await load({ server, drafts: makeDrafts() });

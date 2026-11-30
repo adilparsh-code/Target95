@@ -36,7 +36,7 @@ function clientQuestionsFor(config, questionIds) {
 
 /** Seconds left on the server clock; null for untimed modes. */
 function timeLeftSeconds(attempt, config, nowMs) {
-  if (config.mode === "practice") return null;
+  if (config.mode !== "exam") return null;
   const elapsed = Math.max(0, Math.round((nowMs - Number(attempt.startedAtMs || nowMs)) / 1000));
   return Math.max(0, config.duration * 60 - elapsed);
 }

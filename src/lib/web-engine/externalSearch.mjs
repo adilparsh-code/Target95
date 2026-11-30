@@ -1,9 +1,9 @@
-import { normalizeExternalResult } from "./searchContract.mjs";
+import { normalizeExternalResult, normalizeSearchQuery, SEARCH_LIMITS } from "./searchContract.mjs";
 
 export const EXTERNAL_SEARCH_LIMITS = Object.freeze({
   timeoutMs: 5_000,
   resultCount: 8,
-  queryChars: 240,
+  queryChars: SEARCH_LIMITS.queryChars,
   responseBytes: 256 * 1024,
 });
 
@@ -22,38 +22,30 @@ function safeEndpoint(value) {
 }
 
 function boundedText(value, max) {
-  return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "";
+  return typeof value === "string" ? value.replace(/\\s+/g, " ").trim().slice(0, max) : "";
 }
 
 function parseResult(item, provider, retrievedAt) {
   if (!item || typeof item !== "object" || Array.isArray(item)) return null;
-  const title = boundedText(item.title, 180);
-  const url = typeof item.url === "string" ? item.url : typeof item.link === "string" ? item.link : "";
   const result = normalizeExternalResult({
     id: item.id,
-    title,
+    title: boundedText(item.title, 180),
     snippet: boundedText(item.snippet ?? item.description, 600),
-    url,
+    url: typeof item.url === "string" ? item.url : typeof item.link === "string" ? item.link : "",
     score: Number.isFinite(Number(item.score)) ? Number(item.score) : 0,
   }, { provider, retrievedAt });
   if (!result) return null;
-  // Citation fields are generated from the validated canonical URL, not trusted
-  // from a provider supplied domain or display label.
   return {
     ...result,
-    citation: {
-      label: result.domain,
-      url: result.url,
-      retrievedAt: result.retrievedAt,
-    },
+    citation: { label: result.domain, url: result.url, retrievedAt: result.retrievedAt },
   };
 }
 
 async function readJsonBounded(response, maxBytes) {
   const type = response.headers?.get?.("content-type") || "";
-  if (!/^application\/json(?:\s*;|$)/i.test(type)) throw new Error("provider_invalid_content_type");
+  if (!/^application\\/json(?:\\s*;|$)/i.test(type)) throw new Error("provider_invalid_content_type");
   const declared = response.headers?.get?.("content-length");
-  if (declared && /^\d+$/.test(declared) && Number(declared) > maxBytes) throw new Error("provider_response_too_large");
+  if (declared && /^\\d+$/.test(declared) && Number(declared) > maxBytes) throw new Error("provider_response_too_large");
   if (!response.body?.getReader) throw new Error("provider_empty_response");
 
   const reader = response.body.getReader();
@@ -80,19 +72,16 @@ async function readJsonBounded(response, maxBytes) {
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
-  let parsed;
   try {
-    parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+    return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
   } catch {
     throw new Error("provider_invalid_json");
   }
-  return parsed;
 }
 
 /**
- * Create a server-only adapter for a provider with a JSON response shaped as
- * { results: [{ title, url|link, snippet|description, score?, id? }] }.
- * No user identity/profile/learning-history data is accepted or forwarded.
+ * Server-only JSON search adapter. Only the validated query and bounded result
+ * count are sent upstream; identity and learning-history data are never passed.
  */
 export function createExternalSearchAdapter({
   endpoint = process.env.WEB_SEARCH_ENDPOINT || DEFAULT_ENDPOINT,
@@ -108,9 +97,9 @@ export function createExternalSearchAdapter({
   if (typeof fetchImpl !== "function") throw new TypeError("A fetch implementation is required.");
 
   return async function searchExternalWeb(rawQuery) {
-    const query = boundedText(rawQuery, EXTERNAL_SEARCH_LIMITS.queryChars);
-    if (!query) return { ok: false, status: "invalid_query", results: [] };
-    if (query.length > EXTERNAL_SEARCH_LIMITS.queryChars) return { ok: false, status: "invalid_query", results: [] };
+    const normalized = normalizeSearchQuery(rawQuery);
+    if (!normalized.ok) return { ok: false, status: normalized.status, results: [] };
+    const query = normalized.query;
     if (!apiKey || apiKey.length > 4096) return { ok: false, status: "provider_unconfigured", results: [] };
 
     const controller = new AbortController();

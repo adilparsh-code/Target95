@@ -3,12 +3,13 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getStudyChapterList, searchStudyChapters, getQuestions, getChapterMetadata, getChapter } from "@/lib/content";
+import { getStudyChapterList, searchStudyChapters, getQuestions, getChapterMetadata } from "@/lib/content";
 import { getCBSEChapters } from "../data/cbse/chapters";
 import { getCBSEPracticeQuestions } from "../data/cbse/question-bank-2026-27";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import { searchOfficeContent } from "@/data/office";
+import { normalizeCisceSearchFilters, matchesNormalizedQuestionFilters } from "@/lib/content/searchFilters.mjs";
 
 const typeIcons = {
   topic: "📚",
@@ -31,25 +32,29 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
   const router = useRouter();
-  
+
   const activeBoard = personalization?.board;
   const activeClass = personalization?.class;
   const activeSubject = personalization?.subject;
   const isCBSEContext = String(activeBoard || "").toLowerCase() === "cbse";
   const cbseClassNumber = Number(String(activeClass?.id || activeClass || "").match(/(9|10|11|12)$/)?.[1] || 0);
   const cbseSubjectCode = String(activeSubject || (cbseClassNumber <= 10 ? "402" : "083"));
-  
-  const cisceFilters = {
-    board: activeBoard || null,
-    className: typeof activeClass === "string" ? activeClass : activeClass?.name || activeClass?.label || null,
-    subject: activeSubject || null,
-  };
+
+  const cisceFilters = useMemo(
+    () => normalizeCisceSearchFilters({
+      board: activeBoard,
+      className: activeClass,
+      subject: activeSubject,
+    }),
+    [activeBoard, activeClass, activeSubject],
+  );
+
   const chapters = useMemo(() => {
     if (isCBSEContext && cbseClassNumber && cbseSubjectCode) {
       return getCBSEChapters(cbseClassNumber, cbseSubjectCode);
     }
     return getStudyChapterList(cisceFilters);
-  }, [activeBoard, activeClass, activeSubject, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
+  }, [cisceFilters, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
@@ -87,8 +92,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     const searchResults = isCBSEContext
       ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
       : { chapters: searchStudyChapters(term, cisceFilters) };
-    
-    // Convert chapter results to search results
+
     searchResults.chapters.forEach((chapter) => {
       const chapterHref = isCBSEContext
         ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
@@ -116,7 +120,6 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       });
     });
 
-    // Search practice questions with board/class filtering
     const searchableQuestions = isCBSEContext
       ? getCBSEPracticeQuestions(cbseClassNumber, cbseSubjectCode)
       : getQuestions({});
@@ -133,24 +136,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         .toLowerCase();
 
       if (searchText.includes(term)) {
-        // Filter by board if personalization is active
-        if (activeBoard && !isCBSEContext) {
-          const questionBoard = String(q.board || "").toUpperCase();
-          if (!questionBoard || questionBoard !== String(activeBoard).toUpperCase()) {
-            return;
-          }
-        }
-        if (cisceFilters.className && !isCBSEContext) {
-          const questionClass = String(q.class || "").toUpperCase();
-          if (!questionClass || questionClass !== cisceFilters.className.toUpperCase()) {
-            return;
-          }
-        }
-        if (activeSubject && !isCBSEContext) {
-          const questionSubject = String(q.subject || "").toLowerCase();
-          if (!questionSubject.includes(String(activeSubject).toLowerCase())) {
-            return;
-          }
+        if (!isCBSEContext && !matchesNormalizedQuestionFilters(q, cisceFilters)) {
+          return;
         }
 
         const resolvedQuestionChapter = q.chapterSlug ? getChapterMetadata(q.chapterSlug) : null;
@@ -171,7 +158,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
 
     setResults(matched.slice(0, 12));
     setSelectedIndex(-1);
-  }, [debouncedQuery, chapters, activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
+  }, [debouncedQuery, chapters, cisceFilters, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {

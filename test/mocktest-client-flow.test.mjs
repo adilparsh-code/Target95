@@ -163,6 +163,9 @@ test("mock test player page does not expose the global search control", async ()
   assert.match(source, /isMockTestPlayer = pathname === "\\/mock-test\\/player"/);
   assert.match(source, /!isMockTestPlayer && <button/);
   assert.match(source, /!isMockTestPlayer && searchOpen/);
+  const searchSource = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
+  assert.match(searchSource, /href: "\/mock-test", \/\/ Never link search results to answer-bearing chapter pages/);
+  assert.doesNotMatch(searchSource, /href: q\.chapterSlugResolved \? `\/Java\//);
 });
 
 test("fresh start: server questions are used, no draft, no notice", async () => {

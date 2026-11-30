@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { register } from "node:module";
 import { pathToFileURL } from "node:url";
+import { readFileSync } from "node:fs";
 import { createFakeDb, fakeServerTimestamp } from "./helpers/fakeFirestore.mjs";
 
 let service;

@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getStudyChapterList, searchStudyChapters, getQuestions, getChapterMetadata } from "@/lib/content";
+import { getStudyChapterList, searchStudyChapters, getQuestions, getChapterMetadata, getChapter } from "@/lib/content";
 import { getCBSEChapters } from "../data/cbse/chapters";
 import { getCBSEPracticeQuestions } from "../data/cbse/question-bank-2026-27";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";

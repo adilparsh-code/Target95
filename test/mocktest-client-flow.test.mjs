@@ -161,12 +161,12 @@ test("local (unsaved) results are marked so the result page can say they were no
 
 test("mock test player page does not expose the global search control", async () => {
   const source = await import("node:fs").then(({ readFileSync }) => readFileSync(new URL("../src/app/components/Navbar.jsx", import.meta.url), "utf8"));
-  assert.match(source, /isMockTestPlayer = pathname === "\\/mock-test\\/player"/);
-  assert.match(source, /!isMockTestPlayer && <button/);
-  assert.match(source, /!isMockTestPlayer && searchOpen/);
+  assert.ok(source.includes('const isMockTestPlayer = pathname === "/mock-test/player";'));
+  assert.ok(source.includes("!isMockTestPlayer && <button"));
+  assert.ok(source.includes("!isMockTestPlayer && searchOpen"));
   const searchSource = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
-  assert.match(searchSource, /href: "\/mock-test", \/\/ Never link search results to answer-bearing chapter pages/);
-  assert.doesNotMatch(searchSource, /href: q\.chapterSlugResolved \? `\/Java\//);
+  assert.ok(searchSource.includes('href: "/mock-test", // Never link search results to answer-bearing chapter pages'));
+  assert.ok(!searchSource.includes("href: q.chapterSlugResolved ? `/Java/"));
 });
 
 test("fresh start: server questions are used, no draft, no notice", async () => {

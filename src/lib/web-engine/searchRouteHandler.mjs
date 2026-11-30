@@ -100,7 +100,7 @@ export function createSearchPostHandler({ getSession, getDb, search, searchExter
 
       return json({
         ok: true,
-        status: "ok",
+        status: webStatus === "provider_unconfigured" ? "internal_only" : "ok",
         query: safe.query,
         internalResults: safe.internalResults,
         webResults,

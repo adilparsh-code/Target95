@@ -334,6 +334,20 @@ test("keeps internal results when external search is unconfigured or fails", asy
   assert.equal(JSON.stringify(failureBody).includes("vendor private detail"), false);
 });
 
+test("bounds a hung external provider and returns internal results", async () => {
+  const { handler } = makeHandler({
+    externalTimeoutMs: 20,
+    searchExternal: () => new Promise(() => {}),
+  });
+
+  const response = await handler(requestFor(validBody));
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.internalResults.length, 1);
+  assert.deepEqual(body.webResults, []);
+  assert.equal(body.webStatus, "provider_timeout");
+});
+
 test("returns validated external citations in a distinct lane", async () => {
   const { handler } = makeHandler({
     searchExternal: async (query) => ({

@@ -22,7 +22,7 @@ function safeEndpoint(value) {
 }
 
 function boundedText(value, max) {
-  return typeof value === "string" ? value.replace(/\\s+/g, " ").trim().slice(0, max) : "";
+  return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "";
 }
 
 function parseResult(item, provider, retrievedAt) {
@@ -43,9 +43,9 @@ function parseResult(item, provider, retrievedAt) {
 
 async function readJsonBounded(response, maxBytes) {
   const type = response.headers?.get?.("content-type") || "";
-  if (!/^application\\/json(?:\\s*;|$)/i.test(type)) throw new Error("provider_invalid_content_type");
+  if (!/^application\/json(?:\s*;|$)/i.test(type)) throw new Error("provider_invalid_content_type");
   const declared = response.headers?.get?.("content-length");
-  if (declared && /^\\d+$/.test(declared) && Number(declared) > maxBytes) throw new Error("provider_response_too_large");
+  if (declared && /^\d+$/.test(declared) && Number(declared) > maxBytes) throw new Error("provider_response_too_large");
   if (!response.body?.getReader) throw new Error("provider_empty_response");
 
   const reader = response.body.getReader();

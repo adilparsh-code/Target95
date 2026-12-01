@@ -53,6 +53,8 @@ test("unified study chapter selectors preserve board, class and subject filters"
   assert.match(source, /getStudyChapterList\(filters\)/);
   assert.match(search, /getStudyChapterList\(cisceFilters\)/);
   assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
-  assert.match(search, /if \(!questionBoard \|\| questionBoard !== String\(activeBoard\)\.toUpperCase\(\)\)/);
-  assert.match(search, /questionClass !== cisceFilters\.className\.toUpperCase\(\)/);
+  assert.match(search, /normalizeCisceSearchFilters\(/);
+  assert.match(search, /matchesNormalizedQuestionFilters\(q, cisceFilters\)/);
+  assert.match(search, /from "@\/lib\/content\/searchFilters\.mjs"/);
+  assert.doesNotMatch(search, /questionBoard|questionClass/);
 });

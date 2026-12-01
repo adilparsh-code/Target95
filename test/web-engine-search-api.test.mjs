@@ -320,6 +320,7 @@ test("keeps internal results when external search is unconfigured or fails", asy
   assert.equal(unconfiguredBody.internalResults.length, 1);
   assert.deepEqual(unconfiguredBody.webResults, []);
   assert.equal(unconfiguredBody.webStatus, "provider_unconfigured");
+  assert.equal(unconfiguredBody.status, "internal_only");
 
   const { handler: failure } = makeHandler({
     searchExternal: async () => { throw new Error("vendor private detail"); },

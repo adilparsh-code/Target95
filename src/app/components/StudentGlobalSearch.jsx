@@ -1,306 +1,329 @@
 "use client";
 
-import { useState, useRef, useEffect, useMemo } from "react";
-import Link from "next/link";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getStudyChapters, searchStudyContent } from "../../lib/studyCenter";
-import { getCBSEChapters } from "../data/cbse/chapters";
-import { getCBSEPracticeQuestions } from "../data/cbse/question-bank-2026-27";
-import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
-
-import { searchOfficeContent } from "@/data/office";
+import { MagnifyingGlassIcon, XMarkIcon, ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline";
 
 const typeIcons = {
   topic: "📚",
   chapter: "📖",
   question: "❓",
   subject: "📘",
+  document: "📄",
+  web: "🌐",
 };
-
-const QUESTION_TITLE_MAX = 90;
-
-const truncate = (text, max) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text);
-
-// Question board -> personalization board id. Questions without a board are Java (CISCE).
-const toBoardId = (board) => (String(board || "").toUpperCase() === "CBSE" ? "cbse" : "cisce");
-
 const typeColors = {
   topic: "text-blue-600 bg-blue-50",
   chapter: "text-emerald-600 bg-emerald-50",
   question: "text-amber-600 bg-amber-50",
   subject: "text-indigo-600 bg-indigo-50",
+  document: "text-slate-600 bg-slate-50",
 };
+const MAX_RESULTS_PER_LANE = 8;
+
+function academicFilters(personalization) {
+  const board = personalization?.board;
+  const rawClass = personalization?.class;
+  const classId = typeof rawClass === "string" ? rawClass : rawClass?.id;
+  const rawSubject = personalization?.subject;
+  const subject = typeof rawSubject === "string" ? rawSubject : rawSubject?.id || rawSubject?.code;
+  const filters = {};
+  if (board) filters.board = String(board).toUpperCase();
+  if (classId) filters.class = String(classId);
+  if (subject) filters.subject = String(subject);
+  return filters;
+}
+
+function safeExternalHref(value) {
+  if (typeof value !== "string" || value.length > 2048) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+function toInternalItem(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+  const href = typeof item.href === "string" && item.href.startsWith("/") && !item.href.startsWith("//") && !item.href.includes("\\\\") ? item.href : null;
+  if (!href || !item.id || !item.title) return null;
+  return {
+    id: item.id,
+    type: item.type,
+    title: item.title,
+    description: item.snippet || "",
+    href,
+    lane: "internal",
+  };
+}
+
+function toExternalItem(item) {
+  if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+  const href = safeExternalHref(item.url);
+  if (!href || !item.title) return null;
+  return {
+    id: item.id || href,
+    type: "web",
+    title: item.title,
+    description: item.snippet || item.domain || "",
+    href,
+    domain: new URL(href).hostname,
+    lane: "web",
+  };
+}
 
 export default function StudentGlobalSearch({ isOpen, onClose, personalization }) {
   const [query, setQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
-  const [results, setResults] = useState([]);
+  const [internalResults, setInternalResults] = useState([]);
+  const [webResults, setWebResults] = useState([]);
+  const [webStatus, setWebStatus] = useState("idle");
+  const [requestStatus, setRequestStatus] = useState("idle");
   const [selectedIndex, setSelectedIndex] = useState(-1);
-  const [searchApi, setSearchApi] = useState(null);
+  const [errorMessage, setErrorMessage] = useState("");
   const inputRef = useRef(null);
   const router = useRouter();
-  
-  const activeBoard = personalization?.board;
-  const activeClass = personalization?.class;
-  const activeSubject = personalization?.subject;
-  const isCBSEContext = String(activeBoard || "").toLowerCase() === "cbse";
-  const cbseClassNumber = Number(String(activeClass?.id || activeClass || "").match(/(9|10|11|12)$/)?.[1] || 0);
-  const cbseSubjectCode = String(activeSubject || (cbseClassNumber <= 10 ? "402" : "083"));
-  
-  const chapters = useMemo(() => {
-    if (isCBSEContext && cbseClassNumber && cbseSubjectCode) {
-      return getCBSEChapters(cbseClassNumber, cbseSubjectCode);
-    }
-    return getStudyChapters({ board: activeBoard, class: activeClass });
-  }, [activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
+
+  const allResults = [...internalResults, ...webResults];
+  const activeResult = selectedIndex >= 0 ? allResults[selectedIndex] : null;
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus();
-    }
+    if (isOpen && inputRef.current) inputRef.current.focus();
     if (!isOpen) {
       setQuery("");
       setDebouncedQuery("");
-      setResults([]);
+      setInternalResults([]);
+      setWebResults([]);
+      setWebStatus("idle");
+      setRequestStatus("idle");
       setSelectedIndex(-1);
+      setErrorMessage("");
     }
   }, [isOpen]);
-
-  // Question search reads an answer-free projection (ids, question text, chapter, tags, difficulty,
-  // type only; no answers or explanations), loaded when search is first opened. It deliberately does
-  // not import the content catalog: search is available on every page, including during a mock test.
-  useEffect(() => {
-    if (!isOpen || searchApi) return undefined;
-    let cancelled = false;
-    import("@/lib/content/searchIndex").then((api) => {
-      if (!cancelled) setSearchApi(api);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [isOpen, searchApi]);
 
   useEffect(() => {
     if (!query.trim()) {
       setDebouncedQuery("");
       return undefined;
     }
-
-    const timeoutId = window.setTimeout(() => {
-      setDebouncedQuery(query);
-    }, 300);
-
+    const timeoutId = window.setTimeout(() => setDebouncedQuery(query), 300);
     return () => window.clearTimeout(timeoutId);
   }, [query]);
 
   useEffect(() => {
-    if (!debouncedQuery.trim()) {
-      setResults([]);
-      return;
+    const term = debouncedQuery.trim();
+    if (!term || !isOpen) {
+      setInternalResults([]);
+      setWebResults([]);
+      setRequestStatus("idle");
+      setWebStatus("idle");
+      setErrorMessage("");
+      return undefined;
     }
 
-    const term = debouncedQuery.toLowerCase();
-    const matched = searchOfficeContent(term);
-    const filters = { board: activeBoard, class: activeClass };
+    const controller = new AbortController();
+    let cancelled = false;
+    setRequestStatus("loading");
+    setErrorMessage("");
 
-    const searchResults = isCBSEContext
-      ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
-      : searchStudyContent(term, filters);
-    
-    // Convert chapter results to search results
-    searchResults.chapters.forEach((chapter) => {
-      matched.push({
-        id: `chapter-${chapter.slug}`,
-        title: chapter.title,
-        description: chapter.studyData?.intro || "",
-        href: isCBSEContext
-          ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
-          : `/study/${chapter.slug}`,
-        type: "chapter",
-        chapter: chapter.slug,
-      });
-
-      // Add matching concepts
-      if (chapter.studyData?.concepts) {
-        chapter.studyData.concepts.forEach((concept, idx) => {
-          if (concept.toLowerCase().includes(term)) {
-            matched.push({
-              id: `concept-${chapter.slug}-${idx}`,
-              title: concept,
-              description: `Concept in ${chapter.title}`,
-              href: isCBSEContext
-                ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
-                : `/study/${chapter.slug}`,
-              type: "topic",
-              chapter: chapter.slug,
-            });
-          }
+    const runSearch = async () => {
+      try {
+        const response = await fetch("/api/search", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ query: term, filters: academicFilters(personalization) }),
+          signal: controller.signal,
         });
+        const payload = await response.json().catch(() => null);
+        if (!response.ok || !payload?.ok) {
+          const message = payload?.error || "Search is temporarily unavailable.";
+          throw new Error(message);
+        }
+        if (cancelled) return;
+
+        const firstParty = Array.isArray(payload.internalResults)
+          ? payload.internalResults.map(toInternalItem).filter(Boolean).slice(0, MAX_RESULTS_PER_LANE)
+          : [];
+        const external = Array.isArray(payload.webResults)
+          ? payload.webResults.map(toExternalItem).filter(Boolean).slice(0, MAX_RESULTS_PER_LANE)
+          : [];
+        const safeWebStatus = new Set(["ok", "empty", "provider_unconfigured", "provider_unavailable", "provider_timeout", "provider_invalid_response"]);
+        const resolvedWebStatus = safeWebStatus.has(payload.webStatus)
+          ? payload.webStatus
+          : (external.length ? "ok" : "provider_unavailable");
+        setInternalResults(firstParty);
+        setWebResults(external);
+        setWebStatus(resolvedWebStatus);
+        setRequestStatus("success");
+        setSelectedIndex(-1);
+      } catch (error) {
+        if (cancelled || error?.name === "AbortError") return;
+        setInternalResults([]);
+        setWebResults([]);
+        setWebStatus("unavailable");
+        setRequestStatus("error");
+        setErrorMessage(error?.message || "Search is temporarily unavailable.");
       }
-    });
+    };
 
-    // Search practice questions with board/class filtering
-    if (isCBSEContext) {
-      getCBSEPracticeQuestions(cbseClassNumber, cbseSubjectCode).forEach((q, idx) => {
-        const searchText = [q.title, q.question, q.chapter, q.subject, ...(q.tags || [])].join(" ").toLowerCase();
-        if (!searchText.includes(term)) return;
-        matched.push({
-          id: `question-${q.slug || idx}`,
-          title: q.title,
-          description: `${q.chapter} · ${q.difficulty} · ${q.type}`,
-          href: `/practice/setup?board=CBSE&class=${cbseClassNumber}&subjectCode=${encodeURIComponent(cbseSubjectCode)}`,
-          type: "question",
-          chapter: q.chapter,
-          difficulty: q.difficulty,
-        });
-      });
-    } else if (searchApi) {
-      searchApi.searchQuestions(term).forEach((q) => {
-        // Filter by board if personalization is active
-        if (activeBoard && toBoardId(q.board) !== activeBoard) return;
+    runSearch();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [debouncedQuery, isOpen, personalization?.board, typeof personalization?.class === "string" ? personalization.class : personalization?.class?.id, typeof personalization?.subject === "string" ? personalization.subject : personalization?.subject?.id || personalization?.subject?.code]);
 
-        matched.push({
-          id: `question-${q.id}`,
-          title: truncate(q.question, QUESTION_TITLE_MAX),
-          description: `${q.chapterTitle || q.chapterSlug} · ${q.difficulty} · ${q.type}`,
-          href: q.chapterSlugResolved ? `/Java/${q.chapterSlugResolved}` : "/question-bank",
-          type: "question",
-          chapter: q.chapterSlugResolved || q.chapterSlug,
-          difficulty: q.difficulty,
-        });
-      });
+  const openResult = (item) => {
+    if (!item) return;
+    if (item.lane === "web") {
+      const safeHref = safeExternalHref(item.href);
+      if (safeHref) window.open(safeHref, "_blank", "noopener,noreferrer");
+    } else if (typeof item.href === "string" && item.href.startsWith("/") && !item.href.startsWith("//")) {
+      router.push(item.href);
     }
+    onClose();
+  };
 
-    setResults(matched.slice(0, 12));
-    setSelectedIndex(-1);
-  }, [debouncedQuery, chapters, searchApi, activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
-
-  const handleKeyDown = (e) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev < results.length - 1 ? prev + 1 : 0));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setSelectedIndex((prev) => (prev > 0 ? prev - 1 : results.length - 1));
-    } else if (e.key === "Enter" && selectedIndex >= 0 && results[selectedIndex]) {
-      e.preventDefault();
-      router.push(results[selectedIndex].href);
-      onClose();
-    } else if (e.key === "Escape") {
+  const handleKeyDown = (event) => {
+    if (event.key === "ArrowDown" && allResults.length) {
+      event.preventDefault();
+      setSelectedIndex((previous) => (previous < allResults.length - 1 ? previous + 1 : 0));
+    } else if (event.key === "ArrowUp" && allResults.length) {
+      event.preventDefault();
+      setSelectedIndex((previous) => (previous > 0 ? previous - 1 : allResults.length - 1));
+    } else if (event.key === "Enter" && activeResult) {
+      event.preventDefault();
+      openResult(activeResult);
+    } else if (event.key === "Escape") {
       onClose();
     }
   };
 
   if (!isOpen) return null;
 
+  const renderResult = (item, index) => (
+    <button
+      id={`target95-search-result-${index}`}
+      aria-current={index === selectedIndex ? "true" : undefined}
+      key={item.id}
+      type="button"
+      onClick={() => openResult(item)}
+      className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+        index === selectedIndex ? "bg-blue-50 text-blue-700" : "text-gray-700 hover:bg-gray-50"
+      }`}
+    >
+      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-xs ${typeColors[item.type] || "bg-gray-50 text-gray-600"}`}>
+        {item.lane === "web" ? "🌐" : typeIcons[item.type] || "📄"}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate font-medium">{item.title}</span>
+        <span className="block truncate text-xs text-gray-400">{item.description}</span>
+      </span>
+      {item.lane === "web" ? (
+        <ArrowTopRightOnSquareIcon className="h-4 w-4 shrink-0 text-gray-300" aria-hidden="true" />
+      ) : (
+        <span className="text-gray-300" aria-hidden="true">›</span>
+      )}
+    </button>
+  );
+
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] sm:pt-[15vh]">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
-
+      <button type="button" className="absolute inset-0 cursor-default bg-black/40 backdrop-blur-sm" onClick={onClose} aria-label="Close search" />
       <div
-        className="relative w-full max-w-2xl mx-4 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-fade-in"
-        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Target95 search"
+        className="relative mx-4 w-full max-w-2xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl animate-fade-in"
+        onClick={(event) => event.stopPropagation()}
       >
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-100">
-          <MagnifyingGlassIcon className="h-5 w-5 text-gray-400 shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-3 border-b border-gray-100 px-4 py-3">
+          <MagnifyingGlassIcon className="h-5 w-5 shrink-0 text-gray-400" aria-hidden="true" />
           <input
             ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Search topics, chapters, questions..."
-            className="flex-1 text-sm text-gray-900 placeholder:text-gray-400 outline-none bg-transparent"
-            aria-label="Search topics, chapters, and questions"
+            placeholder="Search topics, chapters, questions and the web..."
+            className="flex-1 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-400"
+            aria-label="Search Target95"
+            aria-controls="target95-search-results"
+            aria-activedescendant={activeResult ? `target95-search-result-${selectedIndex}` : undefined}
           />
           {query && (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              className="rounded-full p-1 text-gray-400 hover:bg-gray-100"
-              aria-label="Clear search"
-            >
+            <button type="button" onClick={() => setQuery("")} className="rounded-full p-1 text-gray-400 hover:bg-gray-100" aria-label="Clear search">
               <XMarkIcon className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
-          <kbd className="hidden sm:inline-flex items-center px-2 py-1 text-xs text-gray-400 bg-gray-50 rounded border border-gray-200">
-            ESC
-          </kbd>
+          <kbd className="hidden rounded border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-400 sm:inline-flex">ESC</kbd>
         </div>
 
-        {results.length > 0 && (
-          <div className="max-h-[60vh] overflow-y-auto p-2">
-            {results.map((item, index) => (
-              <Link
-                key={item.id}
-                href={item.href}
-                onClick={onClose}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
-                  index === selectedIndex
-                    ? "bg-blue-50 text-blue-700"
-                    : "text-gray-700 hover:bg-gray-50"
-                }`}
-              >
-                <span
-                  className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 ${
-                    typeColors[item.type] || "bg-gray-50 text-gray-600"
-                  }`}
-                >
-                  {typeIcons[item.type] || "📄"}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <p className="font-medium truncate">{item.title}</p>
-                  <p className="text-xs text-gray-400 truncate">{item.description}</p>
-                </div>
-                <svg
-                  className="w-4 h-4 text-gray-300 shrink-0"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {query.trim() && results.length === 0 && (
-          <div className="p-8 text-center">
-            <p className="text-3xl mb-2">🔍</p>
-            <p className="text-sm font-medium text-gray-900">No results found</p>
-            <p className="text-xs text-gray-500 mt-1">Try searching for a topic, chapter, or keyword</p>
-          </div>
-        )}
-
-        {!query.trim() && (
-          <div className="p-6 text-center">
-            <p className="text-2xl mb-2">🔎</p>
-            <p className="text-sm text-gray-500">Start typing to search across topics, chapters, and questions</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">Variables</span>
-              <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">Loops</span>
-              <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">Arrays</span>
-              <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">Inheritance</span>
+        <div id="target95-search-results" className="max-h-[60vh] overflow-y-auto p-2">
+          {requestStatus === "loading" && (
+            <p className="px-3 py-6 text-center text-sm text-gray-500">Searching Target95…</p>
+          )}
+          {requestStatus === "error" && (
+            <p role="alert" className="px-3 py-6 text-center text-sm text-red-600">{errorMessage}</p>
+          )}
+          {requestStatus === "success" && internalResults.length > 0 && (
+            <section aria-label="Target95 results" className="mb-2">
+              <h3 className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Target95 results</h3>
+              {internalResults.map((item, index) => renderResult(item, index))}
+            </section>
+          )}
+          {requestStatus === "success" && webResults.length > 0 && (
+            <section aria-label="Web results" className="border-t border-gray-100 pt-2">
+              <h3 className="px-3 py-2 text-xs font-semibold uppercase tracking-wide text-gray-500">Web references</h3>
+              {webResults.map((item, index) => renderResult(item, internalResults.length + index))}
+            </section>
+          )}
+          {requestStatus === "success" && internalResults.length === 0 && webResults.length === 0 && (
+            <div className="p-8 text-center">
+              <p className="text-3xl mb-2">🔍</p>
+              <p className="text-sm font-medium text-gray-900">No results found</p>
+              <p className="mt-1 text-xs text-gray-500">Try another topic, chapter or keyword</p>
+              {webStatus === "provider_unconfigured" && (
+                <p className="mt-2 text-xs text-gray-400">External web search is not configured yet.</p>
+              )}
+              {webStatus === "provider_unavailable" && (
+                <p className="mt-2 text-xs text-amber-600">External web search is temporarily unavailable.</p>
+              )}
             </div>
-          </div>
-        )}
-
-        <div className="px-4 py-2.5 border-t border-gray-100 bg-gray-50">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3 text-xs text-gray-400">
-              <span>
-                <kbd className="px-1.5 py-0.5 bg-white rounded border border-gray-200 font-mono">↑↓</kbd> Navigate
-              </span>
-              <span>
-                <kbd className="px-1.5 py-0.5 bg-white rounded border border-gray-200 font-mono">↵</kbd> Open
-              </span>
+          )}
+          {requestStatus === "success" && internalResults.length > 0 && webStatus === "provider_unconfigured" && (
+            <p className="px-3 py-2 text-xs text-gray-400">External web search is not configured yet.</p>
+          )}
+          {requestStatus === "success" && internalResults.length > 0 && webStatus === "provider_unavailable" && (
+            <p className="px-3 py-2 text-xs text-amber-600">Web references are temporarily unavailable. Target95 results are still available.</p>
+          )}
+          {requestStatus === "idle" && !query.trim() && (
+            <div className="p-6 text-center">
+              <p className="mb-2 text-2xl">🔎</p>
+              <p className="text-sm text-gray-500">Start typing to search Target95 and external references</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {["Variables", "Loops", "Arrays", "Inheritance"].map((term) => (
+                  <button key={term} type="button" onClick={() => setQuery(term)} className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600 hover:bg-gray-200">
+                    {term}
+                  </button>
+                ))}
+              </div>
             </div>
-            {results.length > 0 && (
-              <span className="text-xs text-gray-400">{results.length} result{results.length > 1 ? "s" : ""}</span>
-            )}
+          )}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-gray-100 bg-gray-50 px-4 py-2.5">
+          <div className="flex items-center gap-3 text-xs text-gray-400">
+            <span><kbd className="rounded border border-gray-200 bg-white px-1.5 py-0.5 font-mono">↑↓</kbd> Navigate</span>
+            <span><kbd className="rounded border border-gray-200 bg-white px-1.5 py-0.5 font-mono">↵</kbd> Open</span>
           </div>
+          {(internalResults.length + webResults.length) > 0 && (
+            <span className="text-xs text-gray-400">{internalResults.length + webResults.length} results</span>
+          )}
         </div>
       </div>
     </div>

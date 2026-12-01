@@ -150,3 +150,14 @@ Phase 3 adds a provider-neutral adapter; a live upstream remains gated on an exp
 - Show loading, no-results, internal error, provider-unconfigured and provider-unavailable states distinctly. A provider outage must not hide first-party results.
 - Do not include personal student information in provider requests.
 - Complete browser/keyboard/mobile checks and build before merge; do not deploy production.
+
+
+## Phase 4 — ACE search UI integration
+
+- Replaced browser-side direct catalog imports in `StudentGlobalSearch` with same-origin authenticated `POST /api/search`.
+- Preserved the existing modal surface, input focus, 300 ms debounce, clear action, Arrow Up/Down selection, Enter navigation and Escape close.
+- Renders Target95 and Web references in separate sections; provider unconfigured/unavailable states do not suppress internal results.
+- External navigation accepts only HTTPS URLs and opens with `noopener,noreferrer`; internal hrefs must be local absolute paths.
+- Request cancellation prevents stale results when the modal closes or a newer search is issued.
+- Added an ACE UI contract test and included it in the full regression and dedicated Web Engine workflow.
+- Browser/mobile interaction and full application build remain to be verified by GitHub Actions; no production deployment or merge performed.

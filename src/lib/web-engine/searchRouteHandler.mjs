@@ -13,9 +13,12 @@ const json = (body, status, headers = {}) => Response.json(body, {
   },
 });
 
-export function createSearchPostHandler({ getSession, getDb, search, searchExternal = async () => ({ ok: false, status: "provider_unconfigured", results: [] }), logger = console }) {
+export function createSearchPostHandler({ getSession, getDb, search, searchExternal = async () => ({ ok: false, status: "provider_unconfigured", results: [] }), externalTimeoutMs = 5500, logger = console }) {
   if (typeof getSession !== "function" || typeof getDb !== "function" || typeof search !== "function" || typeof searchExternal !== "function") {
     throw new TypeError("Search route dependencies are required.");
+  }
+  if (!Number.isFinite(externalTimeoutMs) || externalTimeoutMs <= 0) {
+    throw new TypeError("externalTimeoutMs must be a positive finite number.");
   }
 
   return async function POST(request) {
@@ -69,8 +72,6 @@ export function createSearchPostHandler({ getSession, getDb, search, searchExter
         throw new Error("Internal search returned an invalid result.");
       }
 
-      // Re-normalise at the API boundary so only the contract's allow-listed
-      // DTO fields leave the server. The external lane is intentionally empty.
       const safe = buildSearchResponse({
         query: input.query,
         internalResults: sourceResult.internalResults,
@@ -81,7 +82,19 @@ export function createSearchPostHandler({ getSession, getDb, search, searchExter
       let webResults = [];
       let webStatus = "provider_unconfigured";
       try {
-        const external = await searchExternal(input.query);
+        let timeoutId;
+        const external = await Promise.race([
+          Promise.resolve().then(() => searchExternal(input.query)),
+          new Promise((resolve) => {
+            timeoutId = setTimeout(() => resolve({
+              ok: false,
+              status: "provider_timeout",
+              results: [],
+            }), externalTimeoutMs);
+          }),
+        ]).finally(() => {
+          if (timeoutId) clearTimeout(timeoutId);
+        });
         if (external?.ok === true && Array.isArray(external.results)) {
           const combined = buildSearchResponse({
             query: input.query,

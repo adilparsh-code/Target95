@@ -1,102 +1,161 @@
-import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/app/lib/firebase-admin";
-import { hasActiveProfile, verifyActiveSession } from "@/lib/accountStatus.mjs";
+import {
+  SESSION_VALIDITY,
+  hasActiveProfile,
+  isAuthInfrastructureError,
+  readActiveSession,
+} from "@/lib/accountStatus.mjs";
 
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60;
 const SESSION_EXPIRES_IN = SESSION_MAX_AGE * 1000;
 
-function sessionCookieOptions() {
+/**
+ * Log a diagnosis that identifies the cause without tokens, cookies or keys.
+ * `code` is the field that separates a misconfiguration from a rejected user.
+ */
+function describeAuthError(error) {
   return {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: SESSION_MAX_AGE,
-    path: "/",
+    name: error?.name || "Error",
+    code: error?.code ?? null,
+    message: String(error?.message || error).slice(0, 300),
   };
+}
+
+/** The cookie attributes used for both setting and clearing the session. */
+function sessionCookie(value, maxAge) {
+  const parts = [
+    `session=${value}`,
+    "Path=/",
+    `Max-Age=${maxAge}`,
+    "SameSite=Strict",
+    "HttpOnly",
+  ];
+  if (process.env.NODE_ENV === "production") parts.push("Secure");
+  return parts.join("; ");
+}
+
+function jsonResponse(body, { status = 200, setCookie } = {}) {
+  const headers = {
+    "Content-Type": "application/json",
+    // Every response here is per-user session state; never cache it.
+    "Cache-Control": "no-store",
+  };
+  if (setCookie) headers["Set-Cookie"] = setCookie;
+  return new Response(JSON.stringify(body), { status, headers });
 }
 
 export async function POST(request) {
   try {
     const contentType = request.headers.get("content-type") || "";
     if (!contentType.toLowerCase().includes("application/json")) {
-      return NextResponse.json({ success: false, error: "Invalid request." }, { status: 400 });
+      return jsonResponse({ success: false, error: "Invalid request." }, { status: 400 });
     }
 
     const body = await request.json();
     const idToken = typeof body?.idToken === "string" ? body.idToken.trim() : "";
 
     if (!idToken || idToken.length > 12000) {
-      return NextResponse.json({ success: false, error: "Invalid token." }, { status: 401 });
+      return jsonResponse({ success: false, error: "Invalid token." }, { status: 401 });
     }
 
     const adminAuth = getAdminAuth();
     const decodedToken = await adminAuth.verifyIdToken(idToken, true);
 
     if (decodedToken.email_verified !== true) {
-      return NextResponse.json({ success: false, error: "Email verification required." }, { status: 403 });
+      return jsonResponse({ success: false, error: "Email verification required." }, { status: 403 });
     }
 
+    // The session is only minted for an account the server can prove is
+    // active, using the Admin SDK rather than the client's own profile view.
     if (!(await hasActiveProfile(getAdminDb(), decodedToken.uid))) {
-      return NextResponse.json({ success: false, error: "This account is not active." }, { status: 403 });
+      return jsonResponse({ success: false, error: "This account is not active." }, { status: 403 });
     }
 
-    const sessionCookie = await adminAuth.createSessionCookie(idToken, {
+    const sessionCookieValue = await adminAuth.createSessionCookie(idToken, {
       expiresIn: SESSION_EXPIRES_IN,
     });
 
-    const response = NextResponse.json({ success: true });
-    response.cookies.set("session", sessionCookie, sessionCookieOptions());
-    return response;
+    return jsonResponse({ success: true }, {
+      setCookie: sessionCookie(sessionCookieValue, SESSION_MAX_AGE),
+    });
   } catch (error) {
-    console.error("Session creation failed:", error);
-    return NextResponse.json({ success: false, error: "Unable to create a secure session." }, { status: 401 });
+    console.error("Session creation failed:", describeAuthError(error));
+    // Server-side configuration and Auth/Firestore outages are 503, not 401:
+    // the caller's token was never judged invalid, and reporting a credential
+    // failure would sign the user out of a working account. Unknown errors
+    // stay fail-closed as 401.
+    if (isAuthInfrastructureError(error)) {
+      return jsonResponse(
+        { success: false, error: "Session service is temporarily unavailable." },
+        { status: 503 }
+      );
+    }
+    return jsonResponse({ success: false, error: "Unable to create a secure session." }, { status: 401 });
   }
 }
 
 export async function GET(request) {
+  const sessionCookieValue = request.cookies?.get?.("session")?.value ?? "";
+  const clearedCookie = sessionCookie("", 0);
+
+  if (!sessionCookieValue) {
+    return jsonResponse({ authenticated: false }, { status: 401, setCookie: clearedCookie });
+  }
+
+  let session;
   try {
-    const session = request.cookies.get("session")?.value;
-    if (!session) {
-      return NextResponse.json({ authenticated: false }, { status: 401 });
-    }
-
-    const decodedToken = await verifyActiveSession(session, { auth: getAdminAuth(), adminDb: getAdminDb() });
-    if (!decodedToken) {
-      const response = NextResponse.json({ authenticated: false }, { status: 401 });
-      response.cookies.delete("session");
-      return response;
-    }
-
-    const isAdmin = decodedToken.admin === true;
-    const role = isAdmin ? "admin" : decodedToken.role || "student";
-
-    return NextResponse.json({
-      authenticated: true,
-      user: {
-        uid: decodedToken.uid,
-        email: decodedToken.email || "",
-        emailVerified: true,
-        role,
-        isAdmin,
-      },
+    session = await readActiveSession(sessionCookieValue, {
+      auth: getAdminAuth(),
+      adminDb: getAdminDb(),
     });
   } catch (error) {
-    console.error("Session validation failed:", error);
-    return NextResponse.json({ error: "Session validation is temporarily unavailable." }, { status: 503 });
+    // Admin initialisation itself failed (for example an unconfigured or
+    // mismatched service account). That is an outage, not a bad session.
+    console.error("Session validation failed:", describeAuthError(error));
+    return jsonResponse({ error: "Session validation is temporarily unavailable." }, { status: 503 });
   }
+
+  if (session.validity === SESSION_VALIDITY.UNAVAILABLE) {
+    console.error("Session validation failed:", describeAuthError(session.error));
+    // Preserve the cookie: the credential was never rejected.
+    return jsonResponse({ error: "Session validation is temporarily unavailable." }, { status: 503 });
+  }
+
+  if (session.validity !== SESSION_VALIDITY.VALID) {
+    // Expired, revoked, unverified or inactive: the credential really was
+    // rejected, so clear it and report unauthenticated.
+    return jsonResponse({ authenticated: false }, { status: 401, setCookie: clearedCookie });
+  }
+
+  const decodedToken = session.token;
+  const isAdmin = decodedToken.admin === true;
+  const role = isAdmin ? "admin" : decodedToken.role || "student";
+
+  return jsonResponse({
+    authenticated: true,
+    user: {
+      uid: decodedToken.uid,
+      email: decodedToken.email || "",
+      emailVerified: true,
+      role,
+      isAdmin,
+    },
+  });
 }
 
 export async function DELETE(request) {
-  const session = request.cookies.get("session")?.value;
-  const response = NextResponse.json({ success: true });
-  response.cookies.delete("session");
+  const sessionCookieValue = request.cookies?.get?.("session")?.value ?? "";
+  const response = jsonResponse({ success: true }, { setCookie: sessionCookie("", 0) });
 
-  if (session) {
+  if (sessionCookieValue) {
     try {
-      const decodedToken = await getAdminAuth().verifySessionCookie(session, false);
+      const decodedToken = await getAdminAuth().verifySessionCookie(sessionCookieValue, false);
+      // Revoking refresh tokens invalidates the session cookie server-side too,
+      // so a copied cookie cannot outlive an explicit logout.
       await getAdminAuth().revokeRefreshTokens(decodedToken.uid);
     } catch (error) {
-      console.warn("Could not revoke session token during logout:", error);
+      // The browser cookie is cleared regardless; log the cause without it.
+      console.warn("Could not revoke session token during logout:", describeAuthError(error));
     }
   }
 

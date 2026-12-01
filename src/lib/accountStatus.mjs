@@ -29,6 +29,104 @@ const INVALID_SESSION_CODES = new Set([
   "auth/user-not-found",
 ]);
 
+// Failures that say the SERVER cannot check credentials right now, not that
+// the caller's credentials were rejected: Admin SDK misconfiguration, a
+// credential/certificate problem, or an Auth/Firestore outage. Callers must
+// report these as 503 and keep the session cookie, never as 401 — answering
+// 401 would sign a working user out and hide the real cause.
+const INFRASTRUCTURE_ERROR_CODES = new Set([
+  "auth/internal-error",
+  "auth/network-request-failed",
+  "auth/backend-error",
+  "auth/invalid-credential",
+  "auth/insufficient-permission",
+  "app/invalid-credential",
+  "app/invalid-app-credential",
+  "app/network-error",
+  "app/network-request-failed",
+  "app/deleted-app",
+  "app/duplicate-app",
+  "unavailable",
+  "internal",
+  "deadline-exceeded",
+  "permission-denied",
+  "unauthenticated",
+  "resource-exhausted",
+  4, // gRPC DEADLINE_EXCEEDED
+  7, // gRPC PERMISSION_DENIED
+  8, // gRPC RESOURCE_EXHAUSTED
+  13, // gRPC INTERNAL
+  14, // gRPC UNAVAILABLE
+  16, // gRPC UNAUTHENTICATED
+]);
+
+const CONFIG_ERROR_CODE_PREFIX = "FIREBASE_ADMIN_";
+
+/**
+ * True when an auth failure is server-side (configuration or outage) rather
+ * than a rejected credential. Used to answer 503 instead of 401 so an outage
+ * is never reported to the user as a wrong password, and never clears a
+ * session cookie. Unknown errors are NOT infrastructure: they stay fail-closed
+ * as credential rejections.
+ */
+export function isAuthInfrastructureError(error) {
+  const code = error?.code;
+  if (typeof code === "string") {
+    if (code.startsWith(CONFIG_ERROR_CODE_PREFIX)) return true;
+    return INFRASTRUCTURE_ERROR_CODES.has(code);
+  }
+  return typeof code === "number" && INFRASTRUCTURE_ERROR_CODES.has(code);
+}
+
+/**
+ * Outcomes of a session check. Only VALID grants access; every other value
+ * denies, and only UNAVAILABLE means "the server could not decide".
+ */
+export const SESSION_VALIDITY = Object.freeze({
+  VALID: "valid",
+  MISSING: "missing",
+  INVALID: "invalid",
+  INACTIVE: "inactive",
+  UNAVAILABLE: "unavailable",
+});
+
+/**
+ * Classify a session cookie without ever granting on an uncertain result.
+ *
+ * Unlike verifyActiveSession, this tells a rejected credential (expired,
+ * revoked, disabled, unverified, inactive profile) apart from a server-side
+ * failure, so a route can answer 401 and clear the cookie only when the
+ * credential really was rejected.
+ *
+ * @returns {Promise<{validity: string, token: object|null, error?: unknown}>}
+ */
+export async function readActiveSession(sessionCookie, { auth, adminDb }) {
+  if (!sessionCookie) return { validity: SESSION_VALIDITY.MISSING, token: null };
+
+  let decoded;
+  try {
+    decoded = await auth.verifySessionCookie(sessionCookie, true);
+  } catch (error) {
+    // Only a known credential rejection is "invalid"; anything else means the
+    // server could not judge the token, so the caller must not clear it.
+    return INVALID_SESSION_CODES.has(error?.code)
+      ? { validity: SESSION_VALIDITY.INVALID, token: null }
+      : { validity: SESSION_VALIDITY.UNAVAILABLE, token: null, error };
+  }
+  if (decoded?.email_verified !== true) return { validity: SESSION_VALIDITY.INVALID, token: null };
+
+  try {
+    if (!(await hasActiveProfile(adminDb, decoded.uid))) {
+      return { validity: SESSION_VALIDITY.INACTIVE, token: null };
+    }
+  } catch (error) {
+    // The profile read failed, so the server cannot prove the account is
+    // active. Never grant, and never call the session invalid either.
+    return { validity: SESSION_VALIDITY.UNAVAILABLE, token: null, error };
+  }
+
+  return { validity: SESSION_VALIDITY.VALID, token: decoded };
+}
 /**
  * Server-side session check used by every session-authenticated API.
  * Returns the decoded token only when ALL hold:
@@ -38,19 +136,16 @@ const INVALID_SESSION_CODES = new Set([
  *   - users/{uid} is an active profile (same invariant as firestore.rules).
  * Known credential errors fail closed (null). Auth infrastructure and profile
  * lookup failures propagate so callers deny access with 503 and keep the cookie.
+ * Callers that must distinguish an outage from a rejected credential use
+ * readActiveSession directly.
  */
 export async function verifyActiveSession(sessionCookie, { auth, adminDb }) {
-  if (!sessionCookie) return null;
-  let decoded;
-  try {
-    decoded = await auth.verifySessionCookie(sessionCookie, true);
-  } catch (error) {
-    if (INVALID_SESSION_CODES.has(error?.code)) return null;
-    throw error;
-  }
-  if (decoded?.email_verified !== true) return null;
-  if (!(await hasActiveProfile(adminDb, decoded.uid))) return null;
-  return decoded;
+  const result = await readActiveSession(sessionCookie, { auth, adminDb });
+  if (result.validity === SESSION_VALIDITY.VALID) return result.token;
+  // Preserve the contract every session-authenticated API already relies on:
+  // an outage propagates so the caller answers 503 instead of 401.
+  if (result.validity === SESSION_VALIDITY.UNAVAILABLE) throw result.error;
+  return null;
 }
 
 const DEFAULT_RETRY_DELAYS_MS = [200, 800];

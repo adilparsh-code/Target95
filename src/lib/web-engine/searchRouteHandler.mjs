@@ -72,8 +72,6 @@ export function createSearchPostHandler({ getSession, getDb, search, searchExter
         throw new Error("Internal search returned an invalid result.");
       }
 
-      // Re-normalise at the API boundary so only the contract's allow-listed
-      // DTO fields leave the server. The external lane is intentionally empty.
       const safe = buildSearchResponse({
         query: input.query,
         internalResults: sourceResult.internalResults,
@@ -115,7 +113,7 @@ export function createSearchPostHandler({ getSession, getDb, search, searchExter
 
       return json({
         ok: true,
-        status: "ok",
+        status: webStatus === "provider_unconfigured" ? "internal_only" : "ok",
         query: safe.query,
         internalResults: safe.internalResults,
         webResults,

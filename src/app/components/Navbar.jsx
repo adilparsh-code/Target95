@@ -91,7 +91,6 @@ export default memo(function Navbar() {
   const { board, class: selectedClassData, isHydrated } = usePersonalization();
   const router = useRouter();
   const pathname = usePathname();
-  const isMockTestPlayer = pathname === "/mock-test/player";
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
@@ -251,9 +250,9 @@ export default memo(function Navbar() {
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
-            {!isMockTestPlayer && <button type="button" onClick={() => setSearchOpen(true)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-white" aria-label="Open search">
+            <button type="button" onClick={() => setSearchOpen(true)} className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-white" aria-label="Open search">
               <MagnifyingGlassIcon className="h-5 w-5" aria-hidden="true" />
-            </button>}
+            </button>
 
             <div className="relative" ref={themeDropdownRef}>
               <button type="button" onClick={toggleTheme} onContextMenu={(event) => { event.preventDefault(); setThemeDropdownOpen((open) => !open); }} className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-950 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-white" aria-label={mounted ? `Switch to ${resolvedTheme === "dark" ? "light" : "dark"} theme` : "Toggle theme"} title="Toggle theme (right-click for options)">
@@ -312,7 +311,7 @@ export default memo(function Navbar() {
           </div>
         )}
       </Container>
-      {!isMockTestPlayer && searchOpen && <StudentGlobalSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
+      {searchOpen && <StudentGlobalSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
     </nav>
   );
 });

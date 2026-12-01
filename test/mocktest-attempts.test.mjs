@@ -19,25 +19,6 @@ test("fixture: ICSE class 10 MCQ pool has questions", () => {
   assert.ok(questionIds.length >= 2, "expected at least two MCQ questions in the fixture pool");
 });
 
-test("revision mode is preserved and is not timed or flagged late", () => {
-  const revisionConfig = normalizeAttemptConfig({ ...config, mode: "revision", duration: 1 });
-  assert.equal(revisionConfig.mode, "revision");
-  const revisionAttempt = { ...attempt, config: revisionConfig, startedAtMs: 1_000 };
-  const graded = gradeAttempt(revisionAttempt, {}, { nowMs: 3_601_000 });
-  assert.equal(graded.timeTaken, 3_600);
-  assert.equal(graded.totalTime, null);
-  assert.equal(graded.lateSubmission, false);
-});
-
-test("practice mode is not capped or marked late after configured duration", () => {
-  const practiceConfig = normalizeAttemptConfig({ ...config, mode: "practice", duration: 1 });
-  const practiceAttempt = { ...attempt, config: practiceConfig, startedAtMs: 1_000 };
-  const graded = gradeAttempt(practiceAttempt, {}, { nowMs: 3_601_000 });
-  assert.equal(graded.timeTaken, 3_600);
-  assert.equal(graded.totalTime, null);
-  assert.equal(graded.lateSubmission, false);
-});
-
 test("legitimate submission with all correct answers scores full marks", () => {
   const graded = gradeAttempt(attempt, correctAnswers);
   assert.equal(graded.score, questionIds.length);

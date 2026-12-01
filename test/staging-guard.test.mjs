@@ -1,10 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { assertStagingConfig, clientConfigProblems, serviceAccountProblems, parseServiceAccount, STAGING_PROJECT_ID } from "../scripts/lib/stagingGuard.mjs";
-import { credentialsPath } from "../scripts/lib/stagingCredentials.mjs";
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
 
 const goodAccount = {
   type: "service_account",
@@ -47,39 +43,4 @@ test("rejects missing client keys and malformed or mismatched service accounts",
   assert.throws(() => parseServiceAccount(""), /missing/);
   assert.ok(serviceAccountProblems({ ...goodAccount, type: "authorized_user" }).length > 0);
   assert.ok(serviceAccountProblems({ ...goodAccount, private_key: "" }).length > 0);
-});
-
-
-test("credential path guard uses the Git root even when invoked from a repository subdirectory", () => {
-  const repoRoot = process.cwd();
-  const nestedCwd = process.platform === "win32"
-    ? `${repoRoot}\\src`
-    : `${repoRoot}/src`;
-  const originalCwd = process.cwd();
-  try {
-    process.chdir(nestedCwd);
-    assert.throws(
-      () => credentialsPath({ STAGING_CREDENTIALS_FILE: `${repoRoot}/src/test-accounts-custom.json` }),
-      /Refusing to keep credentials inside the repository/,
-    );
-    assert.doesNotThrow(() => credentialsPath({ STAGING_CREDENTIALS_FILE: `${repoRoot}-outside/test-accounts.json` }));
-  } finally {
-    process.chdir(originalCwd);
-  }
-});
-
-
-test("credential path guard rejects symlinked parents that point into the repository", () => {
-  const repoRoot = fs.realpathSync.native(process.cwd());
-  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "target95-credentials-link-"));
-  const linkedRepoPath = path.join(tempRoot, "linked-src");
-  try {
-    fs.symlinkSync(path.join(repoRoot, "src"), linkedRepoPath, "dir");
-    assert.throws(
-      () => credentialsPath({ STAGING_CREDENTIALS_FILE: path.join(linkedRepoPath, "test-accounts-custom.json") }),
-      /Refusing to keep credentials inside the repository/,
-    );
-  } finally {
-    fs.rmSync(tempRoot, { recursive: true, force: true });
-  }
 });

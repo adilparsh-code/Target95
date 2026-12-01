@@ -91,8 +91,8 @@ Existing ACE / StudentGlobalSearch UI
 | 0 | Repository and product audit | Existing sources, contracts, privacy and dependencies documented |
 | 1 | Pure contracts + internal server adapters | Unit tests prove parity with current first-party search and answer-key exclusion |
 | 2 | Authenticated API + orchestration | Auth, authorization, validation, rate limits and safe response DTO tested |
-| 3 | External provider adapter | Provider selected; server-only key; schema validation, URL validation, attribution and failure tests |
-| 4 | Existing UI integration | Extend existing ACE/search surface; preserve keyboard, mobile, filters and route behaviour |
+| 3 | Provider-neutral external adapter | HTTPS endpoint configuration; server-only key; bounded schema/URL validation, citation metadata, timeout and failure tests. Live upstream remains unconfigured until provider selection |
+| 4 | Existing UI integration | Extend the existing ACE/StudentGlobalSearch surface; preserve keyboard, mobile, filters and route behaviour; keep internal and web lanes distinct |
 | 5 | QA and rollout | Unit/integration/browser checks; no answer leakage; Preview-only rollout and rollback plan |
 
 ## Guardrails
@@ -129,4 +129,24 @@ Existing ACE / StudentGlobalSearch UI
 
 ## Next implementation task
 
-After Phase 2 CI is green, proceed to Phase 3 only after a web-search provider is explicitly selected. Keep provider credentials server-only, send no student identity or learning history externally, and do not integrate or deploy the UI until the internal API has passed review.
+Phase 3 adds a provider-neutral adapter; a live upstream remains gated on an explicitly selected provider and its matching environment configuration. Keep provider credentials server-only and send no student identity or learning history externally. Phase 4 reuses the existing StudentGlobalSearch component and is gated on Phase 3 checks.
+
+
+## Phase 3 — provider-neutral external adapter
+
+- Added `src/lib/web-engine/externalSearch.mjs` as a server-side adapter for a configured HTTPS JSON search endpoint; no provider SDK or paid dependency is added.
+- Configuration uses `WEB_SEARCH_ENDPOINT`, `WEB_SEARCH_API_KEY` and `WEB_SEARCH_PROVIDER`. The placeholder endpoint is non-functional; without the API key, no network call is made and the API reports `provider_unconfigured`.
+- Only query text and a fixed result limit are sent upstream. No uid, email, role, student profile or learning history crosses the provider boundary.
+- Enforces HTTPS, no credentials in endpoint URLs, redirect rejection, 5-second timeout, streamed 256 KiB response cap, JSON content type, URL validation, eight-result cap and citation domain/retrieval metadata.
+- Integrated the adapter as an independent external lane. A provider failure does not erase successful internal results; external failure status is returned separately as `webStatus`.
+- Added focused provider contract tests for configuration, query payload, timeout, URL validation, result limits, response bounds and failure behavior.
+- Phase 3 does not claim live web search until a real provider endpoint/key is configured and verified.
+
+## Phase 4 — ACE search UI integration
+
+- Reuse existing `StudentGlobalSearch`; no second modal or new mascot.
+- Replace browser-side source catalog search with the authenticated `POST /api/search` call while retaining current focus, debouncing, keyboard navigation, ESC close, clear action and result navigation.
+- Render first-party results and external citations in visually distinct sections. External result clicks must open validated HTTPS destinations in a new safe browsing context; internal results use Next navigation.
+- Show loading, no-results, internal error, provider-unconfigured and provider-unavailable states distinctly. A provider outage must not hide first-party results.
+- Do not include personal student information in provider requests.
+- Complete browser/keyboard/mobile checks and build before merge; do not deploy production.

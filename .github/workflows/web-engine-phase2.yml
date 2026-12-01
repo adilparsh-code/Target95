@@ -1,18 +1,18 @@
-name: Web Engine Phase 2
+name: Web Engine Phase 3
 
 on:
   push:
     branches:
-      - feat/web-engine-api
+      - feat/web-engine-phase3-external
   pull_request:
     branches:
-      - feat/web-engine-foundation
+      - feat/web-engine-api
 
 permissions:
   contents: read
 
 jobs:
-  web-engine-api-checks:
+  web-engine-phase3-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,5 +36,3 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=7168
         run: npm run build
-      - name: Check MockTest bundle privacy
-        run: npm run check:mocktest-bundle

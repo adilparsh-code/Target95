@@ -20,6 +20,15 @@ test("normalizes CISCE personalization IDs into canonical catalog filters", () =
   );
 });
 
+test("normalizes class labels with optional CLASS prefix and Arabic numerals", () => {
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "cisce", className: "Class IX", subject: "java" }), {
+    board: "ICSE", className: "ICSE IX", subject: "computer",
+  });
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "ICSE", className: "Class 9", subject: "java" }), {
+    board: "ICSE", className: "ICSE IX", subject: "computer",
+  });
+});
+
 test("matches questions using the same normalized board/class/subject vocabulary", () => {
   const filters = normalizeCisceSearchFilters({ board: "cisce", className: "IX", subject: "java" });
   assert.equal(matchesNormalizedQuestionFilters({

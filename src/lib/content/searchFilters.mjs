@@ -24,7 +24,7 @@ export function normalizeSearchBoard(value) {
 export function normalizeSearchClass(value, board = null) {
   const raw = String(asRecordValue(value)).trim().toUpperCase();
   if (!raw) return null;
-  const match = raw.match(/(?:CLASS\\s*)?(IX|XII|XI|X|9|10|11|12)$/);
+  const match = raw.match(/(?:CLASS\s*)?(IX|XII|XI|X|9|10|11|12)$/);
   const token = match?.[1] || raw;
   const roman = CLASS_ALIASES[token] || token;
   return board ? `${board} ${roman}` : roman;

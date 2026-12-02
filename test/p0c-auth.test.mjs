@@ -139,7 +139,7 @@ test("isAuthInfrastructureError separates outages from rejected credentials", ()
   for (const code of Object.values(FIREBASE_ADMIN_ERROR_CODES)) {
     assert.equal(isAuthInfrastructureError(codedError(code)), true, code);
   }
-  for (const code of ["auth/internal-error", "auth/network-request-failed", "app/network-error", "unavailable", 14, 13]) {
+  for (const code of ["auth/internal-error", "auth/network-request-failed", "auth/too-many-requests", "app/network-error", "unavailable", 14, 13]) {
     assert.equal(isAuthInfrastructureError(codedError(code)), true, String(code));
   }
   for (const code of ["auth/id-token-expired", "auth/session-cookie-expired", "auth/id-token-revoked", "auth/user-disabled", "auth/argument-error"]) {

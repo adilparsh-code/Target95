@@ -36,17 +36,6 @@ function matchesStudyChapterFilters(chapter, { board = null, className = null, s
   return true;
 }
 
-function matchesQuestionFilters(question, { board = null, className = null, subject = null } = {}) {
-  const normalizedBoard = String(board || "").toUpperCase();
-  const normalizedClass = String(className || "").toUpperCase();
-  const normalizedSubject = String(subject || "").trim().toLowerCase();
-
-  if (normalizedBoard && String(question.board || "").toUpperCase() !== normalizedBoard) return false;
-  if (normalizedClass && String(question.class || "").toUpperCase() !== normalizedClass) return false;
-  if (normalizedSubject && !String(question.subject || "").toLowerCase().includes(normalizedSubject)) return false;
-  return true;
-}
-
 export function getStudyChapterList(filters = {}) {
   const { className = null } = filters;
   const chapters = className === "ICSE IX"
@@ -82,14 +71,19 @@ export function getChapterMetadata(slug) {
 export function getQuestions({ chapter, type, difficulty, board, className, subject } = {}) {
   const { questions, aliasIndex } = getCatalog();
   const chapterId = chapter ? aliasIndex.get(chapter) || chapter : null;
-  const filters = { board, className, subject };
-  return questions.filter(
-    (question) =>
-      (!chapterId || questionBelongsToChapter(question, chapterId)) &&
-      (!type || question.type === type) &&
-      (!difficulty || question.difficulty === difficulty) &&
-      matchesQuestionFilters(question, filters),
-  );
+  const normalizedBoard = String(board || "").trim().toUpperCase();
+  const normalizedClass = String(className || "").trim().toUpperCase();
+  const normalizedSubject = String(subject || "").trim().toLowerCase();
+
+  return questions.filter((question) => {
+    if (chapterId && !questionBelongsToChapter(question, chapterId)) return false;
+    if (type && question.type !== type) return false;
+    if (difficulty && question.difficulty !== difficulty) return false;
+    if (normalizedBoard && String(question.board || "").toUpperCase() !== normalizedBoard) return false;
+    if (normalizedClass && String(question.class || "").toUpperCase() !== normalizedClass) return false;
+    if (normalizedSubject && !String(question.subject || "").toLowerCase().includes(normalizedSubject)) return false;
+    return true;
+  });
 }
 
 /** Reuses the existing practiceUrls helper so route logic stays in one place. */

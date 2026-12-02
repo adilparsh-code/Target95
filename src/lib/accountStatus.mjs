@@ -39,6 +39,9 @@ const INFRASTRUCTURE_ERROR_CODES = new Set([
   "auth/network-request-failed",
   "auth/backend-error",
   "auth/invalid-credential",
+  // Temporary Firebase Auth throttling means verification is unavailable,
+  // not that the caller supplied an invalid credential.
+  "auth/too-many-requests",
   "auth/insufficient-permission",
   "app/invalid-credential",
   "app/invalid-app-credential",

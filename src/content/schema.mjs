@@ -66,6 +66,12 @@ export const CONTENT_STATUS = Object.freeze({
 /**
  * @typedef {Object} UnifiedQuestion
  * @property {string} id
+ * @property {string} [title]           display title retained for search consumers
+ * @property {string} [slug]            stable question URL/search identifier
+ * @property {string} [subject]
+ * @property {string|null} [board]
+ * @property {string} [class]          syllabus class label (e.g. ICSE X, ISC XI)
+ * @property {string} [chapterTitle]
  * @property {string} chapterId        primary unified chapter id (see identity model)
  * @property {string[]} chapterIds     every canonical chapter route this question belongs to
  * @property {string} chapterSlug      slug the question was authored under

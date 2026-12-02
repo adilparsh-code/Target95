@@ -4,7 +4,9 @@ import { verifyActiveSession } from "@/lib/accountStatus.mjs";
 export async function getVerifiedSession(request) {
   // checkRevoked session + verified email + active users/{uid} profile
   // (the same fail-closed invariant firestore.rules enforces).
-  return verifyActiveSession(request.cookies.get("session")?.value, {
+  // Optional chaining: a request without a cookie jar means "no session"
+  // (401), never a thrown TypeError that a caller reports as 503.
+  return verifyActiveSession(request.cookies?.get?.("session")?.value, {
     auth: getAdminAuth(),
     adminDb: getAdminDb(),
   });

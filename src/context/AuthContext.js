@@ -62,7 +62,13 @@ export function AuthProvider({ children }) {
       } catch {
         // Keep the safe generic message when the response is not JSON.
       }
-      throw new Error(message);
+      // Mark the failure so callers show the server's diagnosis instead of a
+      // generic Firebase message, and keep a valid Firebase sign-in when the
+      // server could not check the token at all (5xx).
+      const sessionError = new Error(message);
+      sessionError.isSessionError = true;
+      sessionError.retryable = response.status >= 500;
+      throw sessionError;
     }
   };
 
@@ -87,15 +93,17 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
-      try {
-        const { auth } = getFirebaseInstance();
-        if (auth?.currentUser) await signOut(auth);
-      } catch {
-        // Ignore cleanup failures and return the original safe error.
+      // Do not discard a still-valid Firebase sign-in when the server was
+      // merely unavailable: the retry can mint the session.
+      if (!authError?.retryable) {
+        try {
+          const { auth } = getFirebaseInstance();
+          if (auth?.currentUser) await signOut(auth);
+        } catch {
+          // Ignore cleanup failures and return the original safe error.
+        }
       }
-      const message = authError?.message?.startsWith("We could not create a secure session") || authError?.message === "Email verification required."
-        ? authError.message
-        : getAuthMessage(authError.code);
+      const message = authError?.isSessionError ? authError.message : getAuthMessage(authError.code);
       setError(message);
       return { success: false, message };
     }
@@ -155,35 +163,48 @@ export function AuthProvider({ children }) {
         setError(message);
         return { success: false, message, requiresVerification: true };
       }
-      const profileSnapshot = await getDoc(doc(db, "users", credential.user.uid));
-      if (!profileSnapshot.exists()) {
-        await setDoc(doc(db, "users", credential.user.uid), {
-          uid: credential.user.uid,
-          email: credential.user.email || "",
-          fullName: credential.user.displayName || "",
-          avatarUrl: credential.user.photoURL || "",
-          role: "student",
-          board: "ICSE",
-          studentClass: "Class 10",
-          emailVerified: credential.user.emailVerified,
-          status: "active",
-          createdAt: serverTimestamp(),
-        });
+      // The profile must exist before the session is minted: the session API
+      // requires an active users/{uid} profile, so a new Google account would
+      // otherwise be refused after a successful sign-in.
+      try {
+        const profileSnapshot = await getDoc(doc(db, "users", credential.user.uid));
+        if (!profileSnapshot.exists()) {
+          await setDoc(doc(db, "users", credential.user.uid), {
+            uid: credential.user.uid,
+            email: credential.user.email || "",
+            fullName: credential.user.displayName || "",
+            avatarUrl: credential.user.photoURL || "",
+            role: "student",
+            board: "ICSE",
+            studentClass: "Class 10",
+            emailVerified: credential.user.emailVerified,
+            status: "active",
+            createdAt: serverTimestamp(),
+          });
+        }
+      } catch (profileError) {
+        // A profile that cannot be read or created is not an OAuth failure:
+        // keep the two diagnoses apart so the user knows what to retry.
+        await signOut(auth);
+        console.error("Google sign-in: profile setup failed:", profileError?.code || profileError?.name);
+        const message = "We signed you in, but could not set up your Target95 profile. Please try again.";
+        setError(message);
+        return { success: false, message, retryable: true };
       }
       await establishSession(credential.user);
       const profileUser = await buildUser(credential.user);
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
-      try {
-        const { auth } = getFirebaseInstance();
-        if (auth?.currentUser) await signOut(auth);
-      } catch {
-        // Ignore cleanup failures and return the original safe error.
+      if (!authError?.retryable) {
+        try {
+          const { auth } = getFirebaseInstance();
+          if (auth?.currentUser) await signOut(auth);
+        } catch {
+          // Ignore cleanup failures and return the original safe error.
+        }
       }
-      const message = authError?.message?.startsWith("We could not create a secure session")
-        ? authError.message
-        : getAuthMessage(authError.code);
+      const message = authError?.isSessionError ? authError.message : getAuthMessage(authError.code);
       setError(message);
       return { success: false, message };
     }
@@ -236,9 +257,7 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
-      const message = authError?.message?.startsWith("We could not create a secure session")
-        ? authError.message
-        : getAuthMessage(authError.code);
+      const message = authError?.isSessionError ? authError.message : getAuthMessage(authError.code);
       setError(message);
       return { success: false, message };
     }

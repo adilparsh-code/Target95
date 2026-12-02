@@ -27,8 +27,8 @@ jobs:
         run: npm run lint
       - name: Run academic data validation
         run: npm run validate:data
-      - name: Generate chapter-wise content coverage report
-        run: npm run audit:content-coverage > target95-content-coverage.json
+      - name: Generate chapter-wise coverage report
+        run: node scripts/audit-content-coverage.mjs > target95-content-coverage.json
       - name: Add content coverage summary to workflow
         run: |
           node <<'NODE'

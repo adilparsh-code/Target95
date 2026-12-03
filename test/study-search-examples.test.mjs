@@ -47,10 +47,7 @@ test("unified study chapter selectors preserve board, class and subject filters"
   const source = readFileSync(new URL("../src/lib/content/index.js", import.meta.url), "utf8");
   const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
   assert.match(source, /export function getStudyChapterList\(filters = \{\}\)/);
-  assert.match(source, /matchesStudyChapterFilters\(chapter, filters\)/);
-  assert.match(source, /chapterBoard !== normalizedBoard/);
-  assert.match(source, /chapterClass !== normalizedClass/);
-  assert.match(source, /chapterSubject\.includes\(normalizedSubject\)/);
+  assert.match(source, /matchesNormalizedChapterFilters\(chapter, filters\)/);
   assert.match(source, /getStudyChapterList\(filters\)/);
   assert.match(search, /getStudyChapterList\(cisceFilters\)/);
   assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);

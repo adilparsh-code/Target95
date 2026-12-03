@@ -7,6 +7,7 @@ import { getCatalog } from "./staticSource";
 import { questionBelongsToChapter } from "@/content/normalize.mjs";
 import { resolveStudyChapter, getStudyChapters } from "@/lib/studyCenter";
 import { classIXJavaChapters } from "@/app/data/javaCurriculum";
+import { matchesNormalizedChapterFilters } from "./searchFilters.mjs";
 
 export function getChapters({ subject } = {}) {
   const { chapters } = getCatalog();
@@ -48,7 +49,11 @@ export function getStudyChapterList(filters = {}) {
         routeSlug: chapter.canonicalSlug || chapter.slug,
       }));
 
-  return chapters.filter((chapter) => matchesStudyChapterFilters(chapter, filters));
+  return chapters.filter((chapter) =>
+    filters.boards || filters.classNames || filters.subjects
+      ? matchesNormalizedChapterFilters(chapter, filters)
+      : matchesStudyChapterFilters(chapter, filters)
+  );
 }
 
 export function getChapterMetadata(slug) {

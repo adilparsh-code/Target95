@@ -262,44 +262,66 @@ function parseProgrammingQuestions(markdown) {
   const lines = String(markdown || "").split("\n");
   let activeSection = false;
   let currentDifficulty = "medium";
-  let subsectionLines = [];
+  let fencedCode = false;
+  let codeLines = [];
 
-  const flush = () => {
-    if (!activeSection || subsectionLines.length === 0) {
-      subsectionLines = [];
+  const flushCode = () => {
+    if (!activeSection || !codeLines.length) {
+      codeLines = [];
       return;
     }
-    const blocks = extractCodeBlocks(subsectionLines);
-    blocks.forEach((code) => {
-      if (!code.trim()) return;
+    const code = codeLines.join("\n").trim();
+    if (code) {
       result[currentDifficulty].push({
         id: `md-programming-${currentDifficulty}-${result[currentDifficulty].length + 1}`,
         title: `${currentDifficulty[0].toUpperCase()}${currentDifficulty.slice(1)} Programming Practice`,
         code,
       });
-    });
-    subsectionLines = [];
+    }
+    codeLines = [];
   };
 
   for (const line of lines) {
     if (line.startsWith("## ")) {
-      flush();
+      if (fencedCode) {
+        // Do not carry an unfinished fence across a top-level section.
+        fencedCode = false;
+        codeLines = [];
+      }
       activeSection = PROGRAMMING_SECTION_HEADING.test(normalizeHeading(line.slice(3)));
       currentDifficulty = "medium";
       continue;
     }
+
     if (line.startsWith("### ")) {
-      flush();
+      if (fencedCode) {
+        // A subsection boundary inside a programming section closes any
+        // incomplete code block rather than letting it bleed into the next.
+        flushCode();
+        fencedCode = false;
+      }
       const heading = normalizeHeading(line.slice(4));
       if (heading.includes("basic") || heading.includes("easy")) currentDifficulty = "easy";
       else if (heading.includes("advanced") || heading.includes("hard") || heading.includes("difficult")) currentDifficulty = "hard";
-      else if (activeSection) currentDifficulty = "medium";
+      else if (heading.includes("intermediate") || activeSection) currentDifficulty = "medium";
       continue;
     }
-    if (activeSection) subsectionLines.push(line);
+
+    if (!activeSection) continue;
+    if (line.trim().startsWith("```")) {
+      if (fencedCode) {
+        flushCode();
+        fencedCode = false;
+      } else {
+        fencedCode = true;
+        codeLines = [];
+      }
+      continue;
+    }
+    if (fencedCode) codeLines.push(line);
   }
 
-  flush();
+  if (fencedCode) flushCode();
   return result;
 }
 

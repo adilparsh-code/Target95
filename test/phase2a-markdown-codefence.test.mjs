@@ -42,7 +42,7 @@ test("explicit Programming section code fences still become programming question
     "~~~java",
     "class HardTask {}",
     "~~~",
-  ].join("\\n");
+  ].join("\n");
   const { content } = markdown.parseMarkdownContent(fixture);
   assert.equal(content.examples.length, 1);
   assert.equal(content.programmingQuestions.easy.length, 1);

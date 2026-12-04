@@ -250,24 +250,35 @@ export function parseMarkdownMcqs(markdown) {
   return { mcqs, errors };
 }
 
-function parseProgrammingQuestions(lines) {
+const PROGRAMMING_SECTION_HEADING = /^(programming|programming questions|programming practice|coding practice|practice programs)\\b/;
+
+/**
+ * Only code fences authored under an explicit programming/practice section
+ * become programming questions. Examples, diagrams and lifecycle snippets in
+ * theory sections remain examples instead of appearing as duplicate cards.
+ */
+function parseProgrammingQuestions(markdownSections) {
   const result = { easy: [], medium: [], hard: [] };
 
-  for (const subsection of splitSubsections(lines)) {
-    const heading = normalizeHeading(subsection.heading);
-    let difficulty = "medium";
-    if (heading.includes("easy")) difficulty = "easy";
-    if (heading.includes("hard") || heading.includes("difficult")) difficulty = "hard";
+  for (const section of markdownSections) {
+    if (!PROGRAMMING_SECTION_HEADING.test(normalizeHeading(section.heading))) continue;
 
-    const blocks = extractCodeBlocks(subsection.lines);
-    if (!blocks.length) continue;
-    blocks.forEach((code, index) => {
-      result[difficulty].push({
-        id: `md-programming-${difficulty}-${index + 1}`,
-        title: `${difficulty[0].toUpperCase()}${difficulty.slice(1)} Programming Practice`,
-        code,
+    for (const subsection of splitSubsections(section.body)) {
+      const heading = normalizeHeading(subsection.heading || section.heading);
+      let difficulty = "medium";
+      if (heading.includes("easy")) difficulty = "easy";
+      if (heading.includes("hard") || heading.includes("difficult")) difficulty = "hard";
+
+      const blocks = extractCodeBlocks(subsection.lines);
+      blocks.forEach((code) => {
+        if (!code.trim()) return;
+        result[difficulty].push({
+          id: `md-programming-${difficulty}-${result[difficulty].length + 1}`,
+          title: `${difficulty[0].toUpperCase()}${difficulty.slice(1)} Programming Practice`,
+          code,
+        });
       });
-    });
+    }
   }
 
   return result;
@@ -340,7 +351,7 @@ function parseMarkdownContent(markdown) {
   const parsedMcqs = parseMarkdownMcqs(markdown);
   content.mcqs = parsedMcqs.mcqs;
   content.mcqErrors = parsedMcqs.errors;
-  content.programmingQuestions = parseProgrammingQuestions(markdown.split("\n"));
+  content.programmingQuestions = parseProgrammingQuestions(sections);
 
   const introSection = sections.find((section) => normalizeHeading(section.heading).includes("evolution"));
   content.intro = introSection ? extractParagraphs(introSection.body).slice(0, 2).join(" ") : content.theory.slice(0, 2).join(" ");

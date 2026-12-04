@@ -257,30 +257,49 @@ const PROGRAMMING_SECTION_HEADING = /^(programming|programming questions|program
  * become programming questions. Examples, diagrams and lifecycle snippets in
  * theory sections remain examples instead of appearing as duplicate cards.
  */
-function parseProgrammingQuestions(markdownSections) {
+function parseProgrammingQuestions(markdown) {
   const result = { easy: [], medium: [], hard: [] };
+  const lines = String(markdown || "").split("\n");
+  let activeSection = false;
+  let currentDifficulty = "medium";
+  let subsectionLines = [];
 
-  for (const section of markdownSections) {
-    if (!PROGRAMMING_SECTION_HEADING.test(normalizeHeading(section.heading))) continue;
-
-    for (const subsection of splitSubsections(section.body)) {
-      const heading = normalizeHeading(subsection.heading || section.heading);
-      let difficulty = "medium";
-      if (heading.includes("easy")) difficulty = "easy";
-      if (heading.includes("hard") || heading.includes("difficult")) difficulty = "hard";
-
-      const blocks = extractCodeBlocks(subsection.lines);
-      blocks.forEach((code) => {
-        if (!code.trim()) return;
-        result[difficulty].push({
-          id: `md-programming-${difficulty}-${result[difficulty].length + 1}`,
-          title: `${difficulty[0].toUpperCase()}${difficulty.slice(1)} Programming Practice`,
-          code,
-        });
-      });
+  const flush = () => {
+    if (!activeSection || subsectionLines.length === 0) {
+      subsectionLines = [];
+      return;
     }
+    const blocks = extractCodeBlocks(subsectionLines);
+    blocks.forEach((code) => {
+      if (!code.trim()) return;
+      result[currentDifficulty].push({
+        id: `md-programming-${currentDifficulty}-${result[currentDifficulty].length + 1}`,
+        title: `${currentDifficulty[0].toUpperCase()}${currentDifficulty.slice(1)} Programming Practice`,
+        code,
+      });
+    });
+    subsectionLines = [];
+  };
+
+  for (const line of lines) {
+    if (line.startsWith("## ")) {
+      flush();
+      activeSection = PROGRAMMING_SECTION_HEADING.test(normalizeHeading(line.slice(3)));
+      currentDifficulty = "medium";
+      continue;
+    }
+    if (line.startsWith("### ")) {
+      flush();
+      const heading = normalizeHeading(line.slice(4));
+      if (heading.includes("easy")) currentDifficulty = "easy";
+      else if (heading.includes("hard") || heading.includes("difficult")) currentDifficulty = "hard";
+      else if (activeSection) currentDifficulty = "medium";
+      continue;
+    }
+    if (activeSection) subsectionLines.push(line);
   }
 
+  flush();
   return result;
 }
 
@@ -351,7 +370,7 @@ function parseMarkdownContentInternal(markdown) {
   const parsedMcqs = parseMarkdownMcqs(markdown);
   content.mcqs = parsedMcqs.mcqs;
   content.mcqErrors = parsedMcqs.errors;
-  content.programmingQuestions = parseProgrammingQuestions(sections);
+  content.programmingQuestions = parseProgrammingQuestions(markdown);
 
   const introSection = sections.find((section) => normalizeHeading(section.heading).includes("evolution"));
   content.intro = introSection ? extractParagraphs(introSection.body).slice(0, 2).join(" ") : content.theory.slice(0, 2).join(" ");

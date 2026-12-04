@@ -250,7 +250,7 @@ export function parseMarkdownMcqs(markdown) {
   return { mcqs, errors };
 }
 
-const PROGRAMMING_SECTION_HEADING = /^(programming|programming questions|programming practice|coding practice|practice programs)\\b/;
+const PROGRAMMING_SECTION_HEADING = /^(programming|programming questions|programming practice|coding practice|practice programs)\b/;
 
 /**
  * Only code fences authored under an explicit programming/practice section

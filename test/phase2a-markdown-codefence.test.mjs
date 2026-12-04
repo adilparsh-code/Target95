@@ -20,28 +20,30 @@ test("explicit Programming section code fences still become programming question
     register(pathToFileURL(path.join(process.cwd(), "test/helpers/extensionlessLoader.mjs")));
     markdown = await import("../src/lib/markdownContent.js");
   }
-  const { content } = markdown.parseMarkdownContent(`# Example Chapter
-
-## Theory
-
-```java
-class TheoryExample {}
-```
-
-## Programming Questions
-
-### Easy
-
-```java
-class EasyTask {}
-```
-
-### Hard
-
-```java
-class HardTask {}
-```
-`);
+  const fixture = [
+    "# Example Chapter",
+    "",
+    "## Theory",
+    "",
+    "~~~java",
+    "class TheoryExample {}",
+    "~~~",
+    "",
+    "## Programming Questions",
+    "",
+    "### Easy",
+    "",
+    "~~~java",
+    "class EasyTask {}",
+    "~~~",
+    "",
+    "### Hard",
+    "",
+    "~~~java",
+    "class HardTask {}",
+    "~~~",
+  ].join("\\n");
+  const { content } = markdown.parseMarkdownContent(fixture);
   assert.equal(content.examples.length, 1);
   assert.equal(content.programmingQuestions.easy.length, 1);
   assert.equal(content.programmingQuestions.easy[0].code, "class EasyTask {}");

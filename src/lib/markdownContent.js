@@ -386,6 +386,8 @@ const chapterDiagrams = {
 };
 chapterDiagrams["introduction-to-java"] = chapterDiagrams.introduction;
 
+export const __testOnlyParseMarkdownContent = parseMarkdownContent;
+
 export function getMarkdownChapterContent(slug) {
   const markdown = readMarkdownFile(slug);
   if (!markdown) return null;

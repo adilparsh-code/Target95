@@ -284,7 +284,7 @@ function parseProgrammingQuestions(markdownSections) {
   return result;
 }
 
-function parseMarkdownContent(markdown) {
+function parseMarkdownContentInternal(markdown) {
   const sections = splitTopLevelSections(markdown);
   const content = {
     title: "",
@@ -386,12 +386,12 @@ const chapterDiagrams = {
 };
 chapterDiagrams["introduction-to-java"] = chapterDiagrams.introduction;
 
-export const parseMarkdownContent = parseMarkdownContent;
+export function parseMarkdownContent(markdown) { return parseMarkdownContentInternal(markdown); }
 
 export function getMarkdownChapterContent(slug) {
   const markdown = readMarkdownFile(slug);
   if (!markdown) return null;
-  const content = parseMarkdownContent(markdown);
+  const content = parseMarkdownContentInternal(markdown);
   const diagrams = chapterDiagrams[slug];
   if (diagrams) content.diagrams = diagrams;
   return { content, source: chapterRegistry[slug] };

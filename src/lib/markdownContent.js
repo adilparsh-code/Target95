@@ -250,7 +250,7 @@ export function parseMarkdownMcqs(markdown) {
   return { mcqs, errors };
 }
 
-const PROGRAMMING_SECTION_HEADING = /^(programming|programming questions|programming practice|coding practice|practice programs)$/;
+const PROGRAMMING_SECTION_HEADING = /^(programming(?: questions| practice)?|coding practice|practice programs)$/;
 
 /**
  * Only code fences authored under an explicit programming/practice section
@@ -291,8 +291,8 @@ function parseProgrammingQuestions(markdown) {
     if (line.startsWith("### ")) {
       flush();
       const heading = normalizeHeading(line.slice(4));
-      if (heading.includes("easy")) currentDifficulty = "easy";
-      else if (heading.includes("hard") || heading.includes("difficult")) currentDifficulty = "hard";
+      if (heading.includes("basic") || heading.includes("easy")) currentDifficulty = "easy";
+      else if (heading.includes("advanced") || heading.includes("hard") || heading.includes("difficult")) currentDifficulty = "hard";
       else if (activeSection) currentDifficulty = "medium";
       continue;
     }

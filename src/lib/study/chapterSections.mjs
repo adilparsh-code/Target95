@@ -211,9 +211,13 @@ export function getVisibleQuestions(questions, showAll = false, limit = QUESTION
   return showAll ? list : list.slice(0, limit);
 }
 
+/**
+ * Solve link for a chapter-list question. Every catalog question, including the
+ * supplemental ICSE records, opens in the chapter question player (the player resolves
+ * them through the content catalog). `practiceHref` is intentionally not used: for
+ * ICSE records it is only the generic /question-bank page, not the question itself.
+ */
 export function getQuestionHref(question, chapter) {
   if (!question) return `/Java/${chapter}`;
-  return question.board === "ICSE" && question.practiceHref
-    ? question.practiceHref
-    : `/Java/${chapter}/question/${question.id}`;
+  return `/Java/${chapter}/question/${question.id}`;
 }

@@ -215,10 +215,12 @@ test("small and empty question banks work", () => {
   assert.deepEqual(getVisibleQuestions(undefined, true), []);
 });
 
-test("question links keep ids and the ICSE practice routing", () => {
+test("question links keep ids; ICSE supplemental records open in the chapter player, not the generic bank", () => {
   assert.equal(getQuestionHref({ id: "q7" }, "loops"), "/Java/loops/question/q7");
-  assert.equal(getQuestionHref({ id: "icse-1", board: "ICSE", practiceHref: "/question-bank" }, "loops"), "/question-bank");
+  // practiceHref for ICSE records is only "/question-bank"; the player can open the record itself.
+  assert.equal(getQuestionHref({ id: "icse-1", board: "ICSE", practiceHref: "/question-bank" }, "loops"), "/Java/loops/question/icse-1");
   assert.equal(getQuestionHref({ id: "icse-1", board: "ICSE" }, "loops"), "/Java/loops/question/icse-1");
+  assert.equal(getQuestionHref(null, "loops"), "/Java/loops");
 });
 
 test("QuestionSection View All is in-page and no longer links back to the same chapter URL", () => {
@@ -229,7 +231,7 @@ test("QuestionSection View All is in-page and no longer links back to the same c
   // Answer/explanation rules unchanged: explanation still hidden behind the existing toggle.
   assert.match(source, /expandedExplanations\[q\.id\] && q\.explanation/);
   // Server-side chapter filtering is untouched.
-  assert.match(read("src/app/Java/[chapter]/page.jsx"), /getQuestionBankChapter\(slug\)/);
+  assert.match(read("src/app/Java/[chapter]/page.jsx"), /getChapterQuestionRecords\(slug\)/);
 });
 
 // ---- Manual Study Status override (current chapter visit) -------------------

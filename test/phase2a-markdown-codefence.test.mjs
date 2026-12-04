@@ -20,7 +20,7 @@ test("explicit Programming section code fences still become programming question
     register(pathToFileURL(path.join(process.cwd(), "test/helpers/extensionlessLoader.mjs")));
     markdown = await import("../src/lib/markdownContent.js");
   }
-  const { content } = markdown.__testOnlyParseMarkdownContent(`# Example Chapter
+  const { content } = markdown.parseMarkdownContent(`# Example Chapter
 
 ## Theory
 

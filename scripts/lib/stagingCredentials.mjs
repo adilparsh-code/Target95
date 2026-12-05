@@ -28,13 +28,23 @@ export function credentialsPath(env = process.env) {
   // This catches symlinked parents that look outside the worktree lexically but point inside it.
   let existing = target;
   const suffix = [];
-  while (!fs.existsSync(existing)) {
-    const parent = path.dirname(existing);
-    if (parent === existing) {
-      throw new Error("Unable to resolve the credentials path; refusing to store staging credentials.");
+  while (true) {
+    try {
+      // lstat (unlike existsSync) detects dangling symlinks. realpath below then
+      // fails closed rather than allowing writeCredentials to follow the link later.
+      fs.lstatSync(existing);
+      break;
+    } catch (error) {
+      if (error?.code !== "ENOENT") {
+        throw new Error("Unable to resolve the credentials path; refusing to store staging credentials.");
+      }
+      const parent = path.dirname(existing);
+      if (parent === existing) {
+        throw new Error("Unable to resolve the credentials path; refusing to store staging credentials.");
+      }
+      suffix.unshift(path.basename(existing));
+      existing = parent;
     }
-    suffix.unshift(path.basename(existing));
-    existing = parent;
   }
 
   let canonicalTarget;

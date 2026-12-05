@@ -1,59 +1,72 @@
-const asRecordValue = (value) => {
-  if (typeof value === "string") return value;
-  if (value && typeof value === "object") return value.name || value.label || value.id || "";
-  return "";
-};
-
-const CLASS_ALIASES = Object.freeze({
-  "9": "IX",
-  "10": "X",
-  "11": "XI",
-  "12": "XII",
-  IX: "IX",
-  X: "X",
-  XI: "XI",
-  XII: "XII",
+const BOARD_ALIASES = Object.freeze({
+  cisce: ["ICSE", "ISC"],
+  icse: ["ICSE"],
+  isc: ["ISC"],
+  cbse: ["CBSE"],
 });
 
-export function normalizeSearchBoard(value) {
-  const board = String(asRecordValue(value)).trim().toUpperCase();
-  if (board === "CISCE") return "ICSE";
-  return board || null;
-}
+const CLASS_LABELS = Object.freeze({
+  "icse-class-9": "ICSE IX",
+  "icse-class-10": "ICSE X",
+  "isc-class-11": "ISC XI",
+  "isc-class-12": "ISC XII",
+});
 
-export function normalizeSearchClass(value, board = null) {
-  const raw = String(asRecordValue(value)).trim().toUpperCase();
-  if (!raw) return null;
-  const match = raw.match(/(?:CLASS\s*)?(IX|XII|XI|X|9|10|11|12)$/);
-  const token = match?.[1] || raw;
-  const roman = CLASS_ALIASES[token] || token;
-  return board ? `${board} ${roman}` : roman;
-}
+const SUBJECT_LABELS = Object.freeze({
+  java: ["Computer Applications", "Computer Science"],
+  ai: ["Artificial Intelligence", "ISC AI 883", "Robotics & AI"],
+});
 
-export function normalizeSearchSubject(value) {
-  const subject = String(asRecordValue(value)).trim().toLowerCase();
-  if (!subject) return null;
-  if (["java", "computer applications", "computer application", "computer science (java)"].includes(subject)) {
-    return "computer";
+const text = (value) => String(value ?? "").trim();
+const normalized = (value) => text(value).toLowerCase();
+
+function getClassValue(value) {
+  if (value && typeof value === "object") {
+    return CLASS_LABELS[text(value.id).toLowerCase()] || text(value.title) || text(value.name) || text(value.label);
   }
-  return subject;
+  const raw = text(value);
+  return CLASS_LABELS[raw.toLowerCase()] || raw;
 }
 
+function getSubjectValues(value) {
+  const raw = value && typeof value === "object"
+    ? value.id || value.name || value.label
+    : value;
+  const key = normalized(raw);
+  return SUBJECT_LABELS[key] || (text(raw) ? [text(raw)] : []);
+}
+
+/**
+ * Convert stored curriculum IDs into the canonical names used by chapter and
+ * question metadata. CISCE intentionally spans both ICSE and ISC curricula.
+ */
 export function normalizeCisceSearchFilters({ board, className, subject } = {}) {
-  const normalizedBoard = normalizeSearchBoard(board);
+  const boardKey = normalized(board);
   return {
-    board: normalizedBoard,
-    className: normalizeSearchClass(className, normalizedBoard),
-    subject: normalizeSearchSubject(subject),
+    boards: BOARD_ALIASES[boardKey] || (text(board) ? [text(board).toUpperCase()] : []),
+    classNames: text(getClassValue(className)) ? [getClassValue(className)] : [],
+    subjects: getSubjectValues(subject),
   };
 }
 
+function includesNormalized(values, candidate) {
+  if (!values?.length) return true;
+  const actual = normalized(candidate);
+  return Boolean(actual) && values.some((value) => normalized(value) === actual);
+}
+
 export function matchesNormalizedQuestionFilters(question, filters = {}) {
-  const board = normalizeSearchBoard(question?.board);
-  const className = normalizeSearchClass(question?.class, board);
-  const subject = normalizeSearchSubject(question?.subject);
-  if (filters.board && board !== filters.board) return false;
-  if (filters.className && className !== filters.className) return false;
-  if (filters.subject && (!subject || !subject.includes(filters.subject))) return false;
-  return true;
+  return (
+    includesNormalized(filters.boards, question?.board) &&
+    includesNormalized(filters.classNames, question?.class) &&
+    includesNormalized(filters.subjects, question?.subject)
+  );
+}
+
+export function matchesNormalizedChapterFilters(chapter, filters = {}) {
+  return (
+    includesNormalized(filters.boards, chapter?.board || chapter?.canonicalMetadata?.board) &&
+    includesNormalized(filters.classNames, chapter?.class || chapter?.canonicalMetadata?.class) &&
+    includesNormalized(filters.subjects, chapter?.subject || chapter?.canonicalMetadata?.subject)
+  );
 }

@@ -32,14 +32,14 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
   const router = useRouter();
-
+  
   const activeBoard = personalization?.board;
   const activeClass = personalization?.class;
   const activeSubject = personalization?.subject;
   const isCBSEContext = String(activeBoard || "").toLowerCase() === "cbse";
   const cbseClassNumber = Number(String(activeClass?.id || activeClass || "").match(/(9|10|11|12)$/)?.[1] || 0);
   const cbseSubjectCode = String(activeSubject || (cbseClassNumber <= 10 ? "402" : "083"));
-
+  
   const cisceFilters = useMemo(
     () => normalizeCisceSearchFilters({
       board: activeBoard,
@@ -48,7 +48,6 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     }),
     [activeBoard, activeClass, activeSubject],
   );
-
   const chapters = useMemo(() => {
     if (isCBSEContext && cbseClassNumber && cbseSubjectCode) {
       return getCBSEChapters(cbseClassNumber, cbseSubjectCode);
@@ -92,7 +91,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
     const searchResults = isCBSEContext
       ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
       : { chapters: searchStudyChapters(term, cisceFilters) };
-
+    
+    // Convert chapter results to search results
     searchResults.chapters.forEach((chapter) => {
       const chapterHref = isCBSEContext
         ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
@@ -120,6 +120,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       });
     });
 
+    // Search practice questions with board/class filtering
     const searchableQuestions = isCBSEContext
       ? getCBSEPracticeQuestions(cbseClassNumber, cbseSubjectCode)
       : getQuestions({});
@@ -136,9 +137,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         .toLowerCase();
 
       if (searchText.includes(term)) {
-        if (!isCBSEContext && !matchesNormalizedQuestionFilters(q, cisceFilters)) {
-          return;
-        }
+        if (!isCBSEContext && !matchesNormalizedQuestionFilters(q, cisceFilters)) return;
 
         const resolvedQuestionChapter = q.chapterSlug ? getChapterMetadata(q.chapterSlug) : null;
 

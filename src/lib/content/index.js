@@ -38,7 +38,9 @@ function matchesStudyChapterFilters(chapter, { board = null, className = null, s
 }
 
 export function getStudyChapterList(filters = {}) {
-  const { className = null } = filters;
+  const className = filters.className || filters.classNames?.[0] || null;
+  // Class IX uses its intentionally curated Java syllabus list. Preserve that
+  // source when normalized personalization filters are passed as arrays.
   const chapters = className === "ICSE IX"
     ? classIXJavaChapters.map((item) => {
         const resolved = resolveStudyChapter(item.slug);

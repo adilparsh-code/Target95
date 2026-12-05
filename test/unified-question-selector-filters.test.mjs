@@ -84,3 +84,9 @@ test("CBSE search continues to use its dedicated syllabus-aware question provide
   const search = fs.readFileSync(path.join(root, "src/app/components/StudentGlobalSearch.jsx"), "utf8");
   assert.match(search, /getCBSEPracticeQuestions\(cbseClassNumber, cbseSubjectCode\)/);
 });
+
+test("normalized ICSE Class IX filters preserve the curated Class IX chapter source", () => {
+  const selector = require("node:fs").readFileSync(path.join(root, "src/lib/content/index.js"), "utf8");
+  assert.match(selector, /filters\.className \|\| filters\.classNames\?\.\[0\]/);
+  assert.match(selector, /className === "ICSE IX"[\s\S]*?classIXJavaChapters\.map/);
+});

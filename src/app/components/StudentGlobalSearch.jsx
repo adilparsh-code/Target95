@@ -40,7 +40,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const inputRef = useRef(null);
   const router = useRouter();
   const pathname = usePathname();
-  const isMockTestRoute = pathname === "/mock-test";
+  const isMockTestRoute = pathname?.startsWith("/mock-test") || false;
   
   const activeBoard = personalization?.board;
   const activeClass = personalization?.class;

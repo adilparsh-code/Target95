@@ -1,4 +1,5 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import path from "node:path";
 import { register } from "node:module";
@@ -86,7 +87,7 @@ test("CBSE search continues to use its dedicated syllabus-aware question provide
 });
 
 test("normalized ICSE Class IX filters preserve the curated Class IX chapter source", () => {
-  const selector = require("node:fs").readFileSync(path.join(root, "src/lib/content/index.js"), "utf8");
+  const selector = readFileSync(path.join(root, "src/lib/content/index.js"), "utf8");
   assert.match(selector, /filters\.className \|\| filters\.classNames\?\.\[0\]/);
   assert.match(selector, /className === "ICSE IX"[\s\S]*?classIXJavaChapters\.map/);
 });

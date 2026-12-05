@@ -153,7 +153,7 @@ test("study-content search no longer throws for chapters whose examples are grou
 
 test("active MockTest search does not expose answer-bearing chapter or concept destinations", () => {
   const source = fs.readFileSync(path.join(process.cwd(), "src/app/components/StudentGlobalSearch.jsx"), "utf8");
-  assert.match(source, /const isMockTestRoute = pathname === "\/mock-test"/);
+  assert.match(source, /const isMockTestRoute = pathname\?\.startsWith\("\/mock-test"\)/);
   assert.match(source, /if \(!isMockTestRoute\) \{/);
   assert.match(source, /searchResults\.chapters\.forEach/);
   assert.match(source, /\/study\/\$\{chapter\.slug\}/);

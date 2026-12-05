@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { getStudyChapters, searchStudyContent } from "../../lib/studyCenter";
 import { getCBSEChapters } from "../data/cbse/chapters";
 import { getCBSEPracticeQuestions } from "../data/cbse/question-bank-2026-27";
@@ -39,6 +39,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const [searchApi, setSearchApi] = useState(null);
   const inputRef = useRef(null);
   const router = useRouter();
+  const pathname = usePathname();
+  const isMockTestRoute = pathname === "/mock-test";
   
   const activeBoard = personalization?.board;
   const activeClass = personalization?.class;
@@ -107,6 +109,9 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
       : searchStudyContent(term, filters);
     
+    // Active MockTest attempts may be resumed after navigating away. Do not expose
+    // answer-bearing study/chapter destinations from the player search surface.
+    if (!isMockTestRoute) {
     // Convert chapter results to search results
     searchResults.chapters.forEach((chapter) => {
       matched.push({
@@ -138,6 +143,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         });
       }
     });
+
+    }
 
     // Search practice questions with board/class filtering
     if (isCBSEContext) {
@@ -173,7 +180,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
 
     setResults(matched.slice(0, 12));
     setSelectedIndex(-1);
-  }, [debouncedQuery, chapters, searchApi, activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
+  }, [debouncedQuery, chapters, searchApi, activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode, isMockTestRoute]);
 
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {

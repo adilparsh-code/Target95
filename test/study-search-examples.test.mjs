@@ -21,7 +21,6 @@ test("searchStudyContent does not throw for chapters whose examples are grouped 
   assert.ok(studyCenter.searchStudyContent("loop", {}).chapters.length > 0);
 });
 
-
 test("student consumers read chapters and questions through the unified content API", () => {
   const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
   const chapter = readFileSync(new URL("../src/app/components/study/StudyChapter.jsx", import.meta.url), "utf8");

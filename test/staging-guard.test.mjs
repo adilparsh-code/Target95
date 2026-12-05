@@ -83,3 +83,19 @@ test("credential path guard rejects symlinked parents that point into the reposi
     fs.rmSync(tempRoot, { recursive: true, force: true });
   }
 });
+
+
+test("credential path guard rejects dangling symlinks that point into the repository", () => {
+  const repoRoot = fs.realpathSync.native(process.cwd());
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "target95-credentials-dangling-"));
+  const danglingLink = path.join(tempRoot, "credentials.json");
+  try {
+    fs.symlinkSync(path.join(repoRoot, "src", "not-yet-created-credentials.json"), danglingLink, "file");
+    assert.throws(
+      () => credentialsPath({ STAGING_CREDENTIALS_FILE: danglingLink }),
+      /Unable to resolve the credentials path/,
+    );
+  } finally {
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  }
+});

@@ -35,3 +35,11 @@
 @keyframes ace-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
 @keyframes ace-wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.ace-mascot .ace-sprite,.ace-mascot .ace-arm-wave{animation:none}}
+/* Dark mode for the homepage only: scoped so other stitch-* surfaces keep their current look. */
+.dark .stitch-home-hub{--stitch-surface:#0b1018;--stitch-surface-card:#111925;--stitch-text-primary:#f1f5f9;--stitch-text-secondary:#a8b3c5;--stitch-primary:#3b82f6;--stitch-primary-dark:#2563eb;--stitch-primary-tint:#172554;--stitch-border:#253044;--stitch-shadow-sm:0 1px 3px rgba(0,0,0,.35);--stitch-shadow-md:0 8px 24px rgba(0,0,0,.4)}
+.dark .stitch-home-hub .stitch-card-hover:hover{border-color:#3b4a63}
+.dark .stitch-home-hub .stitch-eyebrow{color:#93c5fd}
+.dark .stitch-home-hub .stitch-btn-primary{background:#2563eb}
+.dark .stitch-home-hub .stitch-btn-primary:hover{background:#3b82f6}
+.stitch-btn:focus-visible,.stitch-card:focus-visible{outline:2px solid var(--stitch-primary);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.stitch-btn,.stitch-card-hover{transition:none}.stitch-btn-primary:hover,.stitch-card-hover:hover{transform:none}}

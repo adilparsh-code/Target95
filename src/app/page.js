@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import StitchHomeHub from "./StitchHomeHub";
 import { getOtherSubjectGroups } from "@/lib/boardprepCurriculum.mjs";
+import { getQuestionBankQuestions } from "@/lib/questionBank";
 
 export const metadata = {
   title: "Target95+ - Master CISCE & CBSE Computer Science with AI",
@@ -22,6 +23,8 @@ export const metadata = {
 
 export default function Home() {
   const otherSubjectGroups = getOtherSubjectGroups();
+  // Round down to the nearest ten so the headline never overstates the bank.
+  const questionCount = Math.floor(getQuestionBankQuestions().length / 10) * 10;
   return (
     <div className="stitch-page relative min-h-screen overflow-hidden">
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -29,7 +32,7 @@ export default function Home() {
         <div className="absolute -right-32 top-32 h-96 w-96 rounded-full bg-indigo-200/25 blur-3xl" />
         <div className="absolute left-1/2 top-0 h-px w-[min(80vw,1000px)] -translate-x-1/2 bg-gradient-to-r from-transparent via-blue-300/50 to-transparent" />
       </div>
-      <StitchHomeHub otherSubjectGroups={otherSubjectGroups} />
+      <StitchHomeHub otherSubjectGroups={otherSubjectGroups} questionCount={questionCount} />
     </div>
   );
 }

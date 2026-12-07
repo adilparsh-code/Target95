@@ -52,3 +52,9 @@ test("unified study chapter selectors preserve board, class and subject filters"
   assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
   assert.doesNotMatch(search, /questionBoard|questionClass|questionSubject/);
 });
+
+test("PR117 CISCE search class labels normalize to canonical filters", async () => {
+  const { normalizeCisceSearchFilters } = await import("../src/lib/content/searchFilters.mjs");
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "cisce", className: "Class IX", subject: "java" }).classNames, ["ICSE IX"]);
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "ICSE", className: "Class 9", subject: "java" }).classNames, ["ICSE IX"]);
+});

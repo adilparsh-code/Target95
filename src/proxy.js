@@ -25,8 +25,28 @@ function noindex(response) {
   return response;
 }
 
+/**
+ * Lowercase Java URLs were previously implemented as duplicate App Router
+ * routes beside /Java. On case-insensitive deployments that creates a route
+ * collision. Redirect legacy aliases here, before App Router route matching.
+ *
+ * Match only the first path segment, preserve the full suffix and query string,
+ * and keep the redirect permanent to match the old permanentRedirect behavior.
+ */
+function redirectLegacyJavaPath(request, pathname) {
+  if (pathname !== "/java" && !pathname.startsWith("/java/")) return null;
+
+  const url = request.nextUrl.clone();
+  url.pathname = `/Java${pathname.slice("/java".length)}`;
+  return noindex(NextResponse.redirect(url, 308));
+}
+
 export function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  const legacyJavaRedirect = redirectLegacyJavaPath(request, pathname);
+  if (legacyJavaRedirect) return legacyJavaRedirect;
+
   const session = request.cookies.get("session")?.value;
   const isProtected = protectedPrefixes.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
@@ -51,7 +71,7 @@ export function proxy(request) {
   // Public pages receive a query-free HTTP canonical. The lowercase Java
   // aliases redirect before this can be indexed, while their /Java targets
   // retain their explicit route metadata.
-  response.headers.set("Link", `<${canonicalOrigin}${pathname}>; rel=\"canonical\"`);
+  response.headers.set("Link", `<${canonicalOrigin}${pathname}>; rel="canonical"`);
   return response;
 }
 

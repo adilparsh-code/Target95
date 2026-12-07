@@ -21,12 +21,12 @@ test("searchStudyContent does not throw for chapters whose examples are grouped 
   assert.ok(studyCenter.searchStudyContent("loop", {}).chapters.length > 0);
 });
 
-
 test("student consumers read chapters and questions through the unified content API", () => {
   const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
   const chapter = readFileSync(new URL("../src/app/components/study/StudyChapter.jsx", import.meta.url), "utf8");
   assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
   assert.match(search, /getQuestions\(\{\}\)/);
+  assert.match(search, /matchesNormalizedQuestionFilters\(q, cisceFilters\)/);
   assert.doesNotMatch(search, /practiceQuestions|searchStudyContent|getStudyChapters|resolveStudyChapter/);
   assert.match(chapter, /getStudyChapterList\(\{ className \}\)/);
   assert.match(chapter, /getChapterMetadata\(slug\)/);
@@ -46,15 +46,15 @@ test("unified study chapter selectors preserve board, class and subject filters"
   const source = readFileSync(new URL("../src/lib/content/index.js", import.meta.url), "utf8");
   const search = readFileSync(new URL("../src/app/components/StudentGlobalSearch.jsx", import.meta.url), "utf8");
   assert.match(source, /export function getStudyChapterList\(filters = \{\}\)/);
-  assert.match(source, /matchesStudyChapterFilters\(chapter, filters\)/);
-  assert.match(source, /chapterBoard !== normalizedBoard/);
-  assert.match(source, /chapterClass !== normalizedClass/);
-  assert.match(source, /chapterSubject\.includes\(normalizedSubject\)/);
+  assert.match(source, /matchesNormalizedChapterFilters\(chapter, filters\)/);
   assert.match(source, /getStudyChapterList\(filters\)/);
   assert.match(search, /getStudyChapterList\(cisceFilters\)/);
   assert.match(search, /searchStudyChapters\(term, cisceFilters\)/);
-  assert.match(search, /normalizeCisceSearchFilters\(/);
-  assert.match(search, /matchesNormalizedQuestionFilters\(q, cisceFilters\)/);
-  assert.match(search, /from "@\/lib\/content\/searchFilters\.mjs"/);
-  assert.doesNotMatch(search, /questionBoard|questionClass/);
+  assert.doesNotMatch(search, /questionBoard|questionClass|questionSubject/);
+});
+
+test("PR117 CISCE search class labels normalize to canonical filters", async () => {
+  const { normalizeCisceSearchFilters } = await import("../src/lib/content/searchFilters.mjs");
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "cisce", className: "Class IX", subject: "java" }).classNames, ["ICSE IX"]);
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "ICSE", className: "Class 9", subject: "java" }).classNames, ["ICSE IX"]);
 });

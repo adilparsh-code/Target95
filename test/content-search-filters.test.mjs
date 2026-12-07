@@ -6,27 +6,34 @@ import {
 } from "../src/lib/content/searchFilters.mjs";
 
 test("normalizes CISCE personalization IDs into canonical catalog filters", () => {
+  const icse = normalizeCisceSearchFilters({ board: "cisce", className: "IX", subject: "java" });
   assert.deepEqual(
-    normalizeCisceSearchFilters({ board: "cisce", className: "IX", subject: "java" }),
+    { board: icse.board, className: icse.className, subject: icse.subject },
     { board: "ICSE", className: "ICSE IX", subject: "computer" },
   );
+  const isc = normalizeCisceSearchFilters({ board: "ISC", className: "XI", subject: "Computer Science (Java)" });
   assert.deepEqual(
-    normalizeCisceSearchFilters({ board: "ISC", className: "XI", subject: "Computer Science (Java)" }),
+    { board: isc.board, className: isc.className, subject: isc.subject },
     { board: "ISC", className: "ISC XI", subject: "computer" },
   );
+  const icseX = normalizeCisceSearchFilters({ board: "ICSE", className: "ICSE X", subject: "Computer Applications" });
   assert.deepEqual(
-    normalizeCisceSearchFilters({ board: "ICSE", className: "ICSE X", subject: "Computer Applications" }),
+    { board: icseX.board, className: icseX.className, subject: icseX.subject },
     { board: "ICSE", className: "ICSE X", subject: "computer" },
   );
 });
 
 test("normalizes class labels with optional CLASS prefix and Arabic numerals", () => {
-  assert.deepEqual(normalizeCisceSearchFilters({ board: "cisce", className: "Class IX", subject: "java" }), {
-    board: "ICSE", className: "ICSE IX", subject: "computer",
-  });
-  assert.deepEqual(normalizeCisceSearchFilters({ board: "ICSE", className: "Class 9", subject: "java" }), {
-    board: "ICSE", className: "ICSE IX", subject: "computer",
-  });
+  const classIX = normalizeCisceSearchFilters({ board: "cisce", className: "Class IX", subject: "java" });
+  assert.deepEqual(
+    { board: classIX.board, className: classIX.className, subject: classIX.subject },
+    { board: "ICSE", className: "ICSE IX", subject: "computer" },
+  );
+  const class9 = normalizeCisceSearchFilters({ board: "ICSE", className: "Class 9", subject: "java" });
+  assert.deepEqual(
+    { board: class9.board, className: class9.className, subject: class9.subject },
+    { board: "ICSE", className: "ICSE IX", subject: "computer" },
+  );
 });
 
 test("matches questions using the same normalized board/class/subject vocabulary", () => {

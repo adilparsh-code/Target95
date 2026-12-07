@@ -7,6 +7,7 @@ import { getCatalog } from "./staticSource";
 import { questionBelongsToChapter } from "@/content/normalize.mjs";
 import { resolveStudyChapter, getStudyChapters } from "@/lib/studyCenter";
 import { classIXJavaChapters } from "@/app/data/javaCurriculum";
+import { matchesNormalizedChapterFilters } from "./searchFilters.mjs";
 
 export function getChapters({ subject } = {}) {
   const { chapters } = getCatalog();
@@ -48,7 +49,11 @@ export function getStudyChapterList(filters = {}) {
         routeSlug: chapter.canonicalSlug || chapter.slug,
       }));
 
-  return chapters.filter((chapter) => matchesStudyChapterFilters(chapter, filters));
+  return chapters.filter((chapter) =>
+    filters.boards || filters.classNames || filters.subjects
+      ? matchesNormalizedChapterFilters(chapter, filters)
+      : matchesStudyChapterFilters(chapter, filters)
+  );
 }
 
 export function getChapterMetadata(slug) {
@@ -63,15 +68,27 @@ export function getChapterMetadata(slug) {
   };
 }
 
-export function getQuestions({ chapter, type, difficulty } = {}) {
+/**
+ * Return questions from the unified catalog, applying academic filters at the
+ * content boundary so callers do not each reimplement board/class/subject checks.
+ * Existing chapter/type/difficulty selectors remain backward-compatible.
+ */
+export function getQuestions({ chapter, type, difficulty, board, className, subject } = {}) {
   const { questions, aliasIndex } = getCatalog();
   const chapterId = chapter ? aliasIndex.get(chapter) || chapter : null;
-  return questions.filter(
-    (question) =>
-      (!chapterId || questionBelongsToChapter(question, chapterId)) &&
-      (!type || question.type === type) &&
-      (!difficulty || question.difficulty === difficulty),
-  );
+  const normalizedBoard = String(board || "").trim().toUpperCase();
+  const normalizedClass = String(className || "").trim().toUpperCase();
+  const normalizedSubject = String(subject || "").trim().toLowerCase();
+
+  return questions.filter((question) => {
+    if (chapterId && !questionBelongsToChapter(question, chapterId)) return false;
+    if (type && question.type !== type) return false;
+    if (difficulty && question.difficulty !== difficulty) return false;
+    if (normalizedBoard && String(question.board || "").toUpperCase() !== normalizedBoard) return false;
+    if (normalizedClass && String(question.class || "").toUpperCase() !== normalizedClass) return false;
+    if (normalizedSubject && !String(question.subject || "").toLowerCase().includes(normalizedSubject)) return false;
+    return true;
+  });
 }
 
 /** Reuses the existing practiceUrls helper so route logic stays in one place. */

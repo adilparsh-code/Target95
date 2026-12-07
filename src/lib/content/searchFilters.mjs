@@ -4,6 +4,13 @@ const asRecordValue = (value) => {
   return "";
 };
 
+const CLASS_LABELS = Object.freeze({
+  "icse-class-9": "ICSE IX",
+  "icse-class-10": "ICSE X",
+  "isc-class-11": "ISC XI",
+  "isc-class-12": "ISC XII",
+});
+
 const CLASS_ALIASES = Object.freeze({
   "9": "IX", "10": "X", "11": "XI", "12": "XII",
   IX: "IX", X: "X", XI: "XI", XII: "XII",
@@ -21,24 +28,38 @@ const SUBJECT_ALIASES = Object.freeze({
   ai: ["Artificial Intelligence", "ISC AI 883", "Robotics & AI"],
 });
 
+const normalizeText = (value) => String(asRecordValue(value) ?? "").trim();
+const normalizeKey = (value) => normalizeText(value).toLowerCase();
+
 export function normalizeSearchBoard(value) {
-  const board = String(asRecordValue(value)).trim().toUpperCase();
-  return board || null;
+  const board = normalizeText(value).toUpperCase();
+  if (!board) return null;
+  return board === "CISCE" ? "ICSE" : board;
+}
+
+function inferClassBoard(romanClass, boardValues) {
+  if (boardValues.length === 1) return boardValues[0];
+  if (["IX", "X"].includes(romanClass)) return "ICSE";
+  if (["XI", "XII"].includes(romanClass)) return "ISC";
+  return null;
 }
 
 export function normalizeSearchClass(value, board = null) {
-  const raw = String(asRecordValue(value)).trim().toUpperCase();
+  const raw = normalizeText(value).toUpperCase();
   if (!raw) return null;
-  const match = raw.match(/(?:CLASS\\s*)?(IX|XII|XI|X|9|10|11|12)$/);
+  const id = normalizeKey(value);
+  if (CLASS_LABELS[id]) return CLASS_LABELS[id];
+  const match = raw.match(/(?:CLASS\s*)?(IX|XII|XI|X|9|10|11|12)$/);
   const token = match?.[1] || raw;
   const roman = CLASS_ALIASES[token] || token;
-  return board ? `${board} ${roman}` : roman;
+  const inferredBoard = board || (["IX", "X"].includes(roman) ? "ICSE" : ["XI", "XII"].includes(roman) ? "ISC" : null);
+  return inferredBoard ? `${inferredBoard} ${roman}` : roman;
 }
 
 export function normalizeSearchSubject(value) {
-  const subject = String(asRecordValue(value)).trim().toLowerCase();
+  const subject = normalizeKey(value);
   if (!subject) return null;
-  if (SUBJECT_ALIASES[subject]) return SUBJECT_ALIASES[subject][0];
+  if (SUBJECT_ALIASES[subject]) return "computer";
   if (["computer applications", "computer application", "computer science (java)"].includes(subject)) {
     return "computer";
   }
@@ -46,16 +67,29 @@ export function normalizeSearchSubject(value) {
 }
 
 export function normalizeCisceSearchFilters({ board, className, subject } = {}) {
-  const boardKey = String(asRecordValue(board)).trim().toLowerCase();
-  const boards = BOARD_ALIASES[boardKey] || (asRecordValue(board) ? [String(asRecordValue(board)).trim().toUpperCase()] : []);
-  const normalizedBoard = boards.length === 1 ? boards[0] : null;
-  const normalizedClass = normalizeSearchClass(className, normalizedBoard);
-  const rawSubject = String(asRecordValue(subject)).trim().toLowerCase();
-  const subjects = SUBJECT_ALIASES[rawSubject] || (rawSubject ? [normalizeSearchSubject(subject)] : []);
+  const boardKey = normalizeKey(board);
+  const boardText = normalizeText(board);
+  const boards = BOARD_ALIASES[boardKey] || (boardText ? [boardText.toUpperCase()] : []);
+  const rawClass = normalizeText(className);
+  const idClass = rawClass && typeof className === "object"
+    ? CLASS_LABELS[normalizeKey(className.id)]
+    : null;
+  const rawClassMatch = rawClass.toUpperCase().match(/(?:CLASS\s*)?(IX|XII|XI|X|9|10|11|12)$/);
+  const classToken = rawClassMatch?.[1] || rawClass.toUpperCase();
+  const romanClass = CLASS_ALIASES[classToken] || classToken;
+  const classBoard = idClass
+    ? idClass.startsWith("ICSE") ? "ICSE" : "ISC"
+    : inferClassBoard(romanClass, boards);
+  const normalizedClass = idClass || normalizeSearchClass(className, classBoard);
+
+  const subjectKey = normalizeKey(subject);
+  const subjects = SUBJECT_ALIASES[subjectKey] || (subjectKey ? [normalizeText(subject)] : []);
+  const normalizedSubject = normalizeSearchSubject(subject);
+
   return {
-    board: normalizedBoard,
+    board: normalizeSearchBoard(board),
     className: normalizedClass,
-    subject: rawSubject === "java" ? "computer" : rawSubject === "computer applications" || rawSubject === "computer application" || rawSubject === "computer science (java)" ? "computer" : normalizedBoard ? normalizeSearchSubject(subject) : null,
+    subject: normalizedSubject,
     boards,
     classNames: normalizedClass ? [normalizedClass] : [],
     subjects,
@@ -64,39 +98,44 @@ export function normalizeCisceSearchFilters({ board, className, subject } = {}) 
 
 function includesNormalized(values, candidate) {
   if (!values?.length) return true;
-  const actual = String(candidate ?? "").trim().toLowerCase();
-  return Boolean(actual) && values.some((value) => String(value).trim().toLowerCase() === actual);
+  const actual = normalizeKey(candidate);
+  return Boolean(actual) && values.some((value) => normalizeKey(value) === actual);
 }
 
 export function matchesNormalizedQuestionFilters(question, filters = {}) {
-  const board = String(question?.board ?? "").trim().toUpperCase();
-  const className = String(question?.class ?? "").trim().toUpperCase();
-  const subject = String(question?.subject ?? "").trim().toLowerCase();
+  const board = normalizeSearchBoard(question?.board);
+  const className = normalizeSearchClass(question?.class, board);
+  const subject = normalizeSearchSubject(question?.subject);
 
   if (filters.boards?.length || filters.classNames?.length || filters.subjects?.length) {
-    const subjectMatches = !filters.subjects?.length || filters.subjects.some((value) => subject === value.toLowerCase());
+    const subjectCandidates = filters.subjects || [];
+    const subjectMatches = !subjectCandidates.length ||
+      subjectCandidates.some((value) => normalizeKey(value) === normalizeKey(question?.subject));
     return includesNormalized(filters.boards, board) &&
-      includesNormalized(filters.classNames, className) && subjectMatches;
+      includesNormalized(filters.classNames, className) &&
+      subjectMatches;
   }
 
-  const normalizedBoard = normalizeSearchBoard(board);
-  const normalizedClass = normalizeSearchClass(className, normalizedBoard);
-  const normalizedSubject = normalizeSearchSubject(subject);
-  if (filters.board && normalizedBoard !== filters.board) return false;
-  if (filters.className && normalizedClass !== filters.className) return false;
-  if (filters.subject && (!normalizedSubject || !normalizedSubject.includes(filters.subject))) return false;
+  if (filters.board && board !== filters.board) return false;
+  if (filters.className && className !== filters.className) return false;
+  if (filters.subject && (!subject || !subject.includes(filters.subject))) return false;
   return true;
 }
 
 export function matchesNormalizedChapterFilters(chapter, filters = {}) {
+  const board = chapter?.board || chapter?.canonicalMetadata?.board;
+  const classValue = chapter?.class || chapter?.canonicalMetadata?.class;
+  const subjectValue = chapter?.subject || chapter?.canonicalMetadata?.subject;
+
   if (filters.boards?.length || filters.classNames?.length || filters.subjects?.length) {
-    return includesNormalized(filters.boards, chapter?.board || chapter?.canonicalMetadata?.board) &&
-      includesNormalized(filters.classNames, chapter?.class || chapter?.canonicalMetadata?.class) &&
-      includesNormalized(filters.subjects, chapter?.subject || chapter?.canonicalMetadata?.subject);
+    return includesNormalized(filters.boards, board) &&
+      includesNormalized(filters.classNames, normalizeSearchClass(classValue, board)) &&
+      (!filters.subjects?.length || filters.subjects.some((value) => normalizeKey(value) === normalizeKey(subjectValue)));
   }
+
   return (
-    (!filters.board || normalizeSearchBoard(chapter?.board || chapter?.canonicalMetadata?.board) === filters.board) &&
-    (!filters.className || normalizeSearchClass(chapter?.class || chapter?.canonicalMetadata?.class, filters.board) === filters.className) &&
-    (!filters.subject || String(chapter?.subject || chapter?.canonicalMetadata?.subject || "").toLowerCase().includes(filters.subject))
+    (!filters.board || normalizeSearchBoard(board) === filters.board) &&
+    (!filters.className || normalizeSearchClass(classValue, board) === filters.className) &&
+    (!filters.subject || normalizeKey(subjectValue).includes(filters.subject))
   );
 }

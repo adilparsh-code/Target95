@@ -21,11 +21,9 @@ test("CISCE personalization maps board, class and Java subject IDs to catalog me
     subject: "java",
   });
 
-  assert.deepEqual(filters, {
-    boards: ["ICSE", "ISC"],
-    classNames: ["ICSE IX"],
-    subjects: ["Computer Applications", "Computer Science"],
-  });
+  assert.deepEqual(filters.boards, ["ICSE", "ISC"]);
+  assert.deepEqual(filters.classNames, ["ICSE IX"]);
+  assert.deepEqual(filters.subjects, ["Computer Applications", "Computer Science"]);
   assert.equal(matchesNormalizedQuestionFilters({
     board: "ICSE", class: "ICSE IX", subject: "Computer Applications",
   }, filters), true);

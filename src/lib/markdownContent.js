@@ -86,13 +86,24 @@ function extractListItems(lines) {
   return items;
 }
 
+/**
+ * Markdown allows both backtick and tilde fences. The parser used to recognise
+ * only backticks, so tilde-fenced code was invisible to the study page and to
+ * the programming-practice builder.
+ */
+const FENCE_LINE = /^\s*(?:```|~~~)/;
+
+function isFenceLine(line) {
+  return FENCE_LINE.test(String(line || ""));
+}
+
 function extractCodeBlocks(lines) {
   const blocks = [];
   let inBlock = false;
   let current = [];
 
   for (const line of lines) {
-    if (line.trim().startsWith("```")) {
+    if (isFenceLine(line)) {
       if (inBlock) {
         blocks.push(current.join("\n").trim());
         current = [];
@@ -123,7 +134,7 @@ function extractParagraphs(lines) {
 
   for (const line of lines) {
     const trimmed = line.trim();
-    if (trimmed.startsWith("```")) {
+    if (isFenceLine(trimmed)) {
       flush();
       inCode = !inCode;
       continue;
@@ -250,30 +261,82 @@ export function parseMarkdownMcqs(markdown) {
   return { mcqs, errors };
 }
 
-function parseProgrammingQuestions(lines) {
+const PROGRAMMING_SECTION_HEADING = /^(programming(?: questions| practice)?|coding practice|practice programs)$/;
+
+/**
+ * Only code fences authored under an explicit programming/practice section
+ * become programming questions. Examples, diagrams and lifecycle snippets in
+ * theory sections remain examples instead of appearing as duplicate cards.
+ */
+function parseProgrammingQuestions(markdown) {
   const result = { easy: [], medium: [], hard: [] };
+  const lines = String(markdown || "").split("\n");
+  let activeSection = false;
+  let currentDifficulty = "medium";
+  let fencedCode = false;
+  let codeLines = [];
 
-  for (const subsection of splitSubsections(lines)) {
-    const heading = normalizeHeading(subsection.heading);
-    let difficulty = "medium";
-    if (heading.includes("easy")) difficulty = "easy";
-    if (heading.includes("hard") || heading.includes("difficult")) difficulty = "hard";
-
-    const blocks = extractCodeBlocks(subsection.lines);
-    if (!blocks.length) continue;
-    blocks.forEach((code, index) => {
-      result[difficulty].push({
-        id: `md-programming-${difficulty}-${index + 1}`,
-        title: `${difficulty[0].toUpperCase()}${difficulty.slice(1)} Programming Practice`,
+  const flushCode = () => {
+    if (!activeSection || !codeLines.length) {
+      codeLines = [];
+      return;
+    }
+    const code = codeLines.join("\n").trim();
+    if (code) {
+      result[currentDifficulty].push({
+        id: `md-programming-${currentDifficulty}-${result[currentDifficulty].length + 1}`,
+        title: `${currentDifficulty[0].toUpperCase()}${currentDifficulty.slice(1)} Programming Practice`,
         code,
       });
-    });
+    }
+    codeLines = [];
+  };
+
+  for (const line of lines) {
+    if (line.startsWith("## ")) {
+      if (fencedCode) {
+        // Do not carry an unfinished fence across a top-level section.
+        fencedCode = false;
+        codeLines = [];
+      }
+      activeSection = PROGRAMMING_SECTION_HEADING.test(normalizeHeading(line.slice(3)));
+      currentDifficulty = "medium";
+      continue;
+    }
+
+    if (line.startsWith("### ")) {
+      if (fencedCode) {
+        // A subsection boundary inside a programming section closes any
+        // incomplete code block rather than letting it bleed into the next.
+        flushCode();
+        fencedCode = false;
+      }
+      const heading = normalizeHeading(line.slice(4));
+      if (heading.includes("basic") || heading.includes("easy")) currentDifficulty = "easy";
+      else if (heading.includes("advanced") || heading.includes("hard") || heading.includes("difficult")) currentDifficulty = "hard";
+      else if (heading.includes("intermediate") || activeSection) currentDifficulty = "medium";
+      continue;
+    }
+
+    if (!activeSection) continue;
+    if (isFenceLine(line)) {
+      if (fencedCode) {
+        flushCode();
+        fencedCode = false;
+      } else {
+        fencedCode = true;
+        codeLines = [];
+      }
+      continue;
+    }
+    if (fencedCode) codeLines.push(line);
   }
 
+  if (fencedCode) flushCode();
   return result;
 }
 
-function parseMarkdownContent(markdown) {
+function parseMarkdownContentInternal(markdown) {
   const sections = splitTopLevelSections(markdown);
   const content = {
     title: "",
@@ -322,7 +385,10 @@ function parseMarkdownContent(markdown) {
     if (normalized.includes("quick revision")) content.quickRevision.push(...lists);
     if (normalized.includes("definition")) content.definitions.push(...definitions);
 
-    if (codes.length) {
+    // Programming practice belongs to programmingQuestions only. Copying its
+    // fences into examples showed every authored program twice: once as a
+    // theory example and once as a practice card.
+    if (codes.length && !PROGRAMMING_SECTION_HEADING.test(normalized)) {
       codes.forEach((code, index) => {
         content.examples.push({ title: `${section.heading} Example ${index + 1}`, text: "", code });
       });
@@ -340,7 +406,7 @@ function parseMarkdownContent(markdown) {
   const parsedMcqs = parseMarkdownMcqs(markdown);
   content.mcqs = parsedMcqs.mcqs;
   content.mcqErrors = parsedMcqs.errors;
-  content.programmingQuestions = parseProgrammingQuestions(markdown.split("\n"));
+  content.programmingQuestions = parseProgrammingQuestions(markdown);
 
   const introSection = sections.find((section) => normalizeHeading(section.heading).includes("evolution"));
   content.intro = introSection ? extractParagraphs(introSection.body).slice(0, 2).join(" ") : content.theory.slice(0, 2).join(" ");
@@ -375,10 +441,16 @@ const chapterDiagrams = {
 };
 chapterDiagrams["introduction-to-java"] = chapterDiagrams.introduction;
 
+/**
+ * Parsed-chapter contract: Markdown in, normalized chapter content out
+ * (the same object `getMarkdownChapterContent().content` exposes).
+ */
+export function parseMarkdownContent(markdown) { return parseMarkdownContentInternal(markdown); }
+
 export function getMarkdownChapterContent(slug) {
   const markdown = readMarkdownFile(slug);
   if (!markdown) return null;
-  const content = parseMarkdownContent(markdown);
+  const content = parseMarkdownContentInternal(markdown);
   const diagrams = chapterDiagrams[slug];
   if (diagrams) content.diagrams = diagrams;
   return { content, source: chapterRegistry[slug] };

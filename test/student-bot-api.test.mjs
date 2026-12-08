@@ -20,6 +20,19 @@ test('mock results are sorted chronologically independent of Firestore return or
   assert.deepEqual(sortMockResultsChronologically(rows).map((row) => row.percentage), [35, 70, 90]);
 });
 
+test('SET board and class without a subject returns a subject-discovery context', async () => {
+  const { deps } = makeDeps();
+  const response = await read(await handleChatRequest(post({ message: 'SET icse class 10' }), ctxFor(deps)));
+  assert.equal(response.status, 200);
+  assert.equal(response.body.reply.kind, 'context_set');
+  assert.deepEqual(response.body.reply.context, { board: 'icse', classSlug: 'class-10' });
+  assert.deepEqual(response.body.reply.quickReplies, ['SUBJECTS']);
+  const subjects = await read(await handleChatRequest(post({ message: 'SUBJECTS', context: response.body.reply.context }), ctxFor(deps)));
+  assert.equal(subjects.status, 200);
+  assert.ok(Array.isArray(subjects.body.reply.quickReplies));
+  assert.ok(subjects.body.reply.quickReplies.length > 0);
+});
+
 test('chat: unauthenticated -> 401, with no reply and no database access', async () => {
   const { deps, fake } = makeDeps();
   const r = await read(await handleChatRequest(post({ message: 'help' }), ctxFor(deps, async () => null)));

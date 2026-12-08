@@ -1,16 +1,41 @@
 # Target95 V1.0 Launch Track
 
-**Status:** Scope frozen; content verification in progress  
+**Status:** Scope frozen; source-path audit started  
 **Release principle:** Ship a small, genuinely useful Computer Studies release first. Expand chapter-by-chapter after launch.
 
 ## Frozen V1.0 scope
 
-| Board | Class | Subject | Status |
+| Board | Class | Subject | Initial source status |
 |---|---:|---|---|
-| ICSE | IX | Computer Applications (Java) | Verification pending |
-| ICSE | X | Computer Applications (Java) | Verification pending |
-| ISC | XI | Computer Science (Java) | Verification pending |
-| ISC | XII | Computer Science (Java) | Verification pending |
+| ICSE | IX | Computer Applications (Java) | Legacy Java content exists; official mapping and chapter readiness not yet verified |
+| ICSE | X | Computer Applications (Java) | Legacy Java content exists; official mapping and chapter readiness not yet verified |
+| ISC | XI | Computer Science (Java) | Legacy topic/practical routes exist; chapter-level lesson readiness not yet verified |
+| ISC | XII | Computer Science (Java) | Existing legacy learning hub and structured lesson data found; review required |
+
+## Initial repository findings (main branch inspection)
+
+These are source inspections, not fresh runtime/CI test results.
+
+1. The four BoardPrep subject manifests currently have empty `sections` arrays and pending syllabus baselines:
+   - `src/app/data/boardprep/content/icse/class-9/computer-applications/subject.json`
+   - `src/app/data/boardprep/content/icse/class-10/computer-applications/subject.json`
+   - `src/app/data/boardprep/content/isc/class-11/computer-science/subject.json`
+   - `src/app/data/boardprep/content/isc/class-12/computer-science/subject.json`
+   This means these four BoardPrep tracks are not yet populated through the new BoardPrep subject registry.
+
+2. A separate legacy Java study route exists at `/Java/[chapter]`. Its central rich-content registry currently imports nine chapter modules from `src/app/data/chapter-content/index.js`: variables, operators, conditionals, loops, arrays, strings, methods, classes/objects, and constructors. These are candidate lessons for review, not automatically approved for publication.
+
+3. `src/app/data/javaChapters.js` contains a larger legacy chapter catalog with class labels and question-count metadata. Those metadata counts must not be treated as verified authored question totals or proof that the matching lesson content is complete.
+
+4. `src/app/data/javaCurriculum.js` generates generic/template practice prompts and sample code programmatically. In particular, some generated programming answers are illustrative placeholders rather than complete solutions. Do not expose this generated question set as board-ready content without replacing/reviewing it.
+
+5. `src/app/data/practicals.js` explicitly documents that its lab registry is metadata-only and that `programStatement`, `solution`, and `expectedOutput` are null placeholders. Do not advertise these records as completed practicals.
+
+6. ISC Class XII has a separate legacy learning hub at `/isc/class-xii`, with lesson routes driven by `src/app/data/iscXIIJavaPythonContent.js`. The source contains structured concepts, worked examples, code, diagrams and practice entries. Its existence is promising for a first useful release, but authorship/provenance, syllabus mapping, answer accuracy, assets and all route/rendering behavior still require review. The hub also links to mock tests, which remain out of scope for V1.0.
+
+7. ISC Class XI has a legacy hub at `/isc/class-xi`, drawing topic metadata from `@/lib/iscSyllabus`, plus practical/project routes. The claims in UI copy (for example, “complete syllabus” and “21 fresh ... practicals”) are not proof of completeness; verify the actual lesson and practical data before publication.
+
+**Launch implication:** Do not start by filling the four empty BoardPrep manifests or rebuilding the entire content engine. First identify the smallest original, academically sound set already available through the legacy Java/ISC routes, then add only the minimum publication and navigation changes needed to make that set safe and easy for students to use.
 
 ## Release rules
 
@@ -38,7 +63,8 @@ Mock tests, AI Study Bot, advanced analytics/personalization, CBSE, Robotics & A
 
 - [x] Create isolated `release/v1.0-launch-track` branch from `main`.
 - [x] Freeze V1.0 scope and record copyright/publication gates.
-- [ ] Inventory only the four in-scope board/class tracks.
+- [x] Inspect the four BoardPrep subject manifests and identify legacy study routes.
+- [ ] Inventory only the four in-scope board/class tracks at chapter level.
 - [ ] Verify chapter-level content and provenance; do not infer readiness from file counts.
 - [ ] Select the smallest useful set of READY chapters.
 - [ ] Make only the minimum required publication/navigation fixes.
@@ -55,9 +81,9 @@ All work stays on this branch. Preserve existing production behavior and unrelat
 
 Add one row per chapter after inspecting the real content and its rendering path. Do not mark a chapter READY based only on registry metadata or question counts.
 
-| Board / class | Chapter | Theory | Programs / practicals | Questions | Provenance | Academic review | Student rendering | Readiness |
+| Board / class | Chapter / source | Theory | Programs / practicals | Questions | Provenance | Academic review | Student rendering | Readiness |
 |---|---|---|---|---|---|---|---|---|
-| ICSE IX Computer Applications | TBD | TBD | TBD | TBD | TBD | TBD | TBD | REVIEW |
-| ICSE X Computer Applications | TBD | TBD | TBD | TBD | TBD | TBD | TBD | REVIEW |
-| ISC XI Computer Science | TBD | TBD | TBD | TBD | TBD | TBD | TBD | REVIEW |
-| ISC XII Computer Science | TBD | TBD | TBD | TBD | TBD | TBD | TBD | REVIEW |
+| ICSE IX Computer Applications | Legacy Java registry/content; syllabus mapping pending | Present in shared modules; per-chapter review pending | Registry placeholders must not be counted | Metadata only until question source checked | Unknown | Pending | Legacy route exists; verify | REVIEW |
+| ICSE X Computer Applications | Legacy Java registry/content; syllabus mapping pending | Present in shared modules; per-chapter review pending | Registry placeholders must not be counted | Metadata only until question source checked | Unknown | Pending | Legacy route exists; verify | REVIEW |
+| ISC XI Computer Science | `/isc/class-xi` + syllabus topic/practical sources | Topic metadata found; lesson coverage pending | Practical route exists; inspect actual records | Inspect source before counting | Unknown | Pending | Route exists; verify | REVIEW |
+| ISC XII Computer Science | `/isc/class-xii` + `iscXIIJavaPythonContent.js` | Structured lesson content found | Programs in lesson records; verify individually | Practice entries found; verify answers | Unknown | Pending | Dynamic lesson route exists; verify | REVIEW |

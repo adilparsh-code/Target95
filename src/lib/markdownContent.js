@@ -86,13 +86,24 @@ function extractListItems(lines) {
   return items;
 }
 
+/**
+ * Markdown allows both backtick and tilde fences. The parser used to recognise
+ * only backticks, so tilde-fenced code was invisible to the study page and to
+ * the programming-practice builder.
+ */
+const FENCE_LINE = /^\s*(?:```|~~~)/;
+
+function isFenceLine(line) {
+  return FENCE_LINE.test(String(line || ""));
+}
+
 function extractCodeBlocks(lines) {
   const blocks = [];
   let inBlock = false;
   let current = [];
 
   for (const line of lines) {
-    if (line.trim().startsWith("```")) {
+    if (isFenceLine(line)) {
       if (inBlock) {
         blocks.push(current.join("\n").trim());
         current = [];
@@ -123,7 +134,7 @@ function extractParagraphs(lines) {
 
   for (const line of lines) {
     const trimmed = line.trim();
-    if (trimmed.startsWith("```")) {
+    if (isFenceLine(trimmed)) {
       flush();
       inCode = !inCode;
       continue;
@@ -308,7 +319,7 @@ function parseProgrammingQuestions(markdown) {
     }
 
     if (!activeSection) continue;
-    if (line.trim().startsWith("```")) {
+    if (isFenceLine(line)) {
       if (fencedCode) {
         flushCode();
         fencedCode = false;
@@ -374,7 +385,10 @@ function parseMarkdownContentInternal(markdown) {
     if (normalized.includes("quick revision")) content.quickRevision.push(...lists);
     if (normalized.includes("definition")) content.definitions.push(...definitions);
 
-    if (codes.length) {
+    // Programming practice belongs to programmingQuestions only. Copying its
+    // fences into examples showed every authored program twice: once as a
+    // theory example and once as a practice card.
+    if (codes.length && !PROGRAMMING_SECTION_HEADING.test(normalized)) {
       codes.forEach((code, index) => {
         content.examples.push({ title: `${section.heading} Example ${index + 1}`, text: "", code });
       });
@@ -427,6 +441,10 @@ const chapterDiagrams = {
 };
 chapterDiagrams["introduction-to-java"] = chapterDiagrams.introduction;
 
+/**
+ * Parsed-chapter contract: Markdown in, normalized chapter content out
+ * (the same object `getMarkdownChapterContent().content` exposes).
+ */
 export function parseMarkdownContent(markdown) { return parseMarkdownContentInternal(markdown); }
 
 export function getMarkdownChapterContent(slug) {

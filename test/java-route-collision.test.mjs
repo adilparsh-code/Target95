@@ -7,6 +7,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 test("lowercase Java route trees are removed to avoid case-only App Router collisions", () => {
   const proxy = read("src/proxy.js");
   assert.match(proxy, /pathname !== "\/java" && !pathname\.startsWith\("\/java\/"\)/);
+  assert.match(read("next.config.mjs"), /skipMiddlewareUrlNormalize: true/);
   assert.match(proxy, /url\.pathname = `\/Java\${pathname\.slice\("\/java"\.length\)}`/);
   assert.match(proxy, /NextResponse\.redirect\(url, 308\)/);
   assert.doesNotMatch(proxy, /\bpermanentRedirect\s*\(/);

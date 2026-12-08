@@ -17,7 +17,7 @@ export default function StudentBotApp() {
   const lastQuick = [...chat.messages].reverse().find((m) => m.role === "bot")?.quickReplies;
 
   return (
-    <main className="mx-auto flex h-[100dvh] max-w-3xl flex-col overflow-hidden bg-white shadow-xl dark:bg-slate-900 sm:my-0">
+    <main className="mx-auto flex min-h-[100dvh] max-w-4xl flex-col overflow-hidden bg-white shadow-xl dark:bg-slate-900 sm:min-h-[calc(100dvh-2rem)] sm:my-4 sm:rounded-2xl sm:border sm:border-slate-200 dark:sm:border-slate-800">
       <header className="flex items-center justify-between gap-2 bg-[#075e54] px-4 py-3 text-white">
         <div className="min-w-0">
           <h1 className="truncate text-base font-semibold">Target95 Study Assistant</h1>
@@ -31,14 +31,23 @@ export default function StudentBotApp() {
           </div>
         ) : (
           <div className="flex shrink-0 gap-2 text-xs">
-            <button type="button" onClick={() => chat.send("HELP")} disabled={chat.sending} className="rounded border border-white/60 px-2 py-1 disabled:opacity-50">New conversation</button>
-            <button type="button" onClick={() => setConfirmClear(true)} disabled={!chat.messages.length} className="rounded border border-white/60 px-2 py-1 disabled:opacity-50">Clear</button>
+            <button type="button" onClick={() => chat.send("HELP")} disabled={!chat.hydrated || chat.sending} className="rounded border border-white/60 px-2 py-1 disabled:opacity-50">New conversation</button>
+            <button type="button" onClick={() => setConfirmClear(true)} disabled={!chat.hydrated || !chat.messages.length} className="rounded border border-white/60 px-2 py-1 disabled:opacity-50">Clear</button>
           </div>
         )}
       </header>
-      <ChatWindow messages={chat.messages} sending={chat.sending} submitted={chat.submitted} onSubmitQuiz={chat.submitQuiz} onPick={chat.send} />
-      <QuickActions onPick={chat.send} disabled={chat.sending} extra={lastQuick} />
-      <ChatInput onSend={chat.send} disabled={chat.sending} />
+      {!chat.hydrated ? (
+        <div className="flex flex-1 items-center justify-center gap-3 text-sm text-slate-500" role="status">
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-emerald-700 border-t-transparent" />
+          Loading your conversation…
+        </div>
+      ) : (
+        <>
+          <ChatWindow messages={chat.messages} sending={chat.sending} submitted={chat.submitted} onSubmitQuiz={chat.submitQuiz} onPick={chat.send} />
+          <QuickActions onPick={chat.send} disabled={chat.sending} extra={lastQuick} />
+          <ChatInput onSend={chat.send} disabled={!chat.hydrated || chat.sending} />
+        </>
+      )}
     </main>
   );
 }

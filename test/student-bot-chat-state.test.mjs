@@ -14,6 +14,14 @@ test('history round-trips per user and is isolated between accounts', () => {
   assert.equal(loadHistory(s, 'u1').messages.length, 0);
 });
 
+test('quick replies survive history hydration and are sanitized', () => {
+  const s = memoryStorage();
+  const message = createMessage({ role: 'bot', text: 'Choose a subject', quickReplies: ['SUBJECTS', 'CHAPTERS', 7, 'QUIZ'], now: 12 });
+  saveHistory(s, 'u1', { messages: [message], context: { board: 'icse', classSlug: 'class-10' } });
+  assert.deepEqual(loadHistory(s, 'u1').messages[0].quickReplies, ['SUBJECTS', 'CHAPTERS', 'QUIZ']);
+  assert.deepEqual(toPersistable([message])[0].quickReplies, ['SUBJECTS', 'CHAPTERS', 'QUIZ']);
+});
+
 test('quiz questions and attempt ids are never persisted', () => {
   const quiz = createMessage({ role: 'bot', kind: 'quiz', text: 'Quiz', card: { type: 'quiz', attemptId: 'SECRETATTEMPT1', chapterTitle: 'Light', questions: [{ id: 'q', prompt: 'p', options: ['a'] }] } });
   const out = JSON.stringify(toPersistable([quiz]));
@@ -57,7 +65,7 @@ test('quiz result text shows score, wrong answers and explanations as plain text
   ] });
   assert.match(text, /Score: 1\/2 \(50%\)/);
   assert.match(text, /Correct option: 3/);
-  assert.match(text, /<img src=x onerror=alert\(1\)>/, 'markup is kept verbatim as text; the UI renders it as text only');
+  assert.match(text, /<img src=x onerror=alert\(1\)>/);
 });
 
 test('api error text never echoes server internals for 5xx', () => {

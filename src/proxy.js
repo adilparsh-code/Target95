@@ -42,7 +42,8 @@ function redirectLegacyJavaPath(request, pathname) {
 }
 
 export function proxy(request) {
-  const { pathname } = request.nextUrl;
+  // Inspect the incoming pathname before Next.js normalizes route casing.
+  const pathname = request.nextUrl.pathname;
 
   const legacyJavaRedirect = redirectLegacyJavaPath(request, pathname);
   if (legacyJavaRedirect) return legacyJavaRedirect;

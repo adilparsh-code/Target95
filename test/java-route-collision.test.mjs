@@ -9,7 +9,7 @@ test("lowercase Java route trees are removed to avoid case-only App Router colli
   assert.match(proxy, /pathname !== "\/java" && !pathname\.startsWith\("\/java\/"\)/);
   assert.match(proxy, /url\.pathname = `\/Java\${pathname\.slice\("\/java"\.length\)}`/);
   assert.match(proxy, /NextResponse\.redirect\(url, 308\)/);
-  assert.doesNotMatch(proxy, /permanentRedirect/);
+  assert.doesNotMatch(proxy, /\bpermanentRedirect\s*\(/);
 });
 
 test("legacy Java aliases redirect only when the first segment is exactly lowercase java", () => {

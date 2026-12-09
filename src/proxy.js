@@ -33,21 +33,22 @@ function noindex(response) {
  * Match only the first path segment, preserve the full suffix and query string,
  * and keep the redirect permanent to match the old permanentRedirect behavior.
  */
-function redirectLegacyJavaPath(request, pathname) {
-  if (pathname !== "/java" && !pathname.startsWith("/java/")) return null;
+function redirectLegacyJavaPath(request) {
+  // Use the raw request URL rather than NextURL.pathname, which may already
+  // have had its path casing normalized by the hosting router.
+  const incomingUrl = new URL(request.url);
+  const match = incomingUrl.pathname.match(/^\/java(?=\/|$)(.*)$/);
+  if (!match) return null;
 
-  const url = request.nextUrl.clone();
-  url.pathname = `/Java${pathname.slice("/java".length)}`;
-  return noindex(NextResponse.redirect(url, 308));
+  incomingUrl.pathname = `/Java${match[1]}`;
+  return noindex(NextResponse.redirect(incomingUrl, 308));
 }
 
 export function proxy(request) {
-  // Inspect the incoming pathname before Next.js normalizes route casing.
-  const pathname = request.nextUrl.pathname;
-
-  const legacyJavaRedirect = redirectLegacyJavaPath(request, pathname);
+  const legacyJavaRedirect = redirectLegacyJavaPath(request);
   if (legacyJavaRedirect) return legacyJavaRedirect;
 
+  const pathname = request.nextUrl.pathname;
   const session = request.cookies.get("session")?.value;
   const isProtected = protectedPrefixes.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)

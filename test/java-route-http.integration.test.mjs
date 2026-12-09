@@ -1,7 +1,5 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
-import { setTimeout as delay } from "node:timers/promises";
 
 const baseUrl = process.env.TARGET95_PREVIEW_URL;
 const describe = (name, fn) => test(name, { skip: !baseUrl }, fn);
@@ -26,22 +24,21 @@ describe("Java route HTTP regression", async (t) => {
   await t.test("lowercase chapter permanently redirects to uppercase", async () => {
     const response = await request("/java/arrays");
     assert.equal(response.status, 308);
-    assert.equal(response.headers.get("location"), "/Java/arrays");
+    assert.equal(new URL(response.headers.get("location"), baseUrl).pathname, "/Java/arrays");
   });
 
   await t.test("redirect preserves query string", async () => {
     const response = await request("/java/arrays?class=IX&src=qa");
     assert.equal(response.status, 308);
-    assert.equal(response.headers.get("location"), "/Java/arrays?class=IX&src=qa");
+    const location = new URL(response.headers.get("location"), baseUrl);
+    assert.equal(location.pathname + location.search, "/Java/arrays?class=IX&src=qa");
   });
 
   await t.test("lowercase nested question deep link redirects preserving suffix and query", async () => {
     const response = await request("/java/arrays/question/CH07-Q-001?from=chapter");
     assert.equal(response.status, 308);
-    assert.equal(
-      response.headers.get("location"),
-      "/Java/arrays/question/CH07-Q-001?from=chapter"
-    );
+    const location = new URL(response.headers.get("location"), baseUrl);
+    assert.equal(location.pathname + location.search, "/Java/arrays/question/CH07-Q-001?from=chapter");
   });
 
   await t.test("uppercase deep link is not redirected", async () => {

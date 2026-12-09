@@ -1,6 +1,7 @@
 # Target95 V1.0 — ISC XI/XII Chapter Readiness
 
-This is a source-level inventory, not an academic approval. No row is marked READY until the source, correctness, provenance, answers, assets and student-facing behavior are reviewed.
+**Purpose:** Source-level inventory and review queue. This document is not an academic approval.  
+**Current publication state:** No ISC XI/XII chapters are approved for student publication. All verified chapter allowlists are intentionally empty until evidence is recorded.
 
 ## ISC Class XI
 
@@ -25,11 +26,11 @@ Source syllabus registry: `src/lib/iscSyllabus.js` (14 topic records). Lesson da
 
 ### ISC XI practicals
 
-`iscXIPracticalPack.js` has 21 assignment/task records (15 Java and 6 Python). These include a problem, expected-output summary, tests and viva prompt; they are not full worked solutions. Review each task and add independently authored, compiled solutions and sample I/O before advertising completed practicals.
+`iscXIPracticalPack.js` contains 21 assignment/task records (15 Java and 6 Python). They include problem statements, expected-output summaries, tests and viva prompts. They are not full worked solutions. Review each task and add independently authored, compiled solutions and verified sample I/O before advertising completed practicals.
 
 ### ISC XI additional practice
 
-`iscXIAdvancedPracticePack.js` groups questions across inheritance, polymorphism, recursion, stacks, queues, output/tracing and 2D arrays. Answer and route QA is pending.
+`iscXIAdvancedPracticePack.js` groups questions across inheritance, polymorphism, recursion, stacks, queues, output/tracing and 2D arrays. Answer-key, syllabus-fit, provenance and route QA remain pending.
 
 ## ISC Class XII
 
@@ -50,18 +51,29 @@ Source syllabus registry: `src/lib/iscSyllabus.js` (12 topic records). Existing 
 | Trees | Same dynamic registry | Binary tree/BST lesson, diagrams and practice | REVIEW |
 | Complexity and Big O Notation | Same dynamic registry | Complexity lesson and practice | REVIEW |
 
-The dynamic registry has 10 keys (9 Java/Computer Science areas and one Python supplemental lesson); Boolean Algebra and Computer Hardware use separate routes. A syllabus topic record does not prove a complete matching lesson.
+The dynamic registry has 10 keys (9 Java/Computer Science areas and one supplemental Python lesson); Boolean Algebra and Computer Hardware use separate routes. K-Map is currently nested within Boolean Algebra content and also has a separate route. A syllabus topic record or an existing route does not prove a complete matching lesson.
 
 ## Assets
 
-The branch includes all 47 existing files under `public/visuals/icse-java/` from the repository's main branch, including the diagrams referenced by ISC lessons. These are repository assets; individual creator/licence provenance still needs confirmation before public release.
+The staging comment records 47 existing files under `public/visuals/icse-java/` used by ISC lessons. These files are present in the repository tree, but individual creator/licence provenance still needs confirmation before public release.
 
-## QA required before READY
+## Publication enforcement
 
-- Confirm topic mapping against the official CISCE syllabus for the correct examination year.
-- Record provenance, author and review status for each theory section, example, program, question and visual.
-- Check worked answers and MCQ keys; compile/run Java examples and verify outputs.
-- Check edge cases, question wording and marks.
-- Verify all SVG/image paths, static route params and no broken links.
-- Verify mobile layout, keyboard navigation and accessible image descriptions.
-- Ensure no draft, placeholder or unreviewed content is presented as finished.
+- `ISC_XI_VERIFIED_CHAPTER_IDS` and `ISC_XII_VERIFIED_CHAPTER_IDS` are empty by default.
+- `isISCChapterVerified(className, topicId)` is the single allowlist check.
+- ISC XI dynamic, ISC XII dynamic, Boolean Algebra and Computer Hardware pages call the check server-side and return not-found unless the chapter is explicitly approved.
+- ISC hubs display REVIEW / Coming soon and link only to verified chapters.
+- Do not populate either allowlist until the matching review evidence below is complete.
+
+## Per-chapter review evidence required before READY
+
+1. Correct class and examination-year mapping against the official CISCE syllabus.
+2. Authoring/provenance record for each theory section, example, question, answer, program and image/diagram.
+3. Independent academic review of explanations, terminology, examples and syllabus relevance.
+4. MCQ key and written-answer verification; compile/run Java code and confirm sample I/O.
+5. Edge-case, question wording and marks check.
+6. Route/rendering check, valid static params, internal links and referenced asset paths.
+7. Desktop/mobile layout, keyboard navigation and accessible image descriptions.
+8. Confirm no placeholder, draft or provenance-unclear material appears as student-ready.
+
+**No chapter is READY in this report.**

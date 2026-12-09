@@ -55,7 +55,8 @@ Mock tests, AI Study Bot, analytics, CBSE, Robotics & AI, ISC AI and other non-c
 - [x] Class XII Boolean Algebra and Computer Hardware static routes protected by the same publication gate.
 - [x] Deferred Class XII mock-test card removed from V1.0 hub.
 - [ ] Reconcile ICSE IX/X Java lessons against the official syllabus for the correct examination year.
-- [ ] Complete chapter-level academic/provenance review for candidate ISC and ICSE Java lessons.
+- [x] Initial 2028 syllabus/content audit recorded; Boolean Algebra propositional-logic bridge authored (chapter still REVIEW).
+- [ ] Complete remaining chapter-level academic/provenance review for candidate ISC and ICSE Java lessons.
 - [ ] Select and approve the smallest useful READY chapter set; update the relevant allowlist only with evidence.
 - [ ] Run fresh tests, lint, typecheck and production build after the latest code changes.
 - [ ] Verify student-facing desktop/mobile routes and direct-URL publication gates.

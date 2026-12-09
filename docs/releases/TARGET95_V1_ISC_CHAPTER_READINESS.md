@@ -77,3 +77,8 @@ The staging comment records 47 existing files under `public/visuals/icse-java/` 
 8. Confirm no placeholder, draft or provenance-unclear material appears as student-ready.
 
 **No chapter is READY in this report.**
+
+
+## 2026-12-09 academic audit addendum
+
+See `docs/releases/TARGET95_V1_ACADEMIC_AUDIT.md` for the initial official-syllabus reconciliation and the Boolean Algebra correction. Outstanding audit items include ISC XI/XII topic hierarchy, Class X 2D-array scope, generic generated Java assessments, question/key validation, provenance and route QA. No chapter is READY.

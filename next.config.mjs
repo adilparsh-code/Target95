@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
-  // Preserve original URL casing so the proxy can issue explicit legacy redirects.
-  skipMiddlewareUrlNormalize: true,
+  // Preserve the raw incoming URL for case-sensitive legacy redirects in Next.js 16 Proxy.
+  skipProxyUrlNormalize: true,
   // Keep page-data collection within the memory budget on constrained CI/hosting
   // runners while still allowing Next.js to parallelise route work.
   experimental: {

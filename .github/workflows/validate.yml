@@ -51,6 +51,16 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Live Java route HTTP regression
+        if: vars.TARGET95_PREVIEW_URL != ''
+        env:
+          TARGET95_PREVIEW_URL: ${{ vars.TARGET95_PREVIEW_URL }}
+        run: node --test test/java-route-http.integration.test.mjs
+
+      - name: Report live HTTP regression configuration
+        if: vars.TARGET95_PREVIEW_URL == ''
+        run: echo "::warning::TARGET95_PREVIEW_URL is not configured; live Java HTTP regression tests were not run."
+
   firestore-rules:
     runs-on: ubuntu-latest
     permissions:

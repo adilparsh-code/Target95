@@ -151,3 +151,18 @@ export const javaSubject = {
   estimatedStudyTime: javaChapters.reduce((total, chapter) => total + chapter.estimatedTime, 0),
   chapters: javaChapters,
 };
+
+// Topic-generated prompts are scaffolding, not authored assessment content.
+// Filter them out of student-facing question banks until human-authored questions replace them.
+export const isAuthoredJavaAssessment = (question) => {
+  if (!question || typeof question !== "object") return false;
+  const text = [question.prompt, question.modelAnswer, question.explanation, question.javaSolution]
+    .filter((value) => typeof value === "string")
+    .join(" ");
+  return !/(most accurate about|Trace a short Java snippet demonstrating|small Java program that applies|relevant Java example|Apply .* correctly|Use the chapter's worked example)/i.test(text);
+};
+
+export const getAuthoredJavaQuestions = (chapter) =>
+  Array.isArray(chapter?.questions) ? chapter.questions.filter(isAuthoredJavaAssessment) : [];
+
+export const getAuthoredJavaQuestionCount = (chapter) => getAuthoredJavaQuestions(chapter).length;

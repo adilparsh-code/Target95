@@ -1,22 +1,9 @@
-# ICSE English — Work Tracking (Examination Year 2027)
+# ICSE English — Work Tracking (CISCE Examination Year 2027)
 
 ## Verified prescribed Literature coverage
 
-### Class IX — 10 prescribed works
-- [x] Julius Caesar — Acts I–II (existing original study chapter)
-- [ ] With the Photographer — Stephen Leacock
-- [ ] The Elevator — William Sleator
-- [ ] The Girl Who Can — Ama Ata Aidoo
-- [x] The Pedestrian — Ray Bradbury (existing original study chapter)
-- [x] The Last Lesson — Alphonse Daudet (existing original study chapter)
-- [x] Haunted Houses — H. W. Longfellow (existing original study chapter)
-- [x] The Glove and the Lions — Leigh Hunt (existing original study chapter)
-- [x] When Great Trees Fall — Maya Angelou (existing original study chapter)
-- [x] A Considerable Speck — Robert Frost (existing original study chapter)
-- [ ] The Power of Music — Sukumar Ray
-
-### Class X — 11 prescribed components
-- [ ] Julius Caesar — Acts III–V
+### Class IX — 2027 prescribed portion
+- [ ] Julius Caesar — Acts I–II
 - [ ] Bonku Babu's Friend — Satyajit Ray
 - [ ] Oliver Asks for More — Charles Dickens
 - [ ] The Model Millionaire — Oscar Wilde
@@ -28,29 +15,43 @@
 - [ ] A Doctor's Journal Entry for August 6, 1945 — Vikram Seth
 - [ ] A Work of Artifice — Marge Piercy
 
-## English Language coverage
+### Class X — 2027 prescribed portion
+- [ ] Julius Caesar — Acts III–V
+- [x] With the Photographer — Stephen Leacock (draft lesson committed; teacher review pending)
+- [ ] The Elevator — William Sleator
+- [ ] The Girl Who Can — Ama Ata Aidoo
+- [ ] The Pedestrian — Ray Bradbury
+- [ ] The Last Lesson — Alphonse Daudet
+- [ ] Haunted Houses — H. W. Longfellow
+- [ ] The Glove and the Lions — Leigh Hunt
+- [ ] When Great Trees Fall — Maya Angelou
+- [ ] A Considerable Speck — Robert Frost
+- [ ] The Power of Music — Sukumar Ray
+
+## English Language coverage — both classes
 - [ ] Composition: syllabus-aligned task planning, drafting, editing and timed practice.
-- [ ] Letter writing: formal and informal formats, audience and tone.
+- [ ] Formal and informal letter writing: audience, tone, format and model responses.
 - [ ] Notice and e-mail pair based on one common situation.
 - [ ] Unseen prose comprehension: literal, inferential, vocabulary and summary practice.
-- [ ] Grammar and usage: full syllabus-aligned exercise bank with explanations.
-- [ ] Question-pattern and marking-guidance audit against the official English PDF.
+- [ ] Grammar and usage: complete scope cross-checked against the official English syllabus.
+- [ ] Original practice bank, marking points and worked solutions.
 
-## Current repository baseline findings
-- Class IX has 8 Language topic files, but all existing lessons have `reviewStatus: draft`; do not treat these as approved/published until academic review.
-- Class IX's literature registry lists ten works; three prose entries and one poetry entry are planned and have no chapter file.
-- Class X English subject registry is empty.
-- No Class X English Language or Literature chapter content was present in the main branch inventory at audit time.
+## Year mapping and repository baseline
+- CISCE Examination Year 2027 has been verified against the official syllabus and Appendix I.
+- The 2027 Class IX prescribed portion differs from the old Class IX registry baseline; the Class IX registry in this branch now reflects the official 2027 portion only.
+- The 2027 Class X prescribed portion is represented in the Class X registry; only With the Photographer has a lesson file so far.
+- CISCE Examination Year 2028 prescribed-text list is still pending verification. Do not infer it from the 2027 list.
+- All existing Class IX language and legacy literature files remain drafts or repository-baseline content pending syllabus and teacher review.
 
 ## Quality gates
-- [ ] Official source mapping and year tag verified per lesson.
+- [ ] Official source mapping and examination-year tag verified per lesson.
 - [ ] Every chapter is original, text-grounded and does not reproduce textbook material or guide/past-paper wording.
 - [ ] All chapter JSON validates against BoardPrep schema.
 - [ ] Registry references resolve; ids/slugs/question ids are unique.
+- [ ] Unregistered chapter files are reviewed; no obsolete-year orphan files remain.
 - [ ] MCQ indices, answers, explanations and question counts validated.
-- [ ] No placeholder-only lesson marked published.
 - [ ] Teacher/content-editor review completed.
 - [ ] Full CI, lint, typecheck, build and student route checks pass.
 
 ## Publication safety
-All newly authored chapters remain draft pending review. No merge, public release or production deployment is part of this work.
+All new lessons remain `reviewStatus: draft` until academic review. No merge, public release or production deployment is part of this work.

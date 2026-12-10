@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-probability",
+  "title": "Probability",
+  "kind": "mathematics",
+  "tagline": "Sample spaces, events and the addition theorem",
+  "reviewStatus": "draft",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Statistics and Probability, probability, examination year 2027). All explanations, examples and the fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was copied."
+  },
+  "overview": {
+    "intro": "Probability turns uncertainty into a number between 0 and 1. The classical approach counts equally likely outcomes: the probability of an event is the number of outcomes that favour it divided by the total number of outcomes. The axiomatic approach states the same idea as three rules, and those rules are what make the algebra work. The chapter builds the sample space, defines events as subsets, and proves the addition theorem, which corrects for outcomes counted twice when two events overlap.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Statistics and Probability" },
+      { "label": "Range of a probability", "value": "0 ≤ P(E) ≤ 1" },
+      { "label": "Addition theorem", "value": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)" },
+      { "label": "Complement rule", "value": "P(A′) = 1 − P(A)" }
+    ]
+  },
+  "learningOutcomes": [
+    "Write the sample space of a simple random experiment and count its outcomes.",
+    "Define an event as a subset of the sample space and find its probability.",
+    "Use the complement rule to simplify a probability calculation.",
+    "Apply the addition theorem for two events, including the mutually exclusive case.",
+    "Decide whether two events are mutually exclusive, exhaustive or neither.",
+    "Solve a selection problem with or without replacement using counting methods."
+  ],
+  "learn": [
+    {
+      "id": "sample-space-and-events",
+      "title": "Sample spaces, events and equally likely outcomes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A random experiment is a procedure whose result cannot be predicted with certainty. The set of all possible outcomes is the sample space S, and an event is any subset of S. When the outcomes are equally likely, the probability of an event E is n(E)/n(S), the number of favourable outcomes divided by the total number. This counting definition is valid only when the outcomes really are equally likely, which is why a fair coin or a fair die must be stated."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "One die: S = {1, 2, 3, 4, 5, 6}, with six equally likely outcomes.",
+            "Two dice: S has 36 ordered pairs, and the sum 7 occurs in six of them.",
+            "Three coins: S has 8 outcomes, and exactly two heads occurs in three of them.",
+            "A sure event has probability 1 and an impossible event has probability 0.",
+            "The probabilities of all the elementary outcomes add to 1.",
+            "The event 'A or B' is A ∪ B, and the event 'A and B' is A ∩ B.",
+            "The complement A′ is the event that A does not occur."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Two fair dice are thrown. Find the probability that the sum is 7.", "note": "There are 36 equally likely ordered pairs. The pairs with sum 7 are (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1), so the probability is 6/36 = 1/6." },
+            { "text": "Three fair coins are tossed. Find the probability of exactly two heads.", "note": "The sample space has 8 outcomes. Exactly two heads occurs in HHT, HTH and THH, so the probability is 3/8." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "addition-theorem",
+      "title": "The addition theorem and mutually exclusive events",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For any two events A and B, P(A ∪ B) = P(A) + P(B) − P(A ∩ B). The subtraction is necessary because the outcomes in both events are counted twice when the two probabilities are added. If A and B are mutually exclusive, their intersection is empty, so P(A ∩ B) = 0 and the rule reduces to P(A ∪ B) = P(A) + P(B). Two events are exhaustive when their union is the whole sample space, so P(A ∪ B) = 1."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Mutually exclusive means A ∩ B = ∅, so the events cannot occur together.",
+            "Exhaustive means A ∪ B = S, so at least one of them must occur.",
+            "Independent is a different idea and is not the same as mutually exclusive.",
+            "P(A′) = 1 − P(A), which is often the quickest route to an 'at least one' probability.",
+            "P(A ∩ B′) = P(A) − P(A ∩ B), the part of A that is outside B.",
+            "P(A′ ∩ B′) = 1 − P(A ∪ B), by De Morgan's law.",
+            "For three events, add the singles, subtract the pairs and add back the triple intersection."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "One card is drawn from a standard pack. Find the probability that it is a king or a heart.", "note": "There are 4 kings and 13 hearts, and the king of hearts is counted in both. The probability is 4/52 + 13/52 − 1/52 = 16/52 = 4/13." },
+            { "text": "If P(A) = 0.4, P(B) = 0.3 and A and B are mutually exclusive, find P(A ∪ B) and P(A′ ∩ B′).", "note": "P(A ∪ B) = 0.4 + 0.3 = 0.7. Then P(A′ ∩ B′) = 1 − 0.7 = 0.3, which is the probability that neither occurs." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selection-problems",
+      "title": "Selections with and without replacement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many probability questions involve drawing objects from a collection. The sample space is the set of all selections, and its size is found with combinations when order does not matter and with permutations when it does. Drawing without replacement reduces the pool after each draw, so the counts change. Drawing with replacement keeps the pool the same, so the probabilities repeat. Writing the sample space size first, and then the favourable count, prevents most errors."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Without replacement, two objects from n give nC2 possible unordered pairs.",
+            "With replacement, two draws from n give n² ordered pairs.",
+            "For 'both of the same kind', add the counts for each kind separately.",
+            "For 'at least one', subtract the probability of 'none' from 1.",
+            "Check that the favourable count never exceeds the total count.",
+            "State whether order matters before choosing between nCr and nPr."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "A bag has 5 red and 3 white balls. Two are drawn without replacement. Find the probability that both are red.", "note": "There are 8C2 = 28 pairs in total and 5C2 = 10 red pairs, so the probability is 10/28 = 5/14." },
+            { "text": "The same bag is used, but the first ball is replaced before the second draw. Find the probability that both are red.", "note": "Each draw is independent with probability 5/8, so the probability is (5/8)² = 25/64. Replacement changes the answer, which is why the wording matters." }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Sample space of two dice as a grid",
+      "description": "A square grid has the outcomes of the first die along the top and the outcomes of the second die down the side, each running from 1 to 6. Every cell holds the ordered pair of the two results. The six cells whose entries add to 7 are shaded, forming a diagonal band from the top right to the bottom left.",
+      "labels": ["first die across the top", "second die down the side", "36 cells", "ordered pairs", "shaded diagonal for sum 7", "six favourable cells"]
+    },
+    {
+      "caption": "Figure: Addition theorem on a Venn diagram",
+      "description": "Two overlapping circles A and B sit inside a rectangle for the sample space. The region A only, the overlap and the region B only are shaded in three different tones. A note beside the diagram shows that adding the areas of A and B counts the overlap twice, so the overlap must be subtracted once.",
+      "labels": ["rectangle for S", "circle A", "circle B", "A only region", "overlap counted twice", "B only region", "subtraction note"]
+    }
+  ],
+  "keyPoints": [
+    "Probability is a number between 0 and 1, with 0 for an impossible event and 1 for a sure event.",
+    "For equally likely outcomes, P(E) = n(E)/n(S).",
+    "The complement rule is P(A′) = 1 − P(A).",
+    "The addition theorem is P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+    "Mutually exclusive events have no common outcome, so their intersection has probability zero.",
+    "Exhaustive events together cover the whole sample space.",
+    "Mutually exclusive and independent are different ideas and must not be confused.",
+    "For selections, fix the sample space size first and then count the favourable outcomes."
+  ],
+  "examFocus": [
+    "Writing a sample space and counting its outcomes for dice, coins and cards.",
+    "Applying the addition theorem where the two events overlap.",
+    "Using the complement rule for an 'at least one' question.",
+    "Deciding whether events are mutually exclusive, exhaustive or neither.",
+    "Drawing without replacement, where the second probability depends on the first draw.",
+    "Combining counting methods with probability in a bag or committee problem."
+  ],
+  "vocabulary": [
+    { "word": "Random experiment", "meaning": "A procedure whose outcome cannot be predicted with certainty." },
+    { "word": "Sample space", "meaning": "The set of all possible outcomes of an experiment." },
+    { "word": "Event", "meaning": "A subset of the sample space." },
+    { "word": "Equally likely", "meaning": "Outcomes that have the same chance of occurring." },
+    { "word": "Mutually exclusive", "meaning": "Two events that cannot occur at the same time." },
+    { "word": "Exhaustive", "meaning": "Events whose union is the whole sample space." },
+    { "word": "Complement", "meaning": "The event that the given event does not occur." },
+    { "word": "Favourable outcomes", "meaning": "The outcomes that belong to the event of interest." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-prob-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "For any event A, P(A) + P(A′) equals:",
+      "options": ["1 exactly", "0 exactly", "2 exactly", "P(A) exactly"],
+      "correctIndex": 0,
+      "answer": "1 exactly",
+      "explanation": "An event and its complement together cover the whole sample space and do not overlap, so their probabilities add to 1.",
+      "commonMistake": "Answering 0, which would be the probability of an impossible event."
+    },
+    {
+      "id": "isc-11-math-q-prob-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Two fair dice are thrown. The probability that the sum is 7 is:",
+      "options": ["1/6", "1/12", "7/36", "1/9"],
+      "correctIndex": 0,
+      "answer": "1/6",
+      "explanation": "There are 36 equally likely ordered pairs and six of them sum to 7, so the probability is 6/36 = 1/6.",
+      "commonMistake": "Answering 7/36 by counting the sum instead of the pairs."
+    },
+    {
+      "id": "isc-11-math-q-prob-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "For any two events A and B, P(A ∪ B) equals:",
+      "options": ["P(A) + P(B) − P(A ∩ B)", "P(A) + P(B)", "P(A)P(B)", "P(A) + P(B) + P(A ∩ B)"],
+      "correctIndex": 0,
+      "answer": "P(A) + P(B) − P(A ∩ B)",
+      "explanation": "Adding the two probabilities counts the outcomes in both events twice, so the intersection must be subtracted once.",
+      "commonMistake": "Using P(A) + P(B) without checking whether the events are mutually exclusive."
+    },
+    {
+      "id": "isc-11-math-q-prob-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "One card is drawn from a standard pack of 52. The probability that it is a king or a heart is:",
+      "options": ["4/13", "17/52", "1/4", "16/52"],
+      "correctIndex": 0,
+      "answer": "4/13",
+      "explanation": "There are 4 kings and 13 hearts, and the king of hearts is counted twice, so the count is 4 + 13 − 1 = 16. The probability is 16/52 = 4/13.",
+      "commonMistake": "Answering 17/52 by forgetting to subtract the king of hearts."
+    },
+    {
+      "id": "isc-11-math-q-prob-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If P(A) = 0.4, P(B) = 0.3 and A and B are mutually exclusive, then P(A ∪ B) is:",
+      "options": ["0.7", "0.12", "0.1", "1"],
+      "correctIndex": 0,
+      "answer": "0.7",
+      "explanation": "Mutually exclusive events have no common outcome, so the probabilities add directly: 0.4 + 0.3 = 0.7.",
+      "commonMistake": "Multiplying the probabilities, which would be appropriate only for independent events."
+    },
+    {
+      "id": "isc-11-math-q-prob-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Three fair coins are tossed. The probability of exactly two heads is:",
+      "options": ["3/8", "1/2", "1/4", "2/3"],
+      "correctIndex": 0,
+      "answer": "3/8",
+      "explanation": "The sample space has 8 outcomes, and exactly two heads occurs in HHT, HTH and THH, so the probability is 3/8.",
+      "commonMistake": "Answering 1/2 by counting two heads as one of two possibilities, which ignores the number of arrangements."
+    },
+    {
+      "id": "isc-11-math-q-prob-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: for every event E, the value of P(E) lies between ________.",
+      "answer": "0 and 1",
+      "explanation": "Probability measures the share of outcomes that favour an event, so it cannot be negative and cannot exceed the whole sample space."
+    },
+    {
+      "id": "isc-11-math-q-prob-08",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the probability of an impossible event is ________.",
+      "answer": "0 (zero)",
+      "explanation": "An impossible event contains no outcomes, so its favourable count is zero and its probability is zero."
+    },
+    {
+      "id": "isc-11-math-q-prob-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: two events that cannot occur together are called ________ events.",
+      "answer": "mutually exclusive",
+      "explanation": "Mutually exclusive events have an empty intersection, so the probability that both occur is zero."
+    },
+    {
+      "id": "isc-11-math-q-prob-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "A fair die is thrown once. Find the probability that the result is even or prime.",
+      "answer": "The even results are {2, 4, 6} and the prime results are {2, 3, 5}. Their union is {2, 3, 4, 5, 6}, which has 5 outcomes, so the probability is 5/6.",
+      "explanation": "The result 2 belongs to both sets and must be counted once. The only result outside the union is 1.",
+      "commonMistake": "Adding 3/6 and 3/6 to get 1, which double counts the result 2."
+    },
+    {
+      "id": "isc-11-math-q-prob-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Two fair coins are tossed. Find the probability of at least one head.",
+      "answer": "The complement of at least one head is no heads, which has probability 1/4. So the required probability is 1 − 1/4 = 3/4.",
+      "explanation": "The complement method is shorter than listing HH, HT and TH. The sample space is {HH, HT, TH, TT}.",
+      "commonMistake": "Answering 1/2 by counting only the first coin."
+    },
+    {
+      "id": "isc-11-math-q-prob-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "One card is drawn from a standard pack of 52. Find the probability that it is red or an ace.",
+      "answer": "There are 26 red cards and 4 aces, and 2 of the aces are red. The favourable count is 26 + 4 − 2 = 28, so the probability is 28/52 = 7/13.",
+      "explanation": "The two red aces are counted in both groups, so they are subtracted once. Simplifying 28/52 by 4 gives 7/13.",
+      "commonMistake": "Subtracting 4 instead of 2, which removes the black aces as well."
+    },
+    {
+      "id": "isc-11-math-q-prob-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A bag contains 5 red, 3 white and 4 blue balls. Two balls are drawn without replacement. Find the probability that both are of the same colour.",
+      "answer": "There are 12 balls, so the total number of pairs is 12C2 = 66. Same-colour pairs are 5C2 = 10 red, 3C2 = 3 white and 4C2 = 6 blue, giving 19 favourable pairs. The probability is 19/66.",
+      "explanation": "The three same-colour cases are mutually exclusive, so their counts add. The total uses combinations because the order of the two draws does not matter.",
+      "commonMistake": "Using 12² = 144 for the total, which would be correct only with replacement."
+    },
+    {
+      "id": "isc-11-math-q-prob-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "If P(A) = 1/3, P(B) = 1/4 and P(A ∩ B) = 1/6, find P(A ∪ B), P(A′ ∩ B′) and P(A ∩ B′).",
+      "answer": "P(A ∪ B) = 1/3 + 1/4 − 1/6 = 4/12 + 3/12 − 2/12 = 5/12. Then P(A′ ∩ B′) = 1 − P(A ∪ B) = 7/12. Also P(A ∩ B′) = P(A) − P(A ∩ B) = 1/3 − 1/6 = 1/6.",
+      "explanation": "The first result is the addition theorem. The second uses De Morgan's law, and the third removes from A the part that lies in B.",
+      "commonMistake": "Computing P(A′ ∩ B′) as 1 − P(A) − P(B), which subtracts the overlap twice."
+    }
+  ]
+}

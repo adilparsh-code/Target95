@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-inequalities",
+  "title": "Linear and Quadratic Inequalities",
+  "kind": "mathematics",
+  "tagline": "Solution sets on the number line, sign charts and the rule that flips",
+  "reviewStatus": "draft",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, linear and quadratic inequalities, examination year 2027). The explanations, worked examples and all fourteen questions were written for BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "An inequality asks for a range of values, not a single value, so its answer is a set. The algebra is almost the same as for equations, with one exception: multiplying or dividing by a negative number reverses the inequality sign. Quadratic inequalities add a second idea. Find the roots, then use the sign of the leading coefficient to decide where the parabola is above or below the axis. The result is written as an interval or a union of intervals, and a quick test point confirms it.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Algebra" },
+      { "label": "The one rule to remember", "value": "Multiplying or dividing by a negative number reverses the sign" },
+      { "label": "Quadratic with a > 0", "value": "Negative between the roots, positive outside them" },
+      { "label": "Answer format", "value": "A solution set, written with interval notation" }
+    ]
+  },
+  "learningOutcomes": [
+    "Solve a linear inequality and represent the solution set on the number line.",
+    "Apply the reversal rule when multiplying or dividing by a negative number.",
+    "Solve a quadratic inequality by finding the roots and testing the sign in each interval.",
+    "Solve a rational inequality with a sign chart, keeping the excluded values out of the answer.",
+    "Solve an inequality involving a modulus by splitting it into two linear inequalities.",
+    "Use the discriminant to find where a quadratic is always positive or always negative."
+  ],
+  "learn": [
+    {
+      "id": "linear-inequalities",
+      "title": "Linear inequalities and the reversal rule",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A linear inequality is solved by isolating x with the same operations used for an equation, with one difference. Adding or subtracting a number preserves the inequality, and multiplying or dividing by a positive number preserves it. Multiplying or dividing by a negative number reverses it: from −2x > 6 it follows that x < −3, not x > −3. The reversal is not a convention; it follows from the order of the number line."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "If a < b then a + c < b + c for every real c.",
+            "If a < b and c > 0 then ac < bc.",
+            "If a < b and c < 0 then ac > bc, so the sign flips.",
+            "A strict inequality (< or >) excludes its endpoint; a non-strict one (≤ or ≥) includes it.",
+            "The solution of a linear inequality is always a single interval, possibly unbounded.",
+            "Moving a term across the inequality changes its sign, exactly as in an equation."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Solve 5 − 2x ≥ 1.", "note": "Subtract 5: −2x ≥ −4. Divide by −2 and reverse: x ≤ 2. The solution is (−∞, 2], and x = 2 is included because the inequality is non-strict." },
+            { "text": "Solve −3 < 2x + 1 ≤ 7.", "note": "Subtract 1 from all three parts: −4 < 2x ≤ 6. Divide by 2, which is positive, so the signs stay: −2 < x ≤ 3. The solution is (−2, 3]." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quadratic-inequalities",
+      "title": "Quadratic inequalities and the sign chart",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To solve a quadratic inequality, first arrange it so that one side is zero, then factorise or use the formula to find the roots. These roots divide the number line into intervals. On each interval the quadratic has a constant sign, so testing one point in each interval is enough. If the leading coefficient is positive, the parabola opens upward, which means the expression is negative between the roots and positive outside them. If the discriminant is negative and a > 0, the expression is positive for every real x."
+        },
+        {
+          "type": "table",
+          "caption": "Sign of ax² + bx + c when a > 0 and the roots are α < β",
+          "columns": ["Interval", "Sign of the expression", "Reason"],
+          "rows": [
+            ["x < α", "Positive", "Both factors (x − α) and (x − β) are negative"],
+            ["x = α or x = β", "Zero", "One factor is zero"],
+            ["α < x < β", "Negative", "One factor is negative and the other positive"],
+            ["x > β", "Positive", "Both factors are positive"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "x² < k with k > 0 gives −√k < x < √k, an interval.",
+            "x² > k with k > 0 gives x < −√k or x > √k, a union of two rays.",
+            "Always put the inequality in the form expression < 0 or expression > 0 before reading off intervals.",
+            "If the two roots are equal, the expression does not change sign, so the answer is either one point or everything except it.",
+            "If D < 0 and a > 0, the quadratic is positive for all real x and has no real roots.",
+            "Write the final answer in interval notation and mark included endpoints with square brackets."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Solve x² − 5x + 6 < 0.", "note": "The roots are 2 and 3, and the leading coefficient is positive, so the expression is negative between the roots. The solution is (2, 3). Testing x = 2.5 gives 6.25 − 12.5 + 6 = −0.25, which confirms the interval." },
+            { "text": "Solve 2x² + x − 3 ≥ 0.", "note": "Factorise as (2x + 3)(x − 1) ≥ 0, so the roots are −3/2 and 1. The parabola opens upward, so the expression is non-negative outside the roots: x ≤ −3/2 or x ≥ 1, that is (−∞, −3/2] ∪ [1, ∞)." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rational-and-modulus",
+      "title": "Rational inequalities and modulus inequalities",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A rational inequality contains the unknown in a denominator, so the sign chart must include the values where the denominator is zero. Those values are never part of the solution, even when the inequality is non-strict. Collect everything over one denominator, find the zeros of the numerator and the denominator, mark all of them on the number line, and test the sign of the whole expression in each interval. For a modulus inequality, |x| < a means the distance from x to 0 is less than a, so it becomes the double inequality −a < x < a, while |x| > a gives two separate rays."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Never multiply a rational inequality by an expression whose sign is unknown.",
+            "Zeros of the denominator are excluded from the solution set with round brackets.",
+            "|x| < a with a > 0 is equivalent to −a < x < a.",
+            "|x| > a with a > 0 is equivalent to x < −a or x > a.",
+            "|x − c| < a describes the interval (c − a, c + a).",
+            "A sign chart with all critical values marked is the safest method for any rational inequality."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Solve (x − 3)/(x + 1) ≤ 0.", "note": "The numerator is zero at 3 and the denominator at −1, which is excluded. For x < −1 both parts are negative, so the quotient is positive; for −1 < x < 3 the quotient is negative; for x > 3 it is positive. The solution is (−1, 3], with 3 included because the numerator may be zero and −1 excluded because the denominator may not." },
+            { "text": "Solve |2x − 1| < 5.", "note": "This becomes −5 < 2x − 1 < 5. Adding 1 gives −4 < 2x < 6, and dividing by 2 gives −2 < x < 3, that is (−2, 3)." }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Sign chart for a quadratic with two roots",
+      "description": "A horizontal number line is marked with two roots α and β, with α to the left. Above the line, the intervals are labelled with plus signs outside the roots and a minus sign between them. A small upward-opening parabola is drawn above the line to show why the sign pattern appears, and its crossing points are aligned vertically with α and β.",
+      "labels": ["number line", "root α", "root β", "plus sign for x < α", "minus sign between the roots", "plus sign for x > β", "upward-opening parabola"]
+    },
+    {
+      "caption": "Figure: Modulus inequality as a distance on the number line",
+      "description": "A number line has the origin marked at zero. A symmetric interval from minus a to plus a is shaded, and a bracket above it is labelled 'distance less than a'. Outside the shaded interval, two rays are marked with arrows and labelled 'distance greater than a', showing that the complementary inequality consists of two separate parts.",
+      "labels": ["origin", "point −a", "point a", "shaded interval (−a, a)", "bracket for distance a", "two outer rays"]
+    }
+  ],
+  "keyPoints": [
+    "Multiplying or dividing an inequality by a negative number reverses the sign.",
+    "A strict inequality excludes its endpoint; a non-strict inequality includes it.",
+    "Quadratic inequalities are solved by finding the roots and testing one point in each interval.",
+    "For a > 0, the quadratic is negative between the roots and positive outside them.",
+    "A denominator zero is never part of a solution set.",
+    "|x| < a gives one interval; |x| > a gives two rays.",
+    "Write the answer as a solution set in interval notation, not as a single number.",
+    "A test point in each interval catches sign-chart errors quickly."
+  ],
+  "examFocus": [
+    "Solving a linear inequality that needs a sign reversal, where the reversal is the marked step.",
+    "Solving a quadratic inequality and writing the answer as an interval or a union.",
+    "Handling a rational inequality with an excluded denominator value.",
+    "Solving a modulus inequality by converting it into linear inequalities.",
+    "Finding the range of a parameter for which a quadratic is always positive, using the discriminant.",
+    "Representing the solution set on a number line when the question asks for a graph."
+  ],
+  "vocabulary": [
+    { "word": "Inequality", "meaning": "A statement that one expression is less than, greater than, or equal to another." },
+    { "word": "Solution set", "meaning": "The set of all values of the variable that make the inequality true." },
+    { "word": "Strict inequality", "meaning": "An inequality written with < or >, which excludes equality." },
+    { "word": "Interval", "meaning": "A connected piece of the number line, written with brackets." },
+    { "word": "Sign chart", "meaning": "A diagram that records the sign of an expression on each interval between its critical values." },
+    { "word": "Critical value", "meaning": "A value where an expression is zero or undefined and its sign may change." },
+    { "word": "Modulus", "meaning": "The distance of a number from zero, written |x|." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-ineq-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The solution of 3x − 5 < 7 is:",
+      "options": ["x < 4", "x > 4", "x < 2", "x > 2"],
+      "correctIndex": 0,
+      "answer": "x < 4",
+      "explanation": "Add 5 to both sides to get 3x < 12, then divide by the positive number 3 to get x < 4. No sign reversal is needed.",
+      "commonMistake": "Dividing by 3 and reversing the sign, which is only required for a negative divisor."
+    },
+    {
+      "id": "isc-11-math-q-ineq-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If −2x ≥ 8, then:",
+      "options": ["x ≥ −4", "x ≤ −4", "x ≥ 4", "x ≤ 4"],
+      "correctIndex": 1,
+      "answer": "x ≤ −4",
+      "explanation": "Divide both sides by −2, which is negative, so the inequality reverses: x ≤ −4. Check with x = −5: −2(−5) = 10, which is indeed at least 8.",
+      "commonMistake": "Dividing by −2 without reversing the sign, which gives x ≥ −4."
+    },
+    {
+      "id": "isc-11-math-q-ineq-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The solution set of x² − 5x + 6 < 0 is:",
+      "options": ["(2, 3)", "[2, 3]", "(−∞, 2) ∪ (3, ∞)", "(−3, −2)"],
+      "correctIndex": 0,
+      "answer": "(2, 3)",
+      "explanation": "The roots are 2 and 3 and the leading coefficient is positive, so the expression is negative strictly between the roots. Both endpoints make the expression zero, so they are excluded.",
+      "commonMistake": "Choosing [2, 3], which includes the endpoints where the expression equals zero rather than being negative."
+    },
+    {
+      "id": "isc-11-math-q-ineq-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The solution set of x² − 4 ≥ 0 is:",
+      "options": ["[−2, 2]", "(−2, 2)", "(−∞, −2] ∪ [2, ∞)", "(−∞, −2) ∪ (2, ∞)"],
+      "correctIndex": 2,
+      "answer": "(−∞, −2] ∪ [2, ∞)",
+      "explanation": "x² − 4 = (x − 2)(x + 2) ≥ 0, and the positive parabola is non-negative outside its roots. Both roots are included because the inequality allows equality.",
+      "commonMistake": "Choosing the interval between the roots, which is where the expression is negative."
+    },
+    {
+      "id": "isc-11-math-q-ineq-05",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which operation reverses the direction of an inequality?",
+      "options": ["Adding a negative number", "Subtracting a positive number", "Multiplying by a negative number", "Multiplying by a positive number"],
+      "correctIndex": 2,
+      "answer": "Multiplying by a negative number",
+      "explanation": "Multiplication or division by a negative number reverses the order, because it reflects the number line. Addition and subtraction never reverse it, and multiplication by a positive number preserves it.",
+      "commonMistake": "Believing that adding a negative number reverses the sign."
+    },
+    {
+      "id": "isc-11-math-q-ineq-06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The solution set of (x − 1)/(x + 2) > 0 is:",
+      "options": ["(−2, 1)", "(−∞, −2) ∪ (1, ∞)", "(−1, 2)", "(−∞, −1) ∪ (2, ∞)"],
+      "correctIndex": 1,
+      "answer": "(−∞, −2) ∪ (1, ∞)",
+      "explanation": "The critical values are 1, where the numerator is zero, and −2, where the denominator is zero and the expression is undefined. The quotient is positive when both factors have the same sign, which happens outside the interval between them.",
+      "commonMistake": "Choosing the interval between the critical values, where the two factors have opposite signs."
+    },
+    {
+      "id": "isc-11-math-q-ineq-07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: if a < b and c < 0, then ac ________ bc.",
+      "answer": "> (is greater than)",
+      "explanation": "Multiplying by a negative number reverses the order. For example, 2 < 3 but −2 > −3."
+    },
+    {
+      "id": "isc-11-math-q-ineq-08",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the inequality |x| < 3 is equivalent to ________.",
+      "answer": "−3 < x < 3",
+      "explanation": "The modulus measures distance from zero, so the values within 3 units of zero form the interval from −3 to 3, with both ends excluded."
+    },
+    {
+      "id": "isc-11-math-q-ineq-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: if a quadratic ax² + bx + c has a > 0 and a negative discriminant, then the expression is ________ for every real x.",
+      "answer": "positive",
+      "explanation": "A negative discriminant means the parabola does not meet the x-axis. With a > 0 it opens upward, so the whole curve lies above the axis and every value is positive."
+    },
+    {
+      "id": "isc-11-math-q-ineq-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Solve 5 − 2x ≥ 1 and write the solution as an interval.",
+      "answer": "−2x ≥ −4, so x ≤ 2. The solution is (−∞, 2].",
+      "explanation": "Dividing by −2 reverses the inequality. The endpoint 2 is included because the original inequality is non-strict.",
+      "commonMistake": "Writing (−∞, 2) and excluding a value that satisfies the inequality."
+    },
+    {
+      "id": "isc-11-math-q-ineq-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Solve x² − 9 ≤ 0.",
+      "answer": "(x − 3)(x + 3) ≤ 0, so the solution is [−3, 3].",
+      "explanation": "The roots are −3 and 3, and the upward parabola is non-positive between them. Both endpoints are included because equality is allowed.",
+      "commonMistake": "Giving the two rays outside the roots, which is the solution of x² − 9 ≥ 0."
+    },
+    {
+      "id": "isc-11-math-q-ineq-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Solve 2x² + x − 3 ≥ 0.",
+      "answer": "2x² + x − 3 = (2x + 3)(x − 1), so the roots are −3/2 and 1. The parabola opens upward, so the solution is x ≤ −3/2 or x ≥ 1, that is (−∞, −3/2] ∪ [1, ∞).",
+      "explanation": "Factorising gives the roots directly. The sign chart has a plus sign outside the roots and a minus sign between them, and the required direction is non-negative.",
+      "commonMistake": "Writing the answer as [−3/2, 1], which is where the expression is negative or zero."
+    },
+    {
+      "id": "isc-11-math-q-ineq-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Solve (x − 3)/(x + 1) ≤ 0 and explain why each endpoint is included or excluded.",
+      "answer": "Critical values are 3 from the numerator and −1 from the denominator. The quotient is positive for x < −1, negative for −1 < x < 3, and positive for x > 3. The solution is (−1, 3]. The value 3 is included because the numerator may be zero, and −1 is excluded because the denominator may not be zero.",
+      "explanation": "The sign of a quotient is the sign of the product of its parts. Marking both critical values and testing one point in each of the three intervals gives the pattern without guessing.",
+      "commonMistake": "Including −1 because the inequality is non-strict, when the expression is undefined there."
+    },
+    {
+      "id": "isc-11-math-q-ineq-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the range of k for which x² + kx + 1 > 0 for every real x.",
+      "answer": "The quadratic has a = 1 > 0, so it is positive for every real x exactly when it has no real roots, that is when the discriminant is negative. D = k² − 4 < 0 gives k² < 4, so −2 < k < 2. At k = ±2 the expression becomes a perfect square and is zero at one point, so those endpoints must be excluded.",
+      "explanation": "A negative discriminant with a positive leading coefficient means the parabola lies entirely above the axis. The strict inequality in the question is what forces the strict inequalities on k.",
+      "commonMistake": "Using D ≤ 0, which would include the values k = ±2 where the expression is zero rather than strictly positive."
+    }
+  ]
+}

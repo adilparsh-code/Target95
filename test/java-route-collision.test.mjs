@@ -9,7 +9,7 @@ test("lowercase Java route trees are removed to avoid case-only App Router colli
   assert.match(proxy, /new URL\(request\.url\)/);
   assert.match(proxy, /incomingUrl\.pathname\.match/);
   assert.match(read("next.config.mjs"), /skipProxyUrlNormalize: true/);
-  assert.match(proxy, /url\.pathname = `\/Java\${pathname\.slice\("\/java"\.length\)}`/);
+  assert.match(proxy, /incomingUrl\.pathname = `\/Java\${match\[1\]}`/);
   assert.match(proxy, /NextResponse\.redirect\(incomingUrl, 308\)/);
   assert.doesNotMatch(proxy, /\bpermanentRedirect\s*\(/);
 });
@@ -25,7 +25,7 @@ test("legacy Java aliases redirect only when the first segment is exactly lowerc
 test("legacy Java redirects preserve chapter, question path and query string", () => {
   const proxy = read("src/proxy.js");
   assert.match(proxy, /new URL\(request\.url\)/);
-  assert.match(proxy, /url\.pathname = `\/Java\${pathname\.slice\("\/java"\.length\)}`/);
+  assert.match(proxy, /incomingUrl\.pathname = `\/Java\${match\[1\]}`/);
   assert.doesNotMatch(proxy, /url\.search = ""/);
   assert.doesNotMatch(proxy, /url\.searchParams\.delete/);
 });

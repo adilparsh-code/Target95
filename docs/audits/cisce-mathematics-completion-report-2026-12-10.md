@@ -3,6 +3,10 @@
 **Date:** 2026-12-10
 **Branch:** `feat/boardprep-cisce-mathematics-completion`
 **Base:** `main` @ `fbd341781dfae57e1460e594e0ec902de922b6ce`
+> **Historical report.** The bank was published later on 10 December 2026. See
+> `docs/audits/cisce-mathematics-production-release-2026-12-10.md` for the release
+> state; the draft-state statements below are kept as history.
+
 **Scope:** author the missing ISC XI chapters, review the ISC XII bank, run ICSE IX/X academic QA, and add a Mathematics validator.
 
 ## What changed

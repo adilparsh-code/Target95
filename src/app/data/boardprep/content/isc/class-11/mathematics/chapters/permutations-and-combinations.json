@@ -4,7 +4,7 @@
   "title": "Permutations and Combinations",
   "kind": "mathematics",
   "tagline": "Counting arrangements and selections without listing them",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, permutations and combinations, examination year 2027). Every explanation, example and question is original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was copied."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "Counting questions look different from one another, but they reduce to two decisions: does the order matter, and may an object be used more than once? If order matters the answer is a permutation; if it does not, the answer is a combination. Once that decision is made, the counting principle does the rest: multiply the choices at each stage when the stages are independent, and add the counts when the cases are alternatives. The chapter builds the formulae from that principle, so you can rebuild them in an exam instead of recalling them.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Algebra" },
-      { "label": "Permutation", "value": "nPr = n!/(n − r)!, order matters" },
-      { "label": "Combination", "value": "nCr = n!/(r!(n − r)!), order does not matter" },
-      { "label": "Key relation", "value": "nPr = r! × nCr" }
+      {
+        "label": "Syllabus unit",
+        "value": "Algebra"
+      },
+      {
+        "label": "Permutation",
+        "value": "nPr = n!/(n − r)!, order matters"
+      },
+      {
+        "label": "Combination",
+        "value": "nCr = n!/(r!(n − r)!), order does not matter"
+      },
+      {
+        "label": "Key relation",
+        "value": "nPr = r! × nCr"
+      }
     ]
   },
   "learningOutcomes": [
@@ -50,8 +62,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "A menu offers 4 starters, 6 main courses and 3 desserts. How many different three-course meals are possible?", "note": "The choices are successive and independent, so multiply: 4 × 6 × 3 = 72 meals." },
-            { "text": "Evaluate 7P3 and 7C3.", "note": "7P3 = 7 × 6 × 5 = 210, using three descending factors. 7C3 = 7P3/3! = 210/6 = 35. The difference is that the 6 orders of each chosen triple count separately in 7P3." }
+            {
+              "text": "A menu offers 4 starters, 6 main courses and 3 desserts. How many different three-course meals are possible?",
+              "note": "The choices are successive and independent, so multiply: 4 × 6 × 3 = 72 meals."
+            },
+            {
+              "text": "Evaluate 7P3 and 7C3.",
+              "note": "7P3 = 7 × 6 × 5 = 210, using three descending factors. 7C3 = 7P3/3! = 210/6 = 35. The difference is that the 6 orders of each chosen triple count separately in 7P3."
+            }
           ]
         }
       ]
@@ -79,8 +97,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "How many distinct arrangements are there of the letters of LEVEL?", "note": "The word has 5 letters with L twice and E twice, so the count is 5!/(2! 2!) = 120/4 = 30." },
-            { "text": "In how many ways can 5 people sit around a round table?", "note": "Fix one person to remove the rotational symmetry, then arrange the other four: (5 − 1)! = 24. Without fixing a reference point, every seating would be counted five times." }
+            {
+              "text": "How many distinct arrangements are there of the letters of LEVEL?",
+              "note": "The word has 5 letters with L twice and E twice, so the count is 5!/(2! 2!) = 120/4 = 30."
+            },
+            {
+              "text": "In how many ways can 5 people sit around a round table?",
+              "note": "Fix one person to remove the rotational symmetry, then arrange the other four: (5 − 1)! = 24. Without fixing a reference point, every seating would be counted five times."
+            }
           ]
         }
       ]
@@ -107,8 +131,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "From 6 men and 4 women, how many committees of 4 contain exactly 2 women?", "note": "Choose 2 women from 4 and 2 men from 6: 4C2 × 6C2 = 6 × 15 = 90." },
-            { "text": "From 6 men and 4 women, how many committees of 4 contain at least 1 woman?", "note": "Total committees are 10C4 = 210. Committees with no woman are 6C4 = 15. So at least one woman gives 210 − 15 = 195." }
+            {
+              "text": "From 6 men and 4 women, how many committees of 4 contain exactly 2 women?",
+              "note": "Choose 2 women from 4 and 2 men from 6: 4C2 × 6C2 = 6 × 15 = 90."
+            },
+            {
+              "text": "From 6 men and 4 women, how many committees of 4 contain at least 1 woman?",
+              "note": "Total committees are 10C4 = 210. Committees with no woman are 6C4 = 15. So at least one woman gives 210 − 15 = 195."
+            }
           ]
         }
       ]
@@ -118,12 +148,24 @@
     {
       "caption": "Figure: Tree diagram for a two-stage choice",
       "description": "A first branching point splits into three labelled branches, representing three choices for the first stage. Each of those branches splits again into two, representing two choices for the second stage. The six endpoints are numbered, and a note beside the diagram shows the multiplication 3 × 2 = 6.",
-      "labels": ["starting point", "three first-stage branches", "two second-stage branches per choice", "six endpoints", "multiplication note 3 × 2"]
+      "labels": [
+        "starting point",
+        "three first-stage branches",
+        "two second-stage branches per choice",
+        "six endpoints",
+        "multiplication note 3 × 2"
+      ]
     },
     {
       "caption": "Figure: Choosing two objects from three, with and without order",
       "description": "Three labelled objects A, B and C are shown on the left. On the right, six ordered pairs are listed in a column: AB, AC, BA, BC, CA and CB. A bracket groups the pairs into three sets of two, and each set is labelled with the unordered selection it represents, showing that six permutations collapse to three combinations.",
-      "labels": ["objects A, B, C", "six ordered pairs", "three grouped pairs", "unordered selections", "bracket showing division by 2!"]
+      "labels": [
+        "objects A, B, C",
+        "six ordered pairs",
+        "three grouped pairs",
+        "unordered selections",
+        "bracket showing division by 2!"
+      ]
     }
   ],
   "keyPoints": [
@@ -145,13 +187,34 @@
     "Circular arrangements, where fixing one object removes the rotational overcount."
   ],
   "vocabulary": [
-    { "word": "Factorial", "meaning": "The product of all positive integers up to n, with 0! defined as 1." },
-    { "word": "Permutation", "meaning": "An arrangement in which order matters." },
-    { "word": "Combination", "meaning": "A selection in which order does not matter." },
-    { "word": "nPr", "meaning": "The number of ordered arrangements of r objects chosen from n." },
-    { "word": "nCr", "meaning": "The number of unordered selections of r objects chosen from n." },
-    { "word": "Fundamental principle", "meaning": "The rule that successive independent choices multiply." },
-    { "word": "Complementary counting", "meaning": "Counting the cases you do not want and subtracting from the total." }
+    {
+      "word": "Factorial",
+      "meaning": "The product of all positive integers up to n, with 0! defined as 1."
+    },
+    {
+      "word": "Permutation",
+      "meaning": "An arrangement in which order matters."
+    },
+    {
+      "word": "Combination",
+      "meaning": "A selection in which order does not matter."
+    },
+    {
+      "word": "nPr",
+      "meaning": "The number of ordered arrangements of r objects chosen from n."
+    },
+    {
+      "word": "nCr",
+      "meaning": "The number of unordered selections of r objects chosen from n."
+    },
+    {
+      "word": "Fundamental principle",
+      "meaning": "The rule that successive independent choices multiply."
+    },
+    {
+      "word": "Complementary counting",
+      "meaning": "Counting the cases you do not want and subtracting from the total."
+    }
   ],
   "questions": [
     {
@@ -161,7 +224,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of 5! is:",
-      "options": ["120", "60", "25", "24"],
+      "options": [
+        "120",
+        "60",
+        "25",
+        "24"
+      ],
       "correctIndex": 0,
       "answer": "120",
       "explanation": "5! = 5 × 4 × 3 × 2 × 1 = 120. The value 24 is 4!, and 25 is the square of 5.",
@@ -174,7 +242,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of 5P2 is:",
-      "options": ["20", "10", "25", "120"],
+      "options": [
+        "20",
+        "10",
+        "25",
+        "120"
+      ],
       "correctIndex": 0,
       "answer": "20",
       "explanation": "5P2 = 5!/(5 − 2)! = 5 × 4 = 20. There are five choices for the first place and four for the second.",
@@ -187,7 +260,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of 6C2 is:",
-      "options": ["15", "30", "12", "20"],
+      "options": [
+        "15",
+        "30",
+        "12",
+        "20"
+      ],
       "correctIndex": 0,
       "answer": "15",
       "explanation": "6C2 = 6!/(2! 4!) = (6 × 5)/2 = 15. The division by 2 removes the double counting of the two orders of each pair.",
@@ -200,7 +278,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The number of distinct arrangements of the letters of the word LEVEL is:",
-      "options": ["30", "60", "120", "20"],
+      "options": [
+        "30",
+        "60",
+        "120",
+        "20"
+      ],
       "correctIndex": 0,
       "answer": "30",
       "explanation": "There are 5 letters with L repeated twice and E repeated twice, so the count is 5!/(2! × 2!) = 120/4 = 30.",
@@ -213,7 +296,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The number of diagonals of a regular octagon is:",
-      "options": ["20", "16", "28", "8"],
+      "options": [
+        "20",
+        "16",
+        "28",
+        "8"
+      ],
       "correctIndex": 0,
       "answer": "20",
       "explanation": "Every pair of the 8 vertices determines a segment, giving 8C2 = 28 segments. Eight of these are sides, so the diagonals number 28 − 8 = 20.",
@@ -226,7 +314,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The number of ways to choose 3 books from 7 different books is:",
-      "options": ["35", "210", "21", "343"],
+      "options": [
+        "35",
+        "210",
+        "21",
+        "343"
+      ],
       "correctIndex": 0,
       "answer": "35",
       "explanation": "The order of the chosen books does not matter, so the count is 7C3 = (7 × 6 × 5)/6 = 35.",
@@ -317,5 +410,6 @@
       "explanation": "The identity is Pascal's rule written with combinations. The numerical check is 210 + 120 = 330, which agrees.",
       "commonMistake": "Adding the numerators without a common denominator, which loses the (n + 1) factor."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

@@ -54,7 +54,7 @@ test("lp-18 lists only corners that satisfy all three constraints", () => {
   assert.match(question.answer, /14\/3, 8\/3/);
 });
 
-test("every listed ISC XI topic resolves to a draft chapter with fourteen questions", () => {
+test("every listed ISC XI topic resolves to a published, internally reviewed chapter with fourteen questions", () => {
   const listed = isc11Chapters.filter((chapter) => chapter.syllabusStatus === "listed");
   const titles = listed.map((chapter) => chapter.title);
   for (const required of ["Conic Sections", "Introduction to Three-Dimensional Geometry"]) {
@@ -75,7 +75,14 @@ test("every listed ISC XI topic resolves to a draft chapter with fourteen questi
     const record = JSON.parse(fs.readFileSync(file, "utf8"));
     assert.equal(record.id, meta.id);
     assert.equal(record.title, meta.title);
-    assert.equal(record.reviewStatus, "draft", `${meta.slug} must stay draft without academic sign-off`);
+    if (meta.syllabusStatus === "supplementary") {
+      assert.equal(meta.status, "planned", `${meta.slug} must stay unpublished supplementary material`);
+      assert.equal(record.reviewStatus, "draft", `${meta.slug} must stay unpublished supplementary material`);
+    } else {
+      assert.equal(meta.status, "published", `${meta.slug} must be published for students`);
+      assert.equal(record.reviewStatus, "reviewed", `${meta.slug} must record internal review`);
+      assert.match(record.reviewNote || "", /External subject-expert sign-off has not been recorded/, `${meta.slug} must state the review limit`);
+    }
     assert.equal(record.questions.length, 14, `${meta.slug} must carry fourteen questions`);
     assert.deepEqual(validateChapterRecord(record), [], `${meta.slug} must satisfy the shared schema`);
 

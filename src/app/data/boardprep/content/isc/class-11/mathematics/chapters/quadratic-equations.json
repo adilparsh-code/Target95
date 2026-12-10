@@ -4,7 +4,7 @@
   "title": "Quadratic Equations",
   "kind": "mathematics",
   "tagline": "The discriminant, the roots and the relations between them",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, quadratic equations, examination year 2027). Every explanation, worked example and question was written for BoardPrep; no textbook exercise, guidebook, specimen paper or previous year question was reproduced."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "A quadratic equation ax² + bx + c = 0 with a ≠ 0 has at most two roots, and the discriminant b² − 4ac tells you what kind before you solve it. A positive discriminant gives two distinct real roots, zero gives one repeated real root, and a negative discriminant gives a pair of complex conjugates. The roots also carry their own information: their sum is −b/a and their product is c/a, so an expression built from the roots can often be evaluated without finding them. This chapter makes both ideas reliable.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Algebra" },
-      { "label": "Standard form", "value": "ax² + bx + c = 0, with a ≠ 0" },
-      { "label": "Discriminant", "value": "D = b² − 4ac" },
-      { "label": "Root relations", "value": "α + β = −b/a and αβ = c/a" }
+      {
+        "label": "Syllabus unit",
+        "value": "Algebra"
+      },
+      {
+        "label": "Standard form",
+        "value": "ax² + bx + c = 0, with a ≠ 0"
+      },
+      {
+        "label": "Discriminant",
+        "value": "D = b² − 4ac"
+      },
+      {
+        "label": "Root relations",
+        "value": "α + β = −b/a and αβ = c/a"
+      }
     ]
   },
   "learningOutcomes": [
@@ -49,8 +61,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Solve x² − 4x − 5 = 0 by factorisation.", "note": "We need two numbers with product −5 and sum −4: they are −5 and 1. So (x − 5)(x + 1) = 0 and the roots are 5 and −1." },
-            { "text": "Solve 2x² + 3x + 2 = 0.", "note": "Here a = 2, b = 3 and c = 2, so D = 9 − 16 = −7. The roots are x = (−3 ± √−7)/4 = (−3 ± i√7)/4, a pair of complex conjugates." }
+            {
+              "text": "Solve x² − 4x − 5 = 0 by factorisation.",
+              "note": "We need two numbers with product −5 and sum −4: they are −5 and 1. So (x − 5)(x + 1) = 0 and the roots are 5 and −1."
+            },
+            {
+              "text": "Solve 2x² + 3x + 2 = 0.",
+              "note": "Here a = 2, b = 3 and c = 2, so D = 9 − 16 = −7. The roots are x = (−3 ± √−7)/4 = (−3 ± i√7)/4, a pair of complex conjugates."
+            }
           ]
         }
       ]
@@ -66,12 +84,32 @@
         {
           "type": "table",
           "caption": "Nature of the roots from the discriminant",
-          "columns": ["Condition", "Roots", "Example"],
+          "columns": [
+            "Condition",
+            "Roots",
+            "Example"
+          ],
           "rows": [
-            ["D > 0 and a perfect square", "Two distinct rational roots", "x² − 5x + 6 = 0"],
-            ["D > 0 and not a perfect square", "Two distinct irrational roots", "x² − 3 = 0"],
-            ["D = 0", "One repeated real root", "x² − 4x + 4 = 0"],
-            ["D < 0", "Two complex conjugate roots", "x² + x + 1 = 0"]
+            [
+              "D > 0 and a perfect square",
+              "Two distinct rational roots",
+              "x² − 5x + 6 = 0"
+            ],
+            [
+              "D > 0 and not a perfect square",
+              "Two distinct irrational roots",
+              "x² − 3 = 0"
+            ],
+            [
+              "D = 0",
+              "One repeated real root",
+              "x² − 4x + 4 = 0"
+            ],
+            [
+              "D < 0",
+              "Two complex conjugate roots",
+              "x² + x + 1 = 0"
+            ]
           ]
         },
         {
@@ -87,8 +125,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Find the nature of the roots of 2x² − 3x + 5 = 0.", "note": "D = (−3)² − 4 × 2 × 5 = 9 − 40 = −31. Since D < 0, the roots are complex conjugates. Nothing needs to be solved to answer the question." },
-            { "text": "Find k so that x² + kx + 16 = 0 has equal roots.", "note": "Equal roots need D = 0, so k² − 64 = 0 and k = ±8. Both values are valid, and each gives the repeated root −k/2, that is −4 or 4." }
+            {
+              "text": "Find the nature of the roots of 2x² − 3x + 5 = 0.",
+              "note": "D = (−3)² − 4 × 2 × 5 = 9 − 40 = −31. Since D < 0, the roots are complex conjugates. Nothing needs to be solved to answer the question."
+            },
+            {
+              "text": "Find k so that x² + kx + 16 = 0 has equal roots.",
+              "note": "Equal roots need D = 0, so k² − 64 = 0 and k = ±8. Both values are valid, and each gives the repeated root −k/2, that is −4 or 4."
+            }
           ]
         }
       ]
@@ -115,8 +159,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "If α and β are the roots of x² − 7x + 10 = 0, find α² + β².", "note": "α + β = 7 and αβ = 10, so α² + β² = 49 − 20 = 29. Solving the equation would give 2 and 5, and 4 + 25 also gives 29, which confirms the method." },
-            { "text": "Form the equation whose roots are 2 and −3.", "note": "The sum is −1 and the product is −6, so the equation is x² − (−1)x + (−6) = 0, that is x² + x − 6 = 0." }
+            {
+              "text": "If α and β are the roots of x² − 7x + 10 = 0, find α² + β².",
+              "note": "α + β = 7 and αβ = 10, so α² + β² = 49 − 20 = 29. Solving the equation would give 2 and 5, and 4 + 25 also gives 29, which confirms the method."
+            },
+            {
+              "text": "Form the equation whose roots are 2 and −3.",
+              "note": "The sum is −1 and the product is −6, so the equation is x² − (−1)x + (−6) = 0, that is x² + x − 6 = 0."
+            }
           ]
         }
       ]
@@ -126,12 +176,26 @@
     {
       "caption": "Figure: Three parabolas showing the three cases of the discriminant",
       "description": "Three upward-opening parabolas are drawn on the same axes, one above the other. The top parabola crosses the x-axis at two distinct points, the middle one touches the x-axis at a single point at its vertex, and the bottom one stays entirely above the x-axis. Each vertex is marked, and the corresponding sign of the discriminant is labelled beside each curve.",
-      "labels": ["x-axis", "two crossing points for D > 0", "single touching point for D = 0", "no intersection for D < 0", "labelled vertices", "upward-opening parabolas"]
+      "labels": [
+        "x-axis",
+        "two crossing points for D > 0",
+        "single touching point for D = 0",
+        "no intersection for D < 0",
+        "labelled vertices",
+        "upward-opening parabolas"
+      ]
     },
     {
       "caption": "Figure: Sum and product of roots on the number line",
       "description": "A number line carries two marked roots α and β of a quadratic. A bracket spans from α to β and is labelled β − α, a point midway is labelled the average (α + β)/2, and a separate bar shows the distance αβ as a product rather than a distance. The midpoint is marked as the axis of symmetry of the corresponding parabola.",
-      "labels": ["number line", "root α", "root β", "bracket for β − α", "midpoint (α + β)/2", "axis of symmetry note"]
+      "labels": [
+        "number line",
+        "root α",
+        "root β",
+        "bracket for β − α",
+        "midpoint (α + β)/2",
+        "axis of symmetry note"
+      ]
     }
   ],
   "keyPoints": [
@@ -153,13 +217,34 @@
     "Word problems that reduce to a quadratic, where the rejected root must be explained."
   ],
   "vocabulary": [
-    { "word": "Quadratic equation", "meaning": "An equation of the form ax² + bx + c = 0 with a ≠ 0." },
-    { "word": "Root", "meaning": "A value of x that makes the equation true." },
-    { "word": "Discriminant", "meaning": "The quantity b² − 4ac, whose sign decides the nature of the roots." },
-    { "word": "Repeated root", "meaning": "The single value that counts as both roots when the discriminant is zero." },
-    { "word": "Conjugate pair", "meaning": "Two complex roots of the form p ± qi." },
-    { "word": "Symmetric expression", "meaning": "An expression in the roots that does not change when the roots are swapped." },
-    { "word": "Completing the square", "meaning": "Rewriting ax² + bx + c as a perfect square plus a constant." }
+    {
+      "word": "Quadratic equation",
+      "meaning": "An equation of the form ax² + bx + c = 0 with a ≠ 0."
+    },
+    {
+      "word": "Root",
+      "meaning": "A value of x that makes the equation true."
+    },
+    {
+      "word": "Discriminant",
+      "meaning": "The quantity b² − 4ac, whose sign decides the nature of the roots."
+    },
+    {
+      "word": "Repeated root",
+      "meaning": "The single value that counts as both roots when the discriminant is zero."
+    },
+    {
+      "word": "Conjugate pair",
+      "meaning": "Two complex roots of the form p ± qi."
+    },
+    {
+      "word": "Symmetric expression",
+      "meaning": "An expression in the roots that does not change when the roots are swapped."
+    },
+    {
+      "word": "Completing the square",
+      "meaning": "Rewriting ax² + bx + c as a perfect square plus a constant."
+    }
   ],
   "questions": [
     {
@@ -169,7 +254,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The discriminant of 2x² − 3x + 5 = 0 is:",
-      "options": ["−31", "31", "−41", "49"],
+      "options": [
+        "−31",
+        "31",
+        "−41",
+        "49"
+      ],
       "correctIndex": 0,
       "answer": "−31",
       "explanation": "D = b² − 4ac = (−3)² − 4 × 2 × 5 = 9 − 40 = −31. The negative value means the roots are complex conjugates.",
@@ -182,7 +272,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The roots of x² − 5x + 6 = 0 are:",
-      "options": ["2 and 3", "−2 and −3", "1 and 6", "−1 and −6"],
+      "options": [
+        "2 and 3",
+        "−2 and −3",
+        "1 and 6",
+        "−1 and −6"
+      ],
       "correctIndex": 0,
       "answer": "2 and 3",
       "explanation": "The numbers 2 and 3 add to 5 and multiply to 6, so x² − 5x + 6 = (x − 2)(x − 3) and the roots are 2 and 3.",
@@ -195,7 +290,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If α and β are the roots of x² − 7x + 10 = 0, then α² + β² equals:",
-      "options": ["29", "39", "21", "9"],
+      "options": [
+        "29",
+        "39",
+        "21",
+        "9"
+      ],
       "correctIndex": 0,
       "answer": "29",
       "explanation": "α + β = 7 and αβ = 10, so α² + β² = (α + β)² − 2αβ = 49 − 20 = 29.",
@@ -208,7 +308,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The quadratic equation whose roots are 2 and −3 is:",
-      "options": ["x² + x − 6 = 0", "x² − x − 6 = 0", "x² + x + 6 = 0", "x² − 5x + 6 = 0"],
+      "options": [
+        "x² + x − 6 = 0",
+        "x² − x − 6 = 0",
+        "x² + x + 6 = 0",
+        "x² − 5x + 6 = 0"
+      ],
       "correctIndex": 0,
       "answer": "x² + x − 6 = 0",
       "explanation": "The sum of the roots is −1 and the product is −6, so the equation is x² − (−1)x + (−6) = 0, which is x² + x − 6 = 0.",
@@ -221,7 +326,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The values of k for which x² + kx + 9 = 0 has equal roots are:",
-      "options": ["±6", "6 only", "±3", "±9"],
+      "options": [
+        "±6",
+        "6 only",
+        "±3",
+        "±9"
+      ],
       "correctIndex": 0,
       "answer": "±6",
       "explanation": "Equal roots need D = 0, so k² − 36 = 0 and k = ±6. Both values are valid, because the discriminant depends on k².",
@@ -234,7 +344,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The product of the roots of 3x² − 5x + 2 = 0 is:",
-      "options": ["2/3", "5/3", "−2/3", "3/2"],
+      "options": [
+        "2/3",
+        "5/3",
+        "−2/3",
+        "3/2"
+      ],
       "correctIndex": 0,
       "answer": "2/3",
       "explanation": "The product of the roots is c/a = 2/3. The sum would be 5/3, which is the other common choice.",
@@ -325,5 +440,6 @@
       "explanation": "Both routes use only the sum and the product of the roots. The agreement of the two calculations is a useful check on the algebra.",
       "commonMistake": "Using (α + β)³ − 3αβ without multiplying the correction by the sum, which gives a value far too large."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

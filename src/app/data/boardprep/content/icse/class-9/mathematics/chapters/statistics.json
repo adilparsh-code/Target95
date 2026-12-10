@@ -4,7 +4,7 @@
   "title": "Statistics",
   "kind": "mathematics",
   "tagline": "Frequency distributions, mean, median, mode and graphical presentation",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep. Every mean, median and frequency-total in this chapter was independently recomputed from the data by scripts/verify-math.mjs. The data sets used in the questions were written for this chapter and are not taken from any board examination paper, so every question is original practice."
@@ -183,7 +183,14 @@
     {
       "caption": "Figure: Histogram and less-than ogive for the same classes",
       "description": "Two graphs share the same class boundaries. On the left, rectangles stand on each class with heights equal to the frequencies, drawn with no gaps between them. On the right, cumulative frequencies are plotted against the upper boundary of each class and joined by a smooth rising curve. A horizontal line from the middle cumulative frequency meets the curve and drops to the median on the horizontal axis.",
-      "labels": ["class boundaries","histogram rectangles","frequency axis","ogive curve","upper class boundaries","median from the ogive"]
+      "labels": [
+        "class boundaries",
+        "histogram rectangles",
+        "frequency axis",
+        "ogive curve",
+        "upper class boundaries",
+        "median from the ogive"
+      ]
     }
   ],
   "questions": [
@@ -339,7 +346,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "The mean of 15 observations is 40. If each observation is multiplied by 3 and then 5 is subtracted from each, find the new mean.",
-      "answer": "Multiplying every observation by 3 multiplies the mean by 3, giving 40 x 3 = 120. Subtracting 5 from every observation subtracts 5 from the mean, giving 120 - 5 = 115. The new mean is 115.",
+      "answer": "Multiplying every observation by 3 multiplies the mean by 3, giving 40 × 3 = 120. Subtracting 5 from every observation subtracts 5 from the mean, giving 120 - 5 = 115. The new mean is 115.",
       "explanation": "The two operations are handled separately because each affects the mean in its own way; multiplying scales the mean and subtracting shifts it.",
       "commonMistake": "Doing both operations in one step and forgetting that scaling and shifting do not commute, for example subtracting 5 and then multiplying by 3."
     },
@@ -383,7 +390,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "The mean of 12 observations is 25. One observation, which is wrongly recorded as 60, should have been 30. Find the correct mean.",
-      "answer": "As recorded, the total is 12 x 25 = 300. The wrongly recorded value of 60 must be reduced by 60 - 30 = 30, so the correct total is 300 - 30 = 270. The correct mean is 270/12 = 22.5.",
+      "answer": "As recorded, the total is 12 × 25 = 300. The wrongly recorded value of 60 must be reduced by 60 - 30 = 30, so the correct total is 300 - 30 = 270. The correct mean is 270/12 = 22.5.",
       "explanation": "Working through the total rather than re-summing the list is the reliable method, since only one value changes.",
       "commonMistake": "Dividing the correction of 30 by 12 and subtracting that from 25, giving 22.5 only by accident; subtracting the full 30 from the mean gives the wrong answer 5."
     },
@@ -427,7 +434,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "The mean of 8 observations is 11 and the mean of 10 other observations is 17. Find the mean of all 18 observations together.",
-      "answer": "The total of the first 8 observations is 8 x 11 = 88. The total of the other 10 is 10 x 17 = 170. The combined total is 88 + 170 = 258 and there are 18 observations, so the combined mean is 258/18 = 14.333, which is approximately 14.33.",
+      "answer": "The total of the first 8 observations is 8 × 11 = 88. The total of the other 10 is 10 × 17 = 170. The combined total is 88 + 170 = 258 and there are 18 observations, so the combined mean is 258/18 = 14.333, which is approximately 14.33.",
       "explanation": "Each mean must be turned back into a total by multiplying by its own frequency before the totals are added; averaging the two means directly is wrong because the groups are different sizes.",
       "commonMistake": "Averaging 11 and 17 to get 14, which ignores the unequal sizes of the two groups."
     },
@@ -471,7 +478,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "The median of 9 observations is 14 and the mean of the same observations is 13. If one observation is 20, what can be said about the other 8 observations?",
-      "answer": "The total of all 9 observations is 9 x 13 = 117, so the other 8 observations sum to 117 - 20 = 97 and their mean is 97/8 = 12.125. So the mean of the remaining 8 observations is about 12.13, which is below the overall mean of 13, showing that the value 20 pulls the overall mean up. The median being 14 means the 5th observation in order is 14, so with the 20 removed the middle of the remaining 8 observations shifts to the average of the 4th and 5th of the new ordering, which cannot be fixed without knowing where 20 sat in the original order.",
+      "answer": "The total of all 9 observations is 9 × 13 = 117, so the other 8 observations sum to 117 - 20 = 97 and their mean is 97/8 = 12.125. So the mean of the remaining 8 observations is about 12.13, which is below the overall mean of 13, showing that the value 20 pulls the overall mean up. The median being 14 means the 5th observation in order is 14, so with the 20 removed the middle of the remaining 8 observations shifts to the average of the 4th and 5th of the new ordering, which cannot be fixed without knowing where 20 sat in the original order.",
       "explanation": "Removing one value and recomputing the total shows exactly how much that value is pulling the mean, which is the practical reason the median is preferred when a value is extreme.",
       "commonMistake": "Assuming the median of the remaining 8 is still 14, since removing an observation can move the median."
     },
@@ -486,5 +493,6 @@
       "explanation": "The closeness of the mean and the median is the diagnostic that no extreme value is distorting the data, which is the condition under which the mean can be trusted.",
       "commonMistake": "Reporting the range as a measure of the centre. The range describes how spread out the data is, not where it is centred."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

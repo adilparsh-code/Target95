@@ -4,7 +4,7 @@
   "title": "Introduction to Three-Dimensional Geometry",
   "kind": "mathematics",
   "tagline": "Axes, planes, octants, distance and the section formula in space",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Coordinate Geometry, Introduction to three-dimensional Geometry, examination year 2027). The explanations, examples, figures and all fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "Three-dimensional geometry adds a third coordinate to the plane. Three mutually perpendicular axes meet at the origin, and each pair of axes spans a coordinate plane that divides space into eight octants. A point is written as an ordered triple (x, y, z), and the familiar two-dimensional distance and section formulas gain one more squared term or one more coordinate. Almost every result in this chapter is the plane result applied twice, so the chapter is short but it builds the language used later for lines and planes in space.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Coordinate Geometry" },
-      { "label": "Coordinate planes", "value": "xy-plane z = 0, yz-plane x = 0, zx-plane y = 0" },
-      { "label": "Distance formula", "value": "√((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)" },
-      { "label": "Section formula", "value": "((m x₂ + n x₁)/(m + n), (m y₂ + n y₁)/(m + n), (m z₂ + n z₁)/(m + n))" }
+      {
+        "label": "Syllabus unit",
+        "value": "Coordinate Geometry"
+      },
+      {
+        "label": "Coordinate planes",
+        "value": "xy-plane z = 0, yz-plane x = 0, zx-plane y = 0"
+      },
+      {
+        "label": "Distance formula",
+        "value": "√((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)"
+      },
+      {
+        "label": "Section formula",
+        "value": "((m x₂ + n x₁)/(m + n), (m y₂ + n y₁)/(m + n), (m z₂ + n z₁)/(m + n))"
+      }
     ]
   },
   "learningOutcomes": [
@@ -38,11 +50,27 @@
         {
           "type": "table",
           "caption": "The three coordinate planes",
-          "columns": ["Plane", "Equation", "Zero coordinate"],
+          "columns": [
+            "Plane",
+            "Equation",
+            "Zero coordinate"
+          ],
           "rows": [
-            ["xy-plane", "z = 0", "z"],
-            ["yz-plane", "x = 0", "x"],
-            ["zx-plane", "y = 0", "y"]
+            [
+              "xy-plane",
+              "z = 0",
+              "z"
+            ],
+            [
+              "yz-plane",
+              "x = 0",
+              "x"
+            ],
+            [
+              "zx-plane",
+              "y = 0",
+              "y"
+            ]
           ]
         },
         {
@@ -58,8 +86,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Describe the position of the point (3, 0, −2).", "note": "The y-coordinate is zero, so the point lies in the zx-plane. It is 3 units along the positive x-axis and 2 units in the negative z direction." },
-            { "text": "State the octant of (−1, 4, 5).", "note": "The signs are (−, +, +), so the point lies in the octant where x is negative and y and z are positive." }
+            {
+              "text": "Describe the position of the point (3, 0, −2).",
+              "note": "The y-coordinate is zero, so the point lies in the zx-plane. It is 3 units along the positive x-axis and 2 units in the negative z direction."
+            },
+            {
+              "text": "State the octant of (−1, 4, 5).",
+              "note": "The signs are (−, +, +), so the point lies in the octant where x is negative and y and z are positive."
+            }
           ]
         }
       ]
@@ -85,8 +119,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Find the distance between (1, 2, 3) and (4, 6, 3).", "note": "The z-coordinates are equal, so AB = √(3² + 4² + 0²) = √25 = 5." },
-            { "text": "Find the distance of (3, 4, 12) from the origin.", "note": "The distance is √(9 + 16 + 144) = √169 = 13." }
+            {
+              "text": "Find the distance between (1, 2, 3) and (4, 6, 3).",
+              "note": "The z-coordinates are equal, so AB = √(3² + 4² + 0²) = √25 = 5."
+            },
+            {
+              "text": "Find the distance of (3, 4, 12) from the origin.",
+              "note": "The distance is √(9 + 16 + 144) = √169 = 13."
+            }
           ]
         }
       ]
@@ -113,8 +153,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Find the midpoint of (1, 2, 3) and (5, 6, 7).", "note": "Average each coordinate: ((1 + 5)/2, (2 + 6)/2, (3 + 7)/2) = (3, 4, 5)." },
-            { "text": "Find the point dividing the join of A(1, 2, 3) and B(4, 5, 6) internally in the ratio 2 : 1.", "note": "Use m = 2 and n = 1: ((2 × 4 + 1 × 1)/3, (2 × 5 + 1 × 2)/3, (2 × 6 + 1 × 3)/3) = (3, 4, 5)." }
+            {
+              "text": "Find the midpoint of (1, 2, 3) and (5, 6, 7).",
+              "note": "Average each coordinate: ((1 + 5)/2, (2 + 6)/2, (3 + 7)/2) = (3, 4, 5)."
+            },
+            {
+              "text": "Find the point dividing the join of A(1, 2, 3) and B(4, 5, 6) internally in the ratio 2 : 1.",
+              "note": "Use m = 2 and n = 1: ((2 × 4 + 1 × 1)/3, (2 × 5 + 1 × 2)/3, (2 × 6 + 1 × 3)/3) = (3, 4, 5)."
+            }
           ]
         }
       ]
@@ -124,17 +170,38 @@
     {
       "caption": "Figure: The three coordinate axes and the eight octants",
       "description": "Three mutually perpendicular axes are drawn from a common origin, with arrows for the positive x, y and z directions. The three coordinate planes are shown as translucent rectangles, one horizontal and two vertical. A labelled point in the first octant is joined to the origin and to its projections on the three axes by dashed lines, showing its three coordinates.",
-      "labels": ["x-axis", "y-axis", "z-axis", "origin", "coordinate planes", "point (x, y, z)", "dashed projections"]
+      "labels": [
+        "x-axis",
+        "y-axis",
+        "z-axis",
+        "origin",
+        "coordinate planes",
+        "point (x, y, z)",
+        "dashed projections"
+      ]
     },
     {
       "caption": "Figure: Distance between two points in space",
       "description": "Two points A and B are drawn in a coordinate box. A dashed path runs from A parallel to the xy-plane to the point directly below B, and then vertically up to B. The horizontal dashed segment is labelled with the plane distance and the vertical segment with the difference in z. A solid segment joins A and B as the hypotenuse of the resulting right triangle.",
-      "labels": ["point A", "point B", "horizontal displacement", "vertical displacement", "right triangle", "distance AB"]
+      "labels": [
+        "point A",
+        "point B",
+        "horizontal displacement",
+        "vertical displacement",
+        "right triangle",
+        "distance AB"
+      ]
     },
     {
       "caption": "Figure: Internal and external division of a segment",
       "description": "A segment AB is drawn with a point P between A and B, closer to B, and the lengths AP and PB are marked as m and n. Below it the same segment is extended beyond B to a point Q, with the distances AQ and QB marked, illustrating external division. A small coordinate triad shows that the same ratio applies to each coordinate separately.",
-      "labels": ["segment AB", "internal point P", "external point Q", "ratio m : n", "coordinate triad"]
+      "labels": [
+        "segment AB",
+        "internal point P",
+        "external point Q",
+        "ratio m : n",
+        "coordinate triad"
+      ]
     }
   ],
   "keyPoints": [
@@ -156,14 +223,38 @@
     "Reading the octant and the coordinate planes from the signs and zeros of the coordinates."
   ],
   "vocabulary": [
-    { "word": "Octant", "meaning": "One of the eight regions into which the three coordinate planes divide space." },
-    { "word": "Coordinate plane", "meaning": "A plane through two of the coordinate axes, such as the xy-plane." },
-    { "word": "Ordered triple", "meaning": "The three coordinates (x, y, z) that fix a point in space." },
-    { "word": "Section formula", "meaning": "The rule that gives the coordinates of a point dividing a segment in a given ratio." },
-    { "word": "Internal division", "meaning": "The dividing point lies between the two endpoints." },
-    { "word": "External division", "meaning": "The dividing point lies on the line through the endpoints but outside the segment." },
-    { "word": "Centroid", "meaning": "The point where the three medians of a triangle meet." },
-    { "word": "Right-handed system", "meaning": "An axis system in which the positive directions follow the right-hand rule." }
+    {
+      "word": "Octant",
+      "meaning": "One of the eight regions into which the three coordinate planes divide space."
+    },
+    {
+      "word": "Coordinate plane",
+      "meaning": "A plane through two of the coordinate axes, such as the xy-plane."
+    },
+    {
+      "word": "Ordered triple",
+      "meaning": "The three coordinates (x, y, z) that fix a point in space."
+    },
+    {
+      "word": "Section formula",
+      "meaning": "The rule that gives the coordinates of a point dividing a segment in a given ratio."
+    },
+    {
+      "word": "Internal division",
+      "meaning": "The dividing point lies between the two endpoints."
+    },
+    {
+      "word": "External division",
+      "meaning": "The dividing point lies on the line through the endpoints but outside the segment."
+    },
+    {
+      "word": "Centroid",
+      "meaning": "The point where the three medians of a triangle meet."
+    },
+    {
+      "word": "Right-handed system",
+      "meaning": "An axis system in which the positive directions follow the right-hand rule."
+    }
   ],
   "questions": [
     {
@@ -173,7 +264,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The distance between the points (1, 2, 3) and (4, 6, 3) is:",
-      "options": ["5", "7", "√13", "25"],
+      "options": [
+        "5",
+        "7",
+        "√13",
+        "25"
+      ],
       "correctIndex": 0,
       "answer": "5",
       "explanation": "The differences are 3, 4 and 0, so the distance is √(9 + 16 + 0) = √25 = 5.",
@@ -186,7 +282,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The point (2, 0, 0) lies on the:",
-      "options": ["x-axis", "y-axis", "z-axis", "none of the coordinate axes"],
+      "options": [
+        "x-axis",
+        "y-axis",
+        "z-axis",
+        "none of the coordinate axes"
+      ],
       "correctIndex": 0,
       "answer": "x-axis",
       "explanation": "The y and z coordinates are zero and the x coordinate is not, so the point lies on the x-axis at a distance 2 from the origin.",
@@ -199,7 +300,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The distance of the point (3, 4, 12) from the origin is:",
-      "options": ["13", "19", "√19", "169"],
+      "options": [
+        "13",
+        "19",
+        "√19",
+        "169"
+      ],
       "correctIndex": 0,
       "answer": "13",
       "explanation": "The distance is √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13.",
@@ -212,7 +318,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The midpoint of the segment joining (1, 2, 3) and (3, 4, 5) is:",
-      "options": ["(2, 3, 4)", "(4, 6, 8)", "(1, 1, 1)", "(2, 3, 5)"],
+      "options": [
+        "(2, 3, 4)",
+        "(4, 6, 8)",
+        "(1, 1, 1)",
+        "(2, 3, 5)"
+      ],
       "correctIndex": 0,
       "answer": "(2, 3, 4)",
       "explanation": "Average each coordinate: ((1 + 3)/2, (2 + 4)/2, (3 + 5)/2) = (2, 3, 4).",
@@ -225,7 +336,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The point that divides the join of A(1, 2, 3) and B(4, 5, 6) internally in the ratio 2 : 1 is:",
-      "options": ["(3, 4, 5)", "(2, 3, 4)", "(5, 6, 7)", "(7, 8, 9)"],
+      "options": [
+        "(3, 4, 5)",
+        "(2, 3, 4)",
+        "(5, 6, 7)",
+        "(7, 8, 9)"
+      ],
       "correctIndex": 0,
       "answer": "(3, 4, 5)",
       "explanation": "With m = 2 and n = 1, each coordinate is (2 × second + 1 × first)/3. This gives (9/3, 12/3, 15/3) = (3, 4, 5).",
@@ -238,7 +354,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The plane z = 0 is the:",
-      "options": ["xy-plane", "yz-plane", "zx-plane", "plane z = 1"],
+      "options": [
+        "xy-plane",
+        "yz-plane",
+        "zx-plane",
+        "plane z = 1"
+      ],
       "correctIndex": 0,
       "answer": "xy-plane",
       "explanation": "On the xy-plane the z coordinate is zero, and the x and y coordinates are free. The yz-plane is x = 0 and the zx-plane is y = 0.",
@@ -251,7 +372,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The centroid of the triangle with vertices (1, 1, 1), (2, 2, 2) and (3, 3, 3) is:",
-      "options": ["(2, 2, 2)", "(3, 3, 3)", "(6, 6, 6)", "(1, 1, 1)"],
+      "options": [
+        "(2, 2, 2)",
+        "(3, 3, 3)",
+        "(6, 6, 6)",
+        "(1, 1, 1)"
+      ],
       "correctIndex": 0,
       "answer": "(2, 2, 2)",
       "explanation": "The centroid averages the vertices: ((1 + 2 + 3)/3, (1 + 2 + 3)/3, (1 + 2 + 3)/3) = (2, 2, 2).",
@@ -331,5 +457,6 @@
       "explanation": "The section formula fixes P directly; the distance calculation is an independent check that the point lies between A and B at the stated ratio. Notice that the weights are attached to the far endpoint B when the ratio starts from A.",
       "commonMistake": "Attaching the weight 1 to B and 2 to A, which gives the point (5, 6, 7) and the reversed ratio."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

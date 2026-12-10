@@ -175,8 +175,12 @@ for (const relative of SUBJECTS) {
 
 // ISC XI grew from 16 to 18 when Conic Sections and Introduction to 3-D
 // Geometry were added to close the two syllabus gaps; the total follows.
-const expected = { chapters: 57, isc11: 18 };
+// 56 of the 57 files are listed syllabus chapters and are published; the
+// supplementary induction chapter must stay out of the published set.
+const expected = { chapters: 57, isc11: 18, published: 56, drafts: 1 };
 if (stats.chapters !== expected.chapters) failures.push(`expected ${expected.chapters} chapter files, found ${stats.chapters}`);
+if (stats.published !== expected.published) failures.push(`expected ${expected.published} published chapters, found ${stats.published}`);
+if (stats.drafts !== expected.drafts) failures.push(`expected ${expected.drafts} draft chapters, found ${stats.drafts}`);
 const isc11 = listedChapters(readJson(path.join(ROOT, 'isc/class-11/mathematics/subject.json'))).length;
 if (isc11 !== expected.isc11) failures.push(`isc/class-11/mathematics: expected ${expected.isc11} registered chapters, found ${isc11}`);
 

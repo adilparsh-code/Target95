@@ -35,10 +35,11 @@ function listedChapters(subjectFile) {
 test("planned chapters stay hidden from readers but remain readable for validation", () => {
   // The migration validator used to see only published chapters because the read
   // model filtered on status, so planned banks escaped every content check.
-  const planned = getChapterRecord("icse", "class-10", "mathematics", "trigonometry");
+  // The supplementary induction chapter is the planned record that must stay hidden.
+  const planned = getChapterRecord("isc", "class-11", "mathematics", "mathematical-induction");
   assert.ok(planned, "planned chapter file must be readable for validation");
   assert.ok(planned.questions.length > 0);
-  assert.equal(getChapter("icse", "class-10", "mathematics", "trigonometry"), null);
+  assert.equal(getChapter("isc", "class-11", "mathematics", "mathematical-induction"), null);
 });
 
 test("every chapter file is valid JSON", () => {

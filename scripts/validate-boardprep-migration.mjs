@@ -9,10 +9,10 @@ import {
 } from '../src/lib/boardprepCurriculum.mjs';
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
-// Counts cover published chapters only. The fourteen ICSE IX Mathematics chapters moved
-// from published to planned on 10 December 2026, because their files were still drafts;
-// that is the 94 -> 80 and 1380 -> 1008 drop recorded here.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 80, questions: 1008 };
+// Counts cover published chapters only. The 56 official CISCE Mathematics chapters
+// were published on 10 December 2026 after internal QA; the supplementary ISC XI
+// induction chapter stays planned. That is the 80 -> 136 and 1008 -> 2168 rise.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 136, questions: 2168 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

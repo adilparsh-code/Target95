@@ -4,7 +4,7 @@
   "title": "Probability",
   "kind": "mathematics",
   "tagline": "Sample spaces, events and the addition theorem",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Statistics and Probability, probability, examination year 2027). All explanations, examples and the fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was copied."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "Probability turns uncertainty into a number between 0 and 1. The classical approach counts equally likely outcomes: the probability of an event is the number of outcomes that favour it divided by the total number of outcomes. The axiomatic approach states the same idea as three rules, and those rules are what make the algebra work. The chapter builds the sample space, defines events as subsets, and proves the addition theorem, which corrects for outcomes counted twice when two events overlap.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Statistics and Probability" },
-      { "label": "Range of a probability", "value": "0 ≤ P(E) ≤ 1" },
-      { "label": "Addition theorem", "value": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)" },
-      { "label": "Complement rule", "value": "P(A′) = 1 − P(A)" }
+      {
+        "label": "Syllabus unit",
+        "value": "Statistics and Probability"
+      },
+      {
+        "label": "Range of a probability",
+        "value": "0 ≤ P(E) ≤ 1"
+      },
+      {
+        "label": "Addition theorem",
+        "value": "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"
+      },
+      {
+        "label": "Complement rule",
+        "value": "P(A′) = 1 − P(A)"
+      }
     ]
   },
   "learningOutcomes": [
@@ -50,8 +62,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Two fair dice are thrown. Find the probability that the sum is 7.", "note": "There are 36 equally likely ordered pairs. The pairs with sum 7 are (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1), so the probability is 6/36 = 1/6." },
-            { "text": "Three fair coins are tossed. Find the probability of exactly two heads.", "note": "The sample space has 8 outcomes. Exactly two heads occurs in HHT, HTH and THH, so the probability is 3/8." }
+            {
+              "text": "Two fair dice are thrown. Find the probability that the sum is 7.",
+              "note": "There are 36 equally likely ordered pairs. The pairs with sum 7 are (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1), so the probability is 6/36 = 1/6."
+            },
+            {
+              "text": "Three fair coins are tossed. Find the probability of exactly two heads.",
+              "note": "The sample space has 8 outcomes. Exactly two heads occurs in HHT, HTH and THH, so the probability is 3/8."
+            }
           ]
         }
       ]
@@ -79,8 +97,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "One card is drawn from a standard pack. Find the probability that it is a king or a heart.", "note": "There are 4 kings and 13 hearts, and the king of hearts is counted in both. The probability is 4/52 + 13/52 − 1/52 = 16/52 = 4/13." },
-            { "text": "If P(A) = 0.4, P(B) = 0.3 and A and B are mutually exclusive, find P(A ∪ B) and P(A′ ∩ B′).", "note": "P(A ∪ B) = 0.4 + 0.3 = 0.7. Then P(A′ ∩ B′) = 1 − 0.7 = 0.3, which is the probability that neither occurs." }
+            {
+              "text": "One card is drawn from a standard pack. Find the probability that it is a king or a heart.",
+              "note": "There are 4 kings and 13 hearts, and the king of hearts is counted in both. The probability is 4/52 + 13/52 − 1/52 = 16/52 = 4/13."
+            },
+            {
+              "text": "If P(A) = 0.4, P(B) = 0.3 and A and B are mutually exclusive, find P(A ∪ B) and P(A′ ∩ B′).",
+              "note": "P(A ∪ B) = 0.4 + 0.3 = 0.7. Then P(A′ ∩ B′) = 1 − 0.7 = 0.3, which is the probability that neither occurs."
+            }
           ]
         }
       ]
@@ -107,8 +131,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "A bag has 5 red and 3 white balls. Two are drawn without replacement. Find the probability that both are red.", "note": "There are 8C2 = 28 pairs in total and 5C2 = 10 red pairs, so the probability is 10/28 = 5/14." },
-            { "text": "The same bag is used, but the first ball is replaced before the second draw. Find the probability that both are red.", "note": "Each draw is independent with probability 5/8, so the probability is (5/8)² = 25/64. Replacement changes the answer, which is why the wording matters." }
+            {
+              "text": "A bag has 5 red and 3 white balls. Two are drawn without replacement. Find the probability that both are red.",
+              "note": "There are 8C2 = 28 pairs in total and 5C2 = 10 red pairs, so the probability is 10/28 = 5/14."
+            },
+            {
+              "text": "The same bag is used, but the first ball is replaced before the second draw. Find the probability that both are red.",
+              "note": "Each draw is independent with probability 5/8, so the probability is (5/8)² = 25/64. Replacement changes the answer, which is why the wording matters."
+            }
           ]
         }
       ]
@@ -118,12 +148,27 @@
     {
       "caption": "Figure: Sample space of two dice as a grid",
       "description": "A square grid has the outcomes of the first die along the top and the outcomes of the second die down the side, each running from 1 to 6. Every cell holds the ordered pair of the two results. The six cells whose entries add to 7 are shaded, forming a diagonal band from the top right to the bottom left.",
-      "labels": ["first die across the top", "second die down the side", "36 cells", "ordered pairs", "shaded diagonal for sum 7", "six favourable cells"]
+      "labels": [
+        "first die across the top",
+        "second die down the side",
+        "36 cells",
+        "ordered pairs",
+        "shaded diagonal for sum 7",
+        "six favourable cells"
+      ]
     },
     {
       "caption": "Figure: Addition theorem on a Venn diagram",
       "description": "Two overlapping circles A and B sit inside a rectangle for the sample space. The region A only, the overlap and the region B only are shaded in three different tones. A note beside the diagram shows that adding the areas of A and B counts the overlap twice, so the overlap must be subtracted once.",
-      "labels": ["rectangle for S", "circle A", "circle B", "A only region", "overlap counted twice", "B only region", "subtraction note"]
+      "labels": [
+        "rectangle for S",
+        "circle A",
+        "circle B",
+        "A only region",
+        "overlap counted twice",
+        "B only region",
+        "subtraction note"
+      ]
     }
   ],
   "keyPoints": [
@@ -145,14 +190,38 @@
     "Combining counting methods with probability in a bag or committee problem."
   ],
   "vocabulary": [
-    { "word": "Random experiment", "meaning": "A procedure whose outcome cannot be predicted with certainty." },
-    { "word": "Sample space", "meaning": "The set of all possible outcomes of an experiment." },
-    { "word": "Event", "meaning": "A subset of the sample space." },
-    { "word": "Equally likely", "meaning": "Outcomes that have the same chance of occurring." },
-    { "word": "Mutually exclusive", "meaning": "Two events that cannot occur at the same time." },
-    { "word": "Exhaustive", "meaning": "Events whose union is the whole sample space." },
-    { "word": "Complement", "meaning": "The event that the given event does not occur." },
-    { "word": "Favourable outcomes", "meaning": "The outcomes that belong to the event of interest." }
+    {
+      "word": "Random experiment",
+      "meaning": "A procedure whose outcome cannot be predicted with certainty."
+    },
+    {
+      "word": "Sample space",
+      "meaning": "The set of all possible outcomes of an experiment."
+    },
+    {
+      "word": "Event",
+      "meaning": "A subset of the sample space."
+    },
+    {
+      "word": "Equally likely",
+      "meaning": "Outcomes that have the same chance of occurring."
+    },
+    {
+      "word": "Mutually exclusive",
+      "meaning": "Two events that cannot occur at the same time."
+    },
+    {
+      "word": "Exhaustive",
+      "meaning": "Events whose union is the whole sample space."
+    },
+    {
+      "word": "Complement",
+      "meaning": "The event that the given event does not occur."
+    },
+    {
+      "word": "Favourable outcomes",
+      "meaning": "The outcomes that belong to the event of interest."
+    }
   ],
   "questions": [
     {
@@ -162,7 +231,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "For any event A, P(A) + P(A′) equals:",
-      "options": ["1 exactly", "0 exactly", "2 exactly", "P(A) exactly"],
+      "options": [
+        "1 exactly",
+        "0 exactly",
+        "2 exactly",
+        "P(A) exactly"
+      ],
       "correctIndex": 0,
       "answer": "1 exactly",
       "explanation": "An event and its complement together cover the whole sample space and do not overlap, so their probabilities add to 1.",
@@ -175,7 +249,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Two fair dice are thrown. The probability that the sum is 7 is:",
-      "options": ["1/6", "1/12", "7/36", "1/9"],
+      "options": [
+        "1/6",
+        "1/12",
+        "7/36",
+        "1/9"
+      ],
       "correctIndex": 0,
       "answer": "1/6",
       "explanation": "There are 36 equally likely ordered pairs and six of them sum to 7, so the probability is 6/36 = 1/6.",
@@ -188,7 +267,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "For any two events A and B, P(A ∪ B) equals:",
-      "options": ["P(A) + P(B) − P(A ∩ B)", "P(A) + P(B)", "P(A)P(B)", "P(A) + P(B) + P(A ∩ B)"],
+      "options": [
+        "P(A) + P(B) − P(A ∩ B)",
+        "P(A) + P(B)",
+        "P(A)P(B)",
+        "P(A) + P(B) + P(A ∩ B)"
+      ],
       "correctIndex": 0,
       "answer": "P(A) + P(B) − P(A ∩ B)",
       "explanation": "Adding the two probabilities counts the outcomes in both events twice, so the intersection must be subtracted once.",
@@ -201,7 +285,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "One card is drawn from a standard pack of 52. The probability that it is a king or a heart is:",
-      "options": ["4/13", "17/52", "1/4", "16/52"],
+      "options": [
+        "4/13",
+        "17/52",
+        "1/4",
+        "16/52"
+      ],
       "correctIndex": 0,
       "answer": "4/13",
       "explanation": "There are 4 kings and 13 hearts, and the king of hearts is counted twice, so the count is 4 + 13 − 1 = 16. The probability is 16/52 = 4/13.",
@@ -214,7 +303,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If P(A) = 0.4, P(B) = 0.3 and A and B are mutually exclusive, then P(A ∪ B) is:",
-      "options": ["0.7", "0.12", "0.1", "1"],
+      "options": [
+        "0.7",
+        "0.12",
+        "0.1",
+        "1"
+      ],
       "correctIndex": 0,
       "answer": "0.7",
       "explanation": "Mutually exclusive events have no common outcome, so the probabilities add directly: 0.4 + 0.3 = 0.7.",
@@ -227,7 +321,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Three fair coins are tossed. The probability of exactly two heads is:",
-      "options": ["3/8", "1/2", "1/4", "2/3"],
+      "options": [
+        "3/8",
+        "1/2",
+        "1/4",
+        "2/3"
+      ],
       "correctIndex": 0,
       "answer": "3/8",
       "explanation": "The sample space has 8 outcomes, and exactly two heads occurs in HHT, HTH and THH, so the probability is 3/8.",
@@ -318,5 +417,6 @@
       "explanation": "The first result is the addition theorem. The second uses De Morgan's law, and the third removes from A the part that lies in B.",
       "commonMistake": "Computing P(A′ ∩ B′) as 1 − P(A) − P(B), which subtracts the overlap twice."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

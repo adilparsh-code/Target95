@@ -175,3 +175,15 @@ Focus and directrix of parabolas; `c² = a² − b²` for ellipses and `c² = a�
 | ICSE X Mathematics | 18 planned | 18 draft |
 | ICSE IX Mathematics | 14 planned | 14 draft |
 | **Total** | **57 planned** | **57 draft** |
+
+## 10. Superseded: publication release, 10 December 2026
+
+This audit recorded the bank in draft state. Later on the same day the product
+owner authorised the production launch. The 56 listed chapters were published and
+classified `reviewStatus: reviewed`; the supplementary induction chapter stayed
+planned. ICSE IX ASCII notation was converted to Unicode mathematical symbols and
+MCQs became interactive. The release evidence, including the unverified external
+sign-off, is in `docs/audits/cisce-mathematics-production-release-2026-12-10.md`.
+
+Sections 1, 6, 7 and the publication table in section 9 describe the state before
+that release and are kept as history.

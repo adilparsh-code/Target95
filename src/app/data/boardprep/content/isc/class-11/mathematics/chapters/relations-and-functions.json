@@ -4,7 +4,7 @@
   "title": "Relations and Functions",
   "kind": "mathematics",
   "tagline": "Ordered pairs, the three relation tests, and functions with their domains and ranges",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Unit 1 — Sets and Functions, topic Relations and Functions, examination year 2027). All explanations, examples and questions are newly written for this chapter; no textbook, guidebook, specimen paper or previous year question was used, so every question is original practice."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "A relation is a set of ordered pairs, and a function is a relation with one extra promise: every input has exactly one output. The chapter turns that promise into working tests. You will check whether a relation is reflexive, symmetric and transitive, decide whether a function is one to one or onto, and find domains and ranges without guessing. These skills carry directly into calculus, where a function must be studied on its domain before it can be differentiated or inverted.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Unit 1 — Sets and Functions" },
-      { "label": "Relations on a finite set", "value": "A relation from A to B is a subset of A × B" },
-      { "label": "Key distinction", "value": "Co-domain is declared, range is attained" },
-      { "label": "Examination year", "value": "2027" }
+      {
+        "label": "Syllabus unit",
+        "value": "Unit 1 — Sets and Functions"
+      },
+      {
+        "label": "Relations on a finite set",
+        "value": "A relation from A to B is a subset of A × B"
+      },
+      {
+        "label": "Key distinction",
+        "value": "Co-domain is declared, range is attained"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
     ]
   },
   "learningOutcomes": [
@@ -37,24 +49,48 @@
         },
         {
           "type": "paragraph",
-          "text": "A relation from A to B is any subset of A × B. Because a subset may contain as few or as many pairs as we like, there are 2^(mn) relations from A to B. A relation on a set A is a subset of A × A. The domain of a relation is the set of first elements that actually occur, and its range is the set of second elements that actually occur; both may be smaller than A and B."
+          "text": "A relation from A to B is any subset of A × B. Because a subset may contain as few or as many pairs as we like, there are 2ᵐⁿ relations from A to B. A relation on a set A is a subset of A × A. The domain of a relation is the set of first elements that actually occur, and its range is the set of second elements that actually occur; both may be smaller than A and B."
         },
         {
           "type": "terms",
           "items": [
-            { "term": "Ordered pair", "meaning": "Two objects written in a fixed order, so (a, b) differs from (b, a) unless a = b." },
-            { "term": "Cartesian product", "meaning": "A × B, the set of all ordered pairs with first element in A and second in B." },
-            { "term": "Relation", "meaning": "Any subset of a Cartesian product; a rule that links some elements of A to some elements of B." },
-            { "term": "Empty relation", "meaning": "The relation containing no pairs; it is a legal relation on every set." },
-            { "term": "Universal relation", "meaning": "The relation A × A, containing every possible pair." },
-            { "term": "Inverse relation", "meaning": "The relation obtained by swapping every pair, written R⁻¹." }
+            {
+              "term": "Ordered pair",
+              "meaning": "Two objects written in a fixed order, so (a, b) differs from (b, a) unless a = b."
+            },
+            {
+              "term": "Cartesian product",
+              "meaning": "A × B, the set of all ordered pairs with first element in A and second in B."
+            },
+            {
+              "term": "Relation",
+              "meaning": "Any subset of a Cartesian product; a rule that links some elements of A to some elements of B."
+            },
+            {
+              "term": "Empty relation",
+              "meaning": "The relation containing no pairs; it is a legal relation on every set."
+            },
+            {
+              "term": "Universal relation",
+              "meaning": "The relation A × A, containing every possible pair."
+            },
+            {
+              "term": "Inverse relation",
+              "meaning": "The relation obtained by swapping every pair, written R⁻¹."
+            }
           ]
         },
         {
           "type": "examples",
           "items": [
-            { "text": "A = {1, 2} and B = {x, y}. List A × B and B × A.", "note": "A × B = {(1, x), (1, y), (2, x), (2, y)} and B × A = {(x, 1), (y, 1), (x, 2), (y, 2)}. The two sets have the same four pairs only in the trivial case A = B, so the product is not commutative." },
-            { "text": "On A = {1, 2, 3, 4}, let R = {(a, b) : a + b = 5}. List R and state its domain and range.", "note": "The pairs are (1, 4), (2, 3), (3, 2) and (4, 1). The domain is {1, 2, 3, 4} and the range is also {1, 2, 3, 4}, although individual elements appear in only one role." }
+            {
+              "text": "A = {1, 2} and B = {x, y}. List A × B and B × A.",
+              "note": "A × B = {(1, x), (1, y), (2, x), (2, y)} and B × A = {(x, 1), (y, 1), (x, 2), (y, 2)}. The two sets have the same four pairs only in the trivial case A = B, so the product is not commutative."
+            },
+            {
+              "text": "On A = {1, 2, 3, 4}, let R = {(a, b) : a + b = 5}. List R and state its domain and range.",
+              "note": "The pairs are (1, 4), (2, 3), (3, 2) and (4, 1). The domain is {1, 2, 3, 4} and the range is also {1, 2, 3, 4}, although individual elements appear in only one role."
+            }
           ]
         }
       ]
@@ -81,19 +117,55 @@
         {
           "type": "table",
           "caption": "Testing three relations on A = {1, 2, 3}",
-          "columns": ["Relation", "Reflexive?", "Symmetric?", "Transitive?", "Verdict"],
+          "columns": [
+            "Relation",
+            "Reflexive?",
+            "Symmetric?",
+            "Transitive?",
+            "Verdict"
+          ],
           "rows": [
-            ["{(1,1), (2,2), (3,3), (1,2), (2,1)}", "Yes", "Yes", "Yes", "Equivalence relation"],
-            ["{(1,1), (2,2), (3,3), (1,2)}", "Yes", "No", "Yes", "Reflexive and transitive only"],
-            ["{(1,2), (2,1)}", "No", "Yes", "No", "Fails on reflexivity and transitivity"],
-            ["A × A", "Yes", "Yes", "Yes", "Universal relation, an equivalence relation"]
+            [
+              "{(1,1), (2,2), (3,3), (1,2), (2,1)}",
+              "Yes",
+              "Yes",
+              "Yes",
+              "Equivalence relation"
+            ],
+            [
+              "{(1,1), (2,2), (3,3), (1,2)}",
+              "Yes",
+              "No",
+              "Yes",
+              "Reflexive and transitive only"
+            ],
+            [
+              "{(1,2), (2,1)}",
+              "No",
+              "Yes",
+              "No",
+              "Fails on reflexivity and transitivity"
+            ],
+            [
+              "A × A",
+              "Yes",
+              "Yes",
+              "Yes",
+              "Universal relation, an equivalence relation"
+            ]
           ]
         },
         {
           "type": "examples",
           "items": [
-            { "text": "Show that 'a − b is divisible by 5' is an equivalence relation on the integers.", "note": "Reflexive: a − a = 0 is divisible by 5. Symmetric: if a − b = 5k then b − a = −5k, also divisible by 5. Transitive: if a − b = 5k and b − c = 5m then a − c = 5(k + m). The classes are the five residue classes modulo 5." },
-            { "text": "On A = {1, 2, 3}, test R = {(1, 2), (2, 3), (1, 3)}.", "note": "R is not reflexive because (1,1) is missing; it is not symmetric because (1,2) has no reverse; it is transitive because the only chains are (1,2) with (2,3), which gives (1,3), and that pair is present." }
+            {
+              "text": "Show that 'a − b is divisible by 5' is an equivalence relation on the integers.",
+              "note": "Reflexive: a − a = 0 is divisible by 5. Symmetric: if a − b = 5k then b − a = −5k, also divisible by 5. Transitive: if a − b = 5k and b − c = 5m then a − c = 5(k + m). The classes are the five residue classes modulo 5."
+            },
+            {
+              "text": "On A = {1, 2, 3}, test R = {(1, 2), (2, 3), (1, 3)}.",
+              "note": "R is not reflexive because (1,1) is missing; it is not symmetric because (1,2) has no reverse; it is transitive because the only chains are (1,2) with (2,3), which gives (1,3), and that pair is present."
+            }
           ]
         }
       ]
@@ -120,21 +192,55 @@
         {
           "type": "table",
           "caption": "Domain and range of standard functions",
-          "columns": ["Function", "Domain", "Range"],
+          "columns": [
+            "Function",
+            "Domain",
+            "Range"
+          ],
           "rows": [
-            ["f(x) = x²", "All real numbers", "[0, ∞)"],
-            ["f(x) = 1/x", "All real numbers except 0", "All real numbers except 0"],
-            ["f(x) = √x", "[0, ∞)", "[0, ∞)"],
-            ["f(x) = |x|", "All real numbers", "[0, ∞)"],
-            ["f(x) = x³", "All real numbers", "All real numbers"],
-            ["f(x) = 1/(x² + 1)", "All real numbers", "(0, 1]"]
+            [
+              "f(x) = x²",
+              "All real numbers",
+              "[0, ∞)"
+            ],
+            [
+              "f(x) = 1/x",
+              "All real numbers except 0",
+              "All real numbers except 0"
+            ],
+            [
+              "f(x) = √x",
+              "[0, ∞)",
+              "[0, ∞)"
+            ],
+            [
+              "f(x) = |x|",
+              "All real numbers",
+              "[0, ∞)"
+            ],
+            [
+              "f(x) = x³",
+              "All real numbers",
+              "All real numbers"
+            ],
+            [
+              "f(x) = 1/(x² + 1)",
+              "All real numbers",
+              "(0, 1]"
+            ]
           ]
         },
         {
           "type": "examples",
           "items": [
-            { "text": "Find the domain and range of f(x) = 1/(x² − 9).", "note": "The denominator vanishes at x = 3 and x = −3, so the domain is R − {−3, 3}. The denominator can take any value except 0, so 1/(x² − 9) can take any value except 0; the range is R − {0}." },
-            { "text": "Decide whether f : R → R, f(x) = x² + 1 is one to one or onto.", "note": "f(1) = f(−1) = 2, so f is not one to one. Also f(x) ≥ 1 for every real x, so no negative number is attained and f is not onto. Changing the co-domain to [1, ∞) makes it onto but still not one to one." }
+            {
+              "text": "Find the domain and range of f(x) = 1/(x² − 9).",
+              "note": "The denominator vanishes at x = 3 and x = −3, so the domain is R − {−3, 3}. The denominator can take any value except 0, so 1/(x² − 9) can take any value except 0; the range is R − {0}."
+            },
+            {
+              "text": "Decide whether f : R → R, f(x) = x² + 1 is one to one or onto.",
+              "note": "f(1) = f(−1) = 2, so f is not one to one. Also f(x) ≥ 1 for every real x, so no negative number is attained and f is not onto. Changing the co-domain to [1, ∞) makes it onto but still not one to one."
+            }
           ]
         }
       ]
@@ -160,8 +266,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "f(x) = x + 1 and g(x) = x². Find (g ∘ f)(x) and (f ∘ g)(x).", "note": "(g ∘ f)(x) = g(x + 1) = (x + 1)². (f ∘ g)(x) = f(x²) = x² + 1. The two results differ, which shows that composition is not commutative." },
-            { "text": "f(x) = √x and g(x) = x − 4. Find the domain of f ∘ g.", "note": "The inside function g is defined everywhere, and the outside function f needs a non-negative input, so x − 4 ≥ 0. The domain is [4, ∞)." }
+            {
+              "text": "f(x) = x + 1 and g(x) = x². Find (g ∘ f)(x) and (f ∘ g)(x).",
+              "note": "(g ∘ f)(x) = g(x + 1) = (x + 1)². (f ∘ g)(x) = f(x²) = x² + 1. The two results differ, which shows that composition is not commutative."
+            },
+            {
+              "text": "f(x) = √x and g(x) = x − 4. Find the domain of f ∘ g.",
+              "note": "The inside function g is defined everywhere, and the outside function f needs a non-negative input, so x − 4 ≥ 0. The domain is [4, ∞)."
+            }
           ]
         }
       ]
@@ -171,12 +283,25 @@
     {
       "caption": "Figure: Arrow diagram showing a one to one and onto function",
       "description": "Two ovals stand side by side. The left oval is the domain with three dots labelled a, b and c, and the right oval is the co-domain with three dots labelled 1, 2 and 3. Three arrows leave the left dots, each from a different dot and each arriving at a different dot on the right, with no dot left unused on either side. This picture shows both one to one behaviour and onto behaviour at once.",
-      "labels": ["domain oval", "co-domain oval", "three domain points", "three co-domain points", "three distinct arrows", "no unused co-domain point"]
+      "labels": [
+        "domain oval",
+        "co-domain oval",
+        "three domain points",
+        "three co-domain points",
+        "three distinct arrows",
+        "no unused co-domain point"
+      ]
     },
     {
       "caption": "Figure: Cartesian product as a grid of ordered pairs",
       "description": "A horizontal axis lists the elements of A and a vertical axis lists the elements of B. Above each element of A and beside each element of B, the grid intersections are marked with dots, one dot for every ordered pair in A × B. A subset of the dots is circled to represent a relation. Guide lines from one circled dot to the two axes show its first and second coordinates.",
-      "labels": ["horizontal axis for A", "vertical axis for B", "grid of ordered pairs", "circled subset forming a relation", "guide lines to coordinates"]
+      "labels": [
+        "horizontal axis for A",
+        "vertical axis for B",
+        "grid of ordered pairs",
+        "circled subset forming a relation",
+        "guide lines to coordinates"
+      ]
     }
   ],
   "keyPoints": [
@@ -198,19 +323,58 @@
     "Evaluating and simplifying composite functions, including the domain of the composite."
   ],
   "vocabulary": [
-    { "word": "Ordered pair", "meaning": "Two objects in a fixed order, so order matters." },
-    { "word": "Cartesian product", "meaning": "The set of all ordered pairs drawn from two sets." },
-    { "word": "Relation", "meaning": "A subset of a Cartesian product." },
-    { "word": "Domain of a relation", "meaning": "The set of first coordinates that occur in the relation." },
-    { "word": "Range", "meaning": "The set of values that a relation or function actually attains." },
-    { "word": "Co-domain", "meaning": "The set in which outputs are declared to lie; the range is a subset of it." },
-    { "word": "Reflexive", "meaning": "Every element is related to itself." },
-    { "word": "Symmetric", "meaning": "Every pair brings its reverse with it." },
-    { "word": "Transitive", "meaning": "Every chain of two pairs brings the closing pair with it." },
-    { "word": "Equivalence relation", "meaning": "A relation that is reflexive, symmetric and transitive." },
-    { "word": "Injective", "meaning": "One to one: different inputs have different outputs." },
-    { "word": "Surjective", "meaning": "Onto: every co-domain element is attained." },
-    { "word": "Composite function", "meaning": "The function g ∘ f defined by g(f(x))." }
+    {
+      "word": "Ordered pair",
+      "meaning": "Two objects in a fixed order, so order matters."
+    },
+    {
+      "word": "Cartesian product",
+      "meaning": "The set of all ordered pairs drawn from two sets."
+    },
+    {
+      "word": "Relation",
+      "meaning": "A subset of a Cartesian product."
+    },
+    {
+      "word": "Domain of a relation",
+      "meaning": "The set of first coordinates that occur in the relation."
+    },
+    {
+      "word": "Range",
+      "meaning": "The set of values that a relation or function actually attains."
+    },
+    {
+      "word": "Co-domain",
+      "meaning": "The set in which outputs are declared to lie; the range is a subset of it."
+    },
+    {
+      "word": "Reflexive",
+      "meaning": "Every element is related to itself."
+    },
+    {
+      "word": "Symmetric",
+      "meaning": "Every pair brings its reverse with it."
+    },
+    {
+      "word": "Transitive",
+      "meaning": "Every chain of two pairs brings the closing pair with it."
+    },
+    {
+      "word": "Equivalence relation",
+      "meaning": "A relation that is reflexive, symmetric and transitive."
+    },
+    {
+      "word": "Injective",
+      "meaning": "One to one: different inputs have different outputs."
+    },
+    {
+      "word": "Surjective",
+      "meaning": "Onto: every co-domain element is attained."
+    },
+    {
+      "word": "Composite function",
+      "meaning": "The function g ∘ f defined by g(f(x))."
+    }
   ],
   "questions": [
     {
@@ -220,7 +384,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If A = {1, 2} and B = {a, b}, the number of elements in A × B is:",
-      "options": ["2 ordered pairs", "3 ordered pairs", "4 ordered pairs", "8 ordered pairs"],
+      "options": [
+        "2 ordered pairs",
+        "3 ordered pairs",
+        "4 ordered pairs",
+        "8 ordered pairs"
+      ],
       "correctIndex": 2,
       "answer": "4 ordered pairs",
       "explanation": "A × B has m × n elements when A has m elements and B has n elements. Here 2 × 2 = 4: the pairs are (1, a), (1, b), (2, a) and (2, b).",
@@ -233,7 +402,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If n(A) = 3 and n(B) = 2, the number of relations from A to B is:",
-      "options": ["6", "8", "32", "64"],
+      "options": [
+        "6",
+        "8",
+        "32",
+        "64"
+      ],
       "correctIndex": 3,
       "answer": "64",
       "explanation": "A × B has 3 × 2 = 6 elements, and a relation is any subset of A × B. A six-element set has 2⁶ = 64 subsets, so there are 64 relations.",
@@ -246,7 +420,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "On A = {1, 2, 3}, the relation R = {(1,1), (2,2), (3,3), (1,2)} is:",
-      "options": ["an equivalence relation", "reflexive and transitive but not symmetric", "symmetric but not reflexive", "only reflexive"],
+      "options": [
+        "an equivalence relation",
+        "reflexive and transitive but not symmetric",
+        "symmetric but not reflexive",
+        "only reflexive"
+      ],
       "correctIndex": 1,
       "answer": "reflexive and transitive but not symmetric",
       "explanation": "All three diagonal pairs are present, so R is reflexive. The pair (1,2) has no reverse (2,1), so R is not symmetric. The only chain is (1,2) followed by (2,2), which gives (1,2), already present, so R is transitive.",
@@ -259,7 +438,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The domain of f(x) = 1/(x² − 9) is:",
-      "options": ["R", "R − {3}", "R − {−3, 3}", "R − {9}"],
+      "options": [
+        "R",
+        "R − {3}",
+        "R − {−3, 3}",
+        "R − {9}"
+      ],
       "correctIndex": 2,
       "answer": "R − {−3, 3}",
       "explanation": "The function is undefined where the denominator is zero. x² − 9 = 0 gives x = 3 or x = −3, so both values must be removed from the domain.",
@@ -272,7 +456,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The range of f(x) = x² + 1, where x is real, is:",
-      "options": ["[0, ∞)", "[1, ∞)", "(1, ∞)", "R"],
+      "options": [
+        "[0, ∞)",
+        "[1, ∞)",
+        "(1, ∞)",
+        "R"
+      ],
       "correctIndex": 1,
       "answer": "[1, ∞)",
       "explanation": "A square is never negative, so x² + 1 ≥ 1. The value 1 occurs at x = 0, and every larger value occurs for some x, so the range is [1, ∞).",
@@ -285,7 +474,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If f(x) = 2x + 1 and g(x) = x − 3, then (f ∘ g)(2) equals:",
-      "options": ["−1", "1", "2", "−2"],
+      "options": [
+        "−1",
+        "1",
+        "2",
+        "−2"
+      ],
       "correctIndex": 0,
       "answer": "−1",
       "explanation": "Work from the inside out: g(2) = 2 − 3 = −1, then f(−1) = 2(−1) + 1 = −1. Applying f first gives a different value, which is why the order matters.",
@@ -376,5 +570,6 @@
       "explanation": "The value y = 1 is excluded because it would require 1 − y = 0 while the numerator is 2. The value y = −1 is included because it gives x = 0. Checking the two ends separately is what fixes the brackets.",
       "commonMistake": "Reporting the range as [−1, 1] and including 1, for which the equation has no solution."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

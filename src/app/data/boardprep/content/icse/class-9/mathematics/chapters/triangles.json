@@ -4,10 +4,10 @@
   "title": "Triangles",
   "kind": "mathematics",
   "tagline": "Congruence, inequalities, the mid-point theorem and Pythagoras",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep. Triangle side lengths in every worked example satisfy the triangle inequality and, where a right angle is involved, satisfy a^2 + b^2 = c^2; all such claims were independently checked by scripts/verify-math.mjs."
+    "boardprep": "Original study material written by BoardPrep. Triangle side lengths in every worked example satisfy the triangle inequality and, where a right angle is involved, satisfy a² + b² = c²; all such claims were independently checked by scripts/verify-math.mjs."
   },
   "overview": {
     "intro": "This chapter is the foundation of all geometry at ICSE Class 10 and beyond. It moves from the results that tell you two triangles are identical, through the results that tell you one is larger than another, to the two that do actual calculation: the mid-point theorem and Pythagoras. The Pythagorean triples 3-4-5, 5-12-13 and 8-15-17 appear often enough to memorise, and they turn most numerical questions into a single subtraction.",
@@ -159,31 +159,31 @@
         {
           "type": "bullets",
           "items": [
-            "c^2 = a^2 + b^2, where c is the hypotenuse.",
+            "c² = a² + b², where c is the hypotenuse.",
             "3, 4, 5 is a Pythagorean triple: 9 + 16 = 25.",
             "5, 12, 13: 25 + 144 = 169.",
             "8, 15, 17: 64 + 225 = 289.",
-            "The converse is also true: if c^2 = a^2 + b^2 then the angle opposite c is a right angle, which is how a right angle can be proved without measuring."
+            "The converse is also true: if c² = a² + b² then the angle opposite c is a right angle, which is how a right angle can be proved without measuring."
           ]
         },
         {
           "type": "paragraph",
-          "text": "In any triangle the angle opposite the longest side is the largest angle, so if the largest angle is obtuse then its opposite side satisfies c^2 > a^2 + b^2, and if the largest angle is acute then c^2 < a^2 + b^2. These are the tests for distinguishing the three kinds of triangle without finding any angle."
+          "text": "In any triangle the angle opposite the longest side is the largest angle, so if the largest angle is obtuse then its opposite side satisfies c² > a² + b², and if the largest angle is acute then c² < a² + b². These are the tests for distinguishing the three kinds of triangle without finding any angle."
         },
         {
           "type": "examples",
           "items": [
             {
               "text": "A right-angled triangle has legs of 9 cm and 12 cm. Find the hypotenuse.",
-              "note": "The hypotenuse is root(81 + 144) = root 225 = 15 cm."
+              "note": "The hypotenuse is √(81 + 144) = √225 = 15 cm."
             },
             {
               "text": "A right-angled triangle has hypotenuse 13 cm and one leg 5 cm. Find the other leg.",
-              "note": "The other leg is root(169 - 25) = root 144 = 12 cm."
+              "note": "The other leg is √(169 - 25) = √144 = 12 cm."
             },
             {
               "text": "Is a triangle with sides 4, 7 and 8 right-angled?",
-              "note": "The longest side is 8 and 8^2 = 64, while 4^2 + 7^2 = 16 + 49 = 65. Since 64 is not equal to 65 the triangle is not right-angled; because 64 < 65 the largest angle is acute."
+              "note": "The longest side is 8 and 8² = 64, while 4² + 7² = 16 + 49 = 65. Since 64 is not equal to 65 the triangle is not right-angled; because 64 < 65 the largest angle is acute."
             }
           ]
         }
@@ -242,12 +242,26 @@
     {
       "caption": "Figure: Congruent triangles with the matched parts marked",
       "description": "Two triangles are drawn one below the other with matching vertices named in the same order. One pair of sides carries a single tick, another pair a double tick, and the angle between the ticked sides is marked with the same arc in both triangles. A caption names the criterion as SAS and states that all other corresponding parts are then equal.",
-      "labels": ["first triangle","second triangle","single-tick side pair","double-tick side pair","equal included angle","criterion SAS"]
+      "labels": [
+        "first triangle",
+        "second triangle",
+        "single-tick side pair",
+        "double-tick side pair",
+        "equal included angle",
+        "criterion SAS"
+      ]
     },
     {
       "caption": "Figure: Mid-point theorem inside a triangle",
       "description": "Triangle ABC is drawn with the mid-point D of AB and the mid-point E of AC joined. The segment DE is parallel to BC and its length is marked as half of BC. A second copy of the small triangle ADE is shown rotated to fit alongside, which makes the halving of the length visible.",
-      "labels": ["triangle ABC","mid-point D of AB","mid-point E of AC","segment DE","parallel marks on DE and BC","length relation DE = BC/2"]
+      "labels": [
+        "triangle ABC",
+        "mid-point D of AB",
+        "mid-point E of AC",
+        "segment DE",
+        "parallel marks on DE and BC",
+        "length relation DE = BC/2"
+      ]
     }
   ],
   "questions": [
@@ -284,7 +298,7 @@
       ],
       "correctIndex": 0,
       "answer": "13 cm",
-      "explanation": "5^2 + 12^2 = 25 + 144 = 169, and the square root of 169 is 13. The triple 5, 12, 13 is a standard Pythagorean triple.",
+      "explanation": "5² + 12² = 25 + 144 = 169, and the square root of 169 is 13. The triple 5, 12, 13 is a standard Pythagorean triple.",
       "commonMistake": "Adding the legs to get 17."
     },
     {
@@ -359,7 +373,7 @@
       "origin": "practice",
       "prompt": "Fill in the blank: a right-angled triangle with hypotenuse 13 cm and one leg 5 cm has other leg ________ cm.",
       "answer": "12 cm",
-      "explanation": "The other leg is root(169 - 25) = root 144 = 12 cm."
+      "explanation": "The other leg is √(169 - 25) = √144 = 12 cm."
     },
     {
       "id": "icse-9-math-q-tri-08",
@@ -379,7 +393,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find the hypotenuse of a right-angled triangle whose legs are 9 cm and 12 cm.",
-      "answer": "The hypotenuse is root(9^2 + 12^2) = root(81 + 144) = root 225 = 15 cm.",
+      "answer": "The hypotenuse is √(9² + 12²) = √(81 + 144) = √225 = 15 cm.",
       "explanation": "The two known sides are the legs, so the hypotenuse is found by adding their squares and taking the root. Note that 9, 12, 15 is three times the 3, 4, 5 triple."
     },
     {
@@ -400,7 +414,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Show that a triangle with sides 4 cm, 7 cm and 8 cm is acute-angled.",
-      "answer": "The longest side is 8 cm. Compare 8^2 = 64 with 4^2 + 7^2 = 16 + 49 = 65. Since 64 is less than 65, the square of the longest side is less than the sum of the squares of the other two, so the angle opposite the longest side, and therefore the largest angle, is acute. As it is the largest angle, all three angles are acute.",
+      "answer": "The longest side is 8 cm. Compare 8² = 64 with 4² + 7² = 16 + 49 = 65. Since 64 is less than 65, the square of the longest side is less than the sum of the squares of the other two, so the angle opposite the longest side, and therefore the largest angle, is acute. As it is the largest angle, all three angles are acute.",
       "explanation": "Comparing squares of the sides classifies the triangle without calculating any angle.",
       "commonMistake": "Stopping at the comparison of squares without explaining why the largest angle determines the type of the triangle."
     },
@@ -411,9 +425,9 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Show that a triangle with sides 6 cm, 8 cm and 10 cm is right-angled, and state the length of the hypotenuse.",
-      "answer": "The longest side is 10 cm. Since 6^2 + 8^2 = 36 + 64 = 100 = 10^2, the converse of Pythagoras applies, so the angle opposite the 10 cm side is a right angle. The hypotenuse is therefore 10 cm.",
+      "answer": "The longest side is 10 cm. Since 6² + 8² = 36 + 64 = 100 = 10², the converse of Pythagoras applies, so the angle opposite the 10 cm side is a right angle. The hypotenuse is therefore 10 cm.",
       "explanation": "The converse of Pythagoras is the standard way to prove a right angle from three given lengths.",
-      "commonMistake": "Using 6^2 = 8^2 + 10^2, which is false since 36 is not 164."
+      "commonMistake": "Using 6² = 8² + 10², which is false since 36 is not 164."
     },
     {
       "id": "icse-9-math-q-tri-13",
@@ -422,7 +436,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "The sides of a triangle are in the ratio 3 : 4 : 5. Show that the triangle is right-angled and find its area if the perimeter is 36 cm.",
-      "answer": "Let the sides be 3k, 4k and 5k. Since 3^2 + 4^2 = 9 + 16 = 25 = 5^2, the ratio satisfies the converse of Pythagoras and the triangle is right-angled. The perimeter is 3k + 4k + 5k = 12k = 36, so k = 3. The legs are 9 cm and 12 cm, and the area is half of 9 x 12 = 108/2 = 54 square cm.",
+      "answer": "Let the sides be 3k, 4k and 5k. Since 3² + 4² = 9 + 16 = 25 = 5², the ratio satisfies the converse of Pythagoras and the triangle is right-angled. The perimeter is 3k + 4k + 5k = 12k = 36, so k = 3. The legs are 9 cm and 12 cm, and the area is half of 9 × 12 = 108/2 = 54 square cm.",
       "explanation": "Working with a scale factor k keeps the ratio intact and lets the perimeter determine the actual sizes.",
       "commonMistake": "Taking the sides as 3, 4 and 5 and forgetting that the perimeter is 36, not 12."
     },
@@ -455,7 +469,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A right-angled triangle has perpendicular legs of 24 cm and 32 cm. Find the hypotenuse and the area.",
-      "answer": "The hypotenuse is root(24^2 + 32^2) = root(576 + 1024) = root 1600 = 40 cm, using the 3, 4, 5 triple scaled by 8. The area is half of 24 x 32 = 768/2 = 384 square cm.",
+      "answer": "The hypotenuse is √(24² + 32²) = √(576 + 1024) = √1600 = 40 cm, using the 3, 4, 5 triple scaled by 8. The area is half of 24 × 32 = 768/2 = 384 square cm.",
       "explanation": "Recognising the scaled triple avoids the square-root step entirely, and the area of a right-angled triangle is always half the product of its legs.",
       "commonMistake": "Using half the hypotenuse for the area instead of half the product of the legs."
     },
@@ -466,7 +480,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "The sides of a triangle are x, x + 3 and x + 6. Find the value of x if the triangle is right-angled, considering each possible placement of the right angle.",
-      "answer": "Case 1, the right angle opposite the longest side x + 6: (x + 6)^2 = x^2 + (x + 3)^2 gives x^2 + 12x + 36 = x^2 + x^2 + 6x + 9, so 0 = x^2 - 6x - 27, and x = 9 or x = -3. Since x > 0 we take x = 9, giving sides 9, 12 and 15, which indeed satisfy 81 + 144 = 225. Case 2, the right angle opposite x: x^2 = (x + 3)^2 + (x + 6)^2 gives x^2 = 2x^2 + 18x + 45, so x^2 + 18x + 45 = 0, which has no positive root. Case 3, the right angle opposite x + 3: (x + 3)^2 = x^2 + (x + 6)^2 gives x^2 + 6x + 9 = 2x^2 + 12x + 36, so x^2 + 6x + 27 = 0, which has no real root. Hence x = 9.",
+      "answer": "Case 1, the right angle opposite the longest side x + 6: (x + 6)² = x² + (x + 3)² gives x² + 12x + 36 = x² + x² + 6x + 9, so 0 = x² - 6x - 27, and x = 9 or x = -3. Since x > 0 we take x = 9, giving sides 9, 12 and 15, which indeed satisfy 81 + 144 = 225. Case 2, the right angle opposite x: x² = (x + 3)² + (x + 6)² gives x² = 2x² + 18x + 45, so x² + 18x + 45 = 0, which has no positive root. Case 3, the right angle opposite x + 3: (x + 3)² = x² + (x + 6)² gives x² + 6x + 9 = 2x² + 12x + 36, so x² + 6x + 27 = 0, which has no real root. Hence x = 9.",
       "explanation": "Because the hypotenuse is the longest side, only the first case is geometrically possible; the other two are dismissed both algebraically and by the fact that the right angle cannot be opposite a shorter side.",
       "commonMistake": "Setting up only one arrangement and missing that the question asks for all cases to be considered."
     },
@@ -509,7 +523,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "The sides of a triangle are 8 cm, 15 cm and c cm. Show that the triangle is right-angled when c = 17, and state which angle is the right angle.",
-      "answer": "8^2 + 15^2 = 64 + 225 = 289 = 17^2, so by the converse of Pythagoras the angle opposite the side of 17 cm is a right angle. Since 17 is the longest of the three sides, the right angle is the angle opposite it.",
+      "answer": "8² + 15² = 64 + 225 = 289 = 17², so by the converse of Pythagoras the angle opposite the side of 17 cm is a right angle. Since 17 is the longest of the three sides, the right angle is the angle opposite it.",
       "explanation": "The triple 8, 15, 17 is a standard triple; identifying which side is longest tells you which angle is the right angle.",
       "commonMistake": "Naming the right angle as the one opposite the shortest side."
     },
@@ -568,5 +582,6 @@
       "explanation": "This is the converse of the mid-point theorem: a line through the midpoint of one side parallel to a second side bisects the third side.",
       "commonMistake": "Concluding that BE equals AC or BC, confusing the mid-segment with a side."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

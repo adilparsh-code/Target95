@@ -4,7 +4,7 @@
   "title": "Linear and Quadratic Inequalities",
   "kind": "mathematics",
   "tagline": "Solution sets on the number line, sign charts and the rule that flips",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, linear and quadratic inequalities, examination year 2027). The explanations, worked examples and all fourteen questions were written for BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "An inequality asks for a range of values, not a single value, so its answer is a set. The algebra is almost the same as for equations, with one exception: multiplying or dividing by a negative number reverses the inequality sign. Quadratic inequalities add a second idea. Find the roots, then use the sign of the leading coefficient to decide where the parabola is above or below the axis. The result is written as an interval or a union of intervals, and a quick test point confirms it.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Algebra" },
-      { "label": "The one rule to remember", "value": "Multiplying or dividing by a negative number reverses the sign" },
-      { "label": "Quadratic with a > 0", "value": "Negative between the roots, positive outside them" },
-      { "label": "Answer format", "value": "A solution set, written with interval notation" }
+      {
+        "label": "Syllabus unit",
+        "value": "Algebra"
+      },
+      {
+        "label": "The one rule to remember",
+        "value": "Multiplying or dividing by a negative number reverses the sign"
+      },
+      {
+        "label": "Quadratic with a > 0",
+        "value": "Negative between the roots, positive outside them"
+      },
+      {
+        "label": "Answer format",
+        "value": "A solution set, written with interval notation"
+      }
     ]
   },
   "learningOutcomes": [
@@ -49,8 +61,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Solve 5 − 2x ≥ 1.", "note": "Subtract 5: −2x ≥ −4. Divide by −2 and reverse: x ≤ 2. The solution is (−∞, 2], and x = 2 is included because the inequality is non-strict." },
-            { "text": "Solve −3 < 2x + 1 ≤ 7.", "note": "Subtract 1 from all three parts: −4 < 2x ≤ 6. Divide by 2, which is positive, so the signs stay: −2 < x ≤ 3. The solution is (−2, 3]." }
+            {
+              "text": "Solve 5 − 2x ≥ 1.",
+              "note": "Subtract 5: −2x ≥ −4. Divide by −2 and reverse: x ≤ 2. The solution is (−∞, 2], and x = 2 is included because the inequality is non-strict."
+            },
+            {
+              "text": "Solve −3 < 2x + 1 ≤ 7.",
+              "note": "Subtract 1 from all three parts: −4 < 2x ≤ 6. Divide by 2, which is positive, so the signs stay: −2 < x ≤ 3. The solution is (−2, 3]."
+            }
           ]
         }
       ]
@@ -66,12 +84,32 @@
         {
           "type": "table",
           "caption": "Sign of ax² + bx + c when a > 0 and the roots are α < β",
-          "columns": ["Interval", "Sign of the expression", "Reason"],
+          "columns": [
+            "Interval",
+            "Sign of the expression",
+            "Reason"
+          ],
           "rows": [
-            ["x < α", "Positive", "Both factors (x − α) and (x − β) are negative"],
-            ["x = α or x = β", "Zero", "One factor is zero"],
-            ["α < x < β", "Negative", "One factor is negative and the other positive"],
-            ["x > β", "Positive", "Both factors are positive"]
+            [
+              "x < α",
+              "Positive",
+              "Both factors (x − α) and (x − β) are negative"
+            ],
+            [
+              "x = α or x = β",
+              "Zero",
+              "One factor is zero"
+            ],
+            [
+              "α < x < β",
+              "Negative",
+              "One factor is negative and the other positive"
+            ],
+            [
+              "x > β",
+              "Positive",
+              "Both factors are positive"
+            ]
           ]
         },
         {
@@ -88,8 +126,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Solve x² − 5x + 6 < 0.", "note": "The roots are 2 and 3, and the leading coefficient is positive, so the expression is negative between the roots. The solution is (2, 3). Testing x = 2.5 gives 6.25 − 12.5 + 6 = −0.25, which confirms the interval." },
-            { "text": "Solve 2x² + x − 3 ≥ 0.", "note": "Factorise as (2x + 3)(x − 1) ≥ 0, so the roots are −3/2 and 1. The parabola opens upward, so the expression is non-negative outside the roots: x ≤ −3/2 or x ≥ 1, that is (−∞, −3/2] ∪ [1, ∞)." }
+            {
+              "text": "Solve x² − 5x + 6 < 0.",
+              "note": "The roots are 2 and 3, and the leading coefficient is positive, so the expression is negative between the roots. The solution is (2, 3). Testing x = 2.5 gives 6.25 − 12.5 + 6 = −0.25, which confirms the interval."
+            },
+            {
+              "text": "Solve 2x² + x − 3 ≥ 0.",
+              "note": "Factorise as (2x + 3)(x − 1) ≥ 0, so the roots are −3/2 and 1. The parabola opens upward, so the expression is non-negative outside the roots: x ≤ −3/2 or x ≥ 1, that is (−∞, −3/2] ∪ [1, ∞)."
+            }
           ]
         }
       ]
@@ -116,8 +160,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Solve (x − 3)/(x + 1) ≤ 0.", "note": "The numerator is zero at 3 and the denominator at −1, which is excluded. For x < −1 both parts are negative, so the quotient is positive; for −1 < x < 3 the quotient is negative; for x > 3 it is positive. The solution is (−1, 3], with 3 included because the numerator may be zero and −1 excluded because the denominator may not." },
-            { "text": "Solve |2x − 1| < 5.", "note": "This becomes −5 < 2x − 1 < 5. Adding 1 gives −4 < 2x < 6, and dividing by 2 gives −2 < x < 3, that is (−2, 3)." }
+            {
+              "text": "Solve (x − 3)/(x + 1) ≤ 0.",
+              "note": "The numerator is zero at 3 and the denominator at −1, which is excluded. For x < −1 both parts are negative, so the quotient is positive; for −1 < x < 3 the quotient is negative; for x > 3 it is positive. The solution is (−1, 3], with 3 included because the numerator may be zero and −1 excluded because the denominator may not."
+            },
+            {
+              "text": "Solve |2x − 1| < 5.",
+              "note": "This becomes −5 < 2x − 1 < 5. Adding 1 gives −4 < 2x < 6, and dividing by 2 gives −2 < x < 3, that is (−2, 3)."
+            }
           ]
         }
       ]
@@ -127,12 +177,27 @@
     {
       "caption": "Figure: Sign chart for a quadratic with two roots",
       "description": "A horizontal number line is marked with two roots α and β, with α to the left. Above the line, the intervals are labelled with plus signs outside the roots and a minus sign between them. A small upward-opening parabola is drawn above the line to show why the sign pattern appears, and its crossing points are aligned vertically with α and β.",
-      "labels": ["number line", "root α", "root β", "plus sign for x < α", "minus sign between the roots", "plus sign for x > β", "upward-opening parabola"]
+      "labels": [
+        "number line",
+        "root α",
+        "root β",
+        "plus sign for x < α",
+        "minus sign between the roots",
+        "plus sign for x > β",
+        "upward-opening parabola"
+      ]
     },
     {
       "caption": "Figure: Modulus inequality as a distance on the number line",
       "description": "A number line has the origin marked at zero. A symmetric interval from minus a to plus a is shaded, and a bracket above it is labelled 'distance less than a'. Outside the shaded interval, two rays are marked with arrows and labelled 'distance greater than a', showing that the complementary inequality consists of two separate parts.",
-      "labels": ["origin", "point −a", "point a", "shaded interval (−a, a)", "bracket for distance a", "two outer rays"]
+      "labels": [
+        "origin",
+        "point −a",
+        "point a",
+        "shaded interval (−a, a)",
+        "bracket for distance a",
+        "two outer rays"
+      ]
     }
   ],
   "keyPoints": [
@@ -154,13 +219,34 @@
     "Representing the solution set on a number line when the question asks for a graph."
   ],
   "vocabulary": [
-    { "word": "Inequality", "meaning": "A statement that one expression is less than, greater than, or equal to another." },
-    { "word": "Solution set", "meaning": "The set of all values of the variable that make the inequality true." },
-    { "word": "Strict inequality", "meaning": "An inequality written with < or >, which excludes equality." },
-    { "word": "Interval", "meaning": "A connected piece of the number line, written with brackets." },
-    { "word": "Sign chart", "meaning": "A diagram that records the sign of an expression on each interval between its critical values." },
-    { "word": "Critical value", "meaning": "A value where an expression is zero or undefined and its sign may change." },
-    { "word": "Modulus", "meaning": "The distance of a number from zero, written |x|." }
+    {
+      "word": "Inequality",
+      "meaning": "A statement that one expression is less than, greater than, or equal to another."
+    },
+    {
+      "word": "Solution set",
+      "meaning": "The set of all values of the variable that make the inequality true."
+    },
+    {
+      "word": "Strict inequality",
+      "meaning": "An inequality written with < or >, which excludes equality."
+    },
+    {
+      "word": "Interval",
+      "meaning": "A connected piece of the number line, written with brackets."
+    },
+    {
+      "word": "Sign chart",
+      "meaning": "A diagram that records the sign of an expression on each interval between its critical values."
+    },
+    {
+      "word": "Critical value",
+      "meaning": "A value where an expression is zero or undefined and its sign may change."
+    },
+    {
+      "word": "Modulus",
+      "meaning": "The distance of a number from zero, written |x|."
+    }
   ],
   "questions": [
     {
@@ -170,7 +256,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The solution of 3x − 5 < 7 is:",
-      "options": ["x < 4", "x > 4", "x < 2", "x > 2"],
+      "options": [
+        "x < 4",
+        "x > 4",
+        "x < 2",
+        "x > 2"
+      ],
       "correctIndex": 0,
       "answer": "x < 4",
       "explanation": "Add 5 to both sides to get 3x < 12, then divide by the positive number 3 to get x < 4. No sign reversal is needed.",
@@ -183,7 +274,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If −2x ≥ 8, then:",
-      "options": ["x ≥ −4", "x ≤ −4", "x ≥ 4", "x ≤ 4"],
+      "options": [
+        "x ≥ −4",
+        "x ≤ −4",
+        "x ≥ 4",
+        "x ≤ 4"
+      ],
       "correctIndex": 1,
       "answer": "x ≤ −4",
       "explanation": "Divide both sides by −2, which is negative, so the inequality reverses: x ≤ −4. Check with x = −5: −2(−5) = 10, which is indeed at least 8.",
@@ -196,7 +292,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The solution set of x² − 5x + 6 < 0 is:",
-      "options": ["(2, 3)", "[2, 3]", "(−∞, 2) ∪ (3, ∞)", "(−3, −2)"],
+      "options": [
+        "(2, 3)",
+        "[2, 3]",
+        "(−∞, 2) ∪ (3, ∞)",
+        "(−3, −2)"
+      ],
       "correctIndex": 0,
       "answer": "(2, 3)",
       "explanation": "The roots are 2 and 3 and the leading coefficient is positive, so the expression is negative strictly between the roots. Both endpoints make the expression zero, so they are excluded.",
@@ -209,7 +310,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The solution set of x² − 4 ≥ 0 is:",
-      "options": ["[−2, 2]", "(−2, 2)", "(−∞, −2] ∪ [2, ∞)", "(−∞, −2) ∪ (2, ∞)"],
+      "options": [
+        "[−2, 2]",
+        "(−2, 2)",
+        "(−∞, −2] ∪ [2, ∞)",
+        "(−∞, −2) ∪ (2, ∞)"
+      ],
       "correctIndex": 2,
       "answer": "(−∞, −2] ∪ [2, ∞)",
       "explanation": "x² − 4 = (x − 2)(x + 2) ≥ 0, and the positive parabola is non-negative outside its roots. Both roots are included because the inequality allows equality.",
@@ -222,7 +328,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Which operation reverses the direction of an inequality?",
-      "options": ["Adding a negative number", "Subtracting a positive number", "Multiplying by a negative number", "Multiplying by a positive number"],
+      "options": [
+        "Adding a negative number",
+        "Subtracting a positive number",
+        "Multiplying by a negative number",
+        "Multiplying by a positive number"
+      ],
       "correctIndex": 2,
       "answer": "Multiplying by a negative number",
       "explanation": "Multiplication or division by a negative number reverses the order, because it reflects the number line. Addition and subtraction never reverse it, and multiplication by a positive number preserves it.",
@@ -235,7 +346,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The solution set of (x − 1)/(x + 2) > 0 is:",
-      "options": ["(−2, 1)", "(−∞, −2) ∪ (1, ∞)", "(−1, 2)", "(−∞, −1) ∪ (2, ∞)"],
+      "options": [
+        "(−2, 1)",
+        "(−∞, −2) ∪ (1, ∞)",
+        "(−1, 2)",
+        "(−∞, −1) ∪ (2, ∞)"
+      ],
       "correctIndex": 1,
       "answer": "(−∞, −2) ∪ (1, ∞)",
       "explanation": "The critical values are 1, where the numerator is zero, and −2, where the denominator is zero and the expression is undefined. The quotient is positive when both factors have the same sign, which happens outside the interval between them.",
@@ -326,5 +442,6 @@
       "explanation": "A negative discriminant with a positive leading coefficient means the parabola lies entirely above the axis. The strict inequality in the question is what forces the strict inequalities on k.",
       "commonMistake": "Using D ≤ 0, which would include the values k = ±2 where the expression is zero rather than strictly positive."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

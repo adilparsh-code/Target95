@@ -4,7 +4,7 @@
   "title": "Sets",
   "kind": "mathematics",
   "tagline": "Set notation, subsets, operations and the counting rule that solves survey problems",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Unit 1 — Sets and Functions, topic Sets, examination year 2027). Every explanation, example and question was written for this chapter. No textbook, guidebook, specimen paper or previous year question was used, so every question is original practice. Topic selection follows the Sets description in the ISC Mathematics (860) 2027 syllabus."
@@ -12,16 +12,28 @@
   "overview": {
     "intro": "A set is the simplest object in mathematics: a collection of distinct things, with no order and no repetition. Almost every later topic is built on it. A relation is a set of ordered pairs, a function is a special relation, and the language of domain, range and subset reappears in calculus and probability. This chapter fixes the notation, then gives you two working skills: reading a set statement precisely, and counting the elements in a union without counting anything twice.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Unit 1 — Sets and Functions" },
-      { "label": "Core counting rule", "value": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)" },
-      { "label": "Number of subsets", "value": "A set with n elements has 2^n subsets" },
-      { "label": "Examination year", "value": "2027" }
+      {
+        "label": "Syllabus unit",
+        "value": "Unit 1 — Sets and Functions"
+      },
+      {
+        "label": "Core counting rule",
+        "value": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)"
+      },
+      {
+        "label": "Number of subsets",
+        "value": "A set with n elements has 2ⁿ subsets"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
     ]
   },
   "learningOutcomes": [
     "Write a set in roster form and in set-builder form, and convert between the two.",
     "Recognise the empty set, finite and infinite sets, equal sets and the universal set.",
-    "List the subsets of a small set and use the rule that an n-element set has 2^n subsets.",
+    "List the subsets of a small set and use the rule that an n-element set has 2ⁿ subsets.",
     "Find unions, intersections, differences and complements, and use them with intervals on the real line.",
     "Apply De Morgan's laws to simplify a complement of a union or an intersection.",
     "Solve survey problems with two or three overlapping sets using the inclusion–exclusion rule and a Venn diagram."
@@ -49,29 +61,77 @@
         {
           "type": "terms",
           "items": [
-            { "term": "Universal set (U)", "meaning": "The set of all objects under discussion; every other set in the problem is a subset of it." },
-            { "term": "Subset (A ⊆ B)", "meaning": "Every element of A is also an element of B. The empty set is a subset of every set." },
-            { "term": "Proper subset (A ⊂ B)", "meaning": "A is a subset of B and A is not equal to B." },
-            { "term": "Interval", "meaning": "A subset of the real line written with brackets: (a, b) excludes the ends, [a, b] includes them." }
+            {
+              "term": "Universal set (U)",
+              "meaning": "The set of all objects under discussion; every other set in the problem is a subset of it."
+            },
+            {
+              "term": "Subset (A ⊆ B)",
+              "meaning": "Every element of A is also an element of B. The empty set is a subset of every set."
+            },
+            {
+              "term": "Proper subset (A ⊂ B)",
+              "meaning": "A is a subset of B and A is not equal to B."
+            },
+            {
+              "term": "Interval",
+              "meaning": "A subset of the real line written with brackets: (a, b) excludes the ends, [a, b] includes them."
+            }
           ]
         },
         {
           "type": "table",
           "caption": "Interval notation on the real line",
-          "columns": ["Interval", "Inequality", "Includes a?", "Includes b?"],
+          "columns": [
+            "Interval",
+            "Inequality",
+            "Includes a?",
+            "Includes b?"
+          ],
           "rows": [
-            ["(a, b)", "a < x < b", "No", "No"],
-            ["[a, b]", "a ≤ x ≤ b", "Yes", "Yes"],
-            ["[a, b)", "a ≤ x < b", "Yes", "No"],
-            ["(a, ∞)", "x > a", "No", "Not applicable"],
-            ["(−∞, b]", "x ≤ b", "Not applicable", "Yes"]
+            [
+              "(a, b)",
+              "a < x < b",
+              "No",
+              "No"
+            ],
+            [
+              "[a, b]",
+              "a ≤ x ≤ b",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "[a, b)",
+              "a ≤ x < b",
+              "Yes",
+              "No"
+            ],
+            [
+              "(a, ∞)",
+              "x > a",
+              "No",
+              "Not applicable"
+            ],
+            [
+              "(−∞, b]",
+              "x ≤ b",
+              "Not applicable",
+              "Yes"
+            ]
           ]
         },
         {
           "type": "examples",
           "items": [
-            { "text": "Write the set of positive integers that divide 12 in roster form.", "note": "The divisors are 1, 2, 3, 4, 6 and 12, so the set is {1, 2, 3, 4, 6, 12}. Negative divisors are excluded because the set asks for positive integers only." },
-            { "text": "Write B = {x : x is a real number and x² = 4} in roster form.", "note": "Both 2 and −2 satisfy the equation, so B = {−2, 2}. Solving the equation is part of reading the set-builder notation." }
+            {
+              "text": "Write the set of positive integers that divide 12 in roster form.",
+              "note": "The divisors are 1, 2, 3, 4, 6 and 12, so the set is {1, 2, 3, 4, 6, 12}. Negative divisors are excluded because the set asks for positive integers only."
+            },
+            {
+              "text": "Write B = {x : x is a real number and x² = 4} in roster form.",
+              "note": "Both 2 and −2 satisfy the equation, so B = {−2, 2}. Solving the equation is part of reading the set-builder notation."
+            }
           ]
         }
       ]
@@ -82,23 +142,29 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A is a subset of B when every element of A is an element of B. Checking this is a one-way test: you must confirm that every element of A appears in B, but elements of B that are not in A cause no problem. The collection of all subsets of a set A is itself a set, written P(A) and called the power set of A. If A has n elements, each of the n elements has two independent choices, in or out, so A has exactly 2^n subsets. This includes ∅ and A itself."
+          "text": "A is a subset of B when every element of A is an element of B. Checking this is a one-way test: you must confirm that every element of A appears in B, but elements of B that are not in A cause no problem. The collection of all subsets of a set A is itself a set, written P(A) and called the power set of A. If A has n elements, each of the n elements has two independent choices, in or out, so A has exactly 2ⁿ subsets. This includes ∅ and A itself."
         },
         {
           "type": "bullets",
           "items": [
             "∅ ⊆ A and A ⊆ A for every set A.",
             "If A ⊆ B and B ⊆ A then A = B. This is the standard way to prove two sets equal.",
-            "If A has n elements, P(A) has 2^n elements, so P(A) is always larger than A.",
-            "The number of proper subsets of an n-element set is 2^n − 1, because A itself is excluded.",
-            "The number of subsets of A that contain a particular element is 2^(n−1): fix that element as 'in' and choose the rest freely."
+            "If A has n elements, P(A) has 2ⁿ elements, so P(A) is always larger than A.",
+            "The number of proper subsets of an n-element set is 2ⁿ − 1, because A itself is excluded.",
+            "The number of subsets of A that contain a particular element is 2ⁿ⁻¹: fix that element as 'in' and choose the rest freely."
           ]
         },
         {
           "type": "examples",
           "items": [
-            { "text": "List all subsets of A = {a, b, c}.", "note": "First the empty set ∅; then the singletons {a}, {b}, {c}; then the pairs {a, b}, {a, c}, {b, c}; then the whole set {a, b, c}. That is 1 + 3 + 3 + 1 = 8 = 2³ subsets." },
-            { "text": "How many subsets of {1, 2, 3, 4, 5} contain the element 3?", "note": "Fix 3 in the subset. The other four elements may each be in or out, which gives 2⁴ = 16 subsets. Check by the formula: 2^(5−1) = 16." }
+            {
+              "text": "List all subsets of A = {a, b, c}.",
+              "note": "First the empty set ∅; then the singletons {a}, {b}, {c}; then the pairs {a, b}, {a, c}, {b, c}; then the whole set {a, b, c}. That is 1 + 3 + 3 + 1 = 8 = 2³ subsets."
+            },
+            {
+              "text": "How many subsets of {1, 2, 3, 4, 5} contain the element 3?",
+              "note": "Fix 3 in the subset. The other four elements may each be in or out, which gives 2⁴ = 16 subsets. Check by the formula: 2⁵⁻¹ = 16."
+            }
           ]
         }
       ]
@@ -126,9 +192,18 @@
         {
           "type": "examples",
           "items": [
-            { "text": "U = {1, 2, 3, 4, 5, 6, 7, 8}, A = {2, 4, 6, 8}, B = {3, 4, 5, 6}. Find A ∪ B, A ∩ B, A − B and (A ∪ B)′.", "note": "A ∪ B = {2, 3, 4, 5, 6, 8}; A ∩ B = {4, 6}; A − B = {2, 8}; A ∪ B misses 1 and 7, so (A ∪ B)′ = {1, 7}." },
-            { "text": "Simplify (A ∩ B) ∪ (A ∩ B′).", "note": "Factor out A: the expression is A ∩ (B ∪ B′). Since B ∪ B′ = U, the answer is A ∩ U = A. This is a quick illustration of the distributive law." },
-            { "text": "Use intervals: A = [1, 4] and B = (2, 6]. Find A ∩ B and A ∪ B.", "note": "The overlap is (2, 4], because 2 is excluded by B and 4 is included by both. The union is [1, 6], since every number from 1 to 6 lies in at least one interval and both endpoints are included." }
+            {
+              "text": "U = {1, 2, 3, 4, 5, 6, 7, 8}, A = {2, 4, 6, 8}, B = {3, 4, 5, 6}. Find A ∪ B, A ∩ B, A − B and (A ∪ B)′.",
+              "note": "A ∪ B = {2, 3, 4, 5, 6, 8}; A ∩ B = {4, 6}; A − B = {2, 8}; A ∪ B misses 1 and 7, so (A ∪ B)′ = {1, 7}."
+            },
+            {
+              "text": "Simplify (A ∩ B) ∪ (A ∩ B′).",
+              "note": "Factor out A: the expression is A ∩ (B ∪ B′). Since B ∪ B′ = U, the answer is A ∩ U = A. This is a quick illustration of the distributive law."
+            },
+            {
+              "text": "Use intervals: A = [1, 4] and B = (2, 6]. Find A ∩ B and A ∪ B.",
+              "note": "The overlap is (2, 4], because 2 is excluded by B and 4 is included by both. The union is [1, 6], since every number from 1 to 6 lies in at least one interval and both endpoints are included."
+            }
           ]
         }
       ]
@@ -154,8 +229,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "In a class of 40 students, 25 study Physics, 20 study Chemistry and 10 study both. How many study at least one, and how many study neither?", "note": "At least one is 25 + 20 − 10 = 35. Neither is 40 − 35 = 5." },
-            { "text": "In a survey of 100 people, 60 read newspaper A, 45 read B and 25 read both. How many read exactly one newspaper?", "note": "A only is 60 − 25 = 35 and B only is 45 − 25 = 20, so exactly one is 55. The number reading at least one is 60 + 45 − 25 = 80, and 20 read neither." }
+            {
+              "text": "In a class of 40 students, 25 study Physics, 20 study Chemistry and 10 study both. How many study at least one, and how many study neither?",
+              "note": "At least one is 25 + 20 − 10 = 35. Neither is 40 − 35 = 5."
+            },
+            {
+              "text": "In a survey of 100 people, 60 read newspaper A, 45 read B and 25 read both. How many read exactly one newspaper?",
+              "note": "A only is 60 − 25 = 35 and B only is 45 − 25 = 20, so exactly one is 55. The number reading at least one is 60 + 45 − 25 = 80, and 20 read neither."
+            }
           ]
         }
       ]
@@ -165,18 +246,36 @@
     {
       "caption": "Figure: Two overlapping sets with all four regions labelled",
       "description": "Two circles A and B overlap inside a rectangle that represents the universal set U. The left crescent is labelled 'A only', the lens-shaped overlap is labelled 'A and B', the right crescent is labelled 'B only', and the area of the rectangle outside both circles is labelled 'neither'. The region A ∪ B is shaded, showing that it consists of the three parts inside at least one circle.",
-      "labels": ["rectangle for U", "circle A", "circle B", "A only region", "overlap A ∩ B", "B only region", "neither region", "shaded union A ∪ B"]
+      "labels": [
+        "rectangle for U",
+        "circle A",
+        "circle B",
+        "A only region",
+        "overlap A ∩ B",
+        "B only region",
+        "neither region",
+        "shaded union A ∪ B"
+      ]
     },
     {
       "caption": "Figure: Three-set Venn diagram used to place the eight regions",
       "description": "Three equal circles A, B and C overlap in the centre. The small central triangle where all three meet is filled first and labelled with the triple intersection. Three lens shapes around it hold the pairwise-only regions, three outer crescents hold the single-only regions, and the surrounding rectangle holds the elements in none of the sets. Dashed guide lines connect each label to the region it names.",
-      "labels": ["circle A", "circle B", "circle C", "central triple region", "three pairwise-only regions", "three single-only regions", "outside region for none", "rectangle for U"]
+      "labels": [
+        "circle A",
+        "circle B",
+        "circle C",
+        "central triple region",
+        "three pairwise-only regions",
+        "three single-only regions",
+        "outside region for none",
+        "rectangle for U"
+      ]
     }
   ],
   "keyPoints": [
     "A set is determined by its elements only; order and repetition do not matter.",
     "∅ is a subset of every set, and every set is a subset of itself.",
-    "An n-element set has 2^n subsets and 2^n − 1 proper subsets.",
+    "An n-element set has 2ⁿ subsets and 2ⁿ − 1 proper subsets.",
     "A ∪ B collects everything in either set; A ∩ B keeps only the shared elements.",
     "A − B is not the same as B − A, and A − B = A ∩ B′.",
     "De Morgan's laws turn the complement of a union into an intersection of complements.",
@@ -191,17 +290,50 @@
     "Two-set and three-set survey problems, where the marks are for the Venn regions, not only the final number."
   ],
   "vocabulary": [
-    { "word": "Set", "meaning": "A well-defined collection of distinct objects." },
-    { "word": "Element", "meaning": "An object that belongs to a set." },
-    { "word": "Roster form", "meaning": "A set written by listing its elements inside braces." },
-    { "word": "Set-builder form", "meaning": "A set written by stating the rule its elements obey." },
-    { "word": "Empty set", "meaning": "The set with no elements, written ∅." },
-    { "word": "Subset", "meaning": "A set whose every element belongs to another set." },
-    { "word": "Power set", "meaning": "The set of all subsets of a given set." },
-    { "word": "Union", "meaning": "The set of elements in either of two sets." },
-    { "word": "Intersection", "meaning": "The set of elements common to two sets." },
-    { "word": "Complement", "meaning": "The elements of the universal set that are not in the given set." },
-    { "word": "Disjoint sets", "meaning": "Two sets with no element in common, so their intersection is empty." }
+    {
+      "word": "Set",
+      "meaning": "A well-defined collection of distinct objects."
+    },
+    {
+      "word": "Element",
+      "meaning": "An object that belongs to a set."
+    },
+    {
+      "word": "Roster form",
+      "meaning": "A set written by listing its elements inside braces."
+    },
+    {
+      "word": "Set-builder form",
+      "meaning": "A set written by stating the rule its elements obey."
+    },
+    {
+      "word": "Empty set",
+      "meaning": "The set with no elements, written ∅."
+    },
+    {
+      "word": "Subset",
+      "meaning": "A set whose every element belongs to another set."
+    },
+    {
+      "word": "Power set",
+      "meaning": "The set of all subsets of a given set."
+    },
+    {
+      "word": "Union",
+      "meaning": "The set of elements in either of two sets."
+    },
+    {
+      "word": "Intersection",
+      "meaning": "The set of elements common to two sets."
+    },
+    {
+      "word": "Complement",
+      "meaning": "The elements of the universal set that are not in the given set."
+    },
+    {
+      "word": "Disjoint sets",
+      "meaning": "Two sets with no element in common, so their intersection is empty."
+    }
   ],
   "questions": [
     {
@@ -211,10 +343,15 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The number of subsets of the set {1, 2, 3} is:",
-      "options": ["3 subsets", "6 subsets", "8 subsets", "9 subsets"],
+      "options": [
+        "3 subsets",
+        "6 subsets",
+        "8 subsets",
+        "9 subsets"
+      ],
       "correctIndex": 2,
       "answer": "8 subsets",
-      "explanation": "A set with n elements has 2^n subsets. Here n = 3, so there are 2³ = 8 subsets: ∅, three singletons, three pairs and the whole set.",
+      "explanation": "A set with n elements has 2ⁿ subsets. Here n = 3, so there are 2³ = 8 subsets: ∅, three singletons, three pairs and the whole set.",
       "commonMistake": "Answering 3, which counts only the singletons and forgets the empty set, the pairs and the whole set."
     },
     {
@@ -224,7 +361,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If A = {1, 2, 3} and B = {3, 4}, then A − B equals:",
-      "options": ["{1, 2}", "{3}", "{4}", "{1, 2, 3, 4}"],
+      "options": [
+        "{1, 2}",
+        "{3}",
+        "{4}",
+        "{1, 2, 3, 4}"
+      ],
       "correctIndex": 0,
       "answer": "{1, 2}",
       "explanation": "A − B keeps the elements of A that are not in B. The element 3 is in B, so it is removed, leaving 1 and 2. The element 4 is not in A, so it never enters the answer.",
@@ -237,7 +379,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "In a group of students, n(A) = 12, n(B) = 15 and n(A ∩ B) = 7. Then n(A ∪ B) is:",
-      "options": ["27", "20", "19", "34"],
+      "options": [
+        "27",
+        "20",
+        "19",
+        "34"
+      ],
       "correctIndex": 1,
       "answer": "20",
       "explanation": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 12 + 15 − 7 = 20. The subtraction removes the double count of the seven students who are in both sets.",
@@ -250,7 +397,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "A set A has 4 elements. The number of elements in its power set P(A) is:",
-      "options": ["4", "8", "16", "32"],
+      "options": [
+        "4",
+        "8",
+        "16",
+        "32"
+      ],
       "correctIndex": 2,
       "answer": "16",
       "explanation": "The power set contains every subset of A, and a 4-element set has 2⁴ = 16 subsets, so P(A) has 16 elements.",
@@ -263,7 +415,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "For any two sets A and B, (A ∪ B)′ is equal to:",
-      "options": ["A′ ∪ B′", "A′ ∩ B′", "A ∩ B", "A′ − B′"],
+      "options": [
+        "A′ ∪ B′",
+        "A′ ∩ B′",
+        "A ∩ B",
+        "A′ − B′"
+      ],
       "correctIndex": 1,
       "answer": "A′ ∩ B′",
       "explanation": "This is one of De Morgan's laws. An element is outside A ∪ B exactly when it is outside A and outside B, which is the definition of A′ ∩ B′.",
@@ -276,7 +433,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "U = {1, 2, 3, …, 10}, A is the set of even numbers in U and B is the set of multiples of 3 in U. The number of elements in (A ∪ B)′ is:",
-      "options": ["2 elements", "3 elements", "4 elements", "5 elements"],
+      "options": [
+        "2 elements",
+        "3 elements",
+        "4 elements",
+        "5 elements"
+      ],
       "correctIndex": 1,
       "answer": "3 elements",
       "explanation": "A = {2, 4, 6, 8, 10} and B = {3, 6, 9}, with A ∩ B = {6}. So n(A ∪ B) = 5 + 3 − 1 = 7, and the complement has 10 − 7 = 3 elements. They are 1, 5 and 7.",
@@ -309,8 +471,8 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Fill in the blank: the number of subsets of a set with n elements is ________.",
-      "answer": "2^n",
-      "explanation": "Each of the n elements is either included or excluded, independently, which gives 2 × 2 × … × 2 (n times) = 2^n choices."
+      "answer": "2ⁿ",
+      "explanation": "Each of the n elements is either included or excluded, independently, which gives 2 × 2 × … × 2 (n times) = 2ⁿ choices."
     },
     {
       "id": "isc-11-math-q-sets-10",
@@ -367,5 +529,6 @@
       "explanation": "The proof is a chain of equivalences on a single arbitrary element. The numerical check confirms the identity but cannot replace the proof, because a check covers only one choice of sets.",
       "commonMistake": "Proving only one inclusion. Equality of sets needs both directions, even when the second direction looks automatic."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

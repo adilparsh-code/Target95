@@ -5,8 +5,10 @@
 **Scope:** ICSE IX, ICSE X, ISC XI (860) and ISC XII (860) Mathematics
 
 This matrix maps each official syllabus topic to the registered chapter that
-teaches it. Coverage is about presence and scope, not academic approval: every
-chapter is still `reviewStatus: draft` and every registry entry is `planned`.
+teaches it. Coverage is about presence and scope, not academic approval. On
+10 December 2026 the 56 listed chapters were published after internal QA; each
+carries `reviewStatus: reviewed` and a note that external expert sign-off has
+not been recorded. The one supplementary chapter stays planned and draft.
 
 ## Legend
 
@@ -138,9 +140,10 @@ Algebra 5; Three-Dimensional Geometry 6; Linear Programming 5; Probability 9.
 
 ## Limits of this matrix
 
-- A FULLY COVERED row means the material exists and matches the syllabus scope.
-  It does not mean a subject expert has approved it.
+- A FULLY COVERED row means the material exists, matches the syllabus scope and
+  is published for students. It does not mean an external subject expert has
+  approved it; the internal review limit is recorded in every chapter.
 - The ICSE X and ISC XII baselines are `official-reported`; the primary CISCE
   documents were not re-read from cisce.org in this environment.
-- The ISC XI supplementary chapter needs a product decision: show it as
-  extension material, or hide it from ISC XI navigation.
+- The ISC XI supplementary chapter is hidden from student navigation until the
+  product decides how to present supplementary material.

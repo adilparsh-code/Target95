@@ -4,7 +4,7 @@
   "title": "Limits",
   "kind": "mathematics",
   "tagline": "What a function approaches, and the standard limits that decide it",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Calculus, limits, examination year 2027). Every explanation, example and question was written for BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "A limit describes what a function approaches, not what it equals. That difference matters at a point where the function is undefined: (x² − 4)/(x − 2) has no value at x = 2, yet it approaches 4 as x approaches 2. Limits are the foundation of calculus because both the derivative and the integral are defined through them. The chapter teaches the algebra of limits, the three algebraic tricks (factorising, rationalising and dividing by the highest power), and the standard trigonometric limit sin x/x → 1.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Calculus" },
-      { "label": "Standard trigonometric limit", "value": "lim (x → 0) sin x/x = 1" },
-      { "label": "Power limit", "value": "lim (x → a) (xⁿ − aⁿ)/(x − a) = n a^(n−1)" },
-      { "label": "Indeterminate forms", "value": "0/0 and ∞/∞ need algebra before substitution" }
+      {
+        "label": "Syllabus unit",
+        "value": "Calculus"
+      },
+      {
+        "label": "Standard trigonometric limit",
+        "value": "lim (x → 0) sin x/x = 1"
+      },
+      {
+        "label": "Power limit",
+        "value": "lim (x → a) (xⁿ − aⁿ)/(x − a) = n aⁿ⁻¹"
+      },
+      {
+        "label": "Indeterminate forms",
+        "value": "0/0 and ∞/∞ need algebra before substitution"
+      }
     ]
   },
   "learningOutcomes": [
@@ -50,8 +62,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Evaluate lim (x → 2) (3x² − 4x + 1).", "note": "A polynomial is continuous everywhere, so substitute: 3(4) − 8 + 1 = 5." },
-            { "text": "Evaluate lim (x → 1) (x² − 1)/(x − 1).", "note": "Substitution gives 0/0. Factor the numerator as (x − 1)(x + 1), cancel the common factor, and the limit is lim (x + 1) = 2." }
+            {
+              "text": "Evaluate lim (x → 2) (3x² − 4x + 1).",
+              "note": "A polynomial is continuous everywhere, so substitute: 3(4) − 8 + 1 = 5."
+            },
+            {
+              "text": "Evaluate lim (x → 1) (x² − 1)/(x − 1).",
+              "note": "Substitution gives 0/0. Factor the numerator as (x − 1)(x + 1), cancel the common factor, and the limit is lim (x + 1) = 2."
+            }
           ]
         }
       ]
@@ -67,13 +85,37 @@
         {
           "type": "table",
           "caption": "Choosing a method from the form of the limit",
-          "columns": ["Form after substitution", "Method", "Typical example"],
+          "columns": [
+            "Form after substitution",
+            "Method",
+            "Typical example"
+          ],
           "rows": [
-            ["Defined value", "Substitute directly", "lim (x → 2) x² + 1"],
-            ["0/0 with polynomials", "Factorise and cancel", "lim (x → 3) (x² − 9)/(x − 3)"],
-            ["0/0 with a square root", "Multiply by the conjugate", "lim (x → 0) (√(4 + x) − 2)/x"],
-            ["∞/∞ with polynomials", "Divide by the highest power", "lim (x → ∞) (3x² + 2)/(x² − 1)"],
-            ["∞ − ∞ with roots", "Multiply by the conjugate", "lim (x → ∞) √(x² + x) − x"]
+            [
+              "Defined value",
+              "Substitute directly",
+              "lim (x → 2) x² + 1"
+            ],
+            [
+              "0/0 with polynomials",
+              "Factorise and cancel",
+              "lim (x → 3) (x² − 9)/(x − 3)"
+            ],
+            [
+              "0/0 with a square root",
+              "Multiply by the conjugate",
+              "lim (x → 0) (√(4 + x) − 2)/x"
+            ],
+            [
+              "∞/∞ with polynomials",
+              "Divide by the highest power",
+              "lim (x → ∞) (3x² + 2)/(x² − 1)"
+            ],
+            [
+              "∞ − ∞ with roots",
+              "Multiply by the conjugate",
+              "lim (x → ∞) √(x² + x) − x"
+            ]
           ]
         },
         {
@@ -90,8 +132,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Evaluate lim (x → 3) (x² − 9)/(x − 3).", "note": "Factorise the numerator as (x − 3)(x + 3). After cancelling, the limit is 3 + 3 = 6." },
-            { "text": "Evaluate lim (x → 0) (√(4 + x) − 2)/x.", "note": "Multiply above and below by √(4 + x) + 2. The numerator becomes (4 + x) − 4 = x, so the expression simplifies to 1/(√(4 + x) + 2). The limit is 1/4." }
+            {
+              "text": "Evaluate lim (x → 3) (x² − 9)/(x − 3).",
+              "note": "Factorise the numerator as (x − 3)(x + 3). After cancelling, the limit is 3 + 3 = 6."
+            },
+            {
+              "text": "Evaluate lim (x → 0) (√(4 + x) − 2)/x.",
+              "note": "Multiply above and below by √(4 + x) + 2. The numerator becomes (4 + x) − 4 = x, so the expression simplifies to 1/(√(4 + x) + 2). The limit is 1/4."
+            }
           ]
         }
       ]
@@ -118,8 +166,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Evaluate lim (x → 0) sin 3x/x.", "note": "Write sin 3x/x = 3 · sin 3x/(3x). As x → 0, the fraction tends to 1, so the limit is 3." },
-            { "text": "Evaluate lim (x → 0) (1 − cos 2x)/x².", "note": "Use 1 − cos 2x = 2sin²x. The expression becomes 2(sin x/x)², whose limit is 2 × 1² = 2." }
+            {
+              "text": "Evaluate lim (x → 0) sin 3x/x.",
+              "note": "Write sin 3x/x = 3 · sin 3x/(3x). As x → 0, the fraction tends to 1, so the limit is 3."
+            },
+            {
+              "text": "Evaluate lim (x → 0) (1 − cos 2x)/x².",
+              "note": "Use 1 − cos 2x = 2sin²x. The expression becomes 2(sin x/x)², whose limit is 2 × 1² = 2."
+            }
           ]
         }
       ]
@@ -129,12 +183,25 @@
     {
       "caption": "Figure: A removable discontinuity on the graph of a rational function",
       "description": "A curve is drawn with a small open circle at the point where x equals a, showing that the function is undefined there. The curve approaches the same height from the left and from the right, and a dashed horizontal line marks that height as the limit L. A vertical dashed line marks x = a, and labels show the left-hand and right-hand approaches.",
-      "labels": ["curve", "open circle at x = a", "vertical dashed line", "horizontal dashed line at L", "approach from the left", "approach from the right"]
+      "labels": [
+        "curve",
+        "open circle at x = a",
+        "vertical dashed line",
+        "horizontal dashed line at L",
+        "approach from the left",
+        "approach from the right"
+      ]
     },
     {
       "caption": "Figure: Graph of sin x over x near the origin",
       "description": "Two curves are drawn on the same axes: the straight line y = 1 and the curve y = sin x/x for x close to zero but not equal to zero. The curve approaches the line from below on both sides and is undefined at the origin, where an open circle is drawn. The vertical axis is marked at 1, and a note indicates that the value at zero is not defined but the limit is 1.",
-      "labels": ["horizontal line y = 1", "curve y = sin x/x", "open circle at the origin", "approach from both sides", "limit value 1"]
+      "labels": [
+        "horizontal line y = 1",
+        "curve y = sin x/x",
+        "open circle at the origin",
+        "approach from both sides",
+        "limit value 1"
+      ]
     }
   ],
   "keyPoints": [
@@ -156,12 +223,30 @@
     "Computing (1 − cos x)/x² using the half-angle identity."
   ],
   "vocabulary": [
-    { "word": "Limit", "meaning": "The value a function approaches as the input approaches a stated point." },
-    { "word": "Indeterminate form", "meaning": "An expression such as 0/0 or ∞/∞ whose value is not determined by the form alone." },
-    { "word": "Left-hand limit", "meaning": "The limit taken as x approaches a from values smaller than a." },
-    { "word": "Right-hand limit", "meaning": "The limit taken as x approaches a from values larger than a." },
-    { "word": "Conjugate", "meaning": "The expression obtained by reversing the sign between two terms, used to remove a square root." },
-    { "word": "Limit at infinity", "meaning": "The value a function approaches as x grows without bound." }
+    {
+      "word": "Limit",
+      "meaning": "The value a function approaches as the input approaches a stated point."
+    },
+    {
+      "word": "Indeterminate form",
+      "meaning": "An expression such as 0/0 or ∞/∞ whose value is not determined by the form alone."
+    },
+    {
+      "word": "Left-hand limit",
+      "meaning": "The limit taken as x approaches a from values smaller than a."
+    },
+    {
+      "word": "Right-hand limit",
+      "meaning": "The limit taken as x approaches a from values larger than a."
+    },
+    {
+      "word": "Conjugate",
+      "meaning": "The expression obtained by reversing the sign between two terms, used to remove a square root."
+    },
+    {
+      "word": "Limit at infinity",
+      "meaning": "The value a function approaches as x grows without bound."
+    }
   ],
   "questions": [
     {
@@ -171,7 +256,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of lim (x → 2) (x² − 4)/(x − 2) is:",
-      "options": ["4 exactly", "2 exactly", "0 exactly", "It does not exist"],
+      "options": [
+        "4 exactly",
+        "2 exactly",
+        "0 exactly",
+        "It does not exist"
+      ],
       "correctIndex": 0,
       "answer": "4 exactly",
       "explanation": "Factorise the numerator as (x − 2)(x + 2). After cancelling, the expression is x + 2, whose limit at x = 2 is 4.",
@@ -184,7 +274,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of lim (x → 0) sin x/x is:",
-      "options": ["1 exactly", "0 exactly", "It does not exist", "infinity"],
+      "options": [
+        "1 exactly",
+        "0 exactly",
+        "It does not exist",
+        "infinity"
+      ],
       "correctIndex": 0,
       "answer": "1 exactly",
       "explanation": "This is the fundamental trigonometric limit, valid with x in radians. Near zero, sin x is approximately x, so the ratio approaches 1.",
@@ -197,7 +292,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of lim (x → 0) (1 − cos x)/x² is:",
-      "options": ["1/2", "1", "0", "2"],
+      "options": [
+        "1/2",
+        "1",
+        "0",
+        "2"
+      ],
       "correctIndex": 0,
       "answer": "1/2",
       "explanation": "Write 1 − cos x = 2sin²(x/2). Then the expression is 2 sin²(x/2)/x² = (1/2)[sin(x/2)/(x/2)]², whose limit is 1/2.",
@@ -210,7 +310,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of lim (x → ∞) (3x² + 2)/(x² − 1) is:",
-      "options": ["3 exactly", "0 exactly", "infinity", "2 exactly"],
+      "options": [
+        "3 exactly",
+        "0 exactly",
+        "infinity",
+        "2 exactly"
+      ],
       "correctIndex": 0,
       "answer": "3 exactly",
       "explanation": "Divide numerator and denominator by x². The expression becomes (3 + 2/x²)/(1 − 1/x²), and both small fractions tend to zero, leaving 3.",
@@ -223,7 +328,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of lim (x → 3) (x² − 9)/(x − 3) is:",
-      "options": ["6 exactly", "3 exactly", "9 exactly", "0 exactly"],
+      "options": [
+        "6 exactly",
+        "3 exactly",
+        "9 exactly",
+        "0 exactly"
+      ],
       "correctIndex": 0,
       "answer": "6 exactly",
       "explanation": "The numerator factors as (x − 3)(x + 3). Cancelling the common factor leaves x + 3, whose value at x = 3 is 6.",
@@ -236,7 +346,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The value of lim (x → 0) (√(1 + x) − 1)/x is:",
-      "options": ["1/2", "1", "0", "2"],
+      "options": [
+        "1/2",
+        "1",
+        "0",
+        "2"
+      ],
       "correctIndex": 0,
       "answer": "1/2",
       "explanation": "Multiply above and below by √(1 + x) + 1. The numerator becomes (1 + x) − 1 = x, so the expression simplifies to 1/(√(1 + x) + 1), whose limit is 1/2.",
@@ -259,8 +374,8 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Fill in the blank: lim (x → a) (xⁿ − aⁿ)/(x − a) = ________.",
-      "answer": "n a^(n−1)",
-      "explanation": "The numerator factors as (x − a) times a sum of n terms, each approaching a^(n−1). The result is the derivative of xⁿ at x = a."
+      "answer": "n aⁿ⁻¹",
+      "explanation": "The numerator factors as (x − a) times a sum of n terms, each approaching aⁿ⁻¹. The result is the derivative of xⁿ at x = a."
     },
     {
       "id": "isc-11-math-q-limits-09",
@@ -327,5 +442,6 @@
       "explanation": "The expression has the indeterminate form ∞ − ∞. The conjugate converts it into a quotient in which the highest powers can be compared directly.",
       "commonMistake": "Treating √(x² + x) as x + 1/2 immediately; that shortcut is the answer, not a proof."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

@@ -4,7 +4,7 @@
   "title": "Coordinate Geometry",
   "kind": "mathematics",
   "tagline": "The Cartesian plane, plotting, the distance formula and graphical solutions",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep. Every distance, midpoint, area and line-intersection figure in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question."
@@ -67,7 +67,7 @@
           "items": [
             {
               "term": "Distance formula",
-              "meaning": "The distance between (x1, y1) and (x2, y2) is the square root of ((x1 - x2)^2 + (y1 - y2)^2)."
+              "meaning": "The distance between (x₁, y₁) and (x₂, y₂) is the square √((x₁ - x₂)² + (y₁ - y₂)²)."
             },
             {
               "term": "Midpoint",
@@ -80,7 +80,7 @@
           "items": [
             "Take the difference in x and the difference in y, square each, add, then take the square root.",
             "The formula is unaffected by the order of the points, since both differences change sign and squaring removes the sign.",
-            "The midpoint of (x1, y1) and (x2, y2) is ((x1 + x2)/2, (y1 + y2)/2), which is why the midpoint of a segment also lies on the segment."
+            "The midpoint of (x₁, y₁) and (x₂, y₂) is ((x₁ + x₂)/2, (y₁ + y₂)/2), which is why the midpoint of a segment also lies on the segment."
           ]
         },
         {
@@ -88,7 +88,7 @@
           "items": [
             {
               "text": "Find the distance between the points (2, 3) and (7, 15).",
-              "note": "The difference in x is 7 - 2 = 5 and the difference in y is 15 - 3 = 12. The distance is root(5^2 + 12^2) = root(25 + 144) = root 169 = 13."
+              "note": "The difference in x is 7 - 2 = 5 and the difference in y is 15 - 3 = 12. The distance is √(5² + 12²) = √(25 + 144) = √169 = 13."
             }
           ]
         }
@@ -105,7 +105,7 @@
         {
           "type": "bullets",
           "items": [
-            "Area = half of the absolute value of x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2).",
+            "Area = half of the absolute value of x₁(y₂ - y₃) + x₂(y₃ - y₁) + x₃(y₁ - y₂).",
             "The area is a single number, so an ordered triple of vertices gives one area and not three; the formula is symmetric in the three points.",
             "A negative result simply means the vertices were listed in clockwise order, so the absolute value is taken."
           ]
@@ -115,7 +115,7 @@
           "items": [
             {
               "text": "Find the area of the triangle with vertices (0, 0), (6, 0) and (0, 5).",
-              "note": "The two points on the axes form a right triangle of base 6 and height 5, so the area is half x 6 x 5 = 15 square units. The formula gives x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2) = 0(0 - 5) + 6(5 - 0) + 0(0 - 0) = 30, and half of 30 is 15."
+              "note": "The two points on the axes form a right triangle of base 6 and height 5, so the area is half x 6 × 5 = 15 square units. The formula gives x₁(y₂ - y₃) + x₂(y₃ - y₁) + x₃(y₁ - y₂) = 0(0 - 5) + 6(5 - 0) + 0(0 - 0) = 30, and half of 30 is 15."
             }
           ]
         }
@@ -154,10 +154,10 @@
     "The x-coordinate is written first and measures the horizontal distance; the y-coordinate measures the vertical distance.",
     "Quadrant II has a negative x and a positive y; quadrant III has both negative.",
     "A point on the x-axis has y = 0, and a point on the y-axis has x = 0.",
-    "Distance between two points = root of ((x1 - x2)^2 + (y1 - y2)^2).",
+    "Distance between two points = √((x₁ - x₂)² + (y₁ - y₂)²).",
     "The distance formula is Pythagoras applied to the horizontal and vertical differences.",
     "The midpoint of two points is the average of the corresponding coordinates.",
-    "Area of a triangle from vertices = half the absolute value of x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2).",
+    "Area of a triangle from vertices = half the absolute value of x₁(y₂ - y₃) + x₂(y₃ - y₁) + x₃(y₁ - y₂).",
     "Two parallel lines never meet, so the pair has no solution; coincident lines meet everywhere, so the pair has infinitely many.",
     "A graphical answer is only as accurate as the scale drawn, so read off the crossing point carefully."
   ],
@@ -196,12 +196,27 @@
     {
       "caption": "Figure: The four quadrants and the sign of each coordinate",
       "description": "A pair of axes divides the plane into four regions. Each region is labelled with its quadrant number and with the signs of x and y there, so the first quadrant shows plus plus, the second minus plus, the third minus minus and the fourth plus minus. A sample point is plotted in each quadrant with a dashed path to both axes.",
-      "labels": ["x-axis","y-axis","quadrant I signs","quadrant II signs","quadrant III signs","quadrant IV signs","sample point in each quadrant"]
+      "labels": [
+        "x-axis",
+        "y-axis",
+        "quadrant I signs",
+        "quadrant II signs",
+        "quadrant III signs",
+        "quadrant IV signs",
+        "sample point in each quadrant"
+      ]
     },
     {
       "caption": "Figure: Distance formula as a right triangle",
-      "description": "Two points are plotted and joined by a segment. A horizontal line is drawn from the left point and a vertical line from the right point, meeting to form a right triangle. The horizontal leg is labelled x2 minus x1, the vertical leg y2 minus y1, and the hypotenuse is the distance between the points, so Pythagoras gives the distance formula.",
-      "labels": ["two plotted points","segment between them","horizontal leg x2 - x1","vertical leg y2 - y1","right angle","hypotenuse as the distance"]
+      "description": "Two points are plotted and joined by a segment. A horizontal line is drawn from the left point and a vertical line from the right point, meeting to form a right triangle. The horizontal leg is labelled x₂ minus x₁, the vertical leg y₂ minus y₁, and the hypotenuse is the distance between the points, so Pythagoras gives the distance formula.",
+      "labels": [
+        "two plotted points",
+        "segment between them",
+        "horizontal leg x₂ - x₁",
+        "vertical leg y₂ - y₁",
+        "right angle",
+        "hypotenuse as the distance"
+      ]
     }
   ],
   "questions": [
@@ -238,7 +253,7 @@
       ],
       "correctIndex": 0,
       "answer": "5",
-      "explanation": "The differences are 3 in x and 4 in y, so the distance is root(3^2 + 4^2) = root(9 + 16) = root 25 = 5.",
+      "explanation": "The differences are 3 in x and 4 in y, so the distance is √(3² + 4²) = √(9 + 16) = √25 = 5.",
       "commonMistake": "Giving 25, which is the square of the distance rather than the distance itself."
     },
     {
@@ -274,8 +289,8 @@
       ],
       "correctIndex": 0,
       "answer": "24 square units",
-      "explanation": "The vertices lie on the axes, so the triangle is right-angled with base 8 and height 6. The area is half x 8 x 6 = 24 square units.",
-      "commonMistake": "Using 8 x 6 = 48, which is the area of the enclosing rectangle rather than of the triangle."
+      "explanation": "The vertices lie on the axes, so the triangle is right-angled with base 8 and height 6. The area is half x 8 × 6 = 24 square units.",
+      "commonMistake": "Using 8 × 6 = 48, which is the area of the enclosing rectangle rather than of the triangle."
     },
     {
       "id": "icse-9-math-q-coo-05",
@@ -292,7 +307,7 @@
       ],
       "correctIndex": 0,
       "answer": "13",
-      "explanation": "The origin is (0, 0), so the distance is root((-5 - 0)^2 + (-12 - 0)^2) = root(25 + 144) = root 169 = 13, using the 5-12-13 triple.",
+      "explanation": "The origin is (0, 0), so the distance is √((-5 - 0)² + (-12 - 0)²) = √(25 + 144) = √169 = 13, using the 5-12-13 triple.",
       "commonMistake": "Giving -13, since a distance cannot be negative even though both coordinates are."
     },
     {
@@ -313,7 +328,7 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Fill in the blank: the distance formula is the square root of the sum of the squares of the differences in the two ________.",
-      "answer": "coordinates, that is (x1 - x2)^2 and (y1 - y2)^2",
+      "answer": "coordinates, that is (x₁ - x₂)² and (y₁ - y₂)²",
       "explanation": "The two differences are the horizontal and vertical legs of a right triangle, so the formula is Pythagoras written in coordinates.",
       "commonMistake": "Adding the differences instead of squaring and adding, which loses the right angle."
     },
@@ -335,8 +350,8 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find the distance between the points (2, -1) and (-3, 4).",
-      "answer": "The difference in x is -3 - 2 = -5 and the difference in y is 4 - (-1) = 5. The distance is root((-5)^2 + 5^2) = root(25 + 25) = root 50 = 5 root 2 units.",
-      "explanation": "Both differences here have the same magnitude, so the root simplifies to 5 root 2 rather than coming out as a whole number.",
+      "answer": "The difference in x is -3 - 2 = -5 and the difference in y is 4 - (-1) = 5. The distance is √((-5)² + 5²) = √(25 + 25) = √50 = 5 √2 units.",
+      "explanation": "Both differences here have the same magnitude, so the root simplifies to 5 √2 rather than coming out as a whole number.",
       "commonMistake": "Writing 4 - 2 = 2 for the difference in y, forgetting that the second coordinate is negative."
     },
     {
@@ -346,7 +361,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Find the midpoint of the points (6, 4) and (-2, 10), and show that this point is equidistant from both given points.",
-      "answer": "The midpoint is ((6 + -2)/2, (4 + 10)/2) = (4/2, 14/2) = (2, 7). Its distance from (6, 4) is root((2 - 6)^2 + (7 - 4)^2) = root(16 + 9) = root 25 = 5. Its distance from (-2, 10) is root((2 - (-2))^2 + (7 - 10)^2) = root(16 + 9) = root 25 = 5. Both distances are 5, so the midpoint is equidistant from the two points as required.",
+      "answer": "The midpoint is ((6 + -2)/2, (4 + 10)/2) = (4/2, 14/2) = (2, 7). Its distance from (6, 4) is √((2 - 6)² + (7 - 4)²) = √(16 + 9) = √25 = 5. Its distance from (-2, 10) is √((2 - (-2))² + (7 - 10)²) = √(16 + 9) = √25 = 5. Both distances are 5, so the midpoint is equidistant from the two points as required.",
       "explanation": "The midpoint lies exactly halfway along the segment, which is precisely what being equidistant from the endpoints means.",
       "commonMistake": "Averaging only one of the two coordinates, or dividing by 4 instead of 2."
     },
@@ -357,7 +372,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Find the length of the line segment joining (1, 7) and (5, 2), and find a point that divides this segment into two equal parts.",
-      "answer": "The differences are 5 - 1 = 4 and 2 - 7 = -5, so the length is root(4^2 + (-5)^2) = root(16 + 25) = root 41 units. The midpoint is ((1 + 5)/2, (7 + 2)/2) = (6/2, 9/2) = (3, 9/2), that is (3, 4.5).",
+      "answer": "The differences are 5 - 1 = 4 and 2 - 7 = -5, so the length is √(4² + (-5)²) = √(16 + 25) = √41 units. The midpoint is ((1 + 5)/2, (7 + 2)/2) = (6/2, 9/2) = (3, 9/2), that is (3, 4.5).",
       "explanation": "The distance and the midpoint use the same two differences, one squared and one averaged, so both come from a single reading of the points.",
       "commonMistake": "Getting 4.5 from the y-average while writing the coordinates in the order (4.5, 3)."
     },
@@ -368,7 +383,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "Find the area of the triangle whose vertices are A(1, 2), B(4, 6) and C(6, 3).",
-      "answer": "Taking x1 = 1, y1 = 2, x2 = 4, y2 = 6, x3 = 6, y3 = 3, the sum is x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2) = 1(6 - 3) + 4(3 - 2) + 6(2 - 6) = 3 + 4 - 24 = -17. The area is half the absolute value, so 17/2 = 8.5 square units. As a check, AB has length root(3^2 + 4^2) = 5 and the perpendicular distance from C to the line AB is 17/5, giving half x 5 x 17/5 = 8.5 square units.",
+      "answer": "Taking x₁ = 1, y₁ = 2, x₂ = 4, y₂ = 6, x₃ = 6, y₃ = 3, the sum is x₁(y₂ - y₃) + x₂(y₃ - y₁) + x₃(y₁ - y₂) = 1(6 - 3) + 4(3 - 2) + 6(2 - 6) = 3 + 4 - 24 = -17. The area is half the absolute value, so 17/2 = 8.5 square units. As a check, AB has length √(3² + 4²) = 5 and the perpendicular distance from C to the line AB is 17/5, giving half x 5 × 17/5 = 8.5 square units.",
       "explanation": "The negative sign only records that the vertices were listed anticlockwise, and taking the absolute value is always necessary.",
       "commonMistake": "Reporting -8.5 square units as the area, forgetting that an area cannot be negative."
     },
@@ -379,7 +394,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A quadrilateral has vertices P(0, 0), Q(8, 0), R(8, 5) and S(0, 5). Find its area using the coordinate method, and name the shape.",
-      "answer": "The four vertices are the corners of an axis-aligned figure with horizontal side PQ of length 8 and vertical side PS of length 5, so the shape is a rectangle of area 8 x 5 = 40 square units. By the triangle method, splitting along PR gives triangle PQR with vertices (0, 0), (8, 0) and (8, 5), whose area is half of root-free computation: x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2) = 0(0 - 5) + 8(5 - 0) + 8(0 - 0) = 40, so the area is 20. Triangle PRS with vertices (0, 0), (8, 5) and (0, 5) gives 0(5 - 5) + 8(5 - 0) + 0(0 - 5) = 40, so the area is 20. The total is 20 + 20 = 40 square units, which agrees.",
+      "answer": "The four vertices are the corners of an axis-aligned figure with horizontal side PQ of length 8 and vertical side PS of length 5, so the shape is a rectangle of area 8 × 5 = 40 square units. By the triangle method, splitting along PR gives triangle PQR with vertices (0, 0), (8, 0) and (8, 5), whose area is half of root-free computation: x₁(y₂ - y₃) + x₂(y₃ - y₁) + x₃(y₁ - y₂) = 0(0 - 5) + 8(5 - 0) + 8(0 - 0) = 40, so the area is 20. Triangle PRS with vertices (0, 0), (8, 5) and (0, 5) gives 0(5 - 5) + 8(5 - 0) + 0(0 - 5) = 40, so the area is 20. The total is 20 + 20 = 40 square units, which agrees.",
       "explanation": "Splitting the quadrilateral along a diagonal turns it into two triangles, each of which the coordinate formula handles directly.",
       "commonMistake": "Applying the triangle formula to four points without splitting, since the formula is defined for exactly three vertices."
     },
@@ -434,7 +449,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find the area of the triangle formed by the points (0, 0), (9, 0) and (9, 12).",
-      "answer": "The first two points lie on the x-axis and the third shares the x-coordinate 9 with the second, so the triangle is right-angled at (9, 0) with base 9 along the x-axis and height 12 up the vertical line x = 9. The area is half x 9 x 12 = 54 square units.",
+      "answer": "The first two points lie on the x-axis and the third shares the x-coordinate 9 with the second, so the triangle is right-angled at (9, 0) with base 9 along the x-axis and height 12 up the vertical line x = 9. The area is half x 9 × 12 = 54 square units.",
       "explanation": "A shared x-coordinate or y-coordinate means the connecting side is vertical or horizontal, which makes the height easy to read off directly.",
       "commonMistake": "Using 9 + 12 as the base, treating the two legs as a single horizontal length."
     },
@@ -445,7 +460,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "A rectangle has vertices at (2, 3), (2, 11), (10, 11) and (10, 3). Find its area, its perimeter and its centre.",
-      "answer": "The vertices share x-coordinates 2 and 10, and y-coordinates 3 and 11, so the rectangle has width 10 - 2 = 8 and height 11 - 3 = 8, making it a square. The area is 8 x 8 = 64 square units. The perimeter is 4 x 8 = 32 units. The centre is the midpoint of the diagonal from (2, 3) to (10, 11), which is ((2 + 10)/2, (3 + 11)/2) = (6, 7).",
+      "answer": "The vertices share x-coordinates 2 and 10, and y-coordinates 3 and 11, so the rectangle has width 10 - 2 = 8 and height 11 - 3 = 8, making it a square. The area is 8 × 8 = 64 square units. The perimeter is 4 × 8 = 32 units. The centre is the midpoint of the diagonal from (2, 3) to (10, 11), which is ((2 + 10)/2, (3 + 11)/2) = (6, 7).",
       "explanation": "Reading the equal coordinate differences shows the rectangle is actually a square, and the centre of any rectangle is the midpoint of either diagonal.",
       "commonMistake": "Taking the centre as (12, 14), which adds the vertices rather than averaging them."
     },
@@ -456,7 +471,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find the coordinates of the point that is 6 units from the origin on the positive y-axis.",
-      "answer": "A point on the positive y-axis has the form (0, y) with y positive. Its distance from the origin is root(0^2 + y^2) = root(y^2) = y since y is positive. Setting this equal to 6 gives y = 6, so the point is (0, 6).",
+      "answer": "A point on the positive y-axis has the form (0, y) with y positive. Its distance from the origin is √(0² + y²) = √(y²) = y since y is positive. Setting this equal to 6 gives y = 6, so the point is (0, 6).",
       "explanation": "On an axis one coordinate is zero, so the distance from the origin is simply the magnitude of the other coordinate.",
       "commonMistake": "Giving (0, -6), which is on the negative y-axis rather than the positive one."
     },
@@ -500,7 +515,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "Show that the points A(1, 1), B(7, 1) and C(4, 6) form a triangle whose area is 15 square units.",
-      "answer": "Since A and B share the y-coordinate 1, the segment AB is horizontal with length 7 - 1 = 6. The perpendicular distance from C to the line y = 1 is 6 - 1 = 5. The area is half x 6 x 5 = 15 square units. Using the coordinate formula to confirm: x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2) = 1(1 - 6) + 7(6 - 1) + 4(1 - 1) = -5 + 35 + 0 = 30, and half the absolute value is 15 square units. The sides are AB = 6, AC = root(3^2 + 5^2) = root 34 and BC = root(3^2 + 5^2) = root 34, so the triangle is isosceles.",
+      "answer": "Since A and B share the y-coordinate 1, the segment AB is horizontal with length 7 - 1 = 6. The perpendicular distance from C to the line y = 1 is 6 - 1 = 5. The area is half x 6 × 5 = 15 square units. Using the coordinate formula to confirm: x₁(y₂ - y₃) + x₂(y₃ - y₁) + x₃(y₁ - y₂) = 1(1 - 6) + 7(6 - 1) + 4(1 - 1) = -5 + 35 + 0 = 30, and half the absolute value is 15 square units. The sides are AB = 6, AC = √(3² + 5²) = √34 and BC = √(3² + 5²) = √34, so the triangle is isosceles.",
       "explanation": "A shared y-coordinate makes one side horizontal, which gives the base and height immediately, and the coordinate formula confirms the same value.",
       "commonMistake": "Measuring the height as 6 instead of 5, forgetting that it is the vertical distance from C down to the line through A and B."
     },
@@ -521,10 +536,11 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "The distance between two points P(x1, y1) and Q(x2, y2) is 13 units, the difference in their x-coordinates is 5 and the difference in their y-coordinates is 12. Find two possible pairs of coordinates for P and Q.",
-      "answer": "The distance formula gives root(5^2 + 12^2) = root(25 + 144) = root 169 = 13, so the data is consistent with the 5-12-13 triple. One pair is P(2, 1) and Q(7, 13), since the x-difference is 7 - 2 = 5 and the y-difference is 13 - 1 = 12. Another pair is P(-3, 4) and Q(2, 16), since the x-difference is 2 - (-3) = 5 and the y-difference is 16 - 4 = 12. In both cases the distance is root(25 + 144) = 13, so both pairs satisfy the conditions.",
+      "prompt": "The distance between two points P(x₁, y₁) and Q(x₂, y₂) is 13 units, the difference in their x-coordinates is 5 and the difference in their y-coordinates is 12. Find two possible pairs of coordinates for P and Q.",
+      "answer": "The distance formula gives √(5² + 12²) = √(25 + 144) = √169 = 13, so the data is consistent with the 5-12-13 triple. One pair is P(2, 1) and Q(7, 13), since the x-difference is 7 - 2 = 5 and the y-difference is 13 - 1 = 12. Another pair is P(-3, 4) and Q(2, 16), since the x-difference is 2 - (-3) = 5 and the y-difference is 16 - 4 = 12. In both cases the distance is √(25 + 144) = 13, so both pairs satisfy the conditions.",
       "explanation": "The differences fix the length but not the position, so infinitely many pairs work; shifting both points by the same amount in both coordinates gives a further valid pair.",
       "commonMistake": "Giving only one pair, when the question asks for two."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

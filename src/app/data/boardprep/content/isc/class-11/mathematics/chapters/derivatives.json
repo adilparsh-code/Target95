@@ -4,7 +4,7 @@
   "title": "Derivatives",
   "kind": "mathematics",
   "tagline": "Rate of change, first principles and the rules that speed them up",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Calculus, derivatives, examination year 2027). All explanations, examples and the fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was copied."
@@ -12,10 +12,22 @@
   "overview": {
     "intro": "The derivative measures how fast a quantity changes. Geometrically it is the slope of the tangent to the curve, and physically it is the instantaneous rate of change, such as speed from a position function. It is defined as the limit of a difference quotient, and that definition is used once to derive the standard results. After that, the power, product, quotient and chain rules do the work. The chapter ends with the second derivative, which measures how the slope itself changes and which later decides whether a critical point is a maximum or a minimum.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Calculus" },
-      { "label": "Definition", "value": "f′(x) = lim (h → 0) [f(x + h) − f(x)]/h" },
-      { "label": "Power rule", "value": "d/dx (xⁿ) = n x^(n−1)" },
-      { "label": "Chain rule", "value": "dy/dx = dy/du × du/dx" }
+      {
+        "label": "Syllabus unit",
+        "value": "Calculus"
+      },
+      {
+        "label": "Definition",
+        "value": "f′(x) = lim (h → 0) [f(x + h) − f(x)]/h"
+      },
+      {
+        "label": "Power rule",
+        "value": "d/dx (xⁿ) = n xⁿ⁻¹"
+      },
+      {
+        "label": "Chain rule",
+        "value": "dy/dx = dy/du × du/dx"
+      }
     ]
   },
   "learningOutcomes": [
@@ -41,7 +53,7 @@
             "Expand f(x + h) carefully; the term f(x) must cancel before dividing by h.",
             "After cancelling, h remains in the denominator only if the algebra is incomplete.",
             "The derivative of a constant is zero, because a horizontal line has zero slope.",
-            "The derivative of x is 1, and the derivative of xⁿ is n x^(n−1) for every real n.",
+            "The derivative of x is 1, and the derivative of xⁿ is n xⁿ⁻¹ for every real n.",
             "The derivative of sin x is cos x and the derivative of cos x is −sin x, with x in radians.",
             "f′(a) is the slope of the tangent at x = a, so the tangent is y − f(a) = f′(a)(x − a).",
             "The normal is perpendicular to the tangent, so its slope is −1/f′(a) when f′(a) ≠ 0."
@@ -50,8 +62,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Differentiate f(x) = x² from first principles.", "note": "f(x + h) − f(x) = (x + h)² − x² = 2xh + h². Dividing by h gives 2x + h, and the limit as h → 0 is 2x." },
-            { "text": "Differentiate f(x) = 1/x from first principles, for x ≠ 0.", "note": "The difference quotient is [1/(x + h) − 1/x]/h = [(x − (x + h))/(x(x + h))]/h = −1/(x(x + h)). The limit is −1/x²." }
+            {
+              "text": "Differentiate f(x) = x² from first principles.",
+              "note": "f(x + h) − f(x) = (x + h)² − x² = 2xh + h². Dividing by h gives 2x + h, and the limit as h → 0 is 2x."
+            },
+            {
+              "text": "Differentiate f(x) = 1/x from first principles, for x ≠ 0.",
+              "note": "The difference quotient is [1/(x + h) − 1/x]/h = [(x − (x + h))/(x(x + h))]/h = −1/(x(x + h)). The limit is −1/x²."
+            }
           ]
         }
       ]
@@ -67,14 +85,42 @@
         {
           "type": "table",
           "caption": "Standard derivatives used in this chapter",
-          "columns": ["Function", "Derivative", "Note"],
+          "columns": [
+            "Function",
+            "Derivative",
+            "Note"
+          ],
           "rows": [
-            ["xⁿ", "n x^(n−1)", "Valid for every real n where the power is defined"],
-            ["sin x", "cos x", "x in radians"],
-            ["cos x", "−sin x", "The minus sign is part of the result"],
-            ["tan x", "sec²x", "Where cos x ≠ 0"],
-            ["√x", "1/(2√x)", "The case n = 1/2 of the power rule"],
-            ["1/x", "−1/x²", "The case n = −1 of the power rule"]
+            [
+              "xⁿ",
+              "n xⁿ⁻¹",
+              "Valid for every real n where the power is defined"
+            ],
+            [
+              "sin x",
+              "cos x",
+              "x in radians"
+            ],
+            [
+              "cos x",
+              "−sin x",
+              "The minus sign is part of the result"
+            ],
+            [
+              "tan x",
+              "sec²x",
+              "Where cos x ≠ 0"
+            ],
+            [
+              "√x",
+              "1/(2√x)",
+              "The case n = 1/2 of the power rule"
+            ],
+            [
+              "1/x",
+              "−1/x²",
+              "The case n = −1 of the power rule"
+            ]
           ]
         },
         {
@@ -83,7 +129,7 @@
             "Product rule: (uv)′ = u′v + uv′.",
             "Quotient rule: (u/v)′ = (u′v − uv′)/v².",
             "Chain rule: d/dx f(g(x)) = f′(g(x)) × g′(x).",
-            "For (ax + b)ⁿ, the derivative is n a (ax + b)^(n−1).",
+            "For (ax + b)ⁿ, the derivative is n a (ax + b)ⁿ⁻¹.",
             "For sin(ax), the derivative is a cos(ax).",
             "The second derivative is the derivative of the first derivative, written f″(x) or d²y/dx²."
           ]
@@ -91,8 +137,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Differentiate y = x² sin x.", "note": "With u = x² and v = sin x, the product rule gives 2x sin x + x² cos x." },
-            { "text": "Differentiate y = x/(x + 1).", "note": "The quotient rule gives [(1)(x + 1) − x(1)]/(x + 1)² = 1/(x + 1)². The derivative is positive everywhere it is defined, so the function is increasing on each side of x = −1." }
+            {
+              "text": "Differentiate y = x² sin x.",
+              "note": "With u = x² and v = sin x, the product rule gives 2x sin x + x² cos x."
+            },
+            {
+              "text": "Differentiate y = x/(x + 1).",
+              "note": "The quotient rule gives [(1)(x + 1) − x(1)]/(x + 1)² = 1/(x + 1)². The derivative is positive everywhere it is defined, so the function is increasing on each side of x = −1."
+            }
           ]
         }
       ]
@@ -119,8 +171,14 @@
         {
           "type": "examples",
           "items": [
-            { "text": "Find the tangent to y = x² at (2, 4).", "note": "The derivative is 2x, so the slope at x = 2 is 4. The tangent is y − 4 = 4(x − 2), that is y = 4x − 4." },
-            { "text": "Find the second derivative of y = x² sin x.", "note": "The first derivative is 2x sin x + x² cos x. Differentiating again gives 2 sin x + 2x cos x + 2x cos x − x² sin x = (2 − x²) sin x + 4x cos x." }
+            {
+              "text": "Find the tangent to y = x² at (2, 4).",
+              "note": "The derivative is 2x, so the slope at x = 2 is 4. The tangent is y − 4 = 4(x − 2), that is y = 4x − 4."
+            },
+            {
+              "text": "Find the second derivative of y = x² sin x.",
+              "note": "The first derivative is 2x sin x + x² cos x. Differentiating again gives 2 sin x + 2x cos x + 2x cos x − x² sin x = (2 − x²) sin x + 4x cos x."
+            }
           ]
         }
       ]
@@ -130,18 +188,33 @@
     {
       "caption": "Figure: Secant approaching the tangent",
       "description": "A curve is drawn with a fixed point P and a nearby point Q. A straight chord joins P and Q, and its slope is labelled as the difference quotient. A second, closer point Q′ is shown with its chord, which is steeper or flatter than the first. A dashed tangent line at P is drawn, and an arrow shows Q moving towards P along the curve.",
-      "labels": ["curve", "fixed point P", "moving point Q", "secant chord", "closer point Q′", "tangent at P", "arrow showing Q approaching P"]
+      "labels": [
+        "curve",
+        "fixed point P",
+        "moving point Q",
+        "secant chord",
+        "closer point Q′",
+        "tangent at P",
+        "arrow showing Q approaching P"
+      ]
     },
     {
       "caption": "Figure: Tangent and normal at a point on a curve",
       "description": "A curve passes through a marked point. A straight tangent line touches the curve at that point, and a second straight line crosses it at a right angle, marked with a small square. The slopes of the two lines are written beside them, and their product is shown as −1 to indicate perpendicularity.",
-      "labels": ["curve", "point of contact", "tangent line", "normal line", "right-angle marker", "slopes m and −1/m"]
+      "labels": [
+        "curve",
+        "point of contact",
+        "tangent line",
+        "normal line",
+        "right-angle marker",
+        "slopes m and −1/m"
+      ]
     }
   ],
   "keyPoints": [
     "The derivative is the limit of the difference quotient as h tends to zero.",
     "Geometrically the derivative is the slope of the tangent at a point.",
-    "The power rule gives d/dx xⁿ = n x^(n−1) for every real n.",
+    "The power rule gives d/dx xⁿ = n xⁿ⁻¹ for every real n.",
     "The product rule is u′v + uv′ and the quotient rule is (u′v − uv′)/v².",
     "The chain rule multiplies the derivative of the outside by the derivative of the inside.",
     "The tangent at a point uses the derivative as its slope; the normal uses the negative reciprocal.",
@@ -157,13 +230,34 @@
     "Explaining why a continuous function such as |x| is not differentiable at a point."
   ],
   "vocabulary": [
-    { "word": "Derivative", "meaning": "The instantaneous rate of change of a function, equal to the slope of its tangent." },
-    { "word": "Difference quotient", "meaning": "The fraction [f(x + h) − f(x)]/h whose limit is the derivative." },
-    { "word": "Tangent", "meaning": "A line that touches a curve at a point and has the same slope there." },
-    { "word": "Normal", "meaning": "A line perpendicular to the tangent at the point of contact." },
-    { "word": "Chain rule", "meaning": "The rule for differentiating a function of a function." },
-    { "word": "Second derivative", "meaning": "The derivative of the derivative, measuring the rate of change of the slope." },
-    { "word": "Stationary point", "meaning": "A point where the first derivative is zero." }
+    {
+      "word": "Derivative",
+      "meaning": "The instantaneous rate of change of a function, equal to the slope of its tangent."
+    },
+    {
+      "word": "Difference quotient",
+      "meaning": "The fraction [f(x + h) − f(x)]/h whose limit is the derivative."
+    },
+    {
+      "word": "Tangent",
+      "meaning": "A line that touches a curve at a point and has the same slope there."
+    },
+    {
+      "word": "Normal",
+      "meaning": "A line perpendicular to the tangent at the point of contact."
+    },
+    {
+      "word": "Chain rule",
+      "meaning": "The rule for differentiating a function of a function."
+    },
+    {
+      "word": "Second derivative",
+      "meaning": "The derivative of the derivative, measuring the rate of change of the slope."
+    },
+    {
+      "word": "Stationary point",
+      "meaning": "A point where the first derivative is zero."
+    }
   ],
   "questions": [
     {
@@ -173,10 +267,15 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The derivative of x⁵ with respect to x is:",
-      "options": ["5x⁴", "x⁴", "5x⁶", "4x⁵"],
+      "options": [
+        "5x⁴",
+        "x⁴",
+        "5x⁶",
+        "4x⁵"
+      ],
       "correctIndex": 0,
       "answer": "5x⁴",
-      "explanation": "The power rule gives d/dx xⁿ = n x^(n−1). With n = 5 the derivative is 5x⁴.",
+      "explanation": "The power rule gives d/dx xⁿ = n xⁿ⁻¹. With n = 5 the derivative is 5x⁴.",
       "commonMistake": "Multiplying by the old power but keeping the old exponent, which gives 5x⁵."
     },
     {
@@ -186,7 +285,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The derivative of 3x² + 2x is:",
-      "options": ["6x + 2", "3x + 2", "6x", "6x² + 2"],
+      "options": [
+        "6x + 2",
+        "3x + 2",
+        "6x",
+        "6x² + 2"
+      ],
       "correctIndex": 0,
       "answer": "6x + 2",
       "explanation": "Differentiate term by term: 3x² gives 6x and 2x gives 2, so the derivative is 6x + 2.",
@@ -199,7 +303,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The derivative of sin x is:",
-      "options": ["cos x", "−cos x", "sin x", "−sin x"],
+      "options": [
+        "cos x",
+        "−cos x",
+        "sin x",
+        "−sin x"
+      ],
       "correctIndex": 0,
       "answer": "cos x",
       "explanation": "The derivative of sine is cosine, with the angle in radians. The derivative of cosine is the one that carries the minus sign.",
@@ -212,7 +321,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The derivative of x² sin x is:",
-      "options": ["2x sin x + x² cos x", "2x cos x", "x² cos x", "2x sin x − x² cos x"],
+      "options": [
+        "2x sin x + x² cos x",
+        "2x cos x",
+        "x² cos x",
+        "2x sin x − x² cos x"
+      ],
       "correctIndex": 0,
       "answer": "2x sin x + x² cos x",
       "explanation": "By the product rule with u = x² and v = sin x, the derivative is u′v + uv′ = 2x sin x + x² cos x.",
@@ -225,7 +339,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The derivative of 1/x, for x ≠ 0, is:",
-      "options": ["−1/x²", "1/x²", "−1/x", "ln x"],
+      "options": [
+        "−1/x²",
+        "1/x²",
+        "−1/x",
+        "ln x"
+      ],
       "correctIndex": 0,
       "answer": "−1/x²",
       "explanation": "Write 1/x as x⁻¹ and apply the power rule: −1 × x⁻² = −1/x². The function decreases on each side of zero, so the derivative is negative.",
@@ -238,7 +357,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The derivative of √x, for x > 0, is:",
-      "options": ["1/(2√x)", "2√x", "1/√x", "√x/2"],
+      "options": [
+        "1/(2√x)",
+        "2√x",
+        "1/√x",
+        "√x/2"
+      ],
       "correctIndex": 0,
       "answer": "1/(2√x)",
       "explanation": "Write √x as x^(1/2). The power rule gives (1/2)x^(−1/2) = 1/(2√x).",
@@ -329,5 +453,6 @@
       "explanation": "The graph has a corner at the origin. A derivative requires a single tangent slope, and a corner has two different one-sided slopes.",
       "commonMistake": "Concluding that the function is not continuous because it is not differentiable, when the implication runs only one way."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

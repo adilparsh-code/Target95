@@ -4,7 +4,7 @@
   "title": "Vector Algebra",
   "kind": "mathematics",
   "tagline": "Components, section formula, dot and cross products, projections and areas.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Mathematics syllabus (Unit 4 — Vector Algebra; subject code 860, examination year 2027). No board examination paper was consulted, so every question is original practice and not a previous year question. Topic selection follows the Unit 4 description in the ISC Mathematics (860) 2027 syllabus, read from a publicly hosted copy of the syllabus document rather than the cisce.org original, so the exact wording of the unit description is UNVERIFIED in this environment.",
     "thirdParty": "Based on the publicly documented CISCE ISC Mathematics (860) syllabus for examinations in 2027; no textbook passage has been reproduced."
@@ -12,11 +12,26 @@
   "overview": {
     "intro": "Unit 4 carries 5 of the 80 theory marks and supplies the language used later in three-dimensional geometry. A vector is a quantity with both magnitude and direction, written as a directed line segment and, once unit vectors along the axes are fixed, as a triple of components. Addition follows the triangle law and scalar multiplication stretches or reverses a vector. Two products then do the real work: the dot product returns a scalar and measures the angle between vectors, which makes it the test for perpendicularity and the tool for projections; the cross product returns a vector perpendicular to both, and its magnitude measures the area of the parallelogram they span.",
     "facts": [
-      { "label": "Unit weightage", "value": "5 of 80 theory marks" },
-      { "label": "Paper I", "value": "Theory, 3 hours, 80 marks" },
-      { "label": "Paper II", "value": "Project work, 20 marks" },
-      { "label": "Examination year", "value": "2027" },
-      { "label": "Syllabus structure", "value": "Seven compulsory units, no optional section" }
+      {
+        "label": "Unit weightage",
+        "value": "5 of 80 theory marks"
+      },
+      {
+        "label": "Paper I",
+        "value": "Theory, 3 hours, 80 marks"
+      },
+      {
+        "label": "Paper II",
+        "value": "Project work, 20 marks"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      },
+      {
+        "label": "Syllabus structure",
+        "value": "Seven compulsory units, no optional section"
+      }
     ]
   },
   "learningOutcomes": [
@@ -53,13 +68,37 @@
         {
           "type": "table",
           "caption": "Vector types and their component conditions",
-          "columns": ["Type", "Component condition", "Example"],
+          "columns": [
+            "Type",
+            "Component condition",
+            "Example"
+          ],
           "rows": [
-            ["Equal vectors", "a₁ = b₁, a₂ = b₂, a₃ = b₃", "2i + j and 2i + j"],
-            ["Negative vectors", "b = −a", "i − j and −i + j"],
-            ["Parallel vectors", "b = λa for some scalar λ", "2i + 4j and i + 2j with λ = 1/2"],
-            ["Unit vector", "a₁² + a₂² + a₃² = 1", "(3i + 4j)/5"],
-            ["Zero vector", "Every component is 0", "0i + 0j + 0k"]
+            [
+              "Equal vectors",
+              "a₁ = b₁, a₂ = b₂, a₃ = b₃",
+              "2i + j and 2i + j"
+            ],
+            [
+              "Negative vectors",
+              "b = −a",
+              "i − j and −i + j"
+            ],
+            [
+              "Parallel vectors",
+              "b = λa for some scalar λ",
+              "2i + 4j and i + 2j with λ = 1/2"
+            ],
+            [
+              "Unit vector",
+              "a₁² + a₂² + a₃² = 1",
+              "(3i + 4j)/5"
+            ],
+            [
+              "Zero vector",
+              "Every component is 0",
+              "0i + 0j + 0k"
+            ]
           ]
         },
         {
@@ -99,12 +138,32 @@
         {
           "type": "table",
           "caption": "From components to direction cosines",
-          "columns": ["Vector", "Magnitude", "Direction cosines"],
+          "columns": [
+            "Vector",
+            "Magnitude",
+            "Direction cosines"
+          ],
           "rows": [
-            ["3i + 4j", "5", "(3/5, 4/5, 0)"],
-            ["i + j + k", "√3", "(1/√3, 1/√3, 1/√3)"],
-            ["2i − j + 2k", "3", "(2/3, −1/3, 2/3)"],
-            ["6k", "6", "(0, 0, 1)"]
+            [
+              "3i + 4j",
+              "5",
+              "(3/5, 4/5, 0)"
+            ],
+            [
+              "i + j + k",
+              "√3",
+              "(1/√3, 1/√3, 1/√3)"
+            ],
+            [
+              "2i − j + 2k",
+              "3",
+              "(2/3, −1/3, 2/3)"
+            ],
+            [
+              "6k",
+              "6",
+              "(0, 0, 1)"
+            ]
           ]
         },
         {
@@ -180,11 +239,27 @@
         {
           "type": "table",
           "caption": "Interpreting the sign of the dot product",
-          "columns": ["Sign of a·b", "Value of cos θ", "Angle between the vectors"],
+          "columns": [
+            "Sign of a·b",
+            "Value of cos θ",
+            "Angle between the vectors"
+          ],
           "rows": [
-            ["Positive", "cos θ > 0", "Acute, 0 ≤ θ < π/2"],
-            ["Zero", "cos θ = 0", "Right angle, θ = π/2"],
-            ["Negative", "cos θ < 0", "Obtuse, π/2 < θ ≤ π"]
+            [
+              "Positive",
+              "cos θ > 0",
+              "Acute, 0 ≤ θ < π/2"
+            ],
+            [
+              "Zero",
+              "cos θ = 0",
+              "Right angle, θ = π/2"
+            ],
+            [
+              "Negative",
+              "cos θ < 0",
+              "Obtuse, π/2 < θ ≤ π"
+            ]
           ]
         },
         {
@@ -229,12 +304,32 @@
         {
           "type": "table",
           "caption": "The two products side by side",
-          "columns": ["Feature", "Dot product a·b", "Cross product a × b"],
+          "columns": [
+            "Feature",
+            "Dot product a·b",
+            "Cross product a × b"
+          ],
           "rows": [
-            ["Result", "A scalar", "A vector perpendicular to both"],
-            ["Formula", "|a||b| cos θ", "|a||b| sin θ, with direction by the right-hand rule"],
-            ["Zero means", "The vectors are perpendicular", "The vectors are parallel"],
-            ["Useful for", "Angles, projections, work", "Areas, parallelism, moments"]
+            [
+              "Result",
+              "A scalar",
+              "A vector perpendicular to both"
+            ],
+            [
+              "Formula",
+              "|a||b| cos θ",
+              "|a||b| sin θ, with direction by the right-hand rule"
+            ],
+            [
+              "Zero means",
+              "The vectors are perpendicular",
+              "The vectors are parallel"
+            ],
+            [
+              "Useful for",
+              "Angles, projections, work",
+              "Areas, parallelism, moments"
+            ]
           ]
         },
         {
@@ -346,23 +441,74 @@
     "Proving collinearity of three points, or a standard parallelogram or semicircle result, by vector methods."
   ],
   "vocabulary": [
-    { "word": "Scalar", "meaning": "A quantity with magnitude only, such as mass or temperature." },
-    { "word": "Vector", "meaning": "A quantity with both magnitude and direction, represented by a directed line segment." },
-    { "word": "Magnitude", "meaning": "The length of a vector, written |a|." },
-    { "word": "Unit vector", "meaning": "A vector of magnitude 1, obtained as a/|a|." },
-    { "word": "Components", "meaning": "The scalar multipliers of i, j and k in the expression of a vector." },
-    { "word": "Direction cosines", "meaning": "The cosines of the angles a vector makes with the positive coordinate axes, equal to its components divided by its magnitude." },
-    { "word": "Direction ratios", "meaning": "Any three numbers proportional to the components of a vector, fixing its direction without normalisation." },
-    { "word": "Position vector", "meaning": "The vector from the origin to a point, giving the point's coordinates as components." },
-    { "word": "Collinear vectors", "meaning": "Parallel vectors lying along the same line." },
-    { "word": "Section formula", "meaning": "The rule giving the position vector of a point dividing a segment in a stated ratio." },
-    { "word": "Dot product", "meaning": "The scalar |a||b| cos θ, equal to a₁b₁ + a₂b₂ + a₃b₃." },
-    { "word": "Scalar projection", "meaning": "The signed length of the shadow of one vector along another, equal to a·b/|b|." },
-    { "word": "Vector projection", "meaning": "The vector along b whose length is the scalar projection, equal to (a·b/|b|²)b." },
-    { "word": "Cross product", "meaning": "The vector |a||b| sin θ perpendicular to both, computed by a determinant." },
-    { "word": "Anticommutative", "meaning": "Reversing the order changes the sign, as in a × b = −(b × a)." },
-    { "word": "Right-hand rule", "meaning": "The convention fixing the direction of a cross product." },
-    { "word": "Coplanar vectors", "meaning": "Vectors lying in, or parallel to, one common plane." }
+    {
+      "word": "Scalar",
+      "meaning": "A quantity with magnitude only, such as mass or temperature."
+    },
+    {
+      "word": "Vector",
+      "meaning": "A quantity with both magnitude and direction, represented by a directed line segment."
+    },
+    {
+      "word": "Magnitude",
+      "meaning": "The length of a vector, written |a|."
+    },
+    {
+      "word": "Unit vector",
+      "meaning": "A vector of magnitude 1, obtained as a/|a|."
+    },
+    {
+      "word": "Components",
+      "meaning": "The scalar multipliers of i, j and k in the expression of a vector."
+    },
+    {
+      "word": "Direction cosines",
+      "meaning": "The cosines of the angles a vector makes with the positive coordinate axes, equal to its components divided by its magnitude."
+    },
+    {
+      "word": "Direction ratios",
+      "meaning": "Any three numbers proportional to the components of a vector, fixing its direction without normalisation."
+    },
+    {
+      "word": "Position vector",
+      "meaning": "The vector from the origin to a point, giving the point's coordinates as components."
+    },
+    {
+      "word": "Collinear vectors",
+      "meaning": "Parallel vectors lying along the same line."
+    },
+    {
+      "word": "Section formula",
+      "meaning": "The rule giving the position vector of a point dividing a segment in a stated ratio."
+    },
+    {
+      "word": "Dot product",
+      "meaning": "The scalar |a||b| cos θ, equal to a₁b₁ + a₂b₂ + a₃b₃."
+    },
+    {
+      "word": "Scalar projection",
+      "meaning": "The signed length of the shadow of one vector along another, equal to a·b/|b|."
+    },
+    {
+      "word": "Vector projection",
+      "meaning": "The vector along b whose length is the scalar projection, equal to (a·b/|b|²)b."
+    },
+    {
+      "word": "Cross product",
+      "meaning": "The vector |a||b| sin θ perpendicular to both, computed by a determinant."
+    },
+    {
+      "word": "Anticommutative",
+      "meaning": "Reversing the order changes the sign, as in a × b = −(b × a)."
+    },
+    {
+      "word": "Right-hand rule",
+      "meaning": "The convention fixing the direction of a cross product."
+    },
+    {
+      "word": "Coplanar vectors",
+      "meaning": "Vectors lying in, or parallel to, one common plane."
+    }
   ],
   "figures": [
     {
@@ -702,5 +848,6 @@
       "explanation": "The cross product supplies the direction, because it is perpendicular to both given vectors, and scaling to length 3 fixes the magnitude. Two answers are possible because the condition fixes the line but not the sense along it, so a complete answer states either one and notes the sign ambiguity.",
       "commonMistake": "Normalising with the magnitude 5 of the component vector (1, −1, −1) instead of the magnitude 5√3 of the actual cross product, which gives a vector of the wrong length."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

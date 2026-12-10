@@ -76,6 +76,10 @@ The staging comment records 47 existing files under `public/visuals/icse-java/` 
 7. Desktop/mobile layout, keyboard navigation and accessible image descriptions.
 8. Confirm no placeholder, draft or provenance-unclear material appears as student-ready.
 
+## 10 December 2026 hardware/assessment audit addendum
+
+Half-adder/full-adder rows checked against arithmetic truth tables. Encoder one-hot input, decoder active-HIGH output, MUX equation and DEMUX equations documented. Generic topic-generated Java assessment scaffolding can be detected/filtered through `getAuthoredJavaQuestions`; consumer migration and replacement remain pending.
+
 **No chapter is READY in this report.**
 
 

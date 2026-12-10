@@ -60,7 +60,8 @@ Mock tests, AI Study Bot, analytics, CBSE, Robotics & AI, ISC AI and other non-c
 - [ ] Select and approve the smallest useful READY chapter set; update the relevant allowlist only with evidence.
 - [x] Half-adder/full-adder rows checked; encoder/decoder/MUX/DEMUX assumptions and equations clarified.
 - [x] Added helper to filter generic Java assessment placeholders.
-- [ ] Migrate student-facing consumers to authored-only Java question filtering and replace generic prompts with reviewed exercises.
+- [x] Central Java curriculum read-model filters generated fallback prompts; legacy study metrics now derive counts from the authored chapter bank.
+- [ ] Audit and migrate remaining Java consumers and replace generic prompts with reviewed, authored exercises.
 - [ ] Compile/run all ISC Java worked examples and verify expected outputs.
 - [ ] Run fresh tests, lint, typecheck and production build after the latest code changes.
 - [ ] Verify student-facing desktop/mobile routes and direct-URL publication gates.

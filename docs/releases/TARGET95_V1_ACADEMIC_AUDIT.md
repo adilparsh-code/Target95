@@ -32,3 +32,16 @@ No verified chapter ID was added to either allowlist. Before any chapter becomes
 
 - ISC Computer Science (868), Examination Year 2028: https://cisce.org/wp-content/uploads/2026/01/25.-Computer-Science.pdf
 - ICSE Computer Applications (86), Examination Year 2028: https://cisce.org/wp-content/uploads/2026/01/18.-Computer-Applications.pdf
+
+
+## Hardware and Java follow-up — 10 December 2026
+
+- Half Adder: all four rows and equations S=A XOR B, C=AB were checked against the two-bit binary sum; all rows are consistent.
+- Full Adder: all eight rows and equations S=A XOR B XOR Cin, Cout=AB+ACin+BCin were checked against the three-bit sum; all rows are consistent.
+- Encoder: one-hot input assumption and output bit order are now explicit.
+- Decoder: active-HIGH/enabled-table assumption is now explicit.
+- MUX: select truth table and sum-of-products equation agree; explanation added.
+- DEMUX: output equations and D=0/D=1 cases documented.
+- Java curriculum generator: topic-generated prompts/solutions are scaffolding, not genuine assessment questions. Added helpers to identify and filter these generic items; all consumer paths still need migration and replacement with authored items.
+
+**No ISC chapter is promoted to READY.** Java lessons have not all been compiled/executed; this is a source-level audit, not complete runtime validation.

@@ -33,13 +33,8 @@ const chapter3 = {
       chapterId: 3,
       topic: "Relational Operators",
       question: "Which operator is used to check if two values are equal in Java?",
-      options: [
-        "A) =",
-        "B) ==",
-        "C) .equals()",
-        "D) !="
-      ],
-      correctAnswer: "B",
+      options: ["A) =", "B) .equals()", "C) !=", "D) =="],
+      correctAnswer: "D",
       explanation: "== is the equality operator for primitives and reference comparison. = is assignment. .equals() compares object content.",
       hint: "It's two equal signs, not one.",
       estimatedTime: 15,
@@ -73,13 +68,8 @@ const chapter3 = {
       chapterId: 3,
       topic: "Unary Operators",
       question: "What is the value of x after executing: int x = 5; int y = x++;?",
-      options: [
-        "A) x = 5, y = 5",
-        "B) x = 6, y = 5",
-        "C) x = 6, y = 6",
-        "D) x = 5, y = 6"
-      ],
-      correctAnswer: "B",
+      options: ["A) x = 5, y = 5", "B) x = 6, y = 6", "C) x = 5, y = 6", "D) x = 6, y = 5"],
+      correctAnswer: "D",
       explanation: "x++ is post-increment. It first assigns the current value of x (5) to y, then increments x to 6.",
       hint: "Post-increment uses the value first, then increments.",
       estimatedTime: 25,

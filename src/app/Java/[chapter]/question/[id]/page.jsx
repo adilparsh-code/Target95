@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getChapterQuestions, getQuestionContent } from "@/lib/curriculum";
 import { chapterQuestionBankBySlug } from "@/lib/javaChapterQuestionBank";
+import { isAuthoredJavaAssessment } from "@/app/data/javaCurriculum";
 import QuestionPlayer from "../../../../components/QuestionPlayer";
 
 // Questions are rendered on demand instead of pre-rendering the entire question bank.
@@ -20,7 +21,10 @@ export default async function QuestionPage({ params, searchParams }) {
     const bank = chapterQuestionBankBySlug[chapter];
     if (Array.isArray(bank) && bank.length) {
       chapterQuestions = bank;
-      question = bank.find((item) => String(item.id) === String(id)) || null;
+      question = bank.find(
+        (item) => String(item.id) === String(id) && isAuthoredJavaAssessment(item)
+      ) || null;
+      chapterQuestions = bank.filter(isAuthoredJavaAssessment);
     }
   }
 

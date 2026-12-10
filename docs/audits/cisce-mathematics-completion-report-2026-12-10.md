@@ -38,19 +38,19 @@ All seven chapters were checked against the registered unit topics: relations an
 | Check | Result |
 |---|---|
 | `node scripts/validate-cisce-mathematics.mjs` | PASS — 55 chapters, 1146 questions, 365 MCQs |
-| `node scripts/validate-boardprep-migration.mjs` | PASS — 94 published + 71 planned file-backed chapters, 21 unregistered files |
+| `node scripts/validate-boardprep-migration.mjs` | PASS — 94 published + 71 planned file-backed chapters, 21 unregistered files (later changed to 80 + 85, see the QA audit) |
 | `node scripts/validate-data.mjs` | PASS — 0 errors, 0 warnings |
 | `node --test test/boardprep-content-integrity.test.mjs test/boardprep-class-navigation.test.mjs test/content-engine.test.mjs` | PASS — 11 tests |
 
-The migration counts are unchanged (94 chapters, 1380 questions) because every new chapter is a draft and the read model counts published chapters only.
+The migration counts were unchanged at this point (94 chapters, 1380 questions) because every new chapter is a draft and the read model counts published chapters only. The QA audit of 10 December 2026 later moved the fourteen ICSE IX chapters to planned, so the current counts are 80 chapters and 1008 questions. See `docs/audits/cisce-mathematics-qa-audit-2026-12-10.md`.
 
 ## Remaining gaps
 
 1. **No academic sign-off.** No chapter was marked `published` or `reviewed`. ISC XI and ISC XII remain drafts; ICSE X remains planned.
-2. **ICSE IX publication state is inconsistent.** The registry marks all 14 chapters published, while the chapter files say `reviewStatus: draft`. Reconciling this needs a subject review decision, not a validator change.
-3. **ICSE IX legacy schema gaps.** The 14 ICSE IX chapters have no `learningOutcomes` and no described figures. The validator reports these as warnings.
+2. ~~**ICSE IX publication state is inconsistent.**~~ RESOLVED in the QA audit: the registry now marks the 14 chapters planned, matching their draft files.
+3. ~~**ICSE IX legacy schema gaps.**~~ RESOLVED in the QA audit: all 14 chapters now carry learning outcomes and described figures.
 4. **Syllabus provenance.** The ISC XII baseline is `official-reported`, not `official-verified`, because the cisce.org original was not reachable when it was recorded. The ISC XI baseline is `official-verified`.
-5. **No build, lint or browser check was run** for this change. Only Node-based validators and tests were executed.
+5. **No build, lint or browser check was run** at the time of this report. The QA audit later ran lint, typecheck, the production build and the full test suite, all passing. No browser check is possible, because no draft chapter has a route.
 6. **No deployment and no merge.** PR #133 stays open and unmerged.
 
 ## Next steps

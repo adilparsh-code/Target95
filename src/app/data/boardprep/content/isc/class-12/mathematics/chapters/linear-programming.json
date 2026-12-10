@@ -669,8 +669,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Maximise Z = x + y subject to x + 2y ≤ 10, 2x + y ≤ 12, x − y ≤ 2, x ≥ 0, y ≥ 0.",
-      "answer": "The corner points of the feasible region are (0, 0), (2, 0), (16/3, 4/3), (14/3, 8/3) and (0, 5). The values of Z = x + y at these points are 0, 2, 20/3, 22/3 and 5. The greatest value is 22/3, attained at (14/3, 8/3), which is the intersection of 2x + y = 12 and x + 2y = 10. This point satisfies all three non-trivial constraints: 28/3 + 8/3 = 12, 14/3 + 16/3 = 10 and x − y = 14/3 − 8/3 = 2 ≤ 2. Therefore the maximum value of Z is 22/3 at (14/3, 8/3).",
-      "explanation": "With three non-trivial constraints, each candidate intersection must be tested against the third inequality. The point (14/3, 8/3) lies on all three boundary lines 2x + y = 12, x + 2y = 10 and x − y = 2, so it is a genuine corner of the feasible region and gives the largest value of Z.",
+      "answer": "The corner points of the feasible region are (0, 0), (2, 0), (14/3, 8/3) and (0, 5). The values of Z = x + y at these points are 0, 2, 22/3 and 5. The greatest value is 22/3, attained at (14/3, 8/3), which is the intersection of 2x + y = 12 and x + 2y = 10. This point satisfies all three non-trivial constraints: 28/3 + 8/3 = 12, 14/3 + 16/3 = 10 and x − y = 14/3 − 8/3 = 2 ≤ 2. Therefore the maximum value of Z is 22/3 at (14/3, 8/3).",
+      "explanation": "With three non-trivial constraints, each candidate intersection must be tested against the third inequality. The point (14/3, 8/3) lies on all three boundary lines 2x + y = 12, x + 2y = 10 and x − y = 2, so it is a genuine corner of the feasible region and gives the largest value of Z. The other intersections of pairs of boundary lines, such as the meeting of 2x + y = 12 with the x-axis, fail a remaining constraint or lie outside the region.",
       "commonMistake": "Including an intersection that satisfies only two of the three constraints, or omitting a corner formed by a pair that has not been considered."
     },
     {

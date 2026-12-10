@@ -9,7 +9,10 @@ import {
 } from '../src/lib/boardprepCurriculum.mjs';
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 94, questions: 1380 };
+// Counts cover published chapters only. The fourteen ICSE IX Mathematics chapters moved
+// from published to planned on 10 December 2026, because their files were still drafts;
+// that is the 94 -> 80 and 1380 -> 1008 drop recorded here.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 80, questions: 1008 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

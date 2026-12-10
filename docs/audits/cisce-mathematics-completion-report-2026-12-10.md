@@ -9,7 +9,7 @@
 
 | Area | Change |
 |---|---|
-| ISC XI Mathematics | 16 new chapter files, one per registered chapter, plus a new `mathematical-induction` chapter that was missing from the registry. All are `reviewStatus: draft` and `status: planned`. |
+| ISC XI Mathematics | 16 new chapter files, one per registered chapter, plus a new `mathematical-induction` chapter that was missing from the registry. All are `reviewStatus: draft` and `status: planned`. A later follow-up added `conic-sections` and `introduction-to-3d-geometry`, so the class now has 18 chapters. See the QA audit, section 9. |
 | ISC XI registry | Every chapter now carries a `file` path. The baseline note records that all sixteen chapters are drafted and none is published. |
 | ISC XII Mathematics | All seven chapters reviewed for syllabus coverage and answer-key consistency. The registry note no longer claims that six units have no chapter files. |
 | ICSE X Mathematics | Four chapter titles aligned with the registry (`Loci`, `Circles`, `Mensuration: Cylinder, Cone and Sphere`, `Trigonometry: Identities and Heights & Distances`). Three duplicate prompts replaced with distinct questions. |
@@ -55,7 +55,8 @@ The migration counts were unchanged at this point (94 chapters, 1380 questions) 
 
 ## Next steps
 
-1. Subject-expert review of the 16 ISC XI chapters and the seven ISC XII drafts.
+1. Subject-expert review of the 18 ISC XI chapters and the seven ISC XII drafts.
 2. Reconcile the ICSE IX publication state after that review.
-3. Add learning outcomes and figure descriptions to the ICSE IX bank.
-4. Run `npm run build` and `npm run lint` before merge.
+3. ~~Add learning outcomes and figure descriptions to the ICSE IX bank.~~ Done in the QA audit.
+4. ~~Run `npm run build` and `npm run lint` before merge.~~ Done; both pass, and the QA audit records the full check results.
+5. ~~Cover the missing ISC XI topics.~~ Done: Conic Sections and Introduction to 3-D Geometry are drafted, registered and covered by a regression test.

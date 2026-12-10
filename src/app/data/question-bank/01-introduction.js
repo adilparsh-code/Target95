@@ -13,13 +13,8 @@ const chapter1 = {
       chapterId: 1,
       topic: "Java Basics",
       question: "Who developed the Java programming language?",
-      options: [
-        "A) Dennis Ritchie",
-        "B) James Gosling",
-        "C) Bjarne Stroustrup",
-        "D) Guido van Rossum"
-      ],
-      correctAnswer: "B",
+      options: ["A) James Gosling", "B) Dennis Ritchie", "C) Bjarne Stroustrup", "D) Guido van Rossum"],
+      correctAnswer: "A",
       explanation: "Java was developed by James Gosling and his team at Sun Microsystems in 1995.",
       hint: "Think about Sun Microsystems.",
       estimatedTime: 20,
@@ -53,13 +48,8 @@ const chapter1 = {
       chapterId: 1,
       topic: "JVM",
       question: "What does JVM stand for?",
-      options: [
-        "A) Java Visual Machine",
-        "B) Java Virtual Machine",
-        "C) Java Variable Memory",
-        "D) Java Verified Module"
-      ],
-      correctAnswer: "B",
+      options: ["A) Java Virtual Machine", "B) Java Visual Machine", "C) Java Variable Memory", "D) Java Verified Module"],
+      correctAnswer: "A",
       explanation: "JVM stands for Java Virtual Machine. It is the runtime environment that executes Java bytecode.",
       hint: "The 'V' stands for something that doesn't exist physically.",
       estimatedTime: 15,
@@ -173,13 +163,8 @@ const chapter1 = {
       chapterId: 1,
       topic: "Java Applications vs Applets",
       question: "Which method is the entry point for a standalone Java application?",
-      options: [
-        "A) init()",
-        "B) main()",
-        "C) start()",
-        "D) run()"
-      ],
-      correctAnswer: "B",
+      options: ["A) main()", "B) init()", "C) start()", "D) run()"],
+      correctAnswer: "A",
       explanation: "The main() method is the entry point for standalone Java applications. Java applets (which run in browsers) use init() and start() as their lifecycle methods instead.",
       hint: "It's the method you've learned to write for all standalone programs.",
       estimatedTime: 20,
@@ -572,7 +557,7 @@ const chapter1 = {
       topic: "Basic Program",
       problemStatement: "Write a Java program to print your name and age on separate lines using appropriate print statements.",
       input: "No input required.",
-      output: "Name: [Your Name]\nAge: [Your Age]",
+      output: "Name: Rahul Sharma\nAge: 15",
       constraints: "Use System.out.println() for each line.",
       logic: "Use two println() statements — one for name and one for age. Each println() automatically adds a newline.",
       solution: `public class PersonalInfo {

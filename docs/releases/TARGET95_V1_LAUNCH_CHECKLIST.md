@@ -58,6 +58,10 @@ Mock tests, AI Study Bot, analytics, CBSE, Robotics & AI, ISC AI and other non-c
 - [x] Initial 2028 syllabus/content audit recorded; Boolean Algebra propositional-logic bridge authored (chapter still REVIEW).
 - [ ] Complete remaining chapter-level academic/provenance review for candidate ISC and ICSE Java lessons.
 - [ ] Select and approve the smallest useful READY chapter set; update the relevant allowlist only with evidence.
+- [x] Half-adder/full-adder rows checked; encoder/decoder/MUX/DEMUX assumptions and equations clarified.
+- [x] Added helper to filter generic Java assessment placeholders.
+- [ ] Migrate student-facing consumers to authored-only Java question filtering and replace generic prompts with reviewed exercises.
+- [ ] Compile/run all ISC Java worked examples and verify expected outputs.
 - [ ] Run fresh tests, lint, typecheck and production build after the latest code changes.
 - [ ] Verify student-facing desktop/mobile routes and direct-URL publication gates.
 - [ ] Review Vercel Preview in a real browser; deployment Ready status alone is not browser QA.

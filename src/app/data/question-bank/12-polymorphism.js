@@ -31,7 +31,20 @@ const chapter12 = {
 
   fillBlanks: [
     { id: "CH12-FIB-001", difficulty: "easy", chapter: "Polymorphism", chapterId: 12, topic: "Polymorphism", question: "The ability of an object to take many forms is called ________.", correctAnswer: "polymorphism", explanation: "Poly means many and morph means forms: one name or reference behaving in many ways is polymorphism.", hint: "It means 'many forms'.", estimatedTime: 10, marks: 1, tags: ["polymorphism", "definition"] },
-    { id: "CH12-FIB-002", difficulty: "easy", chapter: "Polymorphism", chapterId: 12, topic: "Method Overloading", question: "Having multiple methods with the same name but different parameters is called method ________.", correctAnswer: "overloading", explanation: "Several methods with the same name but different parameter lists in one class are method overloading (compile-time polymorphism).", hint: "It means 'loading with multiple definitions'.", estimatedTime: 10, marks: 1, tags: ["overloading"] },
+    {
+      id: "CH12-FIB-002",
+      difficulty: "medium",
+      chapter: "Polymorphism",
+      chapterId: 12,
+      topic: "Runtime Polymorphism",
+      question: "The ability of a superclass reference to refer to an object of its subclass is called ________.",
+      correctAnswer: "upcasting",
+      explanation: "Upcasting assigns a subclass object to a superclass reference. It is commonly used to achieve runtime polymorphism.",
+      hint: "Think of assigning a subclass object to a parent-type reference.",
+      estimatedTime: 15,
+      marks: 1,
+      tags: ["upcasting", "runtime polymorphism"]
+    },
     { id: "CH12-FIB-003", difficulty: "medium", chapter: "Polymorphism", chapterId: 12, topic: "Method Overriding", question: "When a subclass provides its own implementation of a parent method, it is called method ________.", correctAnswer: "overriding", explanation: "A subclass redefining a parent method with the same signature is method overriding (run-time polymorphism).", hint: "It means 'writing over' the parent's method.", estimatedTime: 10, marks: 1, tags: ["overriding"] },
     { id: "CH12-FIB-004", difficulty: "medium", chapter: "Polymorphism", chapterId: 12, topic: "Dynamic Binding", question: "The process of calling an overridden method at runtime is called ________ binding.", correctAnswer: "dynamic (or late)", explanation: "The method to run is chosen at run time from the actual object, so this is dynamic (late) binding.", hint: "It happens at runtime, not compile time.", estimatedTime: 10, marks: 1, tags: ["dynamic binding", "late binding"] },
     { id: "CH12-FIB-005", difficulty: "hard", chapter: "Polymorphism", chapterId: 12, topic: "Abstract Classes", question: "A class that cannot be instantiated and may contain abstract methods is called an ________ class.", correctAnswer: "abstract", explanation: "An abstract class is declared with the keyword abstract. It cannot be instantiated and may contain abstract methods without a body.", hint: "It's an 'incomplete' class.", estimatedTime: 10, marks: 1, tags: ["abstract class"] }

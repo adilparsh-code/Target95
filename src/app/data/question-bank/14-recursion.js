@@ -550,7 +550,7 @@ const chapter14 = {
       chapter: "Recursion",
       chapterId: 14,
       topic: "Recursive Functions",
-      question: "The following code is intended to print 3 2 1, but it prints extra values. Identify and fix:\\nvoid countdown(int n) {\\n    System.out.print(n + \\" \\");\\n    if (n >= 0) countdown(n - 1);\\n}\\n// call: countdown(3);",
+      question: "The following code is intended to print 3 2 1, but it prints extra values. Identify and fix:\nvoid countdown(int n) {\n    System.out.print(n + \" \");\n    if (n >= 0) countdown(n - 1);\n}\n// call: countdown(3);",
       correctAnswer: "Check the stopping condition before printing: if (n <= 0) return; then print n and call countdown(n - 1).",
       explanation: "The original method prints n before checking its stopping condition. With n >= 0, it prints 0 and makes one more call with -1, which is also printed. Check n <= 0 before printing; then the output is 3 2 1.",
       hint: "When does the recursion stop, and what gets printed before that?",

@@ -40,6 +40,7 @@ const SLUG_MAP = {
   "exception-handling": ["exception-handling"],
   "packages-access-modifiers": ["packages-access-modifiers"],
   "disruptive-technologies": ["disruptive-technologies"],
+  "system-of-numeration": ["system-of-numeration"],
 };
 
 const TYPE_BY_CATEGORY = {

@@ -20,21 +20,22 @@
 - [x] With the Photographer — Stephen Leacock (draft lesson committed; teacher review pending)
 - [ ] The Elevator — William Sleator
 - [ ] The Girl Who Can — Ama Ata Aidoo
-- [x] The Pedestrian — Ray Bradbury (existing draft migrated to Class X path; review pending)
-- [x] The Last Lesson — Alphonse Daudet (existing draft migrated to Class X path; review pending)
-- [x] Haunted Houses — H. W. Longfellow (existing draft migrated to Class X path; review pending)
-- [x] The Glove and the Lions — Leigh Hunt (existing draft migrated to Class X path; review pending)
-- [x] When Great Trees Fall — Maya Angelou (existing draft migrated to Class X path; review pending)
-- [x] A Considerable Speck — Robert Frost (existing draft migrated to Class X path; review pending)
+- [x] The Pedestrian — Ray Bradbury (draft lesson migrated to Class X folder; teacher review pending)
+- [x] The Last Lesson — Alphonse Daudet (draft lesson migrated to Class X folder; teacher review pending)
+- [x] Haunted Houses — H. W. Longfellow (draft lesson migrated to Class X folder; teacher review pending)
+- [x] The Glove and the Lions — Leigh Hunt (draft lesson migrated to Class X folder; teacher review pending)
+- [x] When Great Trees Fall — Maya Angelou (draft lesson migrated to Class X folder; teacher review pending)
+- [x] A Considerable Speck — Robert Frost (draft lesson migrated to Class X folder; teacher review pending)
 - [ ] The Power of Music — Sukumar Ray
 
 ## English Language coverage
 
 ### Class IX
-- [x] Grammar draft files exist: tenses, subject-verb agreement, active/passive voice, direct/indirect speech and prepositions.
-- [x] Essay, letter-writing and comprehension draft files exist.
-- [ ] Verify every item against the official Class IX examination-year syllabus and improve question-bank depth/model answers.
-- [ ] Confirm notice/email task requirements and include adequate paired practice if required by the official scope.
+- [x] Existing grammar draft files: tenses, subject-verb agreement, active/passive voice, direct/indirect speech and prepositions.
+- [x] Existing composition and comprehension draft files: essay writing, letter writing and comprehension skills.
+- [ ] Verify the grammar scope and learning outcomes against the exact official 2027 Class IX syllabus.
+- [ ] Review depth and quality of original questions, marking points and model answers.
+- [ ] Confirm and add any missing official task types; do not treat repository presence as proof of full syllabus completion.
 
 ### Class X
 - [ ] Composition: original narrative, descriptive, reflective/discursive and argumentative prompts, planning, model responses and timed practice.
@@ -46,22 +47,24 @@
 
 ## Migration and repository baseline
 
-- The CISCE 2027 Class IX and Class X prescribed lists are verified against the official English syllabus and Appendix I.
-- Six legacy files previously located under the Class IX English literature folder have been copied to Class X literature paths with Class X chapter/question IDs, then linked from the Class X registry. The original legacy files remain untouched; do not delete them until dependent routes and historical references are checked.
-- Class IX registry now excludes these six Class X-only works and represents the 2027 Class IX Literature list.
-- Class IX Bonku Babu's Friend and Class X With the Photographer remain draft lessons.
-- Class X Language registry groups are currently empty and remain a major content gap.
+- CISCE 2027 Class IX and Class X prescribed lists are verified against the official English syllabus and Appendix I.
+- Six existing draft lessons previously stored under legacy Class IX paths were copied to Class X paths with Class X chapter IDs and distinct Class X question IDs. The Class X registry points to the new files.
+- Original legacy Class IX copies are retained to avoid deleting any historical or dependent content until repository references are checked.
+- Class IX registry retains the correct 2027 Class IX prescribed Literature set. Only Julius Caesar Acts I–II and Bonku Babu's Friend have linked draft files in the current scoped PR; other prescribed items remain pending.
+- Class X now has seven linked Literature draft files (With the Photographer plus six migrated drafts). Julius Caesar Acts III–V, The Elevator, The Girl Who Can and The Power of Music remain pending.
+- Class X Paper 1 Language registry has five empty groups and remains a major content gap.
+- Class IX has existing Paper 1 files, but official coverage and teacher review are not yet complete.
 - CISCE Examination Year 2028 prescribed-text list is pending verification; do not infer it from 2027.
 
 ## Quality gates
 
-- [ ] All Class IX and X prescribed entries resolve to actual files.
-- [ ] Every lesson is original and text-grounded; copyright and attribution reviewed.
-- [ ] JSON/schema, registry refs, IDs, slugs and question IDs validate.
-- [ ] MCQ indices, answers, explanations and counts validate.
-- [ ] Academic subject-specialist teacher review completed.
+- [ ] All prescribed entries resolve to actual chapter files with correct subject-relative paths.
+- [ ] Every lesson is original, text-grounded and copyright-compliant.
+- [ ] JSON/schema, registry references, IDs, slugs and question IDs validate.
+- [ ] MCQ indices, answers, explanations and question counts validate.
+- [ ] Teacher/content-editor review completed.
 - [ ] Fresh CI, lint, typecheck, build and student-route desktop/mobile QA pass.
 
 ## Publication safety
 
-All newly authored or migrated materials remain draft until academic review. No merge, publication or production deployment is included.
+All authored and migrated content remains draft until academic review. No merge, publication or production deployment is included.

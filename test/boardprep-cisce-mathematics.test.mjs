@@ -117,3 +117,71 @@ test("conic and 3-D chapter mathematics reproduce the stated standard results", 
   // The 3-D triangle in q-11 must satisfy AB^2 + BC^2 = AC^2 with AB = BC.
   assert.match(byId.get("isc-11-math-q-3d-11").answer, /18 \+ 18 = 36/);
 });
+
+test("the December 2026 content audit defects stay fixed", () => {
+  const indices = readJson("icse/class-9/mathematics/chapters/indices.json");
+  const indicesById = new Map(indices.questions.map((question) => [question.id, question]));
+  assert.match(indicesById.get("icse-9-math-q-ind-25").answer, /9 × ⁴√3/);
+  assert.doesNotMatch(indicesById.get("icse-9-math-q-ind-25").answer, /= 9\./);
+
+  const triangles = readJson("icse/class-9/mathematics/chapters/triangles.json");
+  const triangleById = new Map(triangles.questions.map((question) => [question.id, question]));
+  const triangleProof = triangleById.get("icse-9-math-q-tri-25");
+  assert.doesNotMatch(JSON.stringify(triangleProof), /\.\.\./);
+  assert.match(triangleProof.answer, /sin α \+ sin β >/);
+  assert.match(triangleProof.answer, /a \+ b > c/);
+
+  const compound = readJson("icse/class-9/mathematics/chapters/compound-interest.json");
+  const compoundById = new Map(compound.questions.map((question) => [question.id, question]));
+  const compoundAnswer = compoundById.get("icse-9-math-q-ci-24");
+  assert.match(compoundAnswer.answer, /10000 rupees/);
+  assert.doesNotMatch(JSON.stringify(compoundAnswer), /retained deliberately|not a whole number/);
+
+  const logarithms = readJson("icse/class-9/mathematics/chapters/logarithms.json");
+  const logById = new Map(logarithms.questions.map((question) => [question.id, question]));
+  assert.match(logById.get("icse-9-math-q-log-16").explanation, /log\(24\^\(1\/4\)\)/);
+  assert.doesNotMatch(logById.get("icse-9-math-q-log-16").explanation, /√\(/);
+
+  const quadratics = readJson("icse/class-10/mathematics/chapters/quadratic-equations.json");
+  const quadraticById = new Map(quadratics.questions.map((question) => [question.id, question]));
+  assert.match(quadraticById.get("icse-10-math-q-qe-07").explanation, /√16 = 4/);
+  assert.match(quadraticById.get("icse-10-math-q-qe-08").explanation, /√25 = 5/);
+  assert.match(quadraticById.get("icse-10-math-q-qe-12").prompt, /α² \+ β²/);
+  assert.match(quadraticById.get("icse-10-math-q-qe-20").explanation, /\(x − 2\)²/);
+  assert.doesNotMatch(quadraticById.get("icse-10-math-q-qe-20").explanation, /repeated √/);
+
+  const ratio = readJson("icse/class-10/mathematics/chapters/ratio-and-proportion.json");
+  const ratioById = new Map(ratio.questions.map((question) => [question.id, question]));
+  assert.match(ratioById.get("icse-10-math-q-rat-07").answer, /√7 : 1/);
+  assert.doesNotMatch(ratioById.get("icse-10-math-q-rat-07").answer, /under square root/);
+
+  const rational = readJson("icse/class-9/mathematics/chapters/rational-and-irrational-numbers.json");
+  const radicalRule = rational.learn
+    .flatMap((lesson) => lesson.blocks.flatMap((block) => block.items || []))
+    .filter((item) => typeof item === "string")
+    .find((item) => item.includes("more generally"));
+  assert.match(radicalRule, /ⁿ√a = a\^\(1\/n\)/);
+  assert.doesNotMatch(radicalRule, /a to the power n over n/);
+
+  const mensuration = readJson("icse/class-9/mathematics/chapters/mensuration.json");
+  assert.ok(mensuration.keyPoints.some((point) => point.includes("√(s(s − a)(s − b)(s − c))")));
+  assert.ok(mensuration.keyPoints.some((point) => point.includes("2πr")));
+  assert.doesNotMatch(JSON.stringify(mensuration), /\b(pi|theta)\b/);
+  const mensurationById = new Map(mensuration.questions.map((question) => [question.id, question]));
+  assert.match(mensurationById.get("icse-9-math-q-men-16").answer, /√\(s\(s − a\)\(s − b\)\(s − c\)\)/);
+});
+
+test("published mathematics has 56 chapters, 1160 questions and one unpublished supplement", () => {
+  let chapters = 0;
+  let questions = 0;
+  for (const subject of [isc11, readJson("icse/class-9/mathematics/subject.json"), readJson("icse/class-10/mathematics/subject.json"), readJson("isc/class-12/mathematics/subject.json")]) {
+    for (const meta of subject.sections.flatMap((section) => section.groups.flatMap((group) => group.chapters))) {
+      if (meta.status !== 'published') continue;
+      chapters += 1;
+      questions += readJson(`${subject.board}/${subject.classSlug}/mathematics/${meta.file}`).questions.length;
+    }
+  }
+  assert.equal(chapters, 56);
+  assert.equal(questions, 1160);
+  assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
+});

@@ -55,7 +55,7 @@ Five draft lessons are committed and linked:
 - `language/comprehension/comprehension-skills.json`
 - `language/grammar/functional-grammar-and-usage.json`
 
-Each currently has five original practice questions and 4–6 learning sections. Expand these into full practice sets and full-length timed tasks/passages before calling the module complete.
+Each now has 15 original practice questions. The comprehension lesson includes a 607-word original guided passage with explicit, inference, vocabulary, analytical and summary questions. Writing lessons include full task prompts and model-response guidance; grammar includes targeted drills. The modules remain drafts and still need full timed Paper 1 sets, teacher review and route QA.
 
 ## Quality and publication gates
 

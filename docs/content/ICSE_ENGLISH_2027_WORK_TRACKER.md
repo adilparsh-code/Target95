@@ -4,7 +4,7 @@
 
 ### Class IX — 2027 prescribed portion
 - [ ] Julius Caesar — Acts I–II
-- [ ] Bonku Babu's Friend — Satyajit Ray
+- [x] Bonku Babu's Friend — Satyajit Ray (draft lesson committed; teacher review pending)
 - [ ] Oliver Asks for More — Charles Dickens
 - [ ] The Model Millionaire — Oscar Wilde
 - [ ] The Home-coming — Rabindranath Tagore
@@ -39,7 +39,8 @@
 ## Year mapping and repository baseline
 - CISCE Examination Year 2027 has been verified against the official syllabus and Appendix I.
 - The 2027 Class IX prescribed portion differs from the old Class IX registry baseline; the Class IX registry in this branch now reflects the official 2027 portion only.
-- The 2027 Class X prescribed portion is represented in the Class X registry; only With the Photographer has a lesson file so far.
+- The 2027 Class X prescribed portion is represented in the Class X registry; With the Photographer has a draft lesson file so far.
+- The Class IX Bonku Babu's Friend draft is linked from the Class IX registry; the remaining prescribed works are planned without placeholder file references.
 - CISCE Examination Year 2028 prescribed-text list is still pending verification. Do not infer it from the 2027 list.
 - All existing Class IX language and legacy literature files remain drafts or repository-baseline content pending syllabus and teacher review.
 

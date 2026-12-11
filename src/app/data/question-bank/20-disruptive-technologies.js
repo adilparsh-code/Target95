@@ -28,7 +28,78 @@ const chapter20 = {
     { id: "CH20-CB-002", difficulty: "hard", chapter: "Disruptive Technologies", chapterId: 20, topic: "AI Ethics", question: "A school uses an AI system to recommend students for a programme, but the training data contains historical bias. State two concerns and two safeguards.", answer: "Concerns include unfair outcomes and reduced trust/transparency. Safeguards include representative training data, bias testing, human review of important decisions and periodic monitoring of outcomes.", marks: 4, estimatedTime: 35, tags: ["AI", "ethics", "bias"] }
   ],
 
-  programmingQuestions: [],
+  programmingQuestions: [
+    {
+      id: "CH20-PRQ-001",
+      difficulty: "medium",
+      chapter: "Disruptive Technologies",
+      chapterId: 20,
+      topic: "Artificial Intelligence",
+      question: "Write a Java program that reads three subject marks using Scanner, calculates their average, and prints whether the student has met an average score of 50 or more. Use the sample input shown.",
+      input: "70 60 50",
+      output: "Average: 60.0\nEligible: Yes",
+      solution: `import java.util.Scanner;
+
+public class StudentAverage {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int m1 = sc.nextInt();
+        int m2 = sc.nextInt();
+        int m3 = sc.nextInt();
+
+        double average = (m1 + m2 + m3) / 3.0;
+        System.out.println("Average: " + average);
+        if (average >= 50) {
+            System.out.println("Eligible: Yes");
+        } else {
+            System.out.println("Eligible: No");
+        }
+        sc.close();
+    }
+}`,
+      explanation: "The program reads three numeric values, computes the mean using 3.0 to avoid integer division, and applies a simple decision rule.",
+      hint: "Use Scanner, divide by 3.0, and compare the average with 50.",
+      estimatedTime: 35,
+      marks: 5,
+      tags: ["Java", "Scanner", "decision making", "data"]
+    },
+    {
+      id: "CH20-PRQ-002",
+      difficulty: "hard",
+      chapter: "Disruptive Technologies",
+      chapterId: 20,
+      topic: "Internet of Things",
+      question: "A smart classroom sensor records temperature readings. Write a Java program that accepts five readings, calculates the average, and prints an alert when the average temperature is above 30°C.",
+      input: "29 31 32 28 30",
+      output: "Average temperature: 30.0\nAlert: No",
+      solution: `import java.util.Scanner;
+
+public class TemperatureMonitor {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double total = 0;
+
+        for (int i = 1; i <= 5; i++) {
+            total += sc.nextDouble();
+        }
+
+        double average = total / 5;
+        System.out.println("Average temperature: " + average);
+        if (average > 30) {
+            System.out.println("Alert: Yes");
+        } else {
+            System.out.println("Alert: No");
+        }
+        sc.close();
+    }
+}`,
+      explanation: "The loop collects five sensor readings and computes their mean. The alert condition is strictly greater than 30, so an average of exactly 30 does not trigger it.",
+      hint: "Use a for loop to add five readings and compare the average with 30.",
+      estimatedTime: 40,
+      marks: 5,
+      tags: ["IoT", "sensor", "loop", "average"]
+    }
+  ],
   outputQuestions: [],
   errorFinding: [],
   debuggingQuestions: [],

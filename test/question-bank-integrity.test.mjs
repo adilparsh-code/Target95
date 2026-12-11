@@ -32,7 +32,43 @@ const allQuestions = questionBank.chapters.flatMap((chapter) =>
   COLLECTIONS.flatMap((name) => (chapter[name] || []).map((question) => ({ name, question }))),
 );
 const allMcqs = questionBank.chapters.flatMap((chapter) => chapter.mcqs || []);
+const supplemental = questionBank.getSupplementalQuestionSets();
+const supplementalQuestions = [
+  ...supplemental.booleanAlgebraQuestions,
+  ...(supplemental.systemOfNumeration.mcqs || []),
+  ...(supplemental.systemOfNumeration.outputQuestions || []),
+];
+const allBankQuestions = [...allQuestions.map(({ question }) => question), ...supplementalQuestions];
+
 const isBlank = (value) => typeof value !== 'string' || value.trim() === '';
+
+
+test('supplemental ISC question sets are exposed and their ids are unique', () => {
+  assert.ok(Array.isArray(supplemental.booleanAlgebraQuestions));
+  assert.ok(supplemental.systemOfNumeration);
+  const ids = allBankQuestions.map((question) => question.id);
+  assert.ok(ids.every(Boolean), 'every canonical and supplemental question has an id');
+  assert.equal(new Set(ids).size, ids.length, 'question ids must be unique across canonical and supplemental sets');
+});
+
+test('supplemental ISC questions have non-empty prompts, answers and explanations', () => {
+  for (const question of supplementalQuestions) {
+    assert.ok(typeof question.question === 'string' && question.question.trim(), `${question.id} prompt is missing`);
+    const answer = question.correctAnswer ?? question.answer;
+    assert.ok(typeof answer === 'string' && answer.trim(), `${question.id} answer is missing`);
+    assert.ok(typeof question.explanation === 'string' && question.explanation.trim(), `${question.id} explanation is missing`);
+  }
+});
+
+test('supplemental ISC number-system MCQs have four options and a valid answer', () => {
+  for (const mcq of supplemental.systemOfNumeration.mcqs || []) {
+    assert.equal(mcq.options.length, 4, `${mcq.id} must have four options`);
+    mcq.options.forEach((option, index) => {
+      assert.ok(option.startsWith(`${LETTERS[index]}) `), `${mcq.id} option ${index} must be labelled ${LETTERS[index]}`);
+    });
+    assert.ok(LETTERS.includes(mcq.correctAnswer), `${mcq.id} has invalid answer key`);
+  }
+});
 
 test('every question id is unique', () => {
   const seen = new Set();

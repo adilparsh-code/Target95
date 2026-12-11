@@ -64,7 +64,13 @@ const chapter11 = {
 
   debuggingQuestions: [
     { id: "CH11-DBG-001", difficulty: "easy", chapter: "Inheritance", chapterId: 11, topic: "Access Modifiers", question: "The following code intends to use encapsulation. Identify and fix the error:\nclass Person { private String name; }\nclass Test {\n    public static void main(String[] args) {\n        Person p = new Person();\n        p.name = \"Rahul\";\n    }\n}", correctAnswer: "Add a setter method and use it instead of direct access.", explanation: "Direct access to a private field is a compile error outside its class. Add a setter to Person and call p.setName(\"Rahul\") instead.", hint: "How do you modify a private field?", estimatedTime: 10, marks: 1, tags: ["debugging", "private", "setter"] },
-    { id: "CH11-DBG-002", difficulty: "medium", chapter: "Inheritance", chapterId: 11, topic: "Getters/Setters", question: "Identify and fix:\nclass Person { private int age; public void setAge(int age) { age = age; } }", correctAnswer: "Use this.age = age; to assign the parameter to the instance variable.", explanation: "Inside the method, the parameter age hides the field age, so age = age assigns the parameter to itself. this.age refers to the field.", hint: "Which age is the instance variable?", estimatedTime: 15, marks: 2, tags: ["debugging", "this", "shadowing"] },
+    {
+      id: "CH11-DBG-002",
+      question: "A subclass defines a method with the same signature as a superclass method, but the compiler reports an error because the subclass method has weaker visibility. What must be corrected?",
+      correctAnswer: "The overriding method cannot reduce visibility. Change it to public if the superclass method is public, or otherwise use an access level at least as accessible as the inherited method.",
+      explanation: "Java permits an overriding method to keep or widen access, but not make the method less accessible than the superclass version.",
+      hint: "Overriding cannot make an inherited public method less accessible."
+      } }", correctAnswer: "Use this.age = age; to assign the parameter to the instance variable.", explanation: "Inside the method, the parameter age hides the field age, so age = age assigns the parameter to itself. this.age refers to the field.", hint: "Which age is the instance variable?", estimatedTime: 15, marks: 2, tags: ["debugging", "this", "shadowing"] },
     { id: "CH11-DBG-003", difficulty: "hard", chapter: "Inheritance", chapterId: 11, topic: "Access Modifiers", question: "Identify and fix the error:\nclass A { private void show() { }\n}\nclass B extends A { void test() { show(); }\n}", correctAnswer: "Private methods are not inherited. show() is private in A and not accessible in B.", explanation: "A private method is not inherited, so B cannot call show(). Make show() protected or public in A.", hint: "Are private members inherited?", estimatedTime: 15, marks: 2, tags: ["private", "inheritance"] }
   ],
 

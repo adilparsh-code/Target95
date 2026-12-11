@@ -27,13 +27,13 @@ Provide original explanations, model responses, practice prompts, worked answers
 
 ### Class IX
 - Drama: Julius Caesar, Acts I–II.
-- Prose: With the Photographer (Stephen Leacock); The Elevator (William Sleator); The Girl Who Can (Ama Ata Aidoo); The Pedestrian (Ray Bradbury); The Last Lesson (Alphonse Daudet).
-- Poetry: Haunted Houses (H. W. Longfellow); The Glove and the Lions (Leigh Hunt); When Great Trees Fall (Maya Angelou); A Considerable Speck (Robert Frost); The Power of Music (Sukumar Ray).
+- Prose: Bonku Babu's Friend (Satyajit Ray); Oliver Asks for More (Charles Dickens); The Model Millionaire (Oscar Wilde); The Home-coming (Rabindranath Tagore); The Boy Who Broke the Bank (Ruskin Bond).
+- Poetry: The Night Mail (W. H. Auden); Skimbleshanks: The Railway Cat (T. S. Eliot); I Remember, I Remember (Thomas Hood); A Doctor's Journal Entry for August 6, 1945 (Vikram Seth); A Work of Artifice (Marge Piercy).
 
 ### Class X
 - Drama: Julius Caesar, Acts III–V.
-- Prose: Bonku Babu's Friend (Satyajit Ray); Oliver Asks for More (Charles Dickens); The Model Millionaire (Oscar Wilde); The Home-coming (Rabindranath Tagore); The Boy Who Broke the Bank (Ruskin Bond).
-- Poetry: The Night Mail (W. H. Auden); Skimbleshanks: The Railway Cat (T. S. Eliot); I Remember, I Remember (Thomas Hood); A Doctor's Journal Entry for August 6, 1945 (Vikram Seth); A Work of Artifice (Marge Piercy).
+- Prose: With the Photographer (Stephen Leacock); The Elevator (William Sleator); The Girl Who Can (Ama Ata Aidoo); The Pedestrian (Ray Bradbury); The Last Lesson (Alphonse Daudet).
+- Poetry: Haunted Houses (H. W. Longfellow); The Glove and the Lions (Leigh Hunt); When Great Trees Fall (Maya Angelou); A Considerable Speck (Robert Frost); The Power of Music (Sukumar Ray).
 
 For every prescribed work, create original, text-grounded study material:
 - concise original synopsis / stage or stanza progression;

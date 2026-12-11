@@ -136,14 +136,20 @@ content defect listed in section D.
 ## H. GitHub
 
 - New branch created from `main` at `752e0313`.
-- Commit: see the branch log; the report commit is the last commit that adds
-  this document.
-- PR: created after the branch push, or reported as **BLOCKED** when no GitHub
-  token is available.
+- Commits: `68afa90d` (notation renderer), `d3212caa` (content and audit),
+  `e90854c6` (documentation).
+- The branch was pushed to `origin`.
+- **PR: BLOCKED.** The GitHub API returned HTTP 401 `Requires authentication`.
+  No `gh` CLI, `GITHUB_TOKEN` or `GH_TOKEN` is available in this environment.
+  The branch can be opened as a PR at:
+  https://github.com/adilparsh-code/Target95/pull/new/feat/cisce-mathematics-stabilization
+- CI did not run because no PR exists.
 
 ## I. Deployment
 
-**Not deployed at the time this report was written.** Deployment requires:
+**BLOCKED.** The branch was not merged and production was not changed.
+
+Deployment requires:
 
 1. all CI checks on the branch to pass;
 2. a review of the PR diff;
@@ -151,7 +157,10 @@ content defect listed in section D.
 4. a Vercel production deployment whose commit equals the merge commit;
 5. a production smoke test.
 
-The existing live Mathematics pages must stay available throughout.
+No Vercel token, project link or deployment credential exists in this
+environment, so even a direct production deploy could not be verified. The
+existing live Mathematics pages remain available on the previous production
+commit.
 
 ## J. Remaining blockers
 
@@ -169,6 +178,7 @@ The existing live Mathematics pages must stay available throughout.
 
 ## Final decision
 
-**STABILIZED AND READY FOR RELEASE GATES** if the branch tests pass and CI
-passes. The release is not called published until the production commit and
-smoke test are verified.
+**STABILIZED; RELEASE GATES BLOCKED ON GITHUB ACCESS.** The branch tests, audit,
+validators and build pass. PR creation and deployment are blocked by missing
+GitHub and Vercel credentials. The release is not called published until the
+production commit and smoke test are verified.

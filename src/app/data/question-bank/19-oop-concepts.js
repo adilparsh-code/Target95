@@ -79,8 +79,7 @@ const chapter19 = {
       estimatedTime: 15,
       marks: 1,
       tags: ["abstraction"]
-    }
-  ],
+    },
     {
       id: "CH19-MCQ-006", difficulty: "medium", chapter: "OOP Concepts Overview", chapterId: 19, topic: "Encapsulation",
       question: "Which access modifier is commonly used to hide an instance variable from direct outside access?",
@@ -110,7 +109,7 @@ const chapter19 = {
       question: "If class B extends class A, which statement is correct?",
       options: ["A) A is the subclass", "B) B is the superclass", "C) B is the subclass of A", "D) A and B must be unrelated"], correctAnswer: "C",
       explanation: "The class after extends is the superclass; the class being declared is the subclass.", hint: "Read the extends declaration from left to right.", estimatedTime: 15, marks: 1, tags: ["inheritance", "subclass"]
-    },
+    },  ],
   assertionReasons: [
     {
       id: "CH19-AR-001",

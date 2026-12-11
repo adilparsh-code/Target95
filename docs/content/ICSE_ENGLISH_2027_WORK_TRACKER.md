@@ -33,13 +33,14 @@
 - [ ] Confirm any further official task requirements and provide adequate original practice.
 
 ## English Language — Class X
-- [x] Composition Writing — original draft, five practice questions.
-- [x] Letter Writing — original draft, five practice questions.
-- [x] Notice and Email Writing — original draft, five practice questions.
-- [x] Comprehension Skills — original draft, five practice questions.
-- [x] Functional Grammar and Usage — original draft, five practice questions.
+- [x] Composition Writing — original draft, 15 practice questions; original tasks and analytical prompts.
+- [x] Letter Writing — original draft, 15 practice questions; formal/friendly task prompts and model-response guidance.
+- [x] Notice and Email Writing — original draft, 15 practice questions; linked notice/email tasks and consistency practice.
+- [x] Comprehension Skills — original draft, 607-word original passage and 15 passage/concept questions.
+- [x] Functional Grammar and Usage — original draft, 15 targeted questions across verbs, prepositions, conjunctions and sentence structure.
 - [ ] Teacher review of all five lessons and question-answer correctness.
-- [ ] Expand practice banks and add full-length timed model tasks/passages with marking points.
+- [x] Expand all five Class X Language practice banks to 15 questions each; add an original 607-word guided comprehension passage and task-specific model-response guidance.
+- [ ] Add full timed Paper 1 practice sets and teacher-marking rubric.
 - [ ] Verify all content and UX on student-facing routes.
 
 ## Migration and repository baseline

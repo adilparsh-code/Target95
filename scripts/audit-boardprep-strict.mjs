@@ -7,6 +7,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
 const root = path.join(process.cwd(), 'src/app/data/boardprep/content');
 const targets = process.argv.slice(2);
+let hasFailures = false;
 
 for (const target of targets) {
   const dir = path.join(root, target, 'chapters');
@@ -29,6 +30,9 @@ for (const target of targets) {
     console.log(
       `${file.padEnd(46)} q=${String((data.questions || []).length).padEnd(3)} types=${JSON.stringify(types).padEnd(52)} keys=${keys.join('/')} basic=${basic.length === 0 ? 'PASS' : 'FAIL(' + basic.length + ')'} strict=${strict.length === 0 ? 'PASS' : 'FAIL(' + strict.length + ')'} dupPrompts=${dupPrompts.length} review=${data.reviewStatus}`
     );
+    if (basic.length || strict.length) hasFailures = true;
     if (basic.length) for (const issue of basic.slice(0, 6)) console.log('   -', issue.code, issue.message);
   }
 }
+
+if (hasFailures) process.exitCode = 1;

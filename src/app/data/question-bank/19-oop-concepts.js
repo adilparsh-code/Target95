@@ -256,17 +256,17 @@ const chapter19 = {
   vivaQuestions: [
     {
       id: "CH19-VIVA-001",
-      difficulty: "easy",
+      difficulty: "medium",
       chapter: "OOP Concepts Overview",
       chapterId: 19,
-      topic: "OOP Principles",
-      question: 'Output?\nclass A { void show() { System.out.println("A"); } }\nclass B extends A { void show() { System.out.println("B"); } }\npublic class Test { public static void main(String[] args) { A a = new B(); a.show(); } }',
-      correctAnswer: "B",
-      explanation: "Runtime polymorphism: A reference, B object. B's show() is called.",
-      hint: "Which show() is called at runtime?",
-      estimatedTime: 15,
-      marks: 1,
-      tags: ["polymorphism", "overriding"]
+      topic: "Abstraction",
+      question: "Why is abstraction useful when designing a class hierarchy?",
+      correctAnswer: "Abstraction exposes essential behaviour while hiding implementation details. An abstract class can define a common contract and leave selected method implementations to concrete subclasses.",
+      explanation: "A Shape abstract class may declare area(); Circle and Rectangle provide their own area() implementations.",
+      hint: "Think about what a class exposes and what it hides.",
+      estimatedTime: 20,
+      marks: 2,
+      tags: ["abstraction", "abstract class", "design"]
     }
   ]
 };

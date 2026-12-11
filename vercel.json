@@ -4,5 +4,23 @@
       "path": "/api/blog/scheduler",
       "schedule": "0 3 * * 1,4"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/java/:path*",
+      "destination": "/Java/:path*",
+      "permanent": true,
+      "statusCode": 308,
+      "caseSensitive": true,
+      "preserveQueryParams": true
+    },
+    {
+      "source": "/java",
+      "destination": "/Java",
+      "permanent": true,
+      "statusCode": 308,
+      "caseSensitive": true,
+      "preserveQueryParams": true
+    }
   ]
 }

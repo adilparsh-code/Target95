@@ -7,6 +7,7 @@ import AssessmentPanel from '@/app/components/boardprep/AssessmentPanel';
 import ChapterBlock from '@/app/components/boardprep/ChapterBlock';
 import ChapterBreadcrumbs from '@/app/components/boardprep/ChapterBreadcrumbs';
 import ChapterPager from '@/app/components/boardprep/ChapterPager';
+import MathText from '@/app/components/boardprep/MathText';
 import PracticeCard from '@/app/components/boardprep/PracticeCard';
 
 export default async function ChapterPage({ params }) {
@@ -25,7 +26,7 @@ export default async function ChapterPage({ params }) {
         <ChapterBreadcrumbs trail={breadcrumbs} />
 
         <h1 className="mt-6 text-4xl font-bold">{chapter.title}</h1>
-        <p className="mt-3 text-lg text-slate-600">{chapter.tagline}</p>
+        <p className="mt-3 text-lg text-slate-600"><MathText>{chapter.tagline}</MathText></p>
 
         {chapter.learningOutcomes?.length > 0 && (
           <section className="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
@@ -33,7 +34,7 @@ export default async function ChapterPage({ params }) {
             <p className="mt-1 text-sm text-slate-600">After studying this chapter you should be able to:</p>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
               {chapter.learningOutcomes.map((outcome) => (
-                <li key={outcome}>{outcome}</li>
+                <li key={outcome}><MathText>{outcome}</MathText></li>
               ))}
             </ul>
           </section>
@@ -42,13 +43,13 @@ export default async function ChapterPage({ params }) {
         {chapter.overview && (
           <section className="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
             <h2 className="text-xl font-bold">Overview</h2>
-            <p className="mt-3 text-slate-700">{chapter.overview.intro}</p>
+            <p className="mt-3 text-slate-700"><MathText>{chapter.overview.intro}</MathText></p>
             {chapter.overview.facts?.length > 0 && (
               <dl className="mt-4 grid gap-3 sm:grid-cols-2">
                 {chapter.overview.facts.map((fact) => (
                   <div key={fact.label} className="rounded-xl bg-slate-50 p-3">
                     <dt className="text-sm font-semibold text-slate-500">{fact.label}</dt>
-                    <dd className="mt-1 text-sm text-slate-800">{fact.value}</dd>
+                    <dd className="mt-1 text-sm text-slate-800"><MathText>{fact.value}</MathText></dd>
                   </div>
                 ))}
               </dl>
@@ -78,13 +79,13 @@ export default async function ChapterPage({ params }) {
             <div className="mt-5 space-y-4">
               {chapter.figures.map((figure) => (
                 <figure key={figure.caption} className="rounded-xl border border-slate-200 p-4">
-                  <figcaption className="font-semibold text-slate-800">{figure.caption}</figcaption>
-                  {figure.description && <p className="mt-2 text-sm text-slate-600">{figure.description}</p>}
+                  <figcaption className="font-semibold text-slate-800"><MathText>{figure.caption}</MathText></figcaption>
+                  {figure.description && <p className="mt-2 text-sm text-slate-600"><MathText>{figure.description}</MathText></p>}
                   {figure.labels?.length > 0 && (
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {figure.labels.map((label) => (
                         <li key={label} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200">
-                          {label}
+                          <MathText>{label}</MathText>
                         </li>
                       ))}
                     </ul>
@@ -100,7 +101,7 @@ export default async function ChapterPage({ params }) {
             <h2 className="text-2xl font-bold">Key points</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
               {chapter.keyPoints.map((point) => (
-                <li key={point}>{point}</li>
+                <li key={point}><MathText>{point}</MathText></li>
               ))}
             </ul>
           </section>
@@ -111,7 +112,7 @@ export default async function ChapterPage({ params }) {
             <h2 className="text-2xl font-bold">Exam focus</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">
               {chapter.examFocus.map((point) => (
-                <li key={point}>{point}</li>
+                <li key={point}><MathText>{point}</MathText></li>
               ))}
             </ul>
           </section>
@@ -123,8 +124,8 @@ export default async function ChapterPage({ params }) {
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               {chapter.vocabulary.map((item) => (
                 <div key={item.word} className="rounded-xl bg-slate-50 p-3">
-                  <dt className="font-semibold text-slate-800">{item.word}</dt>
-                  <dd className="mt-1 text-sm text-slate-600">{item.meaning}</dd>
+                  <dt className="font-semibold text-slate-800"><MathText>{item.word}</MathText></dt>
+                  <dd className="mt-1 text-sm text-slate-600"><MathText>{item.meaning}</MathText></dd>
                 </div>
               ))}
             </dl>

@@ -25,9 +25,9 @@ not been recorded. The one supplementary chapter stays planned and draft.
 | Class | Syllabus baseline | Evidence |
 |---|---|---|
 | ICSE IX | `official-verified` (verified October 2026) | CISCE ICSE Examination Year 2027 Regulations and Syllabuses, Mathematics, corroborated by a publisher reproduction. Recorded in `icse/class-9/mathematics/subject.json`. |
-| ICSE X | `official-reported` | Same CISCE page, corroborated by a publisher reproduction and weightage tables. The primary document was not retained, so the baseline is reported, not officially verified, in this environment. |
+| ICSE X | `official-reported` | The official [CISCE ICSE 2027 page](https://cisce.org/regulations-and-syllabus-icse-2027/) was checked on 11 December 2026 and lists Mathematics. The linked PDF returned HTTP 403, so the primary document was not re-read. Corroborated by a publisher reproduction and weightage tables. |
 | ISC XI | `official-verified` (10 December 2026) | CISCE, ISC Mathematics (860), Examination Year 2027, February 2025, read in full. The cisce.org copy returns HTTP 403 here; the identical school-hosted copy was read. |
-| ISC XII | `official-reported` | Same ISC document. Units, marks and topics were read, but the primary source remains UNVERIFIED against cisce.org because of the HTTP 403. |
+| ISC XII | `official-reported` | The official [CISCE ISC 2027 page](https://cisce.org/regulations-and-syllabus-isc-2027) was checked on 11 December 2026 and links Mathematics (860). The linked PDF returned HTTP 403, so the primary source remains UNVERIFIED against cisce.org. |
 
 ## ICSE Class IX
 
@@ -143,7 +143,9 @@ Algebra 5; Three-Dimensional Geometry 6; Linear Programming 5; Probability 9.
 - A FULLY COVERED row means the material exists, matches the syllabus scope and
   is published for students. It does not mean an external subject expert has
   approved it; the internal review limit is recorded in every chapter.
-- The ICSE X and ISC XII baselines are `official-reported`; the primary CISCE
-  documents were not re-read from cisce.org in this environment.
+- The ICSE X and ISC XII baselines are `official-reported`; their official 2027
+  listings were confirmed on 11 December 2026, but both linked PDFs returned
+  HTTP 403, so the primary documents were not re-read. See
+  `docs/content/cisce-mathematics-source-verification-2026-12-11.md`.
 - The ISC XI supplementary chapter is hidden from student navigation until the
   product decides how to present supplementary material.

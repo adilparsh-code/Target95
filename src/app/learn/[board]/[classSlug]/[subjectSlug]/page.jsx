@@ -3,6 +3,7 @@ import { getChapterQuestionCounts, getSubject, getPublishedChapters } from '@/li
 import { getSubjectChapterSequence } from '@/lib/boardprepChapterNav.mjs';
 import { notFound } from 'next/navigation';
 import SubjectCover from '@/app/components/SubjectCover';
+import MathText from '@/app/components/boardprep/MathText';
 
 export default async function SubjectPage({ params }) {
   const { board, classSlug, subjectSlug } = await params;
@@ -32,7 +33,7 @@ export default async function SubjectPage({ params }) {
         </Link>
         <SubjectCover subjectSlug={subjectSlug} classSlug={classSlug} className="mt-6 max-h-56 w-full rounded-2xl ring-1 ring-slate-200" />
         <h1 className="mt-6 text-4xl font-bold">{subject.title}</h1>
-        <p className="mt-3 max-w-3xl text-slate-600">{subject.description}</p>
+        <p className="mt-3 max-w-3xl text-slate-600"><MathText>{subject.description}</MathText></p>
 
         {chapters.length > 0 && (
           <p className="mt-4 text-sm font-semibold text-blue-700">
@@ -53,7 +54,7 @@ export default async function SubjectPage({ params }) {
                     className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:ring-blue-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
                   >
                     <h3 className="font-bold">{chapter.title}</h3>
-                    <p className="mt-1 text-sm text-slate-600">{chapter.blurb}</p>
+                    <p className="mt-1 text-sm text-slate-600"><MathText>{chapter.blurb}</MathText></p>
                     <p className="mt-3 text-xs font-semibold text-blue-700">
                       {counts.get(chapter.slug) || 0} practice question{(counts.get(chapter.slug) || 0) === 1 ? '' : 's'} →
                     </p>

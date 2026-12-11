@@ -87,7 +87,13 @@ const chapter12 = {
     { id: "CH12-VIV-001", difficulty: "easy", chapter: "Polymorphism", chapterId: 12, topic: "Polymorphism", question: "What is polymorphism? What are its types?", sampleAnswer: "Polymorphism means 'many forms'. Types: 1) Compile-time polymorphism (method overloading), 2) Runtime polymorphism (method overriding).", estimatedTime: 15, marks: 2, tags: ["polymorphism", "types"] },
     { id: "CH12-VIV-002", difficulty: "easy", chapter: "Polymorphism", chapterId: 12, topic: "Method Overloading", question: "What is method overloading? Give an example.", sampleAnswer: "Method overloading is having multiple methods with the same name but different parameters. Example: add(int, int), add(int, int, int), add(double, double).", estimatedTime: 15, marks: 2, tags: ["overloading", "example"] },
     { id: "CH12-VIV-003", difficulty: "medium", chapter: "Polymorphism", chapterId: 12, topic: "Method Overriding", question: "What is method overriding? How is it different from overloading?", sampleAnswer: "Overriding is when a subclass provides its own implementation of a parent method. Overloading is multiple methods with the same name in the same class. Overriding requires inheritance, overloading doesn't.", estimatedTime: 20, marks: 2, tags: ["overriding", "difference"] },
-    { id: "CH12-VIV-004", difficulty: "medium", chapter: "Polymorphism", chapterId: 12, topic: "Dynamic Binding", question: "What is dynamic method dispatch?", sampleAnswer: "Dynamic method dispatch is the mechanism by which a call to an overridden method is resolved at runtime. The JVM determines which method to call based on the actual object type, not the reference type.", estimatedTime: 20, marks: 2, tags: ["dynamic dispatch", "runtime"] },
+    {
+      id: "CH12-VIV-004",
+      question: "What is dynamic method dispatch?",
+      sampleAnswer: "Dynamic method dispatch resolves a call to an overridden instance method at runtime using the actual object's class rather than the reference variable's declared class.",
+      explanation: "For Animal a = new Dog(); a.sound(); the Dog implementation runs when Dog overrides sound().",
+      hint: "The runtime object decides the overridden method."
+      },
     { id: "CH12-VIV-005", difficulty: "hard", chapter: "Polymorphism", chapterId: 12, topic: "Abstract Classes", question: "What is an abstract class? When do you use it?", sampleAnswer: "An abstract class is a class that cannot be instantiated and may contain abstract methods. Use it when you want to provide a common base with some default implementation but force subclasses to implement specific methods. It provides partial abstraction.", estimatedTime: 25, marks: 3, tags: ["abstract class", "usage"] }
   ]
 };

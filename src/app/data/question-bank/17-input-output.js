@@ -109,7 +109,13 @@ const chapter17 = {
     { id: "CH17-CBQ-002", difficulty: "hard", chapter: "Input/Output", chapterId: 17, topic: "BufferedReader", question: "A text analysis tool needs to:\na) Read a paragraph from the user.\nb) Count the number of words.\nc) Count the number of characters.\nd) Find the longest word.", correctAnswer: "Use BufferedReader to read paragraph. Split by spaces for word count. Use length() for character count. Iterate to find longest word.", hint: "How do you split a string into words?", estimatedTime: 75, marks: 5, tags: ["BufferedReader", "text analysis"] }
   ],
   vivaQuestions: [
-    { id: "CH17-VIV-001", difficulty: "easy", chapter: "Input/Output", chapterId: 17, topic: "Scanner", question: "How do you read input from the user in Java?", sampleAnswer: "Use Scanner: Scanner sc = new Scanner(System.in); int x = sc.nextInt(); String s = sc.nextLine();. Or use BufferedReader for faster reading.", estimatedTime: 15, marks: 2, tags: ["Scanner", "input"] },
+    {
+      id: "CH17-VIV-001",
+      question: "What is the difference between next() and nextLine() when using Scanner?",
+      sampleAnswer: "next() reads the next token up to whitespace. nextLine() returns the remaining text on the current line up to the line separator.",
+      explanation: "After nextInt(), a following nextLine() may consume the leftover newline; an extra nextLine() is commonly used to move to the next full line.",
+      hint: "One reads a token; the other reads a complete line."
+      },
     { id: "CH17-VIV-002", difficulty: "easy", chapter: "Input/Output", chapterId: 17, topic: "Scanner", question: "What is the difference between next() and nextLine()?", sampleAnswer: "next() reads a single word (until whitespace). nextLine() reads an entire line (until Enter).", estimatedTime: 15, marks: 2, tags: ["next", "nextLine", "difference"] },
     { id: "CH17-VIV-003", difficulty: "medium", chapter: "Input/Output", chapterId: 17, topic: "BufferedReader", question: "What is the difference between Scanner and BufferedReader?", sampleAnswer: "Scanner is easier to use but slower. BufferedReader is faster but requires exception handling. Scanner has built-in parsing methods; BufferedReader requires manual parsing.", estimatedTime: 20, marks: 2, tags: ["Scanner", "BufferedReader", "difference"] },
     { id: "CH17-VIV-004", difficulty: "medium", chapter: "Input/Output", chapterId: 17, topic: "System.out", question: "What is the difference between print() and println()?", sampleAnswer: "print() prints text without a newline. println() prints text and adds a newline at the end.", estimatedTime: 15, marks: 2, tags: ["print", "println", "difference"] },

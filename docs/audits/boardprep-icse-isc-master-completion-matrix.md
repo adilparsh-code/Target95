@@ -95,9 +95,9 @@ The first table below counts every registered chapter, including placeholders th
 | ICSE | X | 9 | 5 | 57 | 57 | 1,014 |
 | ISC | XI | 14 | 3 | 57 | 18 | 274 |
 | ISC | XII | 15 | 4 | 27 | 27 | 594 |
-| **Total** | | **47** | **20** | **231** | **188** | **3,216** |
+| **Total** | | **47** | **20** | **236** | **188** | **3,216** |
 
-The small difference between the two totals comes from the planned ISC XI Mathematics induction chapter, which has a file and 14 questions but is not published. It is counted in `Registered chapters` and `Questions` here, and excluded from `Published chapters` and from the validator's 3,202 published questions.
+The 236 registered chapters include the five additional ISC XI subject entries present in the live registries. The planned ISC XI Mathematics induction chapter has a file and 14 questions but is not published; its questions are excluded from the validator's 3,202 published-question count.
 
 ## Chapter-level detail for the published banks
 

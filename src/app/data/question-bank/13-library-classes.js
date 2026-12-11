@@ -642,16 +642,11 @@ const chapter13 = {
     },
     {
       id: "CH13-VIV-004",
-      difficulty: "medium",
-      chapter: "Library Classes",
-      chapterId: 13,
-      topic: "Scanner",
-      question: "How do you read input from the user in Java?",
-      sampleAnswer: "Use Scanner class: Scanner sc = new Scanner(System.in); int x = sc.nextInt(); String s = sc.nextLine();. Or use BufferedReader for more efficient reading.",
-      estimatedTime: 15,
-      marks: 2,
-      tags: ["Scanner", "input"]
-    },
+      question: "Why should you close a Scanner that reads from a file after processing is complete?",
+      sampleAnswer: "Closing a file-based Scanner releases the underlying file resource and allows the operating system to reclaim it.",
+      explanation: "A Scanner created over a file should be closed after use, for example with sc.close(). Avoid closing a Scanner wrapping System.in too early if the application still needs console input.",
+      hint: "Think about releasing the resource opened by the program."
+      },
     {
       id: "CH13-VIV-005",
       difficulty: "hard",

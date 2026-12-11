@@ -149,7 +149,9 @@ for (const board of report.boards) for (const cls of board.classes) for (const s
 }
 report.totals = totals;
 
-fs.writeFileSync(path.join(process.cwd(), 'artifacts', 'boardprep-inventory.json'), JSON.stringify(report, null, 2));
+const artifactsDir = path.join(process.cwd(), 'artifacts');
+fs.mkdirSync(artifactsDir, { recursive: true });
+fs.writeFileSync(path.join(artifactsDir, 'boardprep-inventory.json'), JSON.stringify(report, null, 2));
 
 const scope = new Set(['icse', 'isc']);
 const rows = [];

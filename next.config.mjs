@@ -2,8 +2,6 @@
 const nextConfig = {
   reactCompiler: true,
   // Preserve the raw incoming URL for case-sensitive legacy redirects in Next.js 16 Proxy.
-  skipProxyUrlNormalize: true,
-  // Keep page-data collection within the memory budget on constrained CI/hosting
   // runners while still allowing Next.js to parallelise route work.
   experimental: {
     cpus: 1,
@@ -17,6 +15,24 @@ const nextConfig = {
         hostname: 'images.unsplash.com',
       },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/java/:path*",
+        destination: "/Java/:path*",
+        permanent: true,
+        statusCode: 308,
+        // Next.js redirect sources are case-sensitive; only legacy lowercase
+        // aliases should redirect, while canonical /Java requests stay intact.
+      },
+      {
+        source: "/java",
+        destination: "/Java",
+        permanent: true,
+        statusCode: 308,
+      },
+    ];
   },
   async headers() {
     return [

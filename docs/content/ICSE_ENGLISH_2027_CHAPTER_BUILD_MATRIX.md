@@ -7,16 +7,16 @@ This matrix controls the content implementation in PR #131. All lesson files mus
 | Work | Expected file | Required lesson components | Status at audit |
 |---|---|---|---|
 | Julius Caesar Acts I–II | `literature/drama/julius-caesar-acts-1-2.json` | Act/scene summaries, context, character motivations, themes, dramatic devices, original extract-style questions and model answers | Existing; review required |
-| With the Photographer | `literature/prose/with-the-photographer.json` | Plot progression, narrator, satire, irony, character analysis, themes, vocabulary, original Q&A | Missing |
-| The Elevator | `literature/prose/the-elevator.json` | Plot progression, suspense, characterisation, setting, conflict, themes, vocabulary, original Q&A | Missing |
-| The Girl Who Can | `literature/prose/the-girl-who-can.json` | Ama's perspective, family relationships, gender expectations, voice, conflict, themes, vocabulary, original Q&A | Missing |
-| The Pedestrian | `literature/prose/the-pedestrian.json` | Text-grounded synopsis, setting, character, social criticism, irony, symbolism, original Q&A | Existing; review required |
-| The Last Lesson | `literature/prose/the-last-lesson.json` | Historical context, plot progression, Franz/M. Hamel, language/identity, patriotism, irony, original Q&A | Existing; review required |
-| Haunted Houses | `literature/poetry/haunted-houses.json` | Broad paraphrase, central idea, tone, imagery, personification, structure, original Q&A | Existing; review required |
-| The Glove and the Lions | `literature/poetry/the-glove-and-the-lions.json` | Narrative progression, speaker, irony, chivalry/pride, contrast, rhyme, original Q&A | Existing; review required |
-| When Great Trees Fall | `literature/poetry/when-great-trees-fall.json` | Stanza-wise paraphrase, grief and memory, imagery, metaphor, tone, structure, original Q&A | Existing; review required |
-| A Considerable Speck | `literature/poetry/a-considerable-speck.json` | Speaker, incident, respect for life, individuality, humour, personification, original Q&A | Existing; review required |
-| The Power of Music | `literature/poetry/the-power-of-music.json` | Narrative sequence, comic effect, sound imagery, satire, tone, original Q&A | Missing |
+| Bonku Babu's Friend | `literature/prose/bonku-babus-friend.json` | Character arc, encounter, self-respect, imagination, narrative perspective, humour, original Q&A | Draft file committed; text-specific details require teacher verification |
+| Oliver Asks for More | `literature/prose/oliver-asks-for-more.json` | Workhouse context, Oliver's situation, characterisation, social criticism, irony, original Q&A | Planned |
+| The Model Millionaire | `literature/prose/the-model-millionaire.json` | Plot, Hughie/Alan/Baron, generosity, appearance and reality, irony, original Q&A | Planned |
+| The Home-coming | `literature/prose/the-home-coming.json` | Phatik's character, family dynamics, alienation, childhood, tragedy, narrative perspective, original Q&A | Planned |
+| The Boy Who Broke the Bank | `literature/prose/the-boy-who-broke-the-bank.json` | Rumour chain, plot sequence, satire, misunderstanding, community behaviour, original Q&A | Planned |
+| The Night Mail | `literature/poetry/the-night-mail.json` | Journey, rhythm, sound pattern, personification, imagery, structure, original Q&A | Planned |
+| Skimbleshanks: The Railway Cat | `literature/poetry/skimbleshanks-the-railway-cat.json` | Speaker, character, rhythm, repetition, sound, humour, original Q&A | Planned |
+| I Remember, I Remember | `literature/poetry/i-remember-i-remember.json` | Childhood memory, contrast, nostalgia, tone, imagery, structure, original Q&A | Planned |
+| A Doctor's Journal Entry for August 6, 1945 | `literature/poetry/a-doctors-journal-entry-for-august-6-1945.json` | Historical context, chronological progression, human cost, imagery, contrast, restraint, original Q&A | Planned |
+| A Work of Artifice | `literature/poetry/a-work-of-artifice.json` | Extended metaphor, control, gender/social expectations, irony, diction, original Q&A | Planned |
 
 ## Class X — Literature in English
 

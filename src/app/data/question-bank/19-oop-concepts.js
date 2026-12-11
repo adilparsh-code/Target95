@@ -230,12 +230,46 @@ const chapter19 = {
       chapter: "OOP Concepts Overview",
       chapterId: 19,
       topic: "Encapsulation",
-      question: "Write a Java class Student with private name and marks fields and public getter and setter methods.",
-      expectedOutput: "A class demonstrating encapsulation.",
-      hints: ["Use private fields.", "Create public getters and setters."],
-      estimatedTime: 30,
+      question: "Write a Java program containing a Student class with private name and marks fields, a constructor, and public getter and setter methods. In main(), create one student, update the marks, and display the details.",
+      input: "No keyboard input is required. Use sample values such as Aisha and 88.",
+      output: "Name: Aisha\nMarks: 88",
+      solution: `class Student {
+    private String name;
+    private int marks;
+
+    Student(String name, int marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getMarks() {
+        return marks;
+    }
+
+    public void setMarks(int marks) {
+        if (marks >= 0 && marks <= 100) {
+            this.marks = marks;
+        }
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Student s = new Student("Aisha", 75);
+        s.setMarks(88);
+        System.out.println("Name: " + s.getName());
+        System.out.println("Marks: " + s.getMarks());
+    }
+}`,
+      explanation: "The fields are private and are accessed through public methods. The setter also validates that marks remain between 0 and 100.",
+      hint: "Use this.name and this.marks in the constructor. Keep the fields private.",
+      estimatedTime: 35,
       marks: 5,
-      tags: ["encapsulation", "classes"]
+      tags: ["encapsulation", "classes", "getter", "setter"]
     },
     {
       id: "CH19-PRQ-002",
@@ -243,12 +277,52 @@ const chapter19 = {
       chapter: "OOP Concepts Overview",
       chapterId: 19,
       topic: "Polymorphism",
-      question: "Create a superclass Shape and subclasses Circle and Rectangle that override an area() method.",
-      expectedOutput: "Overridden area methods demonstrating runtime polymorphism.",
-      hints: ["Use inheritance.", "Override area() in each subclass."],
-      estimatedTime: 40,
+      question: "Write a Java program with an abstract Shape class declaring area(). Create Circle and Rectangle subclasses that override area(). Store both objects in Shape references and display their areas.",
+      input: "No keyboard input is required. Use a circle radius of 2 and a rectangle of length 4 and breadth 3.",
+      output: "Circle area: 12.56\nRectangle area: 12.0",
+      solution: `abstract class Shape {
+    abstract double area();
+}
+
+class Circle extends Shape {
+    private double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    double area() {
+        return 3.14 * radius * radius;
+    }
+}
+
+class Rectangle extends Shape {
+    private double length;
+    private double breadth;
+
+    Rectangle(double length, double breadth) {
+        this.length = length;
+        this.breadth = breadth;
+    }
+
+    double area() {
+        return length * breadth;
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Shape s1 = new Circle(2);
+        Shape s2 = new Rectangle(4, 3);
+        System.out.println("Circle area: " + s1.area());
+        System.out.println("Rectangle area: " + s2.area());
+    }
+}`,
+      explanation: "Shape provides an abstract contract. The subclasses implement area(). Calls made through Shape references are dispatched to the actual object's overridden method at runtime.",
+      hint: "Declare area() abstract in Shape and override it in both subclasses.",
+      estimatedTime: 45,
       marks: 5,
-      tags: ["inheritance", "polymorphism"]
+      tags: ["abstraction", "inheritance", "polymorphism", "overriding"]
     }
   ],
   debuggingQuestions: [],

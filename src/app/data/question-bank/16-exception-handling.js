@@ -62,7 +62,13 @@ const chapter16 = {
     { id: "CH16-VIV-001", difficulty: "easy", chapter: "Exception Handling", chapterId: 16, topic: "Try-Catch", question: "What is exception handling? Why is it important?", sampleAnswer: "Exception handling handles runtime errors so the normal flow continues. It prevents crashes and provides meaningful error messages.", estimatedTime: 20, marks: 2, tags: ["exception handling", "importance"] },
     { id: "CH16-VIV-002", difficulty: "easy", chapter: "Exception Handling", chapterId: 16, topic: "Checked vs Unchecked", question: "Difference between checked and unchecked exceptions?", sampleAnswer: "Checked must be declared or caught at compile time. Unchecked do not need declaration.", estimatedTime: 15, marks: 2, tags: ["checked", "unchecked"] },
     { id: "CH16-VIV-003", difficulty: "medium", chapter: "Exception Handling", chapterId: 16, topic: "Try-Catch", question: "Order of try, catch, and finally blocks?", sampleAnswer: "try first, then catch (multiple allowed), then finally.", estimatedTime: 15, marks: 2, tags: ["order", "try-catch-finally"] },
-    { id: "CH16-VIV-004", difficulty: "medium", chapter: "Exception Handling", chapterId: 16, topic: "Throw", question: "Difference between throw and throws?", sampleAnswer: "throw throws an exception within a method. throws declares exceptions in method signature.", estimatedTime: 20, marks: 2, tags: ["throw", "throws"] },
+    {
+      id: "CH16-VIV-004",
+      question: "What is the difference between checked and unchecked exceptions in Java?",
+      sampleAnswer: "Checked exceptions are checked by the compiler and must be caught or declared. Unchecked exceptions are RuntimeException subclasses and do not have that compile-time handling requirement.",
+      explanation: "IOException is checked; ArithmeticException is unchecked.",
+      hint: "Consider what the compiler requires the programmer to handle."
+      },
     { id: "CH16-VIV-005", difficulty: "hard", chapter: "Exception Handling", chapterId: 16, topic: "Try-Catch", question: "What is a custom exception? How do you create one?", sampleAnswer: "A user-defined exception class. Extend Exception (checked) or RuntimeException (unchecked).", estimatedTime: 25, marks: 3, tags: ["custom exception", "creation"] }
   ]
 };

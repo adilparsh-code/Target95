@@ -1,59 +1,73 @@
 # ICSE English — Detailed Chapter Build Matrix (2027)
 
-This matrix controls the content implementation in PR #134. All lessons remain drafts until subject-specialist teacher review.
+This matrix controls the ICSE Examination Year 2027 English content work in PR #134. All unreviewed lesson files and registry entries remain draft.
 
 ## Class IX — Literature in English
 
-| Work | Expected file | Required lesson components | Status |
-|---|---|---|---|
-| Julius Caesar Acts I–II | `literature/drama/julius-caesar-acts-1-2.json` | Act/scene summaries, context, character motives, themes, rhetoric, original extract questions and answers | Existing draft; verify |
-| Bonku Babu's Friend | `literature/prose/bonku-babus-friend.json` | Character arc, encounter, self-respect, imagination, humour, original Q&A | Draft committed; teacher review pending |
-| Oliver Asks for More | `literature/prose/oliver-asks-for-more.json` | Workhouse context, Oliver's situation, characterisation, social criticism, irony, original Q&A | Pending authoring |
-| The Model Millionaire | `literature/prose/the-model-millionaire.json` | Plot, Hughie/Alan/Baron, generosity, appearance and reality, irony, original Q&A | Pending authoring |
-| The Home-coming | `literature/prose/the-home-coming.json` | Phatik's character, family dynamics, alienation, childhood, tragedy, narrative perspective, original Q&A | Pending authoring |
-| The Boy Who Broke the Bank | `literature/prose/the-boy-who-broke-the-bank.json` | Rumour chain, plot sequence, satire, misunderstanding, community behaviour, original Q&A | Pending authoring |
-| The Night Mail | `literature/poetry/the-night-mail.json` | Journey, rhythm, sound pattern, imagery, structure, original Q&A | Pending authoring |
-| Skimbleshanks: The Railway Cat | `literature/poetry/skimbleshanks-the-railway-cat.json` | Speaker, character, rhythm, repetition, sound, humour, original Q&A | Pending authoring |
-| I Remember, I Remember | `literature/poetry/i-remember-i-remember.json` | Childhood memory, contrast, nostalgia, tone, imagery, structure, original Q&A | Pending authoring |
-| A Doctor's Journal Entry for August 6, 1945 | `literature/poetry/a-doctors-journal-entry-for-august-6-1945.json` | Historical context, progression, human cost, imagery, contrast, restraint, original Q&A | Pending authoring |
-| A Work of Artifice | `literature/poetry/a-work-of-artifice.json` | Extended metaphor, control, expectations, irony, diction, original Q&A | Pending authoring |
+| Prescribed work | Status | Next content requirement |
+|---|---|---|
+| Julius Caesar Acts I–II | Existing draft | Verify scene-level accuracy, extract coverage and questions |
+| Bonku Babu's Friend | Draft file linked | Teacher verify story-specific details, expand practice |
+| Oliver Asks for More | Pending | Original plot, context, character, themes and Q&A from prescribed text |
+| The Model Millionaire | Pending | Original plot, characters, irony, generosity and Q&A |
+| The Home-coming | Pending | Original character, family dynamics and narrative analysis |
+| The Boy Who Broke the Bank | Pending | Original plot sequence, rumour/satire analysis and Q&A |
+| The Night Mail | Pending | Original stanza progression, rhythm, sound and imagery |
+| Skimbleshanks: The Railway Cat | Pending | Original speaker, character, rhythm, repetition and humour |
+| I Remember, I Remember | Pending | Original memory, contrast, nostalgia and tone analysis |
+| A Doctor's Journal Entry for August 6, 1945 | Pending | Original historical context, progression, imagery and human cost |
+| A Work of Artifice | Pending | Original extended metaphor, irony and theme analysis |
 
 ## Class X — Literature in English
 
-| Work | Expected file | Required lesson components | Status |
-|---|---|---|---|
-| Julius Caesar Acts III–V | `literature/drama/julius-caesar-acts-3-5.json` | Scene-by-scene coverage, funeral speeches, rhetoric, crowd, turning points, character motives, tragic structure, original extract practice | Pending authoring |
-| With the Photographer | `literature/prose/with-the-photographer.json` | Satire, vanity, appearance, narrator, humour and original Q&A | Draft committed; teacher review pending |
-| The Elevator | `literature/prose/the-elevator.json` | Suspense, setting, Martin's fear, family conflict, ending and original Q&A | Pending authoring |
-| The Girl Who Can | `literature/prose/the-girl-who-can.json` | Adjoa's perspective, family relationships, gender expectations, agency and original Q&A | Pending authoring |
-| The Pedestrian | `literature/prose/the-pedestrian.json` | Dystopian setting, conformity, technology and individuality; original Q&A | Existing draft migrated from legacy Class IX folder; review pending |
-| The Last Lesson | `literature/prose/the-last-lesson.json` | Language, identity, regret, education and historical context; original Q&A | Existing draft migrated from legacy Class IX folder; review pending |
-| Haunted Houses | `literature/poetry/haunted-houses.json` | Memory, spiritual presence, imagery and tone; original Q&A | Existing draft migrated from legacy Class IX folder; review pending |
-| The Glove and the Lions | `literature/poetry/the-glove-and-the-lions.json` | Narrative action, pride, irony, chivalry and speaker; original Q&A | Existing draft migrated from legacy Class IX folder; review pending |
-| When Great Trees Fall | `literature/poetry/when-great-trees-fall.json` | Grief, influence, memory, imagery and structure; original Q&A | Existing draft migrated from legacy Class IX folder; review pending |
-| A Considerable Speck | `literature/poetry/a-considerable-speck.json` | Speaker, creature, humour, personification and respect for life; original Q&A | Existing draft migrated from legacy Class IX folder; review pending |
-| The Power of Music | `literature/poetry/the-power-of-music.json` | Comic narrative, sound, satire and exaggeration; original Q&A | Pending authoring |
+| Prescribed work | Status | Next content requirement |
+|---|---|---|
+| Julius Caesar Acts III–V | Pending | Scene-by-scene coverage, speeches, rhetoric, characters and Q&A |
+| With the Photographer | Draft file linked | Teacher verify text-specific interpretation and expand practice |
+| The Elevator | Pending | Original suspense/character/ending analysis from text |
+| The Girl Who Can | Pending | Original character, family relationships and narrative analysis |
+| The Pedestrian | Migrated draft linked | Teacher verify text-specific details and expand practice |
+| The Last Lesson | Migrated draft linked | Teacher verify prescribed-edition/translation details |
+| Haunted Houses | Migrated draft linked | Teacher verify text-specific reading and expand practice |
+| The Glove and the Lions | Migrated draft linked | Teacher verify narrative details and interpretation |
+| When Great Trees Fall | Migrated draft linked | Teacher verify text-specific paraphrase and analysis |
+| A Considerable Speck | Migrated draft linked | Teacher verify text-specific reading and expand practice |
+| The Power of Music | Pending | Original narrative, satire, sound and exaggeration analysis |
 
-## Paper 1 — English Language
+## Paper 1 — English Language, both classes
 
-Both classes need independently authored, age-appropriate coverage for composition, formal/informal letters, notice plus email, unseen comprehension and the grammar/usage scope stated by CISCE for the examination year. Class X's registry currently has five empty groups; Class IX has existing draft lesson files. Neither state alone proves full syllabus coverage.
+The official ICSE 2027 syllabus specifies five compulsory task areas:
+1. Composition of about 300–350 words, assessing organisation, description, narration, reporting, explanation, persuasion/argument, comparison and conclusion.
+2. A letter from a choice requiring formal or friendly treatment; format, address, introduction, conclusion, tone and vocabulary are assessed.
+3. A notice based on directions and an email on the same content.
+4. An unseen prose passage of about 500 words, including vocabulary in context, short answers on explicit content/organisation/inference/intention/attitude, and a summary of indicated points.
+5. Short-answer functional grammar, structure and usage tasks, including prepositions, conjunctions, verbs and sentence structure.
 
-## Question-bank standard
+### Class IX Language
+Existing draft files: essay writing, letter writing, comprehension skills, tenses, subject–verb agreement, voice, direct/indirect speech and prepositions.
+All eight unreviewed registry entries are marked draft. Verify syllabus alignment and expand question banks/model answers.
 
-- Original questions and practice passages only; do not reproduce textbook passages, commercial guides, specimen answers or past-paper wording.
-- MCQs require four unambiguous options, valid correctIndex, answer, explanation and misconception note.
-- Model answers must address the command word and mark allocation, with point-based marking guidance and acceptable alternatives.
-- Literature answers must be grounded in the prescribed work and checked against the actual text. Never infer incidents or quotations from a title.
+### Class X Language
+Five draft lessons are committed and linked:
+- `language/composition/composition-writing.json`
+- `language/composition/letter-writing.json`
+- `language/notice-email/notice-and-email-writing.json`
+- `language/comprehension/comprehension-skills.json`
+- `language/grammar/functional-grammar-and-usage.json`
 
-## Acceptance gates
+Each currently has five original practice questions and 4–6 learning sections. Expand these into full practice sets and full-length timed tasks/passages before calling the module complete.
 
-- [ ] All 11 Class IX Literature registry items resolve to correct, complete files.
-- [ ] All 11 Class X Literature registry items resolve to correct, complete files.
-- [ ] Class IX and Class X Paper 1 content covers all prescribed task forms and verified grammar scope.
-- [ ] Unique chapter IDs, slugs, question IDs; valid question structures and correct MCQ indices.
-- [ ] Teacher/content-editor review completed; only then consider changing reviewStatus.
-- [ ] Full CI, schema/route validation, lint, typecheck, production build and student-facing desktop/mobile QA pass.
+## Quality and publication gates
 
-## Guardrail
+- [ ] All 22 prescribed Literature components (11 per class) link to complete and text-verified files.
+- [ ] Both Language modules cover all official tasks with appropriate original examples and adequate question banks.
+- [ ] All registry paths resolve; IDs, slugs and question IDs are unique.
+- [ ] MCQ indices, answers and explanations validate; no placeholder or leaked drafting text.
+- [ ] Text-specific content and model answers receive subject-specialist review.
+- [ ] Fresh CI, schema, academic and internal-link audits pass.
+- [ ] Desktop/mobile student-facing reading and quiz routes pass.
+- [ ] No lesson is published before review.
 
-This branch remains draft work. No merge, public publication or production deployment is authorised.
+## Copyright and deployment guardrails
+
+Use original explanations, paraphrases, study prompts and model answers. Do not reproduce prescribed textbook passages, commercial guidebooks, specimen-paper solutions or past-paper wording. Keep new content draft. No merge or production deployment is authorised.

@@ -1,9 +1,8 @@
 # ICSE English — Work Tracking (CISCE Examination Year 2027)
 
-## Verified prescribed Literature coverage
+## Class IX — Literature in English
 
-### Class IX — 2027 prescribed portion
-- [ ] Julius Caesar — Acts I–II
+- [x] Julius Caesar — Acts I–II (existing draft; teacher review pending)
 - [x] Bonku Babu's Friend — Satyajit Ray (draft lesson committed; teacher review pending)
 - [ ] Oliver Asks for More — Charles Dickens
 - [ ] The Model Millionaire — Oscar Wilde
@@ -15,44 +14,54 @@
 - [ ] A Doctor's Journal Entry for August 6, 1945 — Vikram Seth
 - [ ] A Work of Artifice — Marge Piercy
 
-### Class X — 2027 prescribed portion
+## Class X — Literature in English
+
 - [ ] Julius Caesar — Acts III–V
 - [x] With the Photographer — Stephen Leacock (draft lesson committed; teacher review pending)
 - [ ] The Elevator — William Sleator
 - [ ] The Girl Who Can — Ama Ata Aidoo
-- [ ] The Pedestrian — Ray Bradbury
-- [ ] The Last Lesson — Alphonse Daudet
-- [ ] Haunted Houses — H. W. Longfellow
-- [ ] The Glove and the Lions — Leigh Hunt
-- [ ] When Great Trees Fall — Maya Angelou
-- [ ] A Considerable Speck — Robert Frost
+- [x] The Pedestrian — Ray Bradbury (existing draft migrated to Class X path; review pending)
+- [x] The Last Lesson — Alphonse Daudet (existing draft migrated to Class X path; review pending)
+- [x] Haunted Houses — H. W. Longfellow (existing draft migrated to Class X path; review pending)
+- [x] The Glove and the Lions — Leigh Hunt (existing draft migrated to Class X path; review pending)
+- [x] When Great Trees Fall — Maya Angelou (existing draft migrated to Class X path; review pending)
+- [x] A Considerable Speck — Robert Frost (existing draft migrated to Class X path; review pending)
 - [ ] The Power of Music — Sukumar Ray
 
-## English Language coverage — both classes
-- [ ] Composition: syllabus-aligned task planning, drafting, editing and timed practice.
-- [ ] Formal and informal letter writing: audience, tone, format and model responses.
-- [ ] Notice and e-mail pair based on one common situation.
-- [ ] Unseen prose comprehension: literal, inferential, vocabulary and summary practice.
-- [ ] Grammar and usage: complete scope cross-checked against the official English syllabus.
-- [ ] Original practice bank, marking points and worked solutions.
+## English Language coverage
 
-## Year mapping and repository baseline
-- CISCE Examination Year 2027 has been verified against the official syllabus and Appendix I.
-- The 2027 Class IX prescribed portion differs from the old Class IX registry baseline; the Class IX registry in this branch now reflects the official 2027 portion only.
-- The 2027 Class X prescribed portion is represented in the Class X registry; With the Photographer has a draft lesson file so far.
-- The Class IX Bonku Babu's Friend draft is linked from the Class IX registry; the remaining prescribed works are planned without placeholder file references.
-- CISCE Examination Year 2028 prescribed-text list is still pending verification. Do not infer it from the 2027 list.
-- All existing Class IX language and legacy literature files remain drafts or repository-baseline content pending syllabus and teacher review.
+### Class IX
+- [x] Grammar draft files exist: tenses, subject-verb agreement, active/passive voice, direct/indirect speech and prepositions.
+- [x] Essay, letter-writing and comprehension draft files exist.
+- [ ] Verify every item against the official Class IX examination-year syllabus and improve question-bank depth/model answers.
+- [ ] Confirm notice/email task requirements and include adequate paired practice if required by the official scope.
+
+### Class X
+- [ ] Composition: original narrative, descriptive, reflective/discursive and argumentative prompts, planning, model responses and timed practice.
+- [ ] Formal and informal letters: format, tone, audience and worked responses.
+- [ ] Notice and email: paired task from one common situation.
+- [ ] Unseen prose comprehension: original passage, literal/inferential/vocabulary questions and summary.
+- [ ] Grammar and usage: complete scope verified against the official English syllabus; build examples and practice.
+- [ ] Original question bank, marking points, model answers and common-error notes.
+
+## Migration and repository baseline
+
+- The CISCE 2027 Class IX and Class X prescribed lists are verified against the official English syllabus and Appendix I.
+- Six legacy files previously located under the Class IX English literature folder have been copied to Class X literature paths with Class X chapter/question IDs, then linked from the Class X registry. The original legacy files remain untouched; do not delete them until dependent routes and historical references are checked.
+- Class IX registry now excludes these six Class X-only works and represents the 2027 Class IX Literature list.
+- Class IX Bonku Babu's Friend and Class X With the Photographer remain draft lessons.
+- Class X Language registry groups are currently empty and remain a major content gap.
+- CISCE Examination Year 2028 prescribed-text list is pending verification; do not infer it from 2027.
 
 ## Quality gates
-- [ ] Official source mapping and examination-year tag verified per lesson.
-- [ ] Every chapter is original, text-grounded and does not reproduce textbook material or guide/past-paper wording.
-- [ ] All chapter JSON validates against BoardPrep schema.
-- [ ] Registry references resolve; ids/slugs/question ids are unique.
-- [ ] Unregistered chapter files are reviewed; no obsolete-year orphan files remain.
-- [ ] MCQ indices, answers, explanations and question counts validated.
-- [ ] Teacher/content-editor review completed.
-- [ ] Full CI, lint, typecheck, build and student route checks pass.
+
+- [ ] All Class IX and X prescribed entries resolve to actual files.
+- [ ] Every lesson is original and text-grounded; copyright and attribution reviewed.
+- [ ] JSON/schema, registry refs, IDs, slugs and question IDs validate.
+- [ ] MCQ indices, answers, explanations and counts validate.
+- [ ] Academic subject-specialist teacher review completed.
+- [ ] Fresh CI, lint, typecheck, build and student-route desktop/mobile QA pass.
 
 ## Publication safety
-All new lessons remain `reviewStatus: draft` until academic review. No merge, public release or production deployment is part of this work.
+
+All newly authored or migrated materials remain draft until academic review. No merge, publication or production deployment is included.

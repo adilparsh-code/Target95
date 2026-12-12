@@ -31,6 +31,7 @@
 - [x] Registry status corrected to draft for all eight unreviewed Class IX Language lessons.
 - [x] Expanded all eight Class IX Language practice banks to 15 questions each (120 total); all remain draft pending teacher review.
 - [x] Structural validation: unique question IDs, complete answer/explanation fields and valid MCQ indices.
+- [x] Add a timed composition practice and timed unseen-prose drill with teacher-use rubrics.
 - [ ] Cross-check Class IX coverage and wording against the exact official 2027 scope; teacher review remains pending.
 - [ ] Confirm any further official task requirements and run student-route QA.
 
@@ -42,7 +43,8 @@
 - [x] Functional Grammar and Usage — original draft, 15 targeted questions across verbs, prepositions, conjunctions and sentence structure.
 - [ ] Teacher review of all five lessons and question-answer correctness.
 - [x] Expand all five Class X Language practice banks to 15 questions each; add an original 607-word guided comprehension passage and task-specific model-response guidance.
-- [ ] Add full timed Paper 1 practice sets and teacher-marking rubric.
+- [x] Add timed Paper 1 practice sections and teacher-use rubrics across Class IX composition/comprehension and Class X composition, letter, notice-email and grammar modules.
+- [ ] Complete a fully integrated five-task timed Paper 1 mock for each class and teacher-review the practice rubrics.
 - [ ] Verify all content and UX on student-facing routes.
 
 ## Migration and repository baseline

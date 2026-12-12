@@ -34,6 +34,16 @@ const allQuestions = questionBank.chapters.flatMap((chapter) =>
 const allMcqs = questionBank.chapters.flatMap((chapter) => chapter.mcqs || []);
 const isBlank = (value) => typeof value !== 'string' || value.trim() === '';
 
+test('ISC supplemental datasets remain available but outside the ICSE Java route adapter', async () => {
+  const supplemental = questionBank.getSupplementalQuestionSets();
+  assert.ok(Array.isArray(supplemental.booleanAlgebraQuestions));
+  assert.ok(supplemental.systemOfNumeration);
+  assert.ok((supplemental.systemOfNumeration.mcqs || []).length > 0);
+
+  const { chapterQuestionBankBySlug } = await import('../src/lib/javaChapterQuestionBank.js');
+  assert.equal(Object.hasOwn(chapterQuestionBankBySlug, 'system-of-numeration'), false);
+});
+
 test('every question id is unique', () => {
   const seen = new Set();
   for (const { question } of allQuestions) {

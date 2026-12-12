@@ -80,3 +80,22 @@ There is no official CISCE topic count in the repository, so topic percentages a
 4. Re-run the full check set and extend the browser QA to one chapter in each newly published subject.
 
 Work stays on the feature branch. It is not merged and not deployed.
+
+
+## ISC XI Chemistry — current reconciliation (13 December 2026)
+
+The live Chemistry registry contains **15 chapter entries**, not 14. Four entries are published with backing files (Mole Concept and Stoichiometry; Structure of Atom; Periodic Table and Periodicity; Chemical Bonding). **Eleven entries remain planned with no chapter files**:
+
+- States of Matter
+- Chemical Thermodynamics
+- Chemical Equilibrium
+- Hydrogen
+- s-Block Elements
+- p-Block Elements: Groups 13 and 14
+- Transition Elements
+- Organic Chemistry: Fundamental Concepts
+- Hydrocarbons
+- Alcohols, Phenols and Ethers
+- Aldehydes, Ketones and Carboxylic Acids
+
+The previous table's “14 remaining” statement is superseded by this registry-derived count. The next content batch must add all eleven files with original lessons, worked examples, figures, learning outcomes and 22-question banks, preserve all four existing lessons, and leave new material in draft pending a Chemistry teacher's sign-off. Do not promote the new files to published based solely on automated checks.

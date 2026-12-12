@@ -163,7 +163,7 @@ function buildChapterQuestionBank() {
 
   // Preserve the existing plain-object public contract, but define each route
   // key as an own data property so "constructor" cannot resolve to Object.prototype.
-  const publicBank = {};
+  const publicBank = Object.create(null);
   for (const [slug, questions] of Object.entries(bySlug)) {
     Object.defineProperty(publicBank, slug, {
       value: questions,

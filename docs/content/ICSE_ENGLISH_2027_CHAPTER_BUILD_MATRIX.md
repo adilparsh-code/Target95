@@ -71,3 +71,8 @@ Each now has 15 original practice questions. The comprehension lesson includes a
 ## Copyright and deployment guardrails
 
 Use original explanations, paraphrases, study prompts and model answers. Do not reproduce prescribed textbook passages, commercial guidebooks, specimen-paper solutions or past-paper wording. Keep new content draft. No merge or production deployment is authorised.
+
+
+## Class IX English Language practice-bank expansion
+
+All eight registered Class IX Language draft lessons now contain 15 original practice questions each (120 questions total): Tenses, Subject-Verb Agreement, Active and Passive Voice, Direct and Indirect Speech, Prepositions, Essay Writing, Letter Writing and Comprehension Skills. Structural checks passed for unique question IDs, complete answers/explanations and valid MCQ indices. All content remains draft pending subject-specialist review.

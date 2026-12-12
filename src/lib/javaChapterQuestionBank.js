@@ -161,9 +161,18 @@ function buildChapterQuestionBank() {
     }
   }
 
-  // Return a plain object for the public API while retaining a null prototype,
-  // so special slugs such as "constructor" remain ordinary own data properties.
-  return Object.assign(Object.create(null), bySlug);
+  // Preserve the existing plain-object public contract, but define each route
+  // key as an own data property so "constructor" cannot resolve to Object.prototype.
+  const publicBank = {};
+  for (const [slug, questions] of Object.entries(bySlug)) {
+    Object.defineProperty(publicBank, slug, {
+      value: questions,
+      enumerable: true,
+      configurable: true,
+      writable: true,
+    });
+  }
+  return publicBank;
 }
 
 export const chapterQuestionBankBySlug = buildChapterQuestionBank();

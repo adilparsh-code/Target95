@@ -121,10 +121,15 @@ export function normalizeRealQuestion(raw, type, targetSlug, onInvalid) {
 function buildChapterQuestionBank() {
   const bySlug = {};
 
+  const supplemental = questionBank.getSupplementalQuestionSets?.() || {};
+  const supplementalBySlug = {
+    "system-of-numeration": supplemental.systemOfNumeration,
+  };
+
   for (const [bankSlug, targetSlugs] of Object.entries(SLUG_MAP)) {
-    const chapter = questionBank.getChapterBySlug
+    const chapter = supplementalBySlug[bankSlug] || (questionBank.getChapterBySlug
       ? questionBank.getChapterBySlug(bankSlug)
-      : questionBank.chapters.find((ch) => ch.slug === bankSlug);
+      : questionBank.chapters.find((ch) => ch.slug === bankSlug));
     if (!chapter) continue;
 
     const normalized = [];

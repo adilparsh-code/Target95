@@ -161,9 +161,18 @@ function buildChapterQuestionBank() {
     }
   }
 
-  // Keep a normal object for existing consumers and tests, while ensuring
-  // "constructor" and any future prototype-like slugs are own array entries.
-  return Object.assign({}, bySlug);
+  // Keep a plain object for the public contract, but define all keys as
+  // own enumerable data properties so prototype-like slugs remain arrays.
+  const publicBank = {};
+  for (const [slug, questions] of Object.entries(bySlug)) {
+    Object.defineProperty(publicBank, slug, {
+      value: questions,
+      enumerable: true,
+      configurable: true,
+      writable: true,
+    });
+  }
+  return publicBank;
 }
 
 export const chapterQuestionBankBySlug = buildChapterQuestionBank();

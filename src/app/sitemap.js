@@ -38,7 +38,11 @@ const legacyStudyChapters = [
 function collectBoardPrepRoutes() {
   const routes = new Set();
   for (const board of getBoards()) {
+    // Board and class hubs are real navigation landing pages; keep them
+    // discoverable, while empty subject pages remain excluded.
+    routes.add(`/learn/${board.slug}`);
     for (const classInfo of board.classes || []) {
+      routes.add(`/learn/${board.slug}/${classInfo.slug}`);
       for (const subject of getSubjects(board.slug, classInfo.slug)) {
         const chapters = getPublishedChapters(board.slug, classInfo.slug, subject.slug);
         if (!chapters.length) continue;
@@ -134,6 +138,9 @@ export default async function sitemap() {
     "/terms",
     "/copyright",
     "/faq",
+    "/feedback",
+    "/report-bug",
+    "/feature-request",
   ];
 
   return uniqueEntries([

@@ -14,7 +14,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // ICSE IX Biology (11), ICSE X Physics (8), ICSE X Chemistry (12) and ISC XII
 // Chemistry (10) banks were published after strict QA. The supplementary ISC XI
 // induction chapter stays planned. That is the 136 -> 177 and 2168 -> 2960 rise.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 188, questions: 3202 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 191, questions: 3268 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

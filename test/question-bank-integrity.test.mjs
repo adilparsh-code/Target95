@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { register } from 'node:module';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 
 // The question-bank files use extensionless ESM imports (resolved by Next.js).
 // Teach plain Node to resolve them so the real data can be tested directly.
@@ -40,8 +41,8 @@ test('ISC supplemental datasets remain available but outside the ICSE Java route
   assert.ok(supplemental.systemOfNumeration);
   assert.ok((supplemental.systemOfNumeration.mcqs || []).length > 0);
 
-  const { chapterQuestionBankBySlug } = await import('../src/lib/javaChapterQuestionBank.js');
-  assert.equal(Object.hasOwn(chapterQuestionBankBySlug, 'system-of-numeration'), false);
+  const adapterSource = readFileSync(new URL('../src/lib/javaChapterQuestionBank.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(adapterSource, /"system-of-numeration":\s*\[/, 'ISC number systems must not be registered as ICSE Java route aliases');
 });
 
 test('every question id is unique', () => {

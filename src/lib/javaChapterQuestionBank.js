@@ -133,6 +133,9 @@ function buildChapterQuestionBank() {
     if (!chapter) continue;
 
     const normalized = [];
+    const chapterMetadata = bankSlug === "system-of-numeration"
+      ? { board: "ISC", class: "ISC XI", subject: "Computer Science", syllabusUnit: "Computer Number System", topic: "System of Numeration", difficulty: "Intermediate" }
+      : null;
     for (const category of Object.keys(TYPE_BY_CATEGORY)) {
       const items = chapter[category];
       if (!Array.isArray(items)) continue;
@@ -140,7 +143,9 @@ function buildChapterQuestionBank() {
         const question = normalizeRealQuestion(item, TYPE_BY_CATEGORY[category], targetSlugs[0], (problem) =>
           invalidBankQuestions.push({ ...problem, bankSlug, category })
         );
-        if (question) normalized.push(question);
+        if (question) normalized.push(chapterMetadata
+          ? { ...question, ...chapterMetadata }
+          : question);
       }
     }
 

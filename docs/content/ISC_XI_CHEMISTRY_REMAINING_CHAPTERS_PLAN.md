@@ -2,7 +2,7 @@
 
 Baseline branch: `feat/boardprep-icse-isc-completion`
 
-Registry currently lists 15 chapters: 4 published and 11 planned. The four published files are retained unchanged. The next work is to create the remaining ten missing lessons using the exact existing chapter JSON schema, original explanations/examples and practice questions. Keep `reviewStatus: "draft"` until a chemistry subject teacher verifies the material. Do not copy textbook passages, guidebook material or specimen-paper questions.
+Registry currently lists 15 chapters: 4 published and 11 planned. The four published files are retained unchanged. The next work is to create the remaining eleven missing lessons using the exact existing chapter JSON schema, original explanations/examples and practice questions. Keep `reviewStatus: "draft"` until a chemistry subject teacher verifies the material. Do not copy textbook passages, guidebook material or specimen-paper questions.
 
 ### Current grouped syllabus inventory
 **Physical Chemistry**

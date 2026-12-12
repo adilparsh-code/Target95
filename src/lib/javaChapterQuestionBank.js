@@ -119,9 +119,9 @@ export function normalizeRealQuestion(raw, type, targetSlug, onInvalid) {
 }
 
 function buildChapterQuestionBank() {
-  // Use a null-prototype map so the valid chapter slug `constructor` is not
-  // shadowed by Object.prototype and its authored questions remain routable.
-  const bySlug = Object.create(null);
+  // A normal object retains the public API shape expected by consumers.
+  // The route entries below are always created with defineProperty.
+  const bySlug = {};
 
   const supplemental = questionBank.getSupplementalQuestionSets?.() || {};
   const supplementalBySlug = {

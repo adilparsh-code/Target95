@@ -66,3 +66,12 @@
 
 ## Publication safety
 Nothing on this branch is merged or deployed. Unreviewed chapters stay draft, so they do not appear on student routes. Publication needs a recorded teacher review; internal validation alone is not treated as academic sign-off.
+
+
+## Independent Class X English review — 13 December 2026
+
+- [x] Inspected all 11 Literature chapter files and seven Language chapter files against the ICSE Examination Year 2027 subject scope.
+- [x] Corrected Class X question-ID prefixes in With the Photographer; corrected The Last Lesson's language/freedom wording and historical context; corrected The Pedestrian's final-house description and Mead/profession explanation; refined a poetic-device explanation in Haunted Houses.
+- [x] Expanded original question banks for Julius Caesar Acts III–V, The Elevator, The Girl Who Can and The Power of Music. All additions remain draft.
+- [ ] Subject-specialist review and exact-commit Preview/desktop/tablet/mobile QA remain mandatory before publication.
+- Note: external cross-checks are supporting references; the prescribed text and official CISCE syllabus remain controlling sources. Automated JSON checks do not constitute academic sign-off.

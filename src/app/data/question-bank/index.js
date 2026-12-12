@@ -65,7 +65,10 @@ const questionBank = {
       total += (ch.caseBasedQuestions || []).length;
       total += (ch.vivaQuestions || []).length;
     }
-    return total + booleanAlgebraQuestions.length + (chapter21.mcqs || []).length + (chapter21.outputQuestions || []).length;
+    return total
+      + booleanAlgebraQuestions.length
+      + (chapter21.mcqs || []).length
+      + (chapter21.outputQuestions || []).length;
   }
 };
 

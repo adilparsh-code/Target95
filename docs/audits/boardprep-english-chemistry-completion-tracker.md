@@ -71,10 +71,25 @@ Browser checks used a production build (`npm start`) on port 3004 through the ch
 - ISC XI Chemistry subject page listed the four published chapters.
 - No console errors, no failed network requests and no horizontal overflow at 390 px.
 
+## Pull requests, CI and deployments
+
+| Item | Fact |
+| --- | --- |
+| PR #134 `fix/icse-english-pr131-scope` | Open, mergeable (`clean`), head `c474dcb4`, 53 files |
+| PR #139 `feat/boardprep-icse-isc-completion` | Open, mergeable (`clean`), head `d045d884`, 72 files |
+| PR #134 checks on `c474dcb4` | `validate` success, `firestore-rules` success, Vercel success |
+| PR #139 checks on `d045d884` | `validate` success, `firestore-rules` success, Vercel success |
+| PR #135 `fix/question-bank-quality` | Open, `dirty` (conflicts with `main`), head `2eb4dda8` |
+| PR #141 `fix/question-bank-quality-main-rebased` | Open, head `7bf5f7fb`, `validate` failure |
+| Merge or deployment | None. No PR was merged, no production alias changed, nothing deployed by this work. |
+
+Vercel recorded a successful preview deployment for both head commits, but the preview URLs redirect to Vercel authentication, so the deployed previews were not opened. The browser checks above ran against a local production build through the chat preview hostname, not against Vercel.
+
 ## Remaining work
 
 1. 11 ISC XI Chemistry chapters have no file: states of matter, chemical thermodynamics, chemical equilibrium, hydrogen, s-block, p-block (13 and 14), transition elements, organic fundamentals, hydrocarbons, alcohols/phenols/ethers, aldehydes/ketones/carboxylic acids.
 2. English Literature needs subject-teacher review before publication; 39 of 40 English chapters stay draft.
 3. ISC XI Chemistry content has internal QA only; no external subject-expert sign-off exists.
-4. No pull request was opened or updated: the environment has no GitHub token or `gh` CLI, and unauthenticated API writes return 401.
-5. Nothing was merged, deployed or promoted. Production still serves the previous build.
+4. PR #135 and PR #141 both cover the Computer Science question bank and neither is merge-ready: #135 conflicts with `main` and #141 fails `validate`. They touch no English or Chemistry file, so they do not conflict with PR #134 or PR #139.
+5. PR #134 and PR #139 overlap in `scripts/validate-boardprep-migration.mjs`, which each branch pins to its own published counts (122/2,015 and 191/3,268). Whichever merges second must reconcile that constant.
+6. Production still serves the previous build.

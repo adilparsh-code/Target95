@@ -14,7 +14,7 @@ test('new Chapter 19-20 Java samples compile and match their documented output',
       fs.writeFileSync(path.join(dir, classMatch[1] + '.java'), item.source);
       execFileSync('javac', [classMatch[1] + '.java'], { cwd: dir, stdio: 'pipe' });
       const actual = execFileSync('java', [classMatch[1]], { cwd: dir, input: item.input || '', encoding: 'utf8' }).trim();
-      assert.equal(actual, item.output.replace(/\\n/g, '\\n').trim(), item.id + ' output mismatch');
+      assert.equal(actual, item.output.replaceAll('\\\\n', '\\n').trim(), item.id + ' output mismatch');
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

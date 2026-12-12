@@ -38,20 +38,22 @@ const legacyStudyChapters = [
 function collectBoardPrepRoutes() {
   const routes = new Set();
   for (const board of getBoards()) {
-    // Board and class hubs are real navigation landing pages; keep them
-    // discoverable, while empty subject pages remain excluded.
-    routes.add(`/learn/${board.slug}`);
+    let boardHasPublishedContent = false;
     for (const classInfo of board.classes || []) {
-      routes.add(`/learn/${board.slug}/${classInfo.slug}`);
+      let classHasPublishedContent = false;
       for (const subject of getSubjects(board.slug, classInfo.slug)) {
         const chapters = getPublishedChapters(board.slug, classInfo.slug, subject.slug);
         if (!chapters.length) continue;
+        classHasPublishedContent = true;
+        boardHasPublishedContent = true;
         routes.add(`/learn/${board.slug}/${classInfo.slug}/${subject.slug}`);
         chapters.forEach((chapter) =>
           routes.add(`/learn/${board.slug}/${classInfo.slug}/${subject.slug}/${chapter.slug}`)
         );
       }
+      if (classHasPublishedContent) routes.add(`/learn/${board.slug}/${classInfo.slug}`);
     }
+    if (boardHasPublishedContent) routes.add(`/learn/${board.slug}`);
   }
   return [...routes];
 }

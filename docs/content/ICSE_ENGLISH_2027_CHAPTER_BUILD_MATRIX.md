@@ -8,31 +8,31 @@ This matrix controls the ICSE Examination Year 2027 English content work in PR #
 |---|---|---|
 | Julius Caesar Acts I–II | Existing draft | Verify scene-level accuracy, extract coverage and questions |
 | Bonku Babu's Friend | Draft file linked | Teacher verify story-specific details, expand practice |
-| Oliver Asks for More | Pending | Original plot, context, character, themes and Q&A from prescribed text |
-| The Model Millionaire | Pending | Original plot, characters, irony, generosity and Q&A |
-| The Home-coming | Pending | Original character, family dynamics and narrative analysis |
-| The Boy Who Broke the Bank | Pending | Original plot sequence, rumour/satire analysis and Q&A |
-| The Night Mail | Pending | Original stanza progression, rhythm, sound and imagery |
-| Skimbleshanks: The Railway Cat | Pending | Original speaker, character, rhythm, repetition and humour |
-| I Remember, I Remember | Pending | Original memory, contrast, nostalgia and tone analysis |
-| A Doctor's Journal Entry for August 6, 1945 | Pending | Original historical context, progression, imagery and human cost |
-| A Work of Artifice | Pending | Original extended metaphor, irony and theme analysis |
+| Oliver Asks for More | Draft linked | Original plot, context, character, themes and Q&A from prescribed text |
+| The Model Millionaire | Draft linked | Original plot, characters, irony, generosity and Q&A |
+| The Home-coming | Draft linked | Original character, family dynamics and narrative analysis |
+| The Boy Who Broke the Bank | Draft linked | Original plot sequence, rumour/satire analysis and Q&A |
+| The Night Mail | Draft linked | Original stanza progression, rhythm, sound and imagery |
+| Skimbleshanks: The Railway Cat | Draft linked | Original speaker, character, rhythm, repetition and humour |
+| I Remember, I Remember | Draft linked | Original memory, contrast, nostalgia and tone analysis |
+| A Doctor's Journal Entry for August 6, 1945 | Draft linked | Original historical context, progression, imagery and human cost |
+| A Work of Artifice | Draft linked | Original extended metaphor, irony and theme analysis |
 
 ## Class X — Literature in English
 
 | Prescribed work | Status | Next content requirement |
 |---|---|---|
-| Julius Caesar Acts III–V | Pending | Scene-by-scene coverage, speeches, rhetoric, characters and Q&A |
+| Julius Caesar Acts III–V | Draft linked | Scene-by-scene coverage, speeches, rhetoric, characters and Q&A |
 | With the Photographer | Draft file linked | Teacher verify text-specific interpretation and expand practice |
-| The Elevator | Pending | Original suspense/character/ending analysis from text |
-| The Girl Who Can | Pending | Original character, family relationships and narrative analysis |
+| The Elevator | Draft linked | Original suspense/character/ending analysis from text |
+| The Girl Who Can | Draft linked | Original character, family relationships and narrative analysis |
 | The Pedestrian | Migrated draft linked | Teacher verify text-specific details and expand practice |
 | The Last Lesson | Migrated draft linked | Teacher verify prescribed-edition/translation details |
 | Haunted Houses | Migrated draft linked | Teacher verify text-specific reading and expand practice |
 | The Glove and the Lions | Migrated draft linked | Teacher verify narrative details and interpretation |
 | When Great Trees Fall | Migrated draft linked | Teacher verify text-specific paraphrase and analysis |
 | A Considerable Speck | Migrated draft linked | Teacher verify text-specific reading and expand practice |
-| The Power of Music | Pending | Original narrative, satire, sound and exaggeration analysis |
+| The Power of Music | Draft linked | Original narrative, satire, sound and exaggeration analysis |
 
 ## Paper 1 — English Language, both classes
 
@@ -59,9 +59,9 @@ Each now has 15 original practice questions. The comprehension lesson includes a
 
 ## Quality and publication gates
 
-- [ ] All 22 prescribed Literature components (11 per class) link to complete and text-verified files.
+- [x] All 22 prescribed Literature components (11 per class) have linked original draft companions; teacher verification and detailed text-grounding QA remain.
 - [ ] Both Language modules cover all official tasks with appropriate original examples and adequate question banks.
-- [ ] All registry paths resolve; IDs, slugs and question IDs are unique.
+- [ ] All registry paths resolve; IDs, slugs and question IDs are unique (automated validation pending).
 - [ ] MCQ indices, answers and explanations validate; no placeholder or leaked drafting text.
 - [ ] Text-specific content and model answers receive subject-specialist review.
 - [ ] Fresh CI, schema, academic and internal-link audits pass.

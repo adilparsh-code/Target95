@@ -20,24 +20,6 @@ const nextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: "/java/:path*",
-        destination: "/Java/:path*",
-        permanent: true,
-        statusCode: 308,
-        // Next.js redirect sources are case-sensitive; only legacy lowercase
-        // aliases should redirect, while canonical /Java requests stay intact.
-      },
-      {
-        source: "/java",
-        destination: "/Java",
-        permanent: true,
-        statusCode: 308,
-      },
-    ];
-  },
   async headers() {
     return [
       {

@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
+  // Preserve the incoming URL path casing for legacy Java alias handling in Proxy.
+  skipProxyUrlNormalize: true,
   // The chat preview runs the dev server behind a per-session hostname. Read it
   // from the environment so no preview host is committed, and production keeps
   // the default origin checks.

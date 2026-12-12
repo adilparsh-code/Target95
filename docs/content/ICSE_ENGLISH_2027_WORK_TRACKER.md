@@ -29,8 +29,10 @@
 ## English Language — Class IX
 - [x] Existing lesson files: essay writing, letter writing, comprehension skills and five grammar areas.
 - [x] Registry status corrected to draft for all eight unreviewed Class IX Language lessons.
-- [ ] Cross-check Class IX coverage against the exact official 2027 scope and improve question banks/model answers.
-- [ ] Confirm any further official task requirements and provide adequate original practice.
+- [x] Expanded all eight Class IX Language practice banks to 15 questions each (120 total); all remain draft pending teacher review.
+- [x] Structural validation: unique question IDs, complete answer/explanation fields and valid MCQ indices.
+- [ ] Cross-check Class IX coverage and wording against the exact official 2027 scope; teacher review remains pending.
+- [ ] Confirm any further official task requirements and run student-route QA.
 
 ## English Language — Class X
 - [x] Composition Writing — original draft, 15 practice questions; original tasks and analytical prompts.

@@ -1,5 +1,4 @@
 import javaChapters from "../app/data/javaChapters";
-import questions from "../app/data/questions";
 import { resolveChapterMetadata } from "@/lib/icseSyllabus";
 import { adaptStudyChapterIdentity, studySlugForCanonical } from "@/lib/studyChapterIdentity";
 import { javaChapters as canonicalChapters } from "../app/data/javaCurriculum";

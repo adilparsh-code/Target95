@@ -119,7 +119,8 @@ export function normalizeRealQuestion(raw, type, targetSlug, onInvalid) {
 }
 
 function buildChapterQuestionBank() {
-  const bySlug = {};
+  // Prototype-free dictionary keeps the valid "constructor" slug addressable.
+  const bySlug = Object.create(null);
 
   const supplemental = questionBank.getSupplementalQuestionSets?.() || {};
   const supplementalBySlug = {

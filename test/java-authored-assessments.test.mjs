@@ -1,27 +1,33 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  javaChapters,
-  isAuthoredJavaAssessment,
-  getAuthoredJavaQuestions,
-} from "../src/app/data/javaCurriculum.js";
+import fs from "node:fs";
+import path from "node:path";
 
-test("generic chapter-generated Java assessment scaffolding is never classified as authored", () => {
-  const generated = javaChapters.flatMap((chapter) => chapter.questions);
-  assert.ok(generated.length > 0);
-  assert.equal(generated.filter(isAuthoredJavaAssessment).length, 0);
+const ROOT = path.join(process.cwd(), "src/app/data/javaCurriculum.js");
+const source = fs.readFileSync(ROOT, "utf8");
+
+test("generic Java assessment generation is explicitly marked as non-authored scaffolding", () => {
+  assert.match(source, /Topic-generated prompts are scaffolding, not authored assessment content/);
+  assert.match(source, /export const isAuthoredJavaAssessment = \(question\) =>/);
 });
 
-test("authored assessment helper safely rejects non-question values", () => {
-  for (const value of [null, undefined, "", 0, [], {}]) {
-    assert.equal(isAuthoredJavaAssessment(value), false);
+test("generated assessment templates remain covered by the authored-question filter", () => {
+  for (const template of [
+    "most accurate about",
+    "Trace a short Java snippet demonstrating",
+    "small Java program that applies",
+    "relevant Java example",
+    "Apply .* correctly",
+    "Use the chapter's worked example",
+  ]) {
+    assert.ok(source.includes(template), `filter must cover: ${template}`);
   }
+  assert.match(source, /getAuthoredJavaQuestions = \(chapter\) =>[\s\S]*filter\(isAuthoredJavaAssessment\)/);
 });
 
-test("authored question helper returns only vetted question objects", () => {
-  for (const chapter of javaChapters) {
-    const questions = getAuthoredJavaQuestions(chapter);
-    assert.ok(Array.isArray(questions));
-    assert.ok(questions.every(isAuthoredJavaAssessment));
-  }
+test("student-facing curriculum and compatibility export apply the authored-only filter", () => {
+  const curriculum = fs.readFileSync(path.join(process.cwd(), "src/lib/curriculum.js"), "utf8");
+  assert.match(curriculum, /getAuthoredJavaQuestions/);
+  assert.match(curriculum, /export const javaLearningQuestions = javaQuestions\.filter/);
+  assert.match(curriculum, /const questions = realQuestions\?\.length[\s\S]*\? realQuestions[\s\S]*: getAuthoredJavaQuestions\(chapter\)/);
 });

@@ -76,3 +76,8 @@ Use original explanations, paraphrases, study prompts and model answers. Do not 
 ## Class IX English Language practice-bank expansion
 
 All eight registered Class IX Language draft lessons now contain 15 original practice questions each (120 questions total): Tenses, Subject-Verb Agreement, Active and Passive Voice, Direct and Indirect Speech, Prepositions, Essay Writing, Letter Writing and Comprehension Skills. Structural checks passed for unique question IDs, complete answers/explanations and valid MCQ indices. All content remains draft pending subject-specialist review.
+
+
+## Timed Paper 1 practice expansion
+
+Added original timed-practice sections to Class IX essay writing and comprehension lessons, and to Class X composition, letter, notice/email and functional-grammar lessons. Sections include original tasks or timed drills, time budgets, completion checks and teacher-use marking rubrics where appropriate. Practice rubrics are explicitly instructional and are not represented as official CISCE mark allocations. A complete integrated five-task timed mock for each class remains pending.

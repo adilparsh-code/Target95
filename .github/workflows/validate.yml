@@ -35,6 +35,12 @@ jobs:
         shell: bash
         run: npm run validate:data
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Audit chapter content
         shell: bash
         run: npm run audit:chapters

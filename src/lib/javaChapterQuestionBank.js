@@ -123,9 +123,9 @@ function buildChapterQuestionBank() {
   const bySlug = Object.create(null);
 
   const supplemental = questionBank.getSupplementalQuestionSets?.() || {};
-  const supplementalBySlug = {
+  const supplementalBySlug = Object.assign(Object.create(null), {
     "system-of-numeration": supplemental.systemOfNumeration,
-  };
+  });
 
   for (const [bankSlug, targetSlugs] of Object.entries(SLUG_MAP)) {
     const chapter = supplementalBySlug[bankSlug] || (questionBank.getChapterBySlug

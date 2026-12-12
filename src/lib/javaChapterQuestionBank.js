@@ -119,8 +119,6 @@ export function normalizeRealQuestion(raw, type, targetSlug, onInvalid) {
 }
 
 function buildChapterQuestionBank() {
-  // A normal object retains the public API shape expected by consumers.
-  // The route entries below are always created with defineProperty.
   const bySlug = {};
 
   const supplemental = questionBank.getSupplementalQuestionSets?.() || {};
@@ -134,10 +132,10 @@ function buildChapterQuestionBank() {
       : questionBank.chapters.find((ch) => ch.slug === bankSlug));
     if (!chapter) continue;
 
-    const normalized = [];
     const chapterMetadata = bankSlug === "system-of-numeration"
       ? { board: "ISC", class: "ISC XI", subject: "Computer Science", syllabusUnit: "Computer Number System", topic: "System of Numeration", difficulty: "Intermediate" }
       : null;
+    const normalized = [];
     for (const category of Object.keys(TYPE_BY_CATEGORY)) {
       const items = chapter[category];
       if (!Array.isArray(items)) continue;
@@ -145,20 +143,14 @@ function buildChapterQuestionBank() {
         const question = normalizeRealQuestion(item, TYPE_BY_CATEGORY[category], targetSlugs[0], (problem) =>
           invalidBankQuestions.push({ ...problem, bankSlug, category })
         );
-        if (question) normalized.push(chapterMetadata
-          ? { ...question, ...chapterMetadata }
-          : question);
+        if (question) normalized.push(chapterMetadata ? { ...question, ...chapterMetadata } : question);
       }
     }
 
     if (normalized.length === 0) continue;
-
     for (const targetSlug of targetSlugs) {
       Object.defineProperty(bySlug, targetSlug, {
-        value: normalized.map((q) => ({
-          ...q,
-          chapter: targetSlug,
-        })),
+        value: normalized.map((question) => ({ ...question, chapter: targetSlug })),
         enumerable: true,
         configurable: true,
         writable: true,
@@ -166,20 +158,8 @@ function buildChapterQuestionBank() {
     }
   }
 
-  // Keep a plain object for the public contract, but define all keys as
-  // own enumerable data properties so prototype-like slugs remain arrays.
-  const publicBank = {};
-  for (const [slug, questions] of Object.entries(bySlug)) {
-    Object.defineProperty(publicBank, slug, {
-      value: questions,
-      enumerable: true,
-      configurable: true,
-      writable: true,
-    });
-  }
-  return publicBank;
+  return bySlug;
 }
-
 export const chapterQuestionBankBySlug = buildChapterQuestionBank();
 
 export const allJavaChapterQuestions = (() => {

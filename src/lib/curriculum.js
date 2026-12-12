@@ -1,5 +1,5 @@
 import subjects from "@/app/data/subjects";
-import { classIXJavaChapters, javaQuestions, javaSubject } from "@/app/data/javaCurriculum";
+import { classIXJavaChapters, javaQuestions, javaSubject, getAuthoredJavaQuestions } from "@/app/data/javaCurriculum";
 import { chapterQuestionBankBySlug } from "@/lib/javaChapterQuestionBank";
 
 // The single read model for the learning journey: subject → chapter → question.
@@ -10,15 +10,13 @@ export const curriculum = subjects.map((subject) => {
   return {
     ...subject,
     chapters: javaSubject.chapters.map((chapter) => {
-      // Prefer the real, academically-authored question bank for any java
-      // chapter it covers, so the student chapter flow never shows the
-      // generated placeholder questions. Only fall back to the legacy
-      // generated set for chapters without a real mapping.
+      // Prefer the real authored question bank. If no bank exists for this
+      // chapter, expose only individually authored curriculum questions;
+      // generated scaffolding must never appear in student-facing practice.
       const realQuestions = chapterQuestionBankBySlug[chapter.slug];
-      const questions =
-        realQuestions && realQuestions.length
-          ? realQuestions
-          : chapter.questions;
+      const questions = realQuestions?.length
+        ? realQuestions
+        : getAuthoredJavaQuestions(chapter);
 
       return { ...chapter, questions, questionCount: questions.length };
     }),
@@ -61,4 +59,10 @@ export function getQuestionContent(subjectId, chapterSlug, questionId) {
   return getChapterQuestions(subjectId, chapterSlug).find((question) => String(question.id) === String(questionId));
 }
 
-export const javaLearningQuestions = javaQuestions;
+// Compatibility export for legacy consumers: filter all generated scaffolding.
+export const javaLearningQuestions = javaQuestions.filter((question) => {
+  const chapter = javaSubject.chapters.find((item) => item.slug === question.chapter);
+  return chapter
+    ? getAuthoredJavaQuestions(chapter).some((item) => item.id === question.id)
+    : false;
+});

@@ -11,7 +11,9 @@ export const COMBINATIONAL_LOGIC = {
       { input: "D2=1", output: "10" },
       { input: "D3=1", output: "11" }
     ],
-    caution: "A basic encoder assumes only one input is active. Priority encoders handle multiple active inputs."
+    inputAssumption: "Exactly one input line is HIGH at a time (one-hot input).",
+    outputOrder: "Output bits are written Y1Y0; D0 maps to 00, D1 to 01, D2 to 10 and D3 to 11.",
+    caution: "A basic encoder does not resolve multiple active inputs. A priority encoder is required when more than one input may be HIGH."
   },
   decoder: {
     title: "Decoder",
@@ -24,7 +26,8 @@ export const COMBINATIONAL_LOGIC = {
       { input: "10", output: "Y2=1" },
       { input: "11", output: "Y3=1" }
     ],
-    caution: "Check whether outputs are active-high or active-low in the circuit diagram."
+    outputAssumption: "This table shows an enabled decoder with active-HIGH outputs: exactly one Yi is 1 for each binary input.",
+    caution: "Some decoder ICs use active-LOW outputs or enable inputs. Follow the truth-table convention stated in the question."
   },
   multiplexer: {
     title: "Multiplexer (MUX)",
@@ -37,7 +40,8 @@ export const COMBINATIONAL_LOGIC = {
       { S1: 1, S0: 0, selected: "D2" },
       { S1: 1, S0: 1, selected: "D3" }
     ],
-    equation: "Y = S1'S0'D0 + S1'S0D1 + S1S0'D2 + S1S0D3"
+    equation: "Y = S1'S0'D0 + S1'S0D1 + S1S0'D2 + S1S0D3",
+    explanation: "For each S1S0 combination exactly one select minterm is 1, so only the selected data input reaches Y."
   },
   halfAdder: {
     title: "Half Adder",
@@ -65,13 +69,15 @@ export const COMBINATIONAL_LOGIC = {
       { A: 1, B: 1, Cin: 0, S: 0, Cout: 1 },
       { A: 1, B: 1, Cin: 1, S: 1, Cout: 1 }
     ],
-    construction: "A full adder can be built from two half adders and one OR gate."
+    construction: "A full adder can be built from two half adders and one OR gate: the first adds A and B; the second adds the first sum and Cin; OR the two carry outputs."
   },
   demultiplexer: {
     title: "Demultiplexer (DEMUX)",
     idea: "A demultiplexer takes one data input and routes it to one of 2^n output lines chosen by n select bits. It is the inverse of a MUX.",
     keyRule: "1 data input + n select lines → 2^n outputs.",
-    example: "1-to-4 DEMUX with S1S0=10 sends D to Y2; the other Yi stay 0.",
+    example: "With D=1 and S1S0=10, a 1-to-4 DEMUX sends 1 to Y2; Y0, Y1 and Y3 remain 0.",
+    outputAssumption: "This table assumes an enabled DEMUX with active-HIGH outputs. If D=0, all outputs are 0.",
+    equations: ["Y0 = D·S1'·S0'", "Y1 = D·S1'·S0", "Y2 = D·S1·S0'", "Y3 = D·S1·S0"],
     selectTable: [
       { S1: 0, S0: 0, selected: "Y0 = D" },
       { S1: 0, S0: 1, selected: "Y1 = D" },

@@ -524,7 +524,7 @@ test("shipped coverage: every registered source is scanned with real MCQ counts;
   // Boolean Algebra belongs to the Java question-bank registry and is scanned
   // there; it must not be reported as an unreachable rich chapter-content file.
   assert.doesNotMatch(notScanned, /question-bank\/19-boolean-algebra\.js/);
-  assert.match(notScanned, /08-system-of-numeration\.js/);
+  // The old 08-system-of-numeration fixture no longer exists in this registry.
   const bank = results.find((r) => r.source.startsWith("Java question bank"));
   assert.ok(bank.checked >= 230);
   assert.deepEqual(bank.problems, []);

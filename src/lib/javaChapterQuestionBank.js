@@ -161,7 +161,9 @@ function buildChapterQuestionBank() {
     }
   }
 
-  return bySlug;
+  // Return a plain object for the public API while retaining a null prototype,
+  // so special slugs such as "constructor" remain ordinary own data properties.
+  return Object.assign(Object.create(null), bySlug);
 }
 
 export const chapterQuestionBankBySlug = buildChapterQuestionBank();

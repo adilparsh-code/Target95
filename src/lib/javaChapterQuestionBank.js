@@ -119,7 +119,9 @@ export function normalizeRealQuestion(raw, type, targetSlug, onInvalid) {
 }
 
 function buildChapterQuestionBank() {
-  const bySlug = {};
+  // Use a null-prototype map so the valid chapter slug `constructor` is not
+  // shadowed by Object.prototype and its authored questions remain routable.
+  const bySlug = Object.create(null);
 
   const supplemental = questionBank.getSupplementalQuestionSets?.() || {};
   const supplementalBySlug = {

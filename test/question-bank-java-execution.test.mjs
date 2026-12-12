@@ -9,12 +9,12 @@ test('new Chapter 19-20 Java samples compile and match their documented output',
   for (const item of cases) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'target95-java-'));
     try {
-      const classMatch = item.source.match(/public\\s+class\\s+(\\w+)/);
+      const classMatch = item.source.match(/public\s+class\s+(\w+)/);
       assert.ok(classMatch, item.id + ' must contain one public class');
       fs.writeFileSync(path.join(dir, classMatch[1] + '.java'), item.source);
       execFileSync('javac', [classMatch[1] + '.java'], { cwd: dir, stdio: 'pipe' });
       const actual = execFileSync('java', [classMatch[1]], { cwd: dir, input: item.input || '', encoding: 'utf8' }).trim();
-      assert.equal(actual, item.output.replaceAll('\\\\n', '\\n').trim(), item.id + ' output mismatch');
+      assert.equal(actual, item.output.replaceAll('\\n', '\n').trim(), item.id + ' output mismatch');
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

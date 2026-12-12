@@ -79,8 +79,37 @@ const chapter19 = {
       estimatedTime: 15,
       marks: 1,
       tags: ["abstraction"]
-    }
-  ],
+    },
+    {
+      id: "CH19-MCQ-006", difficulty: "medium", chapter: "OOP Concepts Overview", chapterId: 19, topic: "Encapsulation",
+      question: "Which access modifier is commonly used to hide an instance variable from direct outside access?",
+      options: ["A) public", "B) private", "C) protected", "D) static"], correctAnswer: "B",
+      explanation: "A private field can be accessed directly only within its declaring class; controlled access can be provided through methods.", hint: "Think about data hiding.", estimatedTime: 15, marks: 1, tags: ["encapsulation", "private"]
+    },
+    {
+      id: "CH19-MCQ-007", difficulty: "easy", chapter: "OOP Concepts Overview", chapterId: 19, topic: "Abstraction",
+      question: "Which Java construct can declare abstract methods?",
+      options: ["A) Abstract class", "B) Constructor", "C) Package", "D) Object"], correctAnswer: "A",
+      explanation: "An abstract class can declare abstract methods that concrete subclasses must implement.", hint: "It cannot be instantiated directly.", estimatedTime: 15, marks: 1, tags: ["abstraction", "abstract class"]
+    },
+    {
+      id: "CH19-MCQ-008", difficulty: "medium", chapter: "OOP Concepts Overview", chapterId: 19, topic: "Polymorphism",
+      question: "Which binding is associated with an overridden instance method call?",
+      options: ["A) Compile-time only", "B) Runtime", "C) Link-time only", "D) No binding"], correctAnswer: "B",
+      explanation: "The implementation selected for an overridden instance method depends on the actual object at runtime.", hint: "The object type matters.", estimatedTime: 15, marks: 1, tags: ["polymorphism", "runtime"]
+    },
+    {
+      id: "CH19-MCQ-009", difficulty: "medium", chapter: "OOP Concepts Overview", chapterId: 19, topic: "Encapsulation",
+      question: "Which method pair is commonly used to provide controlled access to a private field?",
+      options: ["A) main() and start()", "B) get() and set()", "C) print() and scan()", "D) run() and stop()"], correctAnswer: "B",
+      explanation: "Getter and setter methods allow a class to expose controlled reading and updating of private data.", hint: "One reads; the other updates.", estimatedTime: 15, marks: 1, tags: ["getter", "setter"]
+    },
+    {
+      id: "CH19-MCQ-010", difficulty: "hard", chapter: "OOP Concepts Overview", chapterId: 19, topic: "Inheritance",
+      question: "If class B extends class A, which statement is correct?",
+      options: ["A) A is the subclass", "B) B is the superclass", "C) B is the subclass of A", "D) A and B must be unrelated"], correctAnswer: "C",
+      explanation: "The class after extends is the superclass; the class being declared is the subclass.", hint: "Read the extends declaration from left to right.", estimatedTime: 15, marks: 1, tags: ["inheritance", "subclass"]
+    },  ],
   assertionReasons: [
     {
       id: "CH19-AR-001",
@@ -142,6 +171,7 @@ const chapter19 = {
       topic: "OOP Principles",
       question: "The four pillars include Encapsulation, Inheritance, Polymorphism and ________.",
       correctAnswer: "Abstraction",
+      explanation: "The four pillars of OOP are encapsulation, inheritance, polymorphism and abstraction. Abstraction shows only essential features and hides the implementation details.",
       hint: "It starts with A.",
       estimatedTime: 10,
       marks: 1,
@@ -155,6 +185,7 @@ const chapter19 = {
       topic: "Inheritance",
       question: "Inheritance represents an ________ relationship.",
       correctAnswer: "IS-A",
+      explanation: "Inheritance models an IS-A relationship: a Dog is an Animal, so Dog extends Animal.",
       hint: "Dog is an Animal.",
       estimatedTime: 10,
       marks: 1,
@@ -225,17 +256,17 @@ const chapter19 = {
   vivaQuestions: [
     {
       id: "CH19-VIVA-001",
-      difficulty: "easy",
+      difficulty: "medium",
       chapter: "OOP Concepts Overview",
       chapterId: 19,
-      topic: "OOP Principles",
-      question: 'Output?\nclass A { void show() { System.out.println("A"); } }\nclass B extends A { void show() { System.out.println("B"); } }\npublic class Test { public static void main(String[] args) { A a = new B(); a.show(); } }',
-      correctAnswer: "B",
-      explanation: "Runtime polymorphism: A reference, B object. B's show() is called.",
-      hint: "Which show() is called at runtime?",
-      estimatedTime: 15,
-      marks: 1,
-      tags: ["polymorphism", "overriding"]
+      topic: "Abstraction",
+      question: "Why is abstraction useful when designing a class hierarchy?",
+      correctAnswer: "Abstraction exposes essential behaviour while hiding implementation details. An abstract class can define a common contract and leave selected method implementations to concrete subclasses.",
+      explanation: "A Shape abstract class may declare area(); Circle and Rectangle provide their own area() implementations.",
+      hint: "Think about what a class exposes and what it hides.",
+      estimatedTime: 20,
+      marks: 2,
+      tags: ["abstraction", "abstract class", "design"]
     }
   ]
 };

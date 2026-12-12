@@ -9,6 +9,8 @@ import chapter5 from "./05-loops";
 import chapter6 from "./06-methods";
 import chapter7 from "./07-arrays";
 import chapter8 from "./08-strings";
+import chapter21 from "./08-system-of-numeration";
+import booleanAlgebraQuestions from "./19-boolean-algebra";
 import chapter9 from "./09-constructors";
 import chapter10 from "./10-encapsulation";
 import chapter11 from "./11-inheritance";
@@ -23,6 +25,8 @@ import chapter19 from "./19-oop-concepts";
 import chapter20 from "./20-disruptive-technologies";
 
 const questionBank = {
+  // Keep this canonical bank limited to its 20 ICSE Java chapters.
+  // ISC Class XI material is supplemental and must not collide with ICSE chapter IDs.
   chapters: [
     chapter1, chapter2, chapter3, chapter4, chapter5,
     chapter6, chapter7, chapter8, chapter9, chapter10,
@@ -37,6 +41,11 @@ const questionBank = {
   getChapterBySlug: (slug) => {
     return questionBank.chapters.find(ch => ch.slug === slug);
   },
+
+  getSupplementalQuestionSets: () => ({
+    booleanAlgebraQuestions,
+    systemOfNumeration: chapter21,
+  }),
   
   getAllChapters: () => {
     return questionBank.chapters;
@@ -56,7 +65,10 @@ const questionBank = {
       total += (ch.caseBasedQuestions || []).length;
       total += (ch.vivaQuestions || []).length;
     }
-    return total;
+    return total
+      + booleanAlgebraQuestions.length
+      + (chapter21.mcqs || []).length
+      + (chapter21.outputQuestions || []).length;
   }
 };
 

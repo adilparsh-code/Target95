@@ -14,7 +14,7 @@ import { resolveBankMcqAnswer } from "@/lib/study/mcqAnswers.mjs";
 // broad question-bank slug -> supported Java route slugs
 // (the key MUST equal the bank chapter's own slug; the values are the
 // routable chapter slugs the questions should surface under)
-const SLUG_MAP = {
+const SLUG_MAP = Object.assign(Object.create(null), {
   introduction: ["introduction-to-java", "introduction"],
   "variables-data-types": ["variables-data-types", "data-types-variables"],
   operators: ["operators"],
@@ -40,7 +40,7 @@ const SLUG_MAP = {
   "exception-handling": ["exception-handling"],
   "packages-access-modifiers": ["packages-access-modifiers"],
   "disruptive-technologies": ["disruptive-technologies"],
-};
+});
 
 const TYPE_BY_CATEGORY = {
   mcqs: "mcq",
@@ -118,7 +118,8 @@ export function normalizeRealQuestion(raw, type, targetSlug, onInvalid) {
 }
 
 function buildChapterQuestionBank() {
-  const bySlug = {};
+  // Prototype-free dictionary keeps the valid "constructor" slug addressable.
+  const bySlug = Object.create(null);
 
   for (const [bankSlug, targetSlugs] of Object.entries(SLUG_MAP)) {
     const chapter = questionBank.getChapterBySlug
@@ -139,18 +140,18 @@ function buildChapterQuestionBank() {
     }
 
     if (normalized.length === 0) continue;
-
     for (const targetSlug of targetSlugs) {
-      bySlug[targetSlug] = normalized.map((q) => ({
-        ...q,
-        chapter: targetSlug,
-      }));
+      Object.defineProperty(bySlug, targetSlug, {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: normalized.map((question) => ({ ...question, chapter: targetSlug })),
+      });
     }
   }
 
   return bySlug;
 }
-
 export const chapterQuestionBankBySlug = buildChapterQuestionBank();
 
 export const allJavaChapterQuestions = (() => {

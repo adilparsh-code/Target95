@@ -4,7 +4,7 @@
   "title": "Relations and Functions",
   "kind": "mathematics",
   "tagline": "Equivalence relations, invertible functions and the principal branches of the inverse trigonometric functions.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Mathematics syllabus (Unit 1 — Relations and Functions; subject code 860, examination year 2027). No board examination paper was consulted, so every question is original practice and not a previous year question. Sub-topic selection follows the Unit 1 description in the ISC Mathematics (860) 2027 syllabus, read from a publicly hosted copy of the syllabus document rather than the cisce.org original, so the exact wording of the unit description is UNVERIFIED in this environment.",
     "thirdParty": "Based on the publicly documented CISCE ISC Mathematics (860) syllabus for examinations in 2027; no textbook passage has been reproduced."
@@ -12,11 +12,26 @@
   "overview": {
     "intro": "Unit 1 carries 10 of the 80 theory marks and is where the language of the whole paper is set. A relation on a set is tested for three properties — reflexive, symmetric, transitive — and a relation that has all three is an equivalence relation, which cuts the set into disjoint classes. A function is a relation of a special kind, and the questions that follow are about whether it is one to one, whether it is onto, and therefore whether it can be reversed. The same idea of reversing a function, applied to the trigonometric functions after their domains are cut down to a branch on which they are one to one, produces the inverse trigonometric functions and their principal values.",
     "facts": [
-      { "label": "Unit weightage", "value": "10 of 80 theory marks" },
-      { "label": "Paper I", "value": "Theory, 3 hours, 80 marks" },
-      { "label": "Paper II", "value": "Project work, 20 marks" },
-      { "label": "Examination year", "value": "2027" },
-      { "label": "Syllabus structure", "value": "Seven compulsory units, no optional section" }
+      {
+        "label": "Unit weightage",
+        "value": "10 of 80 theory marks"
+      },
+      {
+        "label": "Paper I",
+        "value": "Theory, 3 hours, 80 marks"
+      },
+      {
+        "label": "Paper II",
+        "value": "Project work, 20 marks"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      },
+      {
+        "label": "Syllabus structure",
+        "value": "Seven compulsory units, no optional section"
+      }
     ]
   },
   "learningOutcomes": [
@@ -40,13 +55,34 @@
         {
           "type": "terms",
           "items": [
-            { "term": "Relation", "meaning": "A subset of A × B; the set of ordered pairs that satisfy the stated rule." },
-            { "term": "Domain of a relation", "meaning": "The set of all first elements of the pairs in the relation." },
-            { "term": "Range of a relation", "meaning": "The set of all second elements of the pairs in the relation." },
-            { "term": "Co-domain", "meaning": "The set B in which the second elements are allowed to lie; it may be larger than the range." },
-            { "term": "Identity relation", "meaning": "The relation I = {(a, a) : a ∈ A}, which pairs every element with itself and nothing else." },
-            { "term": "Universal relation", "meaning": "The relation A × A, which contains every possible ordered pair." },
-            { "term": "Empty relation", "meaning": "The relation with no ordered pairs at all." }
+            {
+              "term": "Relation",
+              "meaning": "A subset of A × B; the set of ordered pairs that satisfy the stated rule."
+            },
+            {
+              "term": "Domain of a relation",
+              "meaning": "The set of all first elements of the pairs in the relation."
+            },
+            {
+              "term": "Range of a relation",
+              "meaning": "The set of all second elements of the pairs in the relation."
+            },
+            {
+              "term": "Co-domain",
+              "meaning": "The set B in which the second elements are allowed to lie; it may be larger than the range."
+            },
+            {
+              "term": "Identity relation",
+              "meaning": "The relation I = {(a, a) : a ∈ A}, which pairs every element with itself and nothing else."
+            },
+            {
+              "term": "Universal relation",
+              "meaning": "The relation A × A, which contains every possible ordered pair."
+            },
+            {
+              "term": "Empty relation",
+              "meaning": "The relation with no ordered pairs at all."
+            }
           ]
         },
         {
@@ -62,17 +98,37 @@
         {
           "type": "table",
           "caption": "The three defining properties, tested on the set A = {1, 2, 3}",
-          "columns": ["Property", "Condition on the ordered pairs", "Example on {1, 2, 3}"],
+          "columns": [
+            "Property",
+            "Condition on the ordered pairs",
+            "Example on {1, 2, 3}"
+          ],
           "rows": [
-            ["Reflexive", "(a, a) ∈ R for every a in A", "{(1,1), (2,2), (3,3), (1,2)}"],
-            ["Symmetric", "(a, b) ∈ R implies (b, a) ∈ R", "{(1,2), (2,1), (1,1)}"],
-            ["Transitive", "(a, b) and (b, c) in R imply (a, c) in R", "{(1,2), (2,3), (1,3)}"],
-            ["Equivalence", "All three of the above", "{(1,1), (2,2), (3,3), (1,2), (2,1)}"]
+            [
+              "Reflexive",
+              "(a, a) ∈ R for every a in A",
+              "{(1,1), (2,2), (3,3), (1,2)}"
+            ],
+            [
+              "Symmetric",
+              "(a, b) ∈ R implies (b, a) ∈ R",
+              "{(1,2), (2,1), (1,1)}"
+            ],
+            [
+              "Transitive",
+              "(a, b) and (b, c) in R imply (a, c) in R",
+              "{(1,2), (2,3), (1,3)}"
+            ],
+            [
+              "Equivalence",
+              "All three of the above",
+              "{(1,1), (2,2), (3,3), (1,2), (2,1)}"
+            ]
           ]
         },
         {
           "type": "paragraph",
-          "text": "Counting relations is a matter of counting subsets. A relation from A to B is a subset of A × B, which has mn elements, so there are 2^(mn) relations from A to B. A relation on a set of n elements is a subset of the n² pairs, so there are 2^(n²) relations on it. A reflexive relation must contain the n diagonal pairs and may contain any of the remaining n² − n pairs, which gives 2^(n² − n) reflexive relations; a symmetric relation is fixed by its choices on and above the diagonal, which gives 2^(n(n+1)/2) symmetric relations. Equivalence relations are not counted by a single formula at this level and are found by listing the partitions of the set."
+          "text": "Counting relations is a matter of counting subsets. A relation from A to B is a subset of A × B, which has mn elements, so there are 2ᵐⁿ relations from A to B. A relation on a set of n elements is a subset of the n² pairs, so there are 2^(n²) relations on it. A reflexive relation must contain the n diagonal pairs and may contain any of the remaining n² − n pairs, which gives 2^(n² − n) reflexive relations; a symmetric relation is fixed by its choices on and above the diagonal, which gives 2^(n(n+1)/2) symmetric relations. Equivalence relations are not counted by a single formula at this level and are found by listing the partitions of the set."
         },
         {
           "type": "examples",
@@ -116,12 +172,32 @@
         {
           "type": "table",
           "caption": "Counting functions between finite sets, where A has m elements and B has n elements",
-          "columns": ["What is being counted", "Number of such functions", "Remark"],
+          "columns": [
+            "What is being counted",
+            "Number of such functions",
+            "Remark"
+          ],
           "rows": [
-            ["All functions from A to B", "n^m", "Each of the m elements chooses one of n images freely"],
-            ["One to one functions from A to B", "nPm, which is 0 when m > n", "The images must be distinct, so they are chosen and arranged"],
-            ["Onto functions from A to B", "0 when m < n, otherwise counted case by case", "No compact formula is required at this level"],
-            ["Bijections from A to B", "n! when m = n, otherwise 0", "A bijection is an arrangement of the n elements"]
+            [
+              "All functions from A to B",
+              "nᵐ",
+              "Each of the m elements chooses one of n images freely"
+            ],
+            [
+              "One to one functions from A to B",
+              "nPm, which is 0 when m > n",
+              "The images must be distinct, so they are chosen and arranged"
+            ],
+            [
+              "Onto functions from A to B",
+              "0 when m < n, otherwise counted case by case",
+              "No compact formula is required at this level"
+            ],
+            [
+              "Bijections from A to B",
+              "n! when m = n, otherwise 0",
+              "A bijection is an arrangement of the n elements"
+            ]
           ]
         },
         {
@@ -187,14 +263,42 @@
         {
           "type": "table",
           "caption": "Domain and principal value branch of the six inverse trigonometric functions",
-          "columns": ["Function", "Domain", "Principal value branch"],
+          "columns": [
+            "Function",
+            "Domain",
+            "Principal value branch"
+          ],
           "rows": [
-            ["sin⁻¹x", "[−1, 1]", "[−π/2, π/2]"],
-            ["cos⁻¹x", "[−1, 1]", "[0, π]"],
-            ["tan⁻¹x", "All real numbers", "(−π/2, π/2)"],
-            ["cot⁻¹x", "All real numbers", "(0, π)"],
-            ["sec⁻¹x", "x ≤ −1 or x ≥ 1", "[0, π] excluding π/2"],
-            ["cosec⁻¹x", "x ≤ −1 or x ≥ 1", "[−π/2, π/2] excluding 0"]
+            [
+              "sin⁻¹x",
+              "[−1, 1]",
+              "[−π/2, π/2]"
+            ],
+            [
+              "cos⁻¹x",
+              "[−1, 1]",
+              "[0, π]"
+            ],
+            [
+              "tan⁻¹x",
+              "All real numbers",
+              "(−π/2, π/2)"
+            ],
+            [
+              "cot⁻¹x",
+              "All real numbers",
+              "(0, π)"
+            ],
+            [
+              "sec⁻¹x",
+              "x ≤ −1 or x ≥ 1",
+              "[0, π] excluding π/2"
+            ],
+            [
+              "cosec⁻¹x",
+              "x ≤ −1 or x ≥ 1",
+              "[−π/2, π/2] excluding 0"
+            ]
           ]
         },
         {
@@ -267,7 +371,7 @@
     "A relation on A is a subset of A × A; reflexivity, symmetry and transitivity are three independent tests.",
     "An equivalence relation is reflexive, symmetric and transitive, and it partitions the set into disjoint equivalence classes.",
     "Congruence modulo n and divisibility by n are the standard equivalence relations on the integers.",
-    "There are 2^(mn) relations from an m-element set to an n-element set, and 2^(n²) relations on an n-element set.",
+    "There are 2ᵐⁿ relations from an m-element set to an n-element set, and 2^(n²) relations on an n-element set.",
     "A function is one to one when f(a) = f(b) forces a = b, and onto when its range equals its co-domain.",
     "Only a bijection is invertible; restricting the domain is the usual way to make a function one to one.",
     "The graph of f⁻¹ is the reflection of the graph of f in y = x, and the domain and range swap.",
@@ -285,21 +389,66 @@
     "Solving inverse trigonometric equations and rejecting the extraneous root produced by the addition formula."
   ],
   "vocabulary": [
-    { "word": "Cartesian product", "meaning": "The set A × B of all ordered pairs (a, b) with a in A and b in B." },
-    { "word": "Relation", "meaning": "Any subset of a Cartesian product; a rule that links elements of one set to another." },
-    { "word": "Domain", "meaning": "The set of first elements of the ordered pairs, or the set on which a function is defined." },
-    { "word": "Range", "meaning": "The set of values a relation or function actually attains." },
-    { "word": "Co-domain", "meaning": "The set in which the outputs are allowed to lie; the range is a subset of it." },
-    { "word": "Reflexive", "meaning": "A relation in which every element is related to itself." },
-    { "word": "Symmetric", "meaning": "A relation in which (a, b) always brings (b, a) with it." },
-    { "word": "Transitive", "meaning": "A relation in which (a, b) and (b, c) always bring (a, c) with them." },
-    { "word": "Equivalence relation", "meaning": "A relation that is reflexive, symmetric and transitive, and so partitions the set." },
-    { "word": "Equivalence class", "meaning": "The set of all elements related to a given element by an equivalence relation." },
-    { "word": "Injective", "meaning": "One to one: different inputs always produce different outputs." },
-    { "word": "Surjective", "meaning": "Onto: every element of the co-domain is the image of some element of the domain." },
-    { "word": "Bijection", "meaning": "A function that is both one to one and onto, and therefore invertible." },
-    { "word": "Composite function", "meaning": "The function g ∘ f defined by (g ∘ f)(x) = g(f(x))." },
-    { "word": "Principal value branch", "meaning": "The restricted range on which an inverse trigonometric function is defined, such as [−π/2, π/2] for sin⁻¹." }
+    {
+      "word": "Cartesian product",
+      "meaning": "The set A × B of all ordered pairs (a, b) with a in A and b in B."
+    },
+    {
+      "word": "Relation",
+      "meaning": "Any subset of a Cartesian product; a rule that links elements of one set to another."
+    },
+    {
+      "word": "Domain",
+      "meaning": "The set of first elements of the ordered pairs, or the set on which a function is defined."
+    },
+    {
+      "word": "Range",
+      "meaning": "The set of values a relation or function actually attains."
+    },
+    {
+      "word": "Co-domain",
+      "meaning": "The set in which the outputs are allowed to lie; the range is a subset of it."
+    },
+    {
+      "word": "Reflexive",
+      "meaning": "A relation in which every element is related to itself."
+    },
+    {
+      "word": "Symmetric",
+      "meaning": "A relation in which (a, b) always brings (b, a) with it."
+    },
+    {
+      "word": "Transitive",
+      "meaning": "A relation in which (a, b) and (b, c) always bring (a, c) with them."
+    },
+    {
+      "word": "Equivalence relation",
+      "meaning": "A relation that is reflexive, symmetric and transitive, and so partitions the set."
+    },
+    {
+      "word": "Equivalence class",
+      "meaning": "The set of all elements related to a given element by an equivalence relation."
+    },
+    {
+      "word": "Injective",
+      "meaning": "One to one: different inputs always produce different outputs."
+    },
+    {
+      "word": "Surjective",
+      "meaning": "Onto: every element of the co-domain is the image of some element of the domain."
+    },
+    {
+      "word": "Bijection",
+      "meaning": "A function that is both one to one and onto, and therefore invertible."
+    },
+    {
+      "word": "Composite function",
+      "meaning": "The function g ∘ f defined by (g ∘ f)(x) = g(f(x))."
+    },
+    {
+      "word": "Principal value branch",
+      "meaning": "The restricted range on which an inverse trigonometric function is defined, such as [−π/2, π/2] for sin⁻¹."
+    }
   ],
   "figures": [
     {
@@ -371,15 +520,15 @@
       "origin": "practice",
       "prompt": "If set A has m elements and set B has n elements, the number of relations from A to B is",
       "options": [
-        "2^(mn)",
-        "2^(m+n)",
-        "m^n",
+        "2ᵐⁿ",
+        "2ᵐ⁺ⁿ",
+        "mⁿ",
         "mn"
       ],
       "correctIndex": 0,
-      "answer": "2^(mn)",
-      "explanation": "A relation from A to B is a subset of A × B. The Cartesian product has mn elements, so it has 2^(mn) subsets, and each subset is a different relation. The value m^n counts functions from A to B, not relations.",
-      "commonMistake": "Confusing the number of relations, 2^(mn), with the number of functions, n^m."
+      "answer": "2ᵐⁿ",
+      "explanation": "A relation from A to B is a subset of A × B. The Cartesian product has mn elements, so it has 2ᵐⁿ subsets, and each subset is a different relation. The value mⁿ counts functions from A to B, not relations.",
+      "commonMistake": "Confusing the number of relations, 2ᵐⁿ, with the number of functions, nᵐ."
     },
     {
       "id": "isc-12-maths-q-relations-03",
@@ -518,8 +667,8 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "If f : R → R is defined by f(x) = x³, then f⁻¹(x) = ______.",
-      "answer": "x^(1/3)",
-      "explanation": "Cubing is a bijection on the real numbers because it is strictly increasing and every real number is a cube. Solving y = x³ gives x = y^(1/3), so the inverse is the cube root function f⁻¹(x) = x^(1/3).",
+      "answer": "∛x",
+      "explanation": "Cubing is a bijection on the real numbers because it is strictly increasing and every real number is a cube. Solving y = x³ gives x = ∛y, so the inverse is the cube root function f⁻¹(x) = ∛x.",
       "commonMistake": "Writing 1/x³, which is the reciprocal of the cube and not its inverse function."
     },
     {
@@ -643,5 +792,6 @@
       "explanation": "The vertex form identifies both the failure of injectivity and the correct restriction: the two arms of the parabola give the same values, and keeping one arm removes the duplication. The largest such interval containing the vertex is the right arm [−2, ∞), on which the square root is taken with the positive sign.",
       "commonMistake": "Choosing the interval (−∞, −2] and writing f⁻¹(x) = √(x − 3) − 2 anyway, which has the wrong sign for the left arm where x + 2 ≤ 0."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-induction",
+  "title": "Principle of Mathematical Induction",
+  "kind": "mathematics",
+  "tagline": "Two steps that prove a statement for every natural number",
+  "reviewStatus": "draft",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original supplementary study material written by BoardPrep. The CISCE ISC Mathematics (860) syllabus for the examination year 2027, read in full on 10 December 2026, does not list the principle of mathematical induction in its Algebra unit, so this chapter is offered as extension material and not as examinable content. The proof format, examples and all fourteen questions were written for BoardPrep; no textbook exercise, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "Mathematical induction is a proof method with two moving parts. First you show that the statement is true for the smallest number in its range. Then you show that whenever it is true for one number, it must also be true for the next. Together these two facts cover every number in the range, like a row of falling dominoes: the first falls, and each fall pushes the next. The chapter teaches you to write those two steps cleanly for sums, for divisibility statements and for simple inequalities, and to see why neither step alone is enough.",
+    "facts": [
+      { "label": "Syllabus status", "value": "Supplementary: not listed in the ISC 2027 Algebra unit" },
+      { "label": "Step 1", "value": "Base case: verify the statement for the starting value" },
+      { "label": "Step 2", "value": "Induction step: assume P(k), prove P(k + 1)" },
+      { "label": "Domain of the method", "value": "Statements about natural numbers, or about integers from a stated starting value" }
+    ]
+  },
+  "learningOutcomes": [
+    "State the principle of mathematical induction and explain why both steps are necessary.",
+    "Identify the correct base case for a statement that starts at a value other than 1.",
+    "Prove a summation formula by induction, using the induction hypothesis in the final step.",
+    "Prove a divisibility statement by induction by writing the new expression in terms of the old one.",
+    "Prove a simple inequality by induction, including the step where a larger factor is bounded.",
+    "Recognise a false induction proof and point to the step that is invalid."
+  ],
+  "learn": [
+    {
+      "id": "the-two-steps",
+      "title": "The principle and the shape of a proof",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Let P(n) be a statement about a natural number n. The principle of mathematical induction says that P(n) is true for every n ≥ n₀ if two things hold: P(n₀) is true, and for every k ≥ n₀, the truth of P(k) implies the truth of P(k + 1). The first is the base case and the second is the induction step. The assumption that P(k) is true inside the second step is called the induction hypothesis."
+        },
+        {
+          "type": "paragraph",
+          "text": "Neither step works alone. A statement can be true for n = 1 and fail later, which shows that the base case by itself proves nothing. A statement can also satisfy the induction step for every k and still fail at the start; the chain of implications then begins nowhere. The base case starts the chain and the step lengthens it, which is exactly the domino picture."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Write down P(n) explicitly before doing anything else; an unclear P(n) makes both steps unclear.",
+            "The base case is a direct verification, not an assumption.",
+            "In the induction step, state the induction hypothesis and label where you use it.",
+            "The target is P(k + 1), obtained by replacing every n in P(n) with k + 1.",
+            "If the statement begins at n = 2 or n = 3, the base case is that value, not n = 1.",
+            "End by invoking the principle, so the proof has a clear conclusion."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Prove that 1 + 2 + … + n = n(n + 1)/2 for every natural number n.", "note": "Base: for n = 1, the left side is 1 and the right side is 1 × 2/2 = 1. Step: assume 1 + 2 + … + k = k(k + 1)/2. Then 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, which is the formula with n = k + 1. Hence the statement holds for all n." },
+            { "text": "Explain why 'n² + n + 41 is prime' cannot be settled by checking n = 1 to 40.", "note": "The statement is true for those forty values, but at n = 41 the expression is 41² + 41 + 41 = 41 × 43, which is composite. Checking finitely many cases never proves a statement about all natural numbers." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "induction-for-sums",
+      "title": "Proving summation formulae",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A summation proof has a reliable pattern. In the induction step, split the sum for k + 1 into the sum for k plus the new last term. Replace the sum for k by the induction hypothesis, then do algebra to reach the closed form for k + 1. The algebra usually means taking a common denominator or factoring out (k + 1). Never replace the whole sum by the formula for k + 1: that assumes what you are trying to prove."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "1 + 2 + … + n = n(n + 1)/2.",
+            "1² + 2² + … + n² = n(n + 1)(2n + 1)/6.",
+            "1³ + 2³ + … + n³ = [n(n + 1)/2]².",
+            "1 + 3 + 5 + … + (2n − 1) = n².",
+            "For a geometric sum, 1 + r + r² + … + r^(n−1) = (rⁿ − 1)/(r − 1) when r ≠ 1.",
+            "The sum of the first n terms of an arithmetic progression is (n/2)[2a + (n − 1)d]."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Prove that 1² + 2² + … + n² = n(n + 1)(2n + 1)/6.", "note": "Base n = 1: both sides are 1. Assume the formula for k. Then the sum to k + 1 is k(k + 1)(2k + 1)/6 + (k + 1)² = (k + 1)[k(2k + 1) + 6(k + 1)]/6 = (k + 1)(2k² + 7k + 6)/6 = (k + 1)(k + 2)(2k + 3)/6, which is the formula with k + 1 in place of n." },
+            { "text": "Prove that 1 + 3 + 5 + … + (2n − 1) = n².", "note": "Base: for n = 1 the only term is 1 and 1² = 1. Assume the sum of the first k odd numbers is k². Adding the next odd number gives k² + (2k + 1) = (k + 1)², which completes the step." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "induction-for-divisibility",
+      "title": "Divisibility statements",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A divisibility statement has the form 'expression in n is divisible by m'. The induction step works by writing the expression for k + 1 in terms of the expression for k, so that the induction hypothesis can be used. The usual technique is to add and subtract a convenient multiple, or to factor the larger power so that the smaller expression appears inside it. Then both parts of the new expression are multiples of m, so the whole is a multiple of m."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Write the induction hypothesis as an equation with an integer quotient: A(k) = mq.",
+            "For a power expression, factor out the base so that A(k) appears: a^(k+1) = a · a^k.",
+            "Add and subtract a term to create A(k): 9^(k+1) − 1 = 9(9^k − 1) + 8.",
+            "For a product of consecutive integers, compare P(k + 1) − P(k) and show that the difference is divisible.",
+            "State the quotient at the end, so the conclusion is explicit."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Prove that 3^(2n) − 1 is divisible by 8 for every natural number n.", "note": "Base: 3² − 1 = 8, divisible by 8. Assume 3^(2k) − 1 = 8m. Then 3^(2k+2) − 1 = 9 · 3^(2k) − 1 = 9(3^(2k) − 1) + 8 = 72m + 8 = 8(9m + 1), which is divisible by 8." },
+            { "text": "Prove that n(n + 1)(n + 2) is divisible by 6 for every natural number n.", "note": "Base: for n = 1 the product is 6. Assume the product for k is 6m. The product for k + 1 differs from it by 3(k + 1)(k + 2), and among k + 1 and k + 2 one is even, so the difference is 6 times an integer. Hence the new product is a sum of two multiples of 6." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "induction-for-inequalities",
+      "title": "Inequalities and common errors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An inequality proof needs one extra idea: from the induction hypothesis you must reach a bound that is smaller than or equal to the target. Usually you replace part of the expression by something larger, using the hypothesis, and then show that the larger expression is still at most the target. Every replacement must go in the safe direction; multiplying both sides by a positive quantity preserves the inequality, while dividing by an unknown sign does not."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "To prove 2ⁿ > n for n ≥ 1, use 2^(k+1) = 2 · 2^k > 2k ≥ k + 1 for k ≥ 1.",
+            "To prove 2ⁿ > 2n for n ≥ 3, start at n = 3, because the statement fails at n = 1 and n = 2.",
+            "Replace a factor by a larger one only when the inequality points the right way.",
+            "A base case that fails means the statement is not true on the stated range, not that the method has failed.",
+            "Common error: assuming P(k) and then using P(k + 1) somewhere in the middle of the proof.",
+            "Common error: proving only the step and omitting the base case, which leaves the chain unstarted."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "Prove that 2ⁿ > n for every natural number n.", "note": "Base: 2¹ = 2 > 1. Assume 2^k > k. Then 2^(k+1) = 2 · 2^k > 2k. Since k ≥ 1, 2k ≥ k + 1, so 2^(k+1) > k + 1. The statement holds for all n." },
+            { "text": "Find the flaw: 'Claim: n² < 2ⁿ for all n ≥ 1. Step: assume k² < 2^k; then (k + 1)² < 2^(k+1).'", "note": "The step is asserted rather than proved, and the claim is actually false at n = 2, where 4 is not less than 4. The base case n = 1 is true, which shows that a true base case cannot rescue a false statement." }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Domino chain as a picture of induction",
+      "description": "A row of upright rectangular tiles stands on a line, numbered 1, 2, 3 and so on to k and k + 1. The first tile is tilted and falling, with a small arrow showing the push that starts the chain. A curved arrow shows each falling tile striking the next. A bracket marks the assumption that tile k falls and the conclusion that tile k + 1 falls.",
+      "labels": ["first tile with starting push", "tiles numbered from 1", "curved arrows between tiles", "tile k", "tile k + 1", "bracket for the induction step"]
+    },
+    {
+      "caption": "Figure: Sum of the first n odd numbers as a square",
+      "description": "A square grid of dots is built in L-shaped layers. The first layer is a single dot, the second adds three dots around it to make a 2 by 2 square, the third adds five dots to make a 3 by 3 square, and the fourth adds seven dots. Each layer is shaded differently, and the total number of dots after n layers is n squared.",
+      "labels": ["single dot", "layer of 3 dots", "layer of 5 dots", "layer of 7 dots", "n by n square", "total n²"]
+    }
+  ],
+  "keyPoints": [
+    "Induction proves a statement for all natural numbers from a starting value, using a base case and a step.",
+    "The base case is verified directly and is not an assumption.",
+    "The induction hypothesis assumes P(k) for one fixed k, not for all k.",
+    "In a sum proof, split off the last term and substitute the hypothesis for the rest.",
+    "In a divisibility proof, rewrite the k + 1 expression so that the k expression appears.",
+    "In an inequality proof, replace a part by a larger quantity and check the direction of the inequality.",
+    "A false statement can have a true base case, so both steps are required.",
+    "State the conclusion by naming the principle, so the proof is complete."
+  ],
+  "examFocus": [
+    "Proving a standard sum formula such as the sum of squares or cubes.",
+    "Proving a divisibility statement for an expression in powers.",
+    "Proving a simple inequality such as 2ⁿ > n.",
+    "Choosing the correct base case when the statement starts at n = 2 or n = 3.",
+    "Spotting the invalid step in a supplied proof.",
+    "Writing the induction step with the hypothesis clearly labelled, which is where most marks are earned."
+  ],
+  "vocabulary": [
+    { "word": "Induction", "meaning": "A proof method that starts at a base case and propagates truth from each number to the next." },
+    { "word": "Base case", "meaning": "The direct verification of the statement at its smallest value." },
+    { "word": "Induction step", "meaning": "The proof that the truth of P(k) forces the truth of P(k + 1)." },
+    { "word": "Induction hypothesis", "meaning": "The assumption that P(k) is true for one fixed k during the step." },
+    { "word": "Proposition P(n)", "meaning": "The statement about the natural number n that is being proved." },
+    { "word": "Divisibility", "meaning": "The property that one integer is an exact multiple of another." },
+    { "word": "Counterexample", "meaning": "A single case that makes a general statement false." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-ind-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "In a proof by induction of the statement P(n) for n ≥ 1, the base case is:",
+      "options": ["assume P(k) is true", "verify P(1) directly", "prove P(k + 1)", "assume P(n) for all n"],
+      "correctIndex": 1,
+      "answer": "verify P(1) directly",
+      "explanation": "The base case is a direct check of the smallest value, here n = 1. Assuming P(k) belongs to the induction step, not the base case.",
+      "commonMistake": "Confusing the base case with the induction hypothesis."
+    },
+    {
+      "id": "isc-11-math-q-ind-02",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The sum 1 + 3 + 5 + … + (2n − 1) equals:",
+      "options": ["n(n + 1)/2", "n²", "n(n + 1)", "2n − 1"],
+      "correctIndex": 1,
+      "answer": "n²",
+      "explanation": "The sum of the first n odd numbers is n². For example, 1 + 3 + 5 = 9 = 3². The induction step confirms it: k² + (2k + 1) = (k + 1)².",
+      "commonMistake": "Choosing n(n + 1)/2, which is the sum of the first n natural numbers, not the first n odd numbers."
+    },
+    {
+      "id": "isc-11-math-q-ind-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "To prove that 2ⁿ > n for all n ≥ 1, the induction step uses:",
+      "options": ["2^(k+1) = 2 · 2^k > 2k ≥ k + 1", "2^(k+1) = 2^k + 1", "2^(k+1) = 2^k + k", "2^(k+1) = (k + 1)²"],
+      "correctIndex": 0,
+      "answer": "2^(k+1) = 2 · 2^k > 2k ≥ k + 1",
+      "explanation": "The first inequality applies the hypothesis 2^k > k. The second uses k ≥ 1, so 2k ≥ k + 1. Together they give 2^(k+1) > k + 1.",
+      "commonMistake": "Writing 2^(k+1) = 2^k + 1, which confuses a doubling with an increase by one."
+    },
+    {
+      "id": "isc-11-math-q-ind-04",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "For every natural number n, 3^(2n) − 1 is divisible by:",
+      "options": ["5 divides it", "6 divides it", "8 divides it", "9 divides it"],
+      "correctIndex": 2,
+      "answer": "8 divides it",
+      "explanation": "For n = 1, 3² − 1 = 8. The induction step gives 3^(2k+2) − 1 = 9(3^(2k) − 1) + 8, which is a sum of two multiples of 8. Testing n = 2 gives 81 − 1 = 80, also divisible by 8.",
+      "commonMistake": "Choosing 9 because the expression contains powers of 3. The expression is one less than a power of 9, which is exactly why 8 appears."
+    },
+    {
+      "id": "isc-11-math-q-ind-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A statement is proved true for n = 1, and the induction step is proved for every k ≥ 1. The conclusion is that the statement is true for:",
+      "options": ["n = 1 only", "all natural numbers", "all integers", "all even numbers"],
+      "correctIndex": 1,
+      "answer": "all natural numbers",
+      "explanation": "The base case starts the chain at 1 and the step carries it to 2, then 3, and so on. Nothing is claimed about 0 or negative integers unless the base case and the range include them.",
+      "commonMistake": "Extending the conclusion to all integers, which the principle does not cover."
+    },
+    {
+      "id": "isc-11-math-q-ind-06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which statement about mathematical induction is correct?",
+      "options": ["A true base case alone proves the statement", "The induction step alone proves the statement", "Both a base case and an induction step are needed", "Induction proves only finitely many cases"],
+      "correctIndex": 2,
+      "answer": "Both a base case and an induction step are needed",
+      "explanation": "The base case starts the chain and the step extends it. Without the base case the chain never starts, and without the step the chain never continues beyond the first value.",
+      "commonMistake": "Believing the step alone is enough, which fails for a false statement whose implication happens to be vacuously true."
+    },
+    {
+      "id": "isc-11-math-q-ind-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the first step of an induction proof, in which the statement is checked for the smallest value, is called the ________ case.",
+      "answer": "base",
+      "explanation": "The base case is a direct verification. It supplies the starting point for the chain of implications."
+    },
+    {
+      "id": "isc-11-math-q-ind-08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the sum of the first n natural numbers is ________.",
+      "answer": "n(n + 1)/2",
+      "explanation": "Adding the sum to itself in reverse pairs each term with n + 1, giving n pairs of total n + 1, so twice the sum is n(n + 1)."
+    },
+    {
+      "id": "isc-11-math-q-ind-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: in the induction step, the assumption that P(k) is true for a fixed k is called the induction ________.",
+      "answer": "hypothesis",
+      "explanation": "The hypothesis is used once, to replace the case k inside the expression for k + 1. It is not a claim that P(n) holds for all n."
+    },
+    {
+      "id": "isc-11-math-q-ind-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Prove by induction that 1 + 2 + … + n = n(n + 1)/2 for every natural number n.",
+      "answer": "For n = 1, both sides equal 1. Assume the formula for k. Then 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, which is the formula for k + 1. By induction it holds for all n.",
+      "explanation": "The key algebra is factoring (k + 1) out of the two terms. The result matches the formula with n replaced by k + 1.",
+      "commonMistake": "Writing the right side for k + 1 at the start of the step, which assumes the result instead of deriving it."
+    },
+    {
+      "id": "isc-11-math-q-ind-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Prove by induction that 1 + 3 + 5 + … + (2n − 1) = n².",
+      "answer": "For n = 1, the left side is 1 and 1² = 1. Assume the sum of the first k odd numbers is k². Adding the next odd number 2k + 1 gives k² + 2k + 1 = (k + 1)², which is the formula for k + 1.",
+      "explanation": "The new last term is 2(k + 1) − 1 = 2k + 1, and adding it produces a perfect square.",
+      "commonMistake": "Adding 2k − 1 again instead of the next odd number 2k + 1."
+    },
+    {
+      "id": "isc-11-math-q-ind-12",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Prove that n(n + 1)(n + 2) is divisible by 6 for every natural number n.",
+      "answer": "For n = 1 the product is 6. Assume k(k + 1)(k + 2) = 6m. The product for k + 1 is (k + 1)(k + 2)(k + 3), and its difference from the product for k is (k + 1)(k + 2)[(k + 3) − k] = 3(k + 1)(k + 2). Among the consecutive integers k + 1 and k + 2 one is even, so 3(k + 1)(k + 2) is a multiple of 6. Hence the new product is 6m plus a multiple of 6.",
+      "explanation": "The difference is easier to handle than the product itself. The even factor supplies the missing 2 that pairs with the explicit 3.",
+      "commonMistake": "Claiming the difference is divisible by 6 without explaining where the factor 2 comes from."
+    },
+    {
+      "id": "isc-11-math-q-ind-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Prove by induction that 1² + 2² + … + n² = n(n + 1)(2n + 1)/6 for every natural number n.",
+      "answer": "Base: for n = 1, the left side is 1 and the right side is 1 × 2 × 3/6 = 1. Assume the formula for k. Then the sum to k + 1 is k(k + 1)(2k + 1)/6 + (k + 1)². Taking (k + 1)/6 as a factor gives (k + 1)[k(2k + 1) + 6(k + 1)]/6 = (k + 1)(2k² + 7k + 6)/6. Since 2k² + 7k + 6 = (k + 2)(2k + 3), the sum is (k + 1)(k + 2)(2k + 3)/6, which is the formula with k + 1 in place of n.",
+      "explanation": "The step needs two pieces of algebra: factoring (k + 1)/6 and factorising the resulting quadratic. Both should be shown, because the conclusion depends on the factorisation being correct.",
+      "commonMistake": "Factoring only (k + 1) and leaving the quadratic unfactorised, which does not yet match the target form."
+    },
+    {
+      "id": "isc-11-math-q-ind-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Prove that 3^(2n) − 1 is divisible by 8 for every natural number n. Then explain why the same argument does not prove divisibility by 16.",
+      "answer": "Base: 3² − 1 = 8. Assume 3^(2k) − 1 = 8m. Then 3^(2k+2) − 1 = 9 · 3^(2k) − 1 = 9(3^(2k) − 1) + 8 = 72m + 8 = 8(9m + 1), so the statement holds for k + 1. The argument gives only a factor 8: the term 8(9m + 1) is a multiple of 16 only when 9m + 1 is even, which is not guaranteed. In fact n = 2 gives 80, which is divisible by 16, but the induction step as written does not keep that extra factor.",
+      "explanation": "Writing the new expression as 8(9m + 1) isolates exactly the factor that the method proves. Divisibility by a higher power needs its own argument, because the induction step must preserve the stronger factor at every stage.",
+      "commonMistake": "Concluding divisibility by 16 from a step that only exhibits a factor of 8."
+    }
+  ]
+}

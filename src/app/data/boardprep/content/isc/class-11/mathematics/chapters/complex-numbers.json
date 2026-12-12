@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-complex-numbers",
+  "title": "Complex Numbers",
+  "kind": "mathematics",
+  "tagline": "The imaginary unit, the Argand plane, modulus, argument and polar form",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, complex numbers, examination year 2027). All explanations, examples and the fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was copied."
+  },
+  "overview": {
+    "intro": "No real number squares to −1, so mathematics introduces a new number i with exactly that property. Adding i to the real numbers produces the complex numbers a + bi, and every quadratic equation then has a root. The gain is not only algebraic. A complex number is a point in a plane, its distance from the origin is its modulus, and its direction is its argument. That geometric reading turns multiplication into a rotation and a stretch, and it is the reason complex numbers appear in waves, alternating currents and signal processing.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Algebra"
+      },
+      {
+        "label": "Imaginary unit",
+        "value": "i² = −1"
+      },
+      {
+        "label": "Modulus",
+        "value": "|a + bi| = √(a² + b²)"
+      },
+      {
+        "label": "Polar form",
+        "value": "z = r(cos θ + i sin θ), where r = |z| and θ = arg z"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Add, subtract, multiply and divide complex numbers in the form a + bi.",
+    "Find the conjugate, modulus and argument of a complex number.",
+    "Plot a complex number on the Argand plane and read its modulus and argument from the picture.",
+    "Convert between the Cartesian form and the polar form of a complex number.",
+    "Find the square roots of a complex number and the cube roots of unity.",
+    "Use the properties of the cube roots of unity to simplify a symmetric expression."
+  ],
+  "learn": [
+    {
+      "id": "the-imaginary-unit",
+      "title": "The imaginary unit and the algebra of a + bi",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The equation x² = −1 has no real solution, so we define i as a number with i² = −1. A complex number is then any expression a + bi with a and b real, where a is the real part and b is the imaginary part. Two complex numbers are equal only when both parts agree: a + bi = c + di exactly when a = c and b = d. That single rule is enough to solve equations by comparing real and imaginary parts."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Addition and subtraction work component by component: (a + bi) ± (c + di) = (a ± c) + (b ± d)i.",
+            "Multiplication uses the distributive law and then replaces i² by −1.",
+            "The powers of i repeat with period 4: i¹ = i, i² = −1, i³ = −i, i⁴ = 1.",
+            "To divide, multiply numerator and denominator by the conjugate of the denominator.",
+            "The conjugate of a + bi is a − bi, and z · z̄ = a² + b² is always real and non-negative.",
+            "0 is the only complex number that is both real and purely imaginary, because both its real part and its imaginary part are 0."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Powers of i repeat every four steps",
+          "columns": [
+            "Power",
+            "Value",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "i¹",
+              "i",
+              "Definition"
+            ],
+            [
+              "i²",
+              "−1",
+              "Definition"
+            ],
+            [
+              "i³",
+              "−i",
+              "i² × i = −i"
+            ],
+            [
+              "i⁴",
+              "1",
+              "i² × i² = (−1)(−1)"
+            ],
+            [
+              "i⁴ᵏ",
+              "1",
+              "Four steps return to the start"
+            ],
+            [
+              "i⁴ᵏ⁺³",
+              "−i",
+              "Same as i³"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Express (1 + 2i)(3 − i) in the form a + bi.",
+              "note": "Multiply out: 3 − i + 6i − 2i² = 3 + 5i + 2 = 5 + 5i, because −2i² = +2. The result is 5 + 5i."
+            },
+            {
+              "text": "Express (1 + i)/(1 − i) in the form a + bi.",
+              "note": "Multiply above and below by 1 + i: numerator (1 + i)² = 2i, denominator (1 − i)(1 + i) = 2. The quotient is i."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argand-plane-modulus-argument",
+      "title": "The Argand plane: modulus and argument",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plot a + bi as the point (a, b). The horizontal axis carries the real part and the vertical axis the imaginary part. The distance of the point from the origin is the modulus |z| = √(a² + b²), and the angle the segment from the origin makes with the positive real axis is the argument θ. The argument is not unique, because adding 2π gives the same direction; the principal argument is the value in (−π, π]."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "|z| is a non-negative real number, and |z| = 0 only for z = 0.",
+            "|z₁z₂| = |z₁||z₂| and |z₁/z₂| = |z₁|/|z₂| for z₂ ≠ 0.",
+            "|z|² = z · z̄, which is often the quickest way to compute a modulus.",
+            "For a point in the first quadrant, θ = arctan(b/a).",
+            "For other quadrants, find the reference angle first and then adjust: second quadrant θ = π − α, third quadrant θ = −π + α, fourth quadrant θ = −α.",
+            "Multiplication multiplies moduli and adds arguments; division divides moduli and subtracts arguments."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the modulus and principal argument of −√3 + i.",
+              "note": "The modulus is √(3 + 1) = 2. The point lies in the second quadrant with reference angle arctan(1/√3) = π/6, so the argument is π − π/6 = 5π/6."
+            },
+            {
+              "text": "Describe the locus |z − 2| = 3.",
+              "note": "The distance from z to the point 2 is 3, so the locus is the circle with centre 2 and radius 3. On the Argand plane that is the circle with centre (2, 0) and radius 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polar-form",
+      "title": "Polar form and multiplication as rotation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every non-zero complex number can be written as z = r(cos θ + i sin θ), where r = |z| and θ = arg z. This is the polar form. It makes multiplication transparent: if z₁ has modulus r₁ and argument θ₁, and z₂ has modulus r₂ and argument θ₂, then the product has modulus r₁r₂ and argument θ₁ + θ₂. Multiplication therefore stretches by the product of the moduli and rotates by the sum of the arguments."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "To convert to polar form, compute r = √(a² + b²) and θ from the quadrant of (a, b).",
+            "To convert back, use a = r cos θ and b = r sin θ.",
+            "The product rule: r₁(cos θ₁ + i sin θ₁) × r₂(cos θ₂ + i sin θ₂) = r₁r₂(cos(θ₁ + θ₂) + i sin(θ₁ + θ₂)).",
+            "Repeated multiplication gives De Moivre's pattern: [r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ) for a positive integer n.",
+            "The reciprocal of z = r(cos θ + i sin θ) is (1/r)(cos θ − i sin θ).",
+            "The n-th roots of a complex number are equally spaced around a circle in the Argand plane."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Write z = 1 + i in polar form.",
+              "note": "r = √2 and the point is in the first quadrant with θ = π/4, so z = √2(cos π/4 + i sin π/4)."
+            },
+            {
+              "text": "Use polar form to compute (1 + i)⁴.",
+              "note": "From the polar form, (1 + i)⁴ has modulus (√2)⁴ = 4 and argument 4 × π/4 = π, so the value is 4(cos π + i sin π) = −4. Direct multiplication gives the same result."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-roots-and-unity",
+      "title": "Square roots of a complex number and the cube roots of unity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To find the square roots of a + bi, write the root as x + yi with x and y real, square it and compare parts. This gives two equations, x² − y² = a and 2xy = b, together with x² + y² = √(a² + b²), which follows from taking moduli. Adding and subtracting the first and third equations gives x² and y² separately, and the sign of y is fixed by the sign of b. The two roots are always negatives of each other."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The cube roots of unity are the solutions of z³ = 1: one is 1, and the other two are ω = (−1 + i√3)/2 and ω² = (−1 − i√3)/2.",
+            "The three cube roots of unity sum to zero: 1 + ω + ω² = 0.",
+            "Their product is 1, because ω · ω² = ω³ = 1.",
+            "ω³ = 1 and (ω²)³ = 1, so every integer power of ω reduces to one of 1, ω, ω².",
+            "The three roots are equally spaced at angles 0, 2π/3 and 4π/3 on the unit circle.",
+            "The identity 1 + ω + ω² = 0 lets you replace 1 + ω by −ω² whenever it appears."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the square roots of 3 + 4i.",
+              "note": "Let (x + yi)² = 3 + 4i. Then x² − y² = 3, 2xy = 4 and x² + y² = 5. Adding the first and third gives 2x² = 8, so x² = 4 and x = ±2. Then y² = 1 and the sign of xy matches the positive b, so x and y have the same sign. The roots are 2 + i and −2 − i."
+            },
+            {
+              "text": "Simplify (1 + ω − ω²)³.",
+              "note": "From 1 + ω + ω² = 0, we get 1 + ω = −ω². So 1 + ω − ω² = −2ω², and its cube is (−2)³(ω²)³ = −8ω⁶ = −8, because ω⁶ = (ω³)² = 1."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Argand plane with a point, its modulus and its argument",
+      "description": "A horizontal real axis and a vertical imaginary axis cross at the origin. A point is marked in the second quadrant and joined to the origin by a straight segment. A dashed vertical line drops from the point to the real axis, forming a right triangle. The length of the segment is labelled r, the angle from the positive real axis to the segment is labelled θ, and the coordinates of the point are labelled a and b.",
+      "labels": [
+        "real axis",
+        "imaginary axis",
+        "point a + bi",
+        "segment from origin",
+        "dashed perpendicular",
+        "modulus r",
+        "argument θ",
+        "coordinates a and b"
+      ]
+    },
+    {
+      "caption": "Figure: The three cube roots of unity on the unit circle",
+      "description": "A unit circle is drawn on the Argand plane. Three equally spaced points are marked at angles zero, one hundred and twenty degrees and two hundred and forty degrees. The point at angle zero is labelled 1, the second is labelled ω and the third is labelled ω². Straight lines join each point to the origin, and the equal angles between consecutive radii are marked.",
+      "labels": [
+        "unit circle",
+        "point 1 on the real axis",
+        "point ω",
+        "point ω²",
+        "equal angles of 2π/3",
+        "radii from the origin"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "i² = −1, and the powers of i repeat in the cycle i, −1, −i, 1.",
+    "Two complex numbers are equal only when their real parts and imaginary parts both agree.",
+    "The conjugate of a + bi is a − bi, and z · z̄ = |z|² is real and non-negative.",
+    "To divide by a complex number, multiply above and below by its conjugate.",
+    "|z| is the distance from the origin on the Argand plane, and arg z is the angle from the positive real axis.",
+    "Polar form is z = r(cos θ + i sin θ); multiplication multiplies moduli and adds arguments.",
+    "The square roots of a complex number are found by comparing real and imaginary parts.",
+    "The cube roots of unity satisfy 1 + ω + ω² = 0 and ω³ = 1."
+  ],
+  "examFocus": [
+    "Simplifying a quotient by multiplying by the conjugate.",
+    "Finding the modulus and argument of a point outside the first quadrant, where the quadrant correction is the mark-winning step.",
+    "Converting to polar form and using it to compute a power.",
+    "Finding the square roots of a complex number by comparing parts.",
+    "Using 1 + ω + ω² = 0 to evaluate an expression in ω.",
+    "Solving an equation by equating real and imaginary parts."
+  ],
+  "vocabulary": [
+    {
+      "word": "Imaginary unit",
+      "meaning": "The number i, defined by i² = −1."
+    },
+    {
+      "word": "Complex number",
+      "meaning": "A number of the form a + bi with a and b real."
+    },
+    {
+      "word": "Real part",
+      "meaning": "The number a in a + bi."
+    },
+    {
+      "word": "Imaginary part",
+      "meaning": "The number b in a + bi, not the whole term bi."
+    },
+    {
+      "word": "Conjugate",
+      "meaning": "The number a − bi obtained by reversing the sign of the imaginary part."
+    },
+    {
+      "word": "Modulus",
+      "meaning": "The distance of the point from the origin, √(a² + b²)."
+    },
+    {
+      "word": "Argument",
+      "meaning": "The angle the point makes with the positive real axis."
+    },
+    {
+      "word": "Argand plane",
+      "meaning": "The plane in which a + bi is plotted as (a, b)."
+    },
+    {
+      "word": "Polar form",
+      "meaning": "The form r(cos θ + i sin θ) of a complex number."
+    },
+    {
+      "word": "Cube root of unity",
+      "meaning": "A solution of z³ = 1; the non-real ones are written ω and ω²."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-complex-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of i³⁷ is:",
+      "options": [
+        "the imaginary unit i",
+        "the imaginary unit −i",
+        "the real number 1",
+        "the real number −1"
+      ],
+      "correctIndex": 0,
+      "answer": "the imaginary unit i",
+      "explanation": "The powers of i repeat every four steps. Since 37 = 4 × 9 + 1, i³⁷ = i¹ = i.",
+      "commonMistake": "Dividing 37 by 4 and using the remainder 1 but then choosing i⁴ = 1 instead of i¹."
+    },
+    {
+      "id": "isc-11-math-q-complex-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The modulus of 3 − 4i is:",
+      "options": [
+        "1 unit",
+        "5 units",
+        "7 units",
+        "25 units"
+      ],
+      "correctIndex": 1,
+      "answer": "5 units",
+      "explanation": "|3 − 4i| = √(3² + (−4)²) = √(9 + 16) = √25 = 5. The square of the modulus is 25, which is a common wrong answer.",
+      "commonMistake": "Answering 25, which is |z|² rather than |z|."
+    },
+    {
+      "id": "isc-11-math-q-complex-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of (1 + i)/(1 − i) is:",
+      "options": [
+        "the real number 1",
+        "the real number −1",
+        "the imaginary unit i",
+        "the imaginary unit −i"
+      ],
+      "correctIndex": 2,
+      "answer": "the imaginary unit i",
+      "explanation": "Multiply above and below by 1 + i. The numerator becomes (1 + i)² = 2i and the denominator becomes 1² + 1² = 2, so the quotient is i.",
+      "commonMistake": "Multiplying only the numerator by the conjugate, which leaves a complex denominator."
+    },
+    {
+      "id": "isc-11-math-q-complex-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The principal argument of −1 + i√3 is:",
+      "options": [
+        "π/3",
+        "2π/3",
+        "5π/6",
+        "−π/3"
+      ],
+      "correctIndex": 1,
+      "answer": "2π/3",
+      "explanation": "The point lies in the second quadrant. Its reference angle is arctan(√3/1) = π/3, so the argument is π − π/3 = 2π/3.",
+      "commonMistake": "Reporting π/3, which is the reference angle and belongs to the point 1 + i√3 in the first quadrant."
+    },
+    {
+      "id": "isc-11-math-q-complex-05",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If z = 1 + i, then z² is:",
+      "options": [
+        "2",
+        "2i",
+        "1 + 2i",
+        "−2i"
+      ],
+      "correctIndex": 1,
+      "answer": "2i",
+      "explanation": "(1 + i)² = 1 + 2i + i² = 1 + 2i − 1 = 2i. The real parts cancel exactly.",
+      "commonMistake": "Writing 1 + 2i by forgetting that i² = −1."
+    },
+    {
+      "id": "isc-11-math-q-complex-06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The square roots of 3 + 4i are:",
+      "options": [
+        "2 + i and −2 − i",
+        "2 − i and −2 + i",
+        "1 + 2i and −1 − 2i",
+        "3 + 2i and −3 − 2i"
+      ],
+      "correctIndex": 0,
+      "answer": "2 + i and −2 − i",
+      "explanation": "Check (2 + i)² = 4 + 4i + i² = 3 + 4i. The negative of a square root is also a square root, giving −2 − i. The other options square to 3 − 4i or to other values.",
+      "commonMistake": "Giving only 2 + i, when every non-zero complex number has two square roots."
+    },
+    {
+      "id": "isc-11-math-q-complex-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the imaginary unit i is defined by i² = ________.",
+      "answer": "−1 (minus one)",
+      "explanation": "This definition is what makes the complex numbers larger than the real numbers: the equation x² = −1 now has the solutions i and −i."
+    },
+    {
+      "id": "isc-11-math-q-complex-08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: for z = a + bi, the modulus |z| equals ________.",
+      "answer": "√(a² + b²)",
+      "explanation": "The modulus is the distance from the origin to the point (a, b), so the Pythagorean theorem gives the square root of the sum of the squares."
+    },
+    {
+      "id": "isc-11-math-q-complex-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the polar form of a non-zero complex number with modulus r and argument θ is z = ________.",
+      "answer": "r(cos θ + i sin θ)",
+      "explanation": "The real part is r cos θ and the imaginary part is r sin θ, so the point with distance r and angle θ is exactly r(cos θ + i sin θ)."
+    },
+    {
+      "id": "isc-11-math-q-complex-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Express (1 + 2i)(3 − i) in the form a + bi.",
+      "answer": "(1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 3 + 5i + 2 = 5 + 5i.",
+      "explanation": "The term −2i² becomes +2 because i² = −1. Collecting the real parts gives 5 and the imaginary parts give 5i.",
+      "commonMistake": "Leaving the result as 3 + 5i − 2i² without replacing i² by −1."
+    },
+    {
+      "id": "isc-11-math-q-complex-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the modulus and the principal argument of z = −√3 + i.",
+      "answer": "|z| = √(3 + 1) = 2. The point is in the second quadrant with reference angle arctan(1/√3) = π/6, so the principal argument is π − π/6 = 5π/6.",
+      "explanation": "The reference angle is calculated from the positive real axis, then reflected into the second quadrant by subtracting it from π.",
+      "commonMistake": "Reporting −π/6 or π/6, both of which describe points in other quadrants."
+    },
+    {
+      "id": "isc-11-math-q-complex-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "If z = 2 − 3i, find z⁻¹ in the form a + bi and verify that z · z⁻¹ = 1.",
+      "answer": "z⁻¹ = 1/(2 − 3i) = (2 + 3i)/((2 − 3i)(2 + 3i)) = (2 + 3i)/13 = 2/13 + 3i/13. Check: (2 − 3i)(2 + 3i)/13 = (4 + 9)/13 = 1.",
+      "explanation": "Multiplying by the conjugate turns the denominator into the real number |z|² = 13. The verification uses z · z̄ = |z|².",
+      "commonMistake": "Writing z⁻¹ = 2 + 3i, which is the conjugate and not the reciprocal."
+    },
+    {
+      "id": "isc-11-math-q-complex-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Write z = 1 + i in polar form, use it to compute (1 + i)⁶, and confirm the result by expanding directly.",
+      "answer": "r = √2 and θ = π/4, so z = √2(cos π/4 + i sin π/4). Then z⁶ has modulus (√2)⁶ = 8 and argument 6 × π/4 = 3π/2, so z⁶ = 8(cos 3π/2 + i sin 3π/2) = −8i. Directly, (1 + i)² = 2i, so (1 + i)⁶ = (2i)³ = 8i³ = −8i.",
+      "explanation": "The polar route multiplies the modulus to the sixth power and multiplies the argument by six. The direct route cubes 2i, which is quicker here but does not generalise as easily.",
+      "commonMistake": "Raising the argument to the sixth power instead of multiplying it by six."
+    },
+    {
+      "id": "isc-11-math-q-complex-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "If ω is a non-real cube root of unity, prove that (1 + ω − ω²)³ = −8.",
+      "answer": "The cube roots of unity satisfy 1 + ω + ω² = 0, so 1 + ω = −ω². Then 1 + ω − ω² = −ω² − ω² = −2ω². Cubing gives (−2)³(ω²)³ = −8ω⁶. Since ω³ = 1, ω⁶ = (ω³)² = 1, so the value is −8.",
+      "explanation": "The whole calculation rests on two facts: the sum of the three cube roots is zero and ω³ = 1. Both come from the equation z³ − 1 = 0, whose roots are 1, ω and ω².",
+      "commonMistake": "Treating ω as an ordinary real number and trying to cube the expression without using ω³ = 1."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

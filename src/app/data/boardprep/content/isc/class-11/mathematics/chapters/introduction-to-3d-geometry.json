@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-introduction-3d-geometry",
+  "title": "Introduction to Three-Dimensional Geometry",
+  "kind": "mathematics",
+  "tagline": "Axes, planes, octants, distance and the section formula in space",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Coordinate Geometry, Introduction to three-dimensional Geometry, examination year 2027). The explanations, examples, figures and all fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "Three-dimensional geometry adds a third coordinate to the plane. Three mutually perpendicular axes meet at the origin, and each pair of axes spans a coordinate plane that divides space into eight octants. A point is written as an ordered triple (x, y, z), and the familiar two-dimensional distance and section formulas gain one more squared term or one more coordinate. Almost every result in this chapter is the plane result applied twice, so the chapter is short but it builds the language used later for lines and planes in space.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Coordinate Geometry"
+      },
+      {
+        "label": "Coordinate planes",
+        "value": "xy-plane z = 0, yz-plane x = 0, zx-plane y = 0"
+      },
+      {
+        "label": "Distance formula",
+        "value": "√((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²)"
+      },
+      {
+        "label": "Section formula",
+        "value": "((m x₂ + n x₁)/(m + n), (m y₂ + n y₁)/(m + n), (m z₂ + n z₁)/(m + n))"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Identify the coordinate axes and the three coordinate planes in space.",
+    "Name the octant that contains a given point and state the sign pattern of its coordinates.",
+    "Find the distance between two points in space and the distance of a point from the origin.",
+    "Use the distance formula to prove that a triangle is isosceles, right-angled or equilateral.",
+    "Find the point that divides a segment internally or externally in a given ratio.",
+    "Find the midpoint of a segment and the centroid of a triangle in space."
+  ],
+  "learn": [
+    {
+      "id": "axes-planes-octants",
+      "title": "Axes, coordinate planes and octants",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Choose a point O as the origin and draw three mutually perpendicular lines through it: the x-axis, the y-axis and the z-axis, with the positive directions chosen so that they form a right-handed system. Each pair of axes determines a plane. The x-axis and y-axis span the xy-plane, which contains every point with z = 0. The y-axis and z-axis span the yz-plane, where x = 0, and the z-axis and x-axis span the zx-plane, where y = 0. These three planes pass through the origin and divide space into eight regions called octants. A point on an axis has two zero coordinates; a point on a coordinate plane has one zero coordinate; a point in the interior of an octant has three nonzero coordinates."
+        },
+        {
+          "type": "table",
+          "caption": "The three coordinate planes",
+          "columns": [
+            "Plane",
+            "Equation",
+            "Zero coordinate"
+          ],
+          "rows": [
+            [
+              "xy-plane",
+              "z = 0",
+              "z"
+            ],
+            [
+              "yz-plane",
+              "x = 0",
+              "x"
+            ],
+            [
+              "zx-plane",
+              "y = 0",
+              "y"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The origin is (0, 0, 0) and lies on all three axes and all three coordinate planes.",
+            "A point on the x-axis has the form (x, 0, 0); the y-axis and z-axis are similar.",
+            "The sign pattern of (x, y, z) fixes the octant: (+, +, +), (+, +, −), (+, −, +) and so on.",
+            "Distances measured along the axes and parallel to them are the only distances that can be read directly from coordinates.",
+            "The three coordinate planes are mutually perpendicular, so each one is perpendicular to the other two."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Describe the position of the point (3, 0, −2).",
+              "note": "The y-coordinate is zero, so the point lies in the zx-plane. It is 3 units along the positive x-axis and 2 units in the negative z direction."
+            },
+            {
+              "text": "State the octant of (−1, 4, 5).",
+              "note": "The signs are (−, +, +), so the point lies in the octant where x is negative and y and z are positive."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distance-in-space",
+      "title": "Distance between two points",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The distance between A(x₁, y₁, z₁) and B(x₂, y₂, z₂) is found by applying Pythagoras twice. First move in the xy-plane from A to the point (x₂, y₂, z₁), a distance of √((x₂ − x₁)² + (y₂ − y₁)²). Then move vertically by |z₂ − z₁|. The two displacements are perpendicular, so the square of the total distance is the sum of their squares. Taking the square root gives AB = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²). Putting the origin in place of A gives the distance of a point from the origin as √(x² + y² + z²)."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The order of the points does not matter, because each difference is squared.",
+            "Every squared term is non-negative, so the distance is zero only when the two points coincide.",
+            "The distance of (x, y, z) from the origin is √(x² + y² + z²).",
+            "When one coordinate is the same in both points, the formula reduces to the plane distance formula.",
+            "To prove a triangle is right-angled, check whether the square of the longest side equals the sum of the squares of the other two."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the distance between (1, 2, 3) and (4, 6, 3).",
+              "note": "The z-coordinates are equal, so AB = √(3² + 4² + 0²) = √25 = 5."
+            },
+            {
+              "text": "Find the distance of (3, 4, 12) from the origin.",
+              "note": "The distance is √(9 + 16 + 144) = √169 = 13."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "section-formula",
+      "title": "The section formula and the centroid",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Suppose P divides the segment AB internally in the ratio m : n, so that AP : PB = m : n. Then the coordinates of P are each a weighted average of the endpoints: P = ((m x₂ + n x₁)/(m + n), (m y₂ + n y₁)/(m + n), (m z₂ + n z₁)/(m + n)). The weight m goes with the second point because P is closer to B when m is small in the ratio AP : PB. Setting m = n = 1 gives the midpoint ((x₁ + x₂)/2, (y₁ + y₂)/2, (z₁ + z₂)/2). For external division the same formula applies with n replaced by −n, which requires m ≠ n. The centroid of a triangle is the average of its three vertices, and it divides each median in the ratio 2 : 1 from the vertex."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Internal division keeps the point between A and B; external division puts it on the line beyond one endpoint.",
+            "Midpoint: average the coordinates of the two endpoints.",
+            "Centroid of a triangle: average the three x-coordinates, then the three y-coordinates, then the three z-coordinates.",
+            "The section formula works one coordinate at a time, so a slip in one coordinate does not affect the others.",
+            "For external division in the ratio m : n, the denominator is m − n.",
+            "A point that divides a segment in a given ratio must satisfy the section formula exactly, which is a quick check on any computed answer."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the midpoint of (1, 2, 3) and (5, 6, 7).",
+              "note": "Average each coordinate: ((1 + 5)/2, (2 + 6)/2, (3 + 7)/2) = (3, 4, 5)."
+            },
+            {
+              "text": "Find the point dividing the join of A(1, 2, 3) and B(4, 5, 6) internally in the ratio 2 : 1.",
+              "note": "Use m = 2 and n = 1: ((2 × 4 + 1 × 1)/3, (2 × 5 + 1 × 2)/3, (2 × 6 + 1 × 3)/3) = (3, 4, 5)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: The three coordinate axes and the eight octants",
+      "description": "Three mutually perpendicular axes are drawn from a common origin, with arrows for the positive x, y and z directions. The three coordinate planes are shown as translucent rectangles, one horizontal and two vertical. A labelled point in the first octant is joined to the origin and to its projections on the three axes by dashed lines, showing its three coordinates.",
+      "labels": [
+        "x-axis",
+        "y-axis",
+        "z-axis",
+        "origin",
+        "coordinate planes",
+        "point (x, y, z)",
+        "dashed projections"
+      ]
+    },
+    {
+      "caption": "Figure: Distance between two points in space",
+      "description": "Two points A and B are drawn in a coordinate box. A dashed path runs from A parallel to the xy-plane to the point directly below B, and then vertically up to B. The horizontal dashed segment is labelled with the plane distance and the vertical segment with the difference in z. A solid segment joins A and B as the hypotenuse of the resulting right triangle.",
+      "labels": [
+        "point A",
+        "point B",
+        "horizontal displacement",
+        "vertical displacement",
+        "right triangle",
+        "distance AB"
+      ]
+    },
+    {
+      "caption": "Figure: Internal and external division of a segment",
+      "description": "A segment AB is drawn with a point P between A and B, closer to B, and the lengths AP and PB are marked as m and n. Below it the same segment is extended beyond B to a point Q, with the distances AQ and QB marked, illustrating external division. A small coordinate triad shows that the same ratio applies to each coordinate separately.",
+      "labels": [
+        "segment AB",
+        "internal point P",
+        "external point Q",
+        "ratio m : n",
+        "coordinate triad"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A point in space is an ordered triple (x, y, z) measured along three mutually perpendicular axes.",
+    "The xy-plane is z = 0, the yz-plane is x = 0 and the zx-plane is y = 0.",
+    "The three coordinate planes divide space into eight octants.",
+    "Distance AB = √((x₂ − x₁)² + (y₂ − y₁)² + (z₂ − z₁)²).",
+    "The distance of (x, y, z) from the origin is √(x² + y² + z²).",
+    "Internal section formula: each coordinate is (m x₂ + n x₁)/(m + n) for AP : PB = m : n.",
+    "The midpoint averages the coordinates; the centroid averages the three vertices.",
+    "For external division the denominator becomes m − n."
+  ],
+  "examFocus": [
+    "Finding the distance between two points in space and the distance from the origin.",
+    "Using distances to test whether a triangle is isosceles, equilateral or right-angled.",
+    "Finding a point that divides a segment in a given ratio, internally or externally.",
+    "Finding the ratio in which a coordinate plane divides a segment.",
+    "Finding the midpoint, centroid and a point equidistant from two given points.",
+    "Reading the octant and the coordinate planes from the signs and zeros of the coordinates."
+  ],
+  "vocabulary": [
+    {
+      "word": "Octant",
+      "meaning": "One of the eight regions into which the three coordinate planes divide space."
+    },
+    {
+      "word": "Coordinate plane",
+      "meaning": "A plane through two of the coordinate axes, such as the xy-plane."
+    },
+    {
+      "word": "Ordered triple",
+      "meaning": "The three coordinates (x, y, z) that fix a point in space."
+    },
+    {
+      "word": "Section formula",
+      "meaning": "The rule that gives the coordinates of a point dividing a segment in a given ratio."
+    },
+    {
+      "word": "Internal division",
+      "meaning": "The dividing point lies between the two endpoints."
+    },
+    {
+      "word": "External division",
+      "meaning": "The dividing point lies on the line through the endpoints but outside the segment."
+    },
+    {
+      "word": "Centroid",
+      "meaning": "The point where the three medians of a triangle meet."
+    },
+    {
+      "word": "Right-handed system",
+      "meaning": "An axis system in which the positive directions follow the right-hand rule."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-3d-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The distance between the points (1, 2, 3) and (4, 6, 3) is:",
+      "options": [
+        "5",
+        "7",
+        "√13",
+        "25"
+      ],
+      "correctIndex": 0,
+      "answer": "5",
+      "explanation": "The differences are 3, 4 and 0, so the distance is √(9 + 16 + 0) = √25 = 5.",
+      "commonMistake": "Reporting 25, which is the square of the distance."
+    },
+    {
+      "id": "isc-11-math-q-3d-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The point (2, 0, 0) lies on the:",
+      "options": [
+        "x-axis",
+        "y-axis",
+        "z-axis",
+        "none of the coordinate axes"
+      ],
+      "correctIndex": 0,
+      "answer": "x-axis",
+      "explanation": "The y and z coordinates are zero and the x coordinate is not, so the point lies on the x-axis at a distance 2 from the origin.",
+      "commonMistake": "Choosing the y-axis because the zero appears in the y position."
+    },
+    {
+      "id": "isc-11-math-q-3d-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The distance of the point (3, 4, 12) from the origin is:",
+      "options": [
+        "13",
+        "19",
+        "√19",
+        "169"
+      ],
+      "correctIndex": 0,
+      "answer": "13",
+      "explanation": "The distance is √(3² + 4² + 12²) = √(9 + 16 + 144) = √169 = 13.",
+      "commonMistake": "Adding the coordinates instead of their squares."
+    },
+    {
+      "id": "isc-11-math-q-3d-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The midpoint of the segment joining (1, 2, 3) and (3, 4, 5) is:",
+      "options": [
+        "(2, 3, 4)",
+        "(4, 6, 8)",
+        "(1, 1, 1)",
+        "(2, 3, 5)"
+      ],
+      "correctIndex": 0,
+      "answer": "(2, 3, 4)",
+      "explanation": "Average each coordinate: ((1 + 3)/2, (2 + 4)/2, (3 + 5)/2) = (2, 3, 4).",
+      "commonMistake": "Adding without dividing by 2, which gives (4, 6, 8)."
+    },
+    {
+      "id": "isc-11-math-q-3d-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The point that divides the join of A(1, 2, 3) and B(4, 5, 6) internally in the ratio 2 : 1 is:",
+      "options": [
+        "(3, 4, 5)",
+        "(2, 3, 4)",
+        "(5, 6, 7)",
+        "(7, 8, 9)"
+      ],
+      "correctIndex": 0,
+      "answer": "(3, 4, 5)",
+      "explanation": "With m = 2 and n = 1, each coordinate is (2 × second + 1 × first)/3. This gives (9/3, 12/3, 15/3) = (3, 4, 5).",
+      "commonMistake": "Putting the weights the wrong way round, which gives the midpoint instead."
+    },
+    {
+      "id": "isc-11-math-q-3d-06",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The plane z = 0 is the:",
+      "options": [
+        "xy-plane",
+        "yz-plane",
+        "zx-plane",
+        "plane z = 1"
+      ],
+      "correctIndex": 0,
+      "answer": "xy-plane",
+      "explanation": "On the xy-plane the z coordinate is zero, and the x and y coordinates are free. The yz-plane is x = 0 and the zx-plane is y = 0.",
+      "commonMistake": "Naming the plane after the variable that is zero instead of the two variables that are free."
+    },
+    {
+      "id": "isc-11-math-q-3d-07",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The centroid of the triangle with vertices (1, 1, 1), (2, 2, 2) and (3, 3, 3) is:",
+      "options": [
+        "(2, 2, 2)",
+        "(3, 3, 3)",
+        "(6, 6, 6)",
+        "(1, 1, 1)"
+      ],
+      "correctIndex": 0,
+      "answer": "(2, 2, 2)",
+      "explanation": "The centroid averages the vertices: ((1 + 2 + 3)/3, (1 + 2 + 3)/3, (1 + 2 + 3)/3) = (2, 2, 2).",
+      "commonMistake": "Dividing by 2 as for a midpoint instead of by 3."
+    },
+    {
+      "id": "isc-11-math-q-3d-08",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the three coordinate planes divide space into ________ octants.",
+      "answer": "eight",
+      "explanation": "Each coordinate plane cuts space in two, and the three planes are independent, so 2 × 2 × 2 = 8 regions are formed."
+    },
+    {
+      "id": "isc-11-math-q-3d-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the distance of the point (x, y, z) from the origin is ________.",
+      "answer": "√(x² + y² + z²)",
+      "explanation": "Apply the distance formula with the origin as one endpoint. The differences are x, y and z, so the distance is the square root of the sum of their squares."
+    },
+    {
+      "id": "isc-11-math-q-3d-10",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the point dividing the segment joining A(x₁, y₁, z₁) and B(x₂, y₂, z₂) internally in the ratio m : n has coordinates ________.",
+      "answer": "((m x₂ + n x₁)/(m + n), (m y₂ + n y₁)/(m + n), (m z₂ + n z₁)/(m + n))",
+      "explanation": "Each coordinate is the same weighted average, with the weight m attached to B because AP : PB = m : n."
+    },
+    {
+      "id": "isc-11-math-q-3d-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Show that the points A(0, 7, 10), B(−1, 6, 6) and C(−4, 9, 6) form an isosceles right triangle.",
+      "answer": "AB² = (−1 − 0)² + (6 − 7)² + (6 − 10)² = 1 + 1 + 16 = 18. BC² = (−4 + 1)² + (9 − 6)² + (6 − 6)² = 9 + 9 + 0 = 18. AC² = (−4 − 0)² + (9 − 7)² + (6 − 10)² = 16 + 4 + 16 = 36. Since AB = BC = 3√2 and AB² + BC² = 18 + 18 = 36 = AC², the triangle is isosceles and right-angled at B.",
+      "explanation": "The longest side is AC because its square is the largest. The equality AB² + BC² = AC² is the converse of Pythagoras, and AB = BC gives the isosceles part.",
+      "commonMistake": "Comparing only two of the three squared lengths and missing the right angle."
+    },
+    {
+      "id": "isc-11-math-q-3d-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the ratio in which the yz-plane divides the line segment joining (2, 4, 7) and (−3, −5, 8).",
+      "answer": "A point on the yz-plane has x = 0. Let the plane divide the segment in the ratio k : 1. Then the x-coordinate of the dividing point is (−3k + 2)/(k + 1), which must be zero. So −3k + 2 = 0 and k = 2/3. The ratio is 2 : 3, and the division is internal.",
+      "explanation": "Only the x-coordinate decides the intersection with the yz-plane. A positive value of k shows the point lies between the endpoints, so the division is internal.",
+      "commonMistake": "Using a negative ratio, which would describe external division and give a point outside the segment."
+    },
+    {
+      "id": "isc-11-math-q-3d-13",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the point on the y-axis that is equidistant from (2, 3, 1) and (4, −1, 3).",
+      "answer": "Let the point be (0, y, 0). Equating the squared distances gives 4 + (y − 3)² + 1 = 16 + (y + 1)² + 9. Expanding, 5 + y² − 6y + 9 = 25 + y² + 2y + 1, so 14 − 6y = 26 + 2y and y = −3/2. The point is (0, −3/2, 0).",
+      "explanation": "A point on the y-axis has x = 0 and z = 0, which leaves one unknown y. The squared distances are quadratic, but the y² terms cancel, so the equation is linear and has one solution.",
+      "commonMistake": "Giving the point a nonzero x or z coordinate and then having too many unknowns."
+    },
+    {
+      "id": "isc-11-math-q-3d-14",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "The points A(1, 2, 3) and B(7, 8, 9) are given. Find the point P that divides AB internally in the ratio 1 : 2. Then find AP and PB and verify the ratio.",
+      "answer": "With AP : PB = 1 : 2, use m = 1 and n = 2 in the section formula. The coordinates are ((1 × 7 + 2 × 1)/3, (1 × 8 + 2 × 2)/3, (1 × 9 + 2 × 3)/3) = (9/3, 12/3, 15/3) = (3, 4, 5). Then AP = √((3 − 1)² + (4 − 2)² + (5 − 3)²) = √(4 + 4 + 4) = 2√3, and PB = √((7 − 3)² + (8 − 4)² + (9 − 5)²) = √(16 + 16 + 16) = 4√3. Therefore AP : PB = 2√3 : 4√3 = 1 : 2, as required.",
+      "explanation": "The section formula fixes P directly; the distance calculation is an independent check that the point lies between A and B at the stated ratio. Notice that the weights are attached to the far endpoint B when the ratio starts from A.",
+      "commonMistake": "Attaching the weight 1 to B and 2 to A, which gives the point (5, 6, 7) and the reversed ratio."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

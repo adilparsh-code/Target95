@@ -4,7 +4,7 @@
   "title": "Matrices and Determinants",
   "kind": "mathematics",
   "tagline": "Matrix algebra, determinants and the solution of linear systems by adjoint and Martin's rule.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Mathematics syllabus (Unit 2 — Algebra: Matrices and Determinants; subject code 860, examination year 2027). No board examination paper was consulted, so every question is original practice and not a previous year question. Sub-topic selection follows the Unit 2 description in the ISC Mathematics (860) 2027 syllabus, read from a publicly hosted copy of the syllabus document rather than the cisce.org original, so the exact wording of the unit description is UNVERIFIED in this environment.",
     "thirdParty": "Based on the publicly documented CISCE ISC Mathematics (860) syllabus for examinations in 2027; no textbook passage has been reproduced."
@@ -12,11 +12,26 @@
   "overview": {
     "intro": "Unit 2 carries 10 of the 80 theory marks and is built around one central idea: a rectangular array can be treated as a single algebraic object. Matrices record coefficients and data, and their addition, scalar multiplication and product obey rules that look familiar until multiplication refuses to commute and a non-zero product can be the zero matrix. Determinants assign to a square matrix a single number that detects singularity: a non-zero determinant means the matrix is invertible and the associated system of equations has a unique solution. The same determinant machinery gives the area of a triangle, the adjoint and inverse of a matrix, and Martin's rule for solving systems in two or three variables while classifying them as consistent or inconsistent.",
     "facts": [
-      { "label": "Unit weightage", "value": "10 of 80 theory marks" },
-      { "label": "Paper I", "value": "Theory, 3 hours, 80 marks" },
-      { "label": "Paper II", "value": "Project work, 20 marks" },
-      { "label": "Examination year", "value": "2027" },
-      { "label": "Syllabus structure", "value": "Seven compulsory units, no optional section" }
+      {
+        "label": "Unit weightage",
+        "value": "10 of 80 theory marks"
+      },
+      {
+        "label": "Paper I",
+        "value": "Theory, 3 hours, 80 marks"
+      },
+      {
+        "label": "Paper II",
+        "value": "Project work, 20 marks"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      },
+      {
+        "label": "Syllabus structure",
+        "value": "Seven compulsory units, no optional section"
+      }
     ]
   },
   "learningOutcomes": [
@@ -40,13 +55,34 @@
         {
           "type": "terms",
           "items": [
-            { "term": "Order of a matrix", "meaning": "The pair m × n giving the number of rows and columns." },
-            { "term": "Row matrix and column matrix", "meaning": "Matrices of order 1 × n and m × 1 respectively." },
-            { "term": "Square matrix", "meaning": "A matrix with the same number of rows and columns, of order n × n." },
-            { "term": "Diagonal and scalar matrix", "meaning": "A square matrix with non-diagonal entries zero; a scalar matrix is a diagonal matrix with all diagonal entries equal." },
-            { "term": "Identity matrix I", "meaning": "A square matrix with 1 on the principal diagonal and 0 elsewhere, acting as the multiplicative identity." },
-            { "term": "Zero or null matrix O", "meaning": "A matrix in which every entry is 0; it acts as the additive identity." },
-            { "term": "Transpose Aᵀ", "meaning": "The matrix obtained by interchanging rows and columns, so (Aᵀ)ᵢⱼ = aⱼᵢ." }
+            {
+              "term": "Order of a matrix",
+              "meaning": "The pair m × n giving the number of rows and columns."
+            },
+            {
+              "term": "Row matrix and column matrix",
+              "meaning": "Matrices of order 1 × n and m × 1 respectively."
+            },
+            {
+              "term": "Square matrix",
+              "meaning": "A matrix with the same number of rows and columns, of order n × n."
+            },
+            {
+              "term": "Diagonal and scalar matrix",
+              "meaning": "A square matrix with non-diagonal entries zero; a scalar matrix is a diagonal matrix with all diagonal entries equal."
+            },
+            {
+              "term": "Identity matrix I",
+              "meaning": "A square matrix with 1 on the principal diagonal and 0 elsewhere, acting as the multiplicative identity."
+            },
+            {
+              "term": "Zero or null matrix O",
+              "meaning": "A matrix in which every entry is 0; it acts as the additive identity."
+            },
+            {
+              "term": "Transpose Aᵀ",
+              "meaning": "The matrix obtained by interchanging rows and columns, so (Aᵀ)ᵢⱼ = aⱼᵢ."
+            }
           ]
         },
         {
@@ -63,12 +99,32 @@
         {
           "type": "table",
           "caption": "Operations and the conditions under which they are defined",
-          "columns": ["Operation", "Condition", "Resulting order or value"],
+          "columns": [
+            "Operation",
+            "Condition",
+            "Resulting order or value"
+          ],
           "rows": [
-            ["A + B", "A and B have the same order m × n", "m × n, with entries aᵢⱼ + bᵢⱼ"],
-            ["kA", "k is any scalar, A any matrix", "Same order as A, every entry multiplied by k"],
-            ["AB", "Columns of A = rows of B (A is m × n, B is n × p)", "m × p, by row-by-column multiplication"],
-            ["Aᵀ", "A any matrix of order m × n", "n × m, rows and columns interchanged"]
+            [
+              "A + B",
+              "A and B have the same order m × n",
+              "m × n, with entries aᵢⱼ + bᵢⱼ"
+            ],
+            [
+              "kA",
+              "k is any scalar, A any matrix",
+              "Same order as A, every entry multiplied by k"
+            ],
+            [
+              "AB",
+              "Columns of A = rows of B (A is m × n, B is n × p)",
+              "m × p, by row-by-column multiplication"
+            ],
+            [
+              "Aᵀ",
+              "A any matrix of order m × n",
+              "n × m, rows and columns interchanged"
+            ]
           ]
         },
         {
@@ -108,11 +164,27 @@
         {
           "type": "table",
           "caption": "Symmetric and skew symmetric parts of a square matrix",
-          "columns": ["Part", "Formula", "Defining property"],
+          "columns": [
+            "Part",
+            "Formula",
+            "Defining property"
+          ],
           "rows": [
-            ["Symmetric part", "P = (1/2)(A + Aᵀ)", "Pᵀ = P"],
-            ["Skew symmetric part", "Q = (1/2)(A − Aᵀ)", "Qᵀ = −Q"],
-            ["Reconstruction", "A = P + Q", "The decomposition is unique"]
+            [
+              "Symmetric part",
+              "P = (1/2)(A + Aᵀ)",
+              "Pᵀ = P"
+            ],
+            [
+              "Skew symmetric part",
+              "Q = (1/2)(A − Aᵀ)",
+              "Qᵀ = −Q"
+            ],
+            [
+              "Reconstruction",
+              "A = P + Q",
+              "The decomposition is unique"
+            ]
           ]
         },
         {
@@ -142,7 +214,7 @@
           "type": "bullets",
           "items": [
             "Minor Mᵢⱼ of the element aᵢⱼ is the determinant of the submatrix left after deleting row i and column j.",
-            "Cofactor Aᵢⱼ = (−1)^(i+j) Mᵢⱼ. The determinant is the sum of each element of a row or column multiplied by its own cofactor.",
+            "Cofactor Aᵢⱼ = (−1)ⁱ⁺ʲ Mᵢⱼ. The determinant is the sum of each element of a row or column multiplied by its own cofactor.",
             "The value of a determinant is unchanged if its rows and columns are interchanged, so |Aᵀ| = |A|.",
             "Interchanging any two rows or two columns changes the sign of the determinant.",
             "If two rows or two columns are identical or proportional, the determinant is 0.",
@@ -154,12 +226,32 @@
         {
           "type": "table",
           "caption": "Expansion of a 3 × 3 determinant by the first row",
-          "columns": ["Step", "Expression", "Purpose"],
+          "columns": [
+            "Step",
+            "Expression",
+            "Purpose"
+          ],
           "rows": [
-            ["Write the matrix", "|a₁ b₁ c₁; a₂ b₂ c₂; a₃ b₃ c₃|", "Fix the row or column to be used for expansion"],
-            ["Attach cofactors", "+a₁|b₂ c₂; b₃ c₃| − b₁|a₂ c₂; a₃ c₃| + c₁|a₂ b₂; a₃ b₃|", "Alternate signs by (−1)^(1+j)"],
-            ["Evaluate minors", "a₁(b₂c₃ − b₃c₂) − b₁(a₂c₃ − a₃c₂) + c₁(a₂b₃ − a₃b₂)", "Each minor is a 2 × 2 determinant"],
-            ["Choose wisely", "Expand along a row or column with zeros", "Zeros remove terms and shorten the work"]
+            [
+              "Write the matrix",
+              "|a₁ b₁ c₁; a₂ b₂ c₂; a₃ b₃ c₃|",
+              "Fix the row or column to be used for expansion"
+            ],
+            [
+              "Attach cofactors",
+              "+a₁|b₂ c₂; b₃ c₃| − b₁|a₂ c₂; a₃ c₃| + c₁|a₂ b₂; a₃ b₃|",
+              "Alternate signs by (−1)¹⁺ʲ"
+            ],
+            [
+              "Evaluate minors",
+              "a₁(b₂c₃ − b₃c₂) − b₁(a₂c₃ − a₃c₂) + c₁(a₂b₃ − a₃b₂)",
+              "Each minor is a 2 × 2 determinant"
+            ],
+            [
+              "Choose wisely",
+              "Expand along a row or column with zeros",
+              "Zeros remove terms and shorten the work"
+            ]
           ]
         },
         {
@@ -199,11 +291,27 @@
         {
           "type": "table",
           "caption": "Consistency of the system AX = B (A square of order n)",
-          "columns": ["Condition on A", "Condition on (adj A)B", "Nature of the system"],
+          "columns": [
+            "Condition on A",
+            "Condition on (adj A)B",
+            "Nature of the system"
+          ],
           "rows": [
-            ["|A| ≠ 0", "Not required", "Consistent, unique solution X = A⁻¹B"],
-            ["|A| = 0", "(adj A)B ≠ O", "Inconsistent, no solution"],
-            ["|A| = 0", "(adj A)B = O", "Consistent or inconsistent; may have infinitely many solutions or none"]
+            [
+              "|A| ≠ 0",
+              "Not required",
+              "Consistent, unique solution X = A⁻¹B"
+            ],
+            [
+              "|A| = 0",
+              "(adj A)B ≠ O",
+              "Inconsistent, no solution"
+            ],
+            [
+              "|A| = 0",
+              "(adj A)B = O",
+              "Consistent or inconsistent; may have infinitely many solutions or none"
+            ]
           ]
         },
         {
@@ -282,21 +390,66 @@
     "Testing consistency from |A| and (adj A)B and stating clearly whether the system has a unique solution, infinitely many solutions or no solution."
   ],
   "vocabulary": [
-    { "word": "Matrix", "meaning": "A rectangular array of numbers or functions arranged in rows and columns." },
-    { "word": "Order", "meaning": "The size m × n of a matrix, giving its number of rows and columns." },
-    { "word": "Transpose", "meaning": "The matrix Aᵀ formed by interchanging the rows and columns of A." },
-    { "word": "Symmetric matrix", "meaning": "A square matrix equal to its transpose, so Aᵀ = A." },
-    { "word": "Skew symmetric matrix", "meaning": "A square matrix whose transpose is its negative, so Aᵀ = −A." },
-    { "word": "Identity matrix", "meaning": "A square matrix I with ones on the principal diagonal and zeros elsewhere." },
-    { "word": "Invertible matrix", "meaning": "A square matrix A for which a matrix A⁻¹ exists with AA⁻¹ = A⁻¹A = I." },
-    { "word": "Determinant", "meaning": "A scalar value associated with a square matrix, written |A|, that indicates singularity and scale." },
-    { "word": "Minor", "meaning": "The determinant of the submatrix obtained by deleting the row and column of an element." },
-    { "word": "Cofactor", "meaning": "The signed minor (−1)^(i+j) Mᵢⱼ used in determinant expansion and in the adjoint." },
-    { "word": "Singular matrix", "meaning": "A square matrix whose determinant is zero and which therefore has no inverse." },
-    { "word": "Non-singular matrix", "meaning": "A square matrix whose determinant is non-zero and which therefore has an inverse." },
-    { "word": "Adjoint", "meaning": "The transpose of the cofactor matrix of a square matrix, written adj(A)." },
-    { "word": "Consistent system", "meaning": "A system of linear equations that has at least one solution." },
-    { "word": "Martin's rule", "meaning": "The determinant form of the solution of a linear system, giving each variable as a ratio such as x = Δ₁/Δ." }
+    {
+      "word": "Matrix",
+      "meaning": "A rectangular array of numbers or functions arranged in rows and columns."
+    },
+    {
+      "word": "Order",
+      "meaning": "The size m × n of a matrix, giving its number of rows and columns."
+    },
+    {
+      "word": "Transpose",
+      "meaning": "The matrix Aᵀ formed by interchanging the rows and columns of A."
+    },
+    {
+      "word": "Symmetric matrix",
+      "meaning": "A square matrix equal to its transpose, so Aᵀ = A."
+    },
+    {
+      "word": "Skew symmetric matrix",
+      "meaning": "A square matrix whose transpose is its negative, so Aᵀ = −A."
+    },
+    {
+      "word": "Identity matrix",
+      "meaning": "A square matrix I with ones on the principal diagonal and zeros elsewhere."
+    },
+    {
+      "word": "Invertible matrix",
+      "meaning": "A square matrix A for which a matrix A⁻¹ exists with AA⁻¹ = A⁻¹A = I."
+    },
+    {
+      "word": "Determinant",
+      "meaning": "A scalar value associated with a square matrix, written |A|, that indicates singularity and scale."
+    },
+    {
+      "word": "Minor",
+      "meaning": "The determinant of the submatrix obtained by deleting the row and column of an element."
+    },
+    {
+      "word": "Cofactor",
+      "meaning": "The signed minor (−1)ⁱ⁺ʲ Mᵢⱼ used in determinant expansion and in the adjoint."
+    },
+    {
+      "word": "Singular matrix",
+      "meaning": "A square matrix whose determinant is zero and which therefore has no inverse."
+    },
+    {
+      "word": "Non-singular matrix",
+      "meaning": "A square matrix whose determinant is non-zero and which therefore has an inverse."
+    },
+    {
+      "word": "Adjoint",
+      "meaning": "The transpose of the cofactor matrix of a square matrix, written adj(A)."
+    },
+    {
+      "word": "Consistent system",
+      "meaning": "A system of linear equations that has at least one solution."
+    },
+    {
+      "word": "Martin's rule",
+      "meaning": "The determinant form of the solution of a linear system, giving each variable as a ratio such as x = Δ₁/Δ."
+    }
   ],
   "figures": [
     {
@@ -313,7 +466,7 @@
     },
     {
       "caption": "Figure: Cofactor signs and the 2 × 2 minor left after deleting a row and a column",
-      "description": "A 3 × 3 grid of elements aᵢⱼ is shown with the sign pattern +, −, + on the first row, −, +, − on the second and +, −, + on the third, indicating (−1)^(i+j). Row 1 and column 2 are shaded out to isolate the 2 × 2 block of elements that remain; this block is labelled the minor M₁₂, and the cofactor A₁₂ is shown as −M₁₂ because the sign at position (1, 2) is negative.",
+      "description": "A 3 × 3 grid of elements aᵢⱼ is shown with the sign pattern +, −, + on the first row, −, +, − on the second and +, −, + on the third, indicating (−1)ⁱ⁺ʲ. Row 1 and column 2 are shaded out to isolate the 2 × 2 block of elements that remain; this block is labelled the minor M₁₂, and the cofactor A₁₂ is shown as −M₁₂ because the sign at position (1, 2) is negative.",
       "labels": [
         "3 × 3 determinant grid",
         "alternating cofactor sign pattern",
@@ -477,7 +630,7 @@
       ],
       "correctIndex": 3,
       "answer": "10",
-      "explanation": "For an n × n matrix, |adj A| = |A|^(n−1). Here n = 2 and |A| = 10, so |adj A| = 10^(1) = 10. The same result follows by writing adj(A) for a 2 × 2 matrix and taking its determinant directly.",
+      "explanation": "For an n × n matrix, |adj A| = |A|ⁿ⁻¹. Here n = 2 and |A| = 10, so |adj A| = 10¹ = 10. The same result follows by writing adj(A) for a 2 × 2 matrix and taking its determinant directly.",
       "commonMistake": "Assuming |adj A| is always equal to |A|², which holds only for 3 × 3 matrices."
     },
     {
@@ -634,5 +787,6 @@
       "explanation": "For a square system, a non-zero coefficient determinant settles the question immediately: the matrix is invertible, so exactly one triple (x, y, z) satisfies all three equations. The cases requiring (adj A)B arise only when |A| = 0.",
       "commonMistake": "Proceeding to compute (adj A)B even when |A| is non-zero, which is unnecessary because the unique-solution case is already established."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

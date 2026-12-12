@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-sequences",
+  "title": "Sequences and Series",
+  "kind": "mathematics",
+  "tagline": "Arithmetic and geometric progressions, their sums and the means between them",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, sequences and series, examination year 2027). The explanations, examples and all fourteen questions were written for BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "A sequence is a list of numbers in a definite order, and a series is the sum of that list. Two patterns cover most of the syllabus. In an arithmetic progression each term grows by a fixed difference, so the terms lie on a straight line and the sum grows like a quadratic. In a geometric progression each term is a fixed multiple of the previous one, so the terms grow or decay exponentially and an infinite sum can be finite. The chapter also compares the arithmetic and geometric means, which gives a quick inequality and a way to recover two numbers from their means.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Algebra"
+      },
+      {
+        "label": "AP nth term",
+        "value": "aₙ = a + (n − 1)d"
+      },
+      {
+        "label": "GP nth term",
+        "value": "aₙ = a rⁿ⁻¹"
+      },
+      {
+        "label": "Infinite GP sum",
+        "value": "S = a/(1 − r) when |r| < 1"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Find the nth term and the sum of the first n terms of an arithmetic progression.",
+    "Find the nth term and the sum of the first n terms of a geometric progression.",
+    "Find the sum of an infinite geometric series when the common ratio is less than one in size.",
+    "Insert a stated number of arithmetic or geometric means between two numbers.",
+    "Use the relation between the arithmetic, geometric and harmonic means of two numbers.",
+    "Set up and solve a word problem that reduces to an AP or a GP."
+  ],
+  "learn": [
+    {
+      "id": "arithmetic-progressions",
+      "title": "Arithmetic progressions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An arithmetic progression is a sequence in which the difference between consecutive terms is constant. If the first term is a and the common difference is d, the nth term is a + (n − 1)d. The sum of the first n terms is n/2 times the sum of the first and last terms, or equivalently n/2[2a + (n − 1)d]. The two forms are the same; the first is quicker when the last term is known and the second when it is not."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Common difference: d = a₂ − a₁ = a₃ − a₂, and it may be negative or zero.",
+            "nth term from the end: l − (n − 1)d, where l is the last term.",
+            "Sum: Sₙ = n/2[2a + (n − 1)d] = n/2(a + l).",
+            "The sum of the first n natural numbers is n(n + 1)/2.",
+            "If three numbers are in AP, the middle one is the average of the other two: 2b = a + c.",
+            "A useful trick for three unknown terms in AP is to write them as a − d, a, a + d; their sum is then 3a."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the 15th term of the AP 7, 11, 15, …",
+              "note": "Here a = 7 and d = 4, so a₁₅ = 7 + 14 × 4 = 63."
+            },
+            {
+              "text": "Find the sum of the first 12 terms of the AP with a = 5 and d = 3.",
+              "note": "S₁₂ = 12/2[2 × 5 + 11 × 3] = 6(10 + 33) = 258. The last term would be 5 + 11 × 3 = 38, and 12/2(5 + 38) also gives 258."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geometric-progressions",
+      "title": "Geometric progressions and their sums",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A geometric progression multiplies by a fixed ratio at each step. With first term a and common ratio r, the nth term is a rⁿ⁻¹. The sum of the first n terms is a(rⁿ − 1)/(r − 1) for r ≠ 1, which is often written a(1 − rⁿ)/(1 − r) when r is less than one in size. When |r| < 1 the powers of r shrink to zero, so the infinite sum converges to a/(1 − r). When |r| ≥ 1 the terms do not shrink and the infinite sum does not exist."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Common ratio: r = a₂/a₁, and it may be negative, which makes the signs alternate.",
+            "Sₙ = a(1 − rⁿ)/(1 − r) for r ≠ 1; for r = 1 the sum is na.",
+            "S∞ = a/(1 − r) only when |r| < 1.",
+            "If three numbers are in GP, the middle one squared equals the product of the others: b² = ac.",
+            "For three unknown terms in GP, write them as a/r, a, ar; their product is then a³.",
+            "A GP with a negative ratio alternates in sign, so its partial sums oscillate."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the 5th term and the sum of the first 5 terms of 2, 6, 18, …",
+              "note": "Here a = 2 and r = 3, so the 5th term is 2 × 3⁴ = 162. The sum is 2(3⁵ − 1)/(3 − 1) = 2(242)/2 = 242."
+            },
+            {
+              "text": "Find the sum of the infinite GP 1 + 1/3 + 1/9 + …",
+              "note": "a = 1 and r = 1/3, so S∞ = 1/(1 − 1/3) = 1/(2/3) = 3/2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "means-and-inequalities",
+      "title": "Arithmetic, geometric and harmonic means",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Between two positive numbers a and b, the arithmetic mean is (a + b)/2 and the geometric mean is √(ab). The harmonic mean is 2ab/(a + b), which is the reciprocal of the average of the reciprocals. For positive numbers the arithmetic mean is at least the geometric mean, with equality only when the two numbers are equal. This inequality, AM ≥ GM, is often the quickest way to bound an expression or to prove that a sum cannot be smaller than a stated value."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "AM = (a + b)/2 and GM = √(ab) for a, b > 0.",
+            "HM = 2ab/(a + b), and HM ≤ GM ≤ AM.",
+            "AM × HM = GM², so the three means form a geometric progression.",
+            "AM = GM only when a = b.",
+            "To insert n arithmetic means between a and b, the common difference is (b − a)/(n + 1).",
+            "To insert n geometric means between a and b, the common ratio satisfies rⁿ⁺¹ = b/a."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Insert three arithmetic means between 2 and 18.",
+              "note": "There are 5 terms in all, so d = (18 − 2)/4 = 4. The means are 6, 10 and 14, and the sequence is 2, 6, 10, 14, 18."
+            },
+            {
+              "text": "The AM of two positive numbers is 10 and their GM is 8. Find the numbers.",
+              "note": "a + b = 20 and ab = 64, so a and b are the roots of t² − 20t + 64 = 0. The roots are 16 and 4."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Arithmetic progression as equally spaced points",
+      "description": "A number line carries marked points at equal intervals, labelled a, a + d, a + 2d and a + 3d. A bracket under the first gap is labelled d and repeated under the other gaps, showing that every step is the same length. A straight line drawn through the corresponding plotted points rises with constant slope.",
+      "labels": [
+        "number line",
+        "first term a",
+        "equal gaps of size d",
+        "points a + d, a + 2d, a + 3d",
+        "straight line with constant slope"
+      ]
+    },
+    {
+      "caption": "Figure: Geometric progression as a shrinking staircase",
+      "description": "A staircase diagram shows bars whose heights are a, ar, ar² and ar³ with r less than one, so each bar is shorter than the one before by the same factor. Dashed horizontal lines extend from the top of each bar, and a second panel shows the running total approaching a limiting height labelled a/(1 − r).",
+      "labels": [
+        "bars of heights a, ar, ar²",
+        "common factor r",
+        "shrinking heights",
+        "dashed guide lines",
+        "running total",
+        "limit a/(1 − r)"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "An AP adds a fixed difference; a GP multiplies by a fixed ratio.",
+    "AP nth term is a + (n − 1)d and GP nth term is a rⁿ⁻¹.",
+    "The AP sum is n/2 times the average of the first and last terms.",
+    "The GP sum is a(1 − rⁿ)/(1 − r) for r ≠ 1.",
+    "An infinite GP has a finite sum only when |r| < 1, and that sum is a/(1 − r).",
+    "Three terms in AP satisfy 2b = a + c; three terms in GP satisfy b² = ac.",
+    "AM ≥ GM for positive numbers, with equality only when the numbers are equal.",
+    "For unknown terms, symmetric choices such as a − d, a, a + d simplify the algebra."
+  ],
+  "examFocus": [
+    "Finding a stated term or a partial sum of an AP or GP.",
+    "Using the sum formula to find n when the last term or the total is given.",
+    "Summing an infinite GP and checking the condition on the ratio.",
+    "Inserting means between two numbers.",
+    "Using AM and GM to recover two numbers from their sum and product.",
+    "Word problems on growth, depreciation and instalments that reduce to a GP."
+  ],
+  "vocabulary": [
+    {
+      "word": "Sequence",
+      "meaning": "An ordered list of numbers, one for each natural number."
+    },
+    {
+      "word": "Series",
+      "meaning": "The sum of the terms of a sequence."
+    },
+    {
+      "word": "Arithmetic progression",
+      "meaning": "A sequence with a constant difference between consecutive terms."
+    },
+    {
+      "word": "Common difference",
+      "meaning": "The constant amount added to reach the next term of an AP."
+    },
+    {
+      "word": "Geometric progression",
+      "meaning": "A sequence with a constant ratio between consecutive terms."
+    },
+    {
+      "word": "Common ratio",
+      "meaning": "The constant factor multiplied to reach the next term of a GP."
+    },
+    {
+      "word": "Arithmetic mean",
+      "meaning": "Half the sum of two numbers."
+    },
+    {
+      "word": "Geometric mean",
+      "meaning": "The square root of the product of two positive numbers."
+    },
+    {
+      "word": "Harmonic mean",
+      "meaning": "The reciprocal of the arithmetic mean of the reciprocals."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-seq-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The 10th term of the arithmetic progression 3, 7, 11, … is:",
+      "options": [
+        "39",
+        "40",
+        "43",
+        "36"
+      ],
+      "correctIndex": 0,
+      "answer": "39",
+      "explanation": "The first term is 3 and the common difference is 4, so the 10th term is 3 + 9 × 4 = 39.",
+      "commonMistake": "Using 10 × 4 + 3 = 43, which adds the difference ten times instead of nine."
+    },
+    {
+      "id": "isc-11-math-q-seq-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The sum of the first 20 natural numbers is:",
+      "options": [
+        "210",
+        "190",
+        "420",
+        "200"
+      ],
+      "correctIndex": 0,
+      "answer": "210",
+      "explanation": "Using n(n + 1)/2 with n = 20 gives 20 × 21/2 = 210.",
+      "commonMistake": "Answering 420 by forgetting to divide by 2."
+    },
+    {
+      "id": "isc-11-math-q-seq-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The 5th term of the geometric progression 2, 6, 18, … is:",
+      "options": [
+        "162",
+        "54",
+        "486",
+        "108"
+      ],
+      "correctIndex": 0,
+      "answer": "162",
+      "explanation": "The common ratio is 3, so the 5th term is 2 × 3⁴ = 2 × 81 = 162.",
+      "commonMistake": "Answering 486 by using 3⁵ instead of 3⁴."
+    },
+    {
+      "id": "isc-11-math-q-seq-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The sum of the infinite geometric series 4 + 2 + 1 + … is:",
+      "options": [
+        "8 exactly",
+        "7 exactly",
+        "6 exactly",
+        "It does not exist"
+      ],
+      "correctIndex": 0,
+      "answer": "8 exactly",
+      "explanation": "Here a = 4 and r = 1/2, and |r| < 1, so the sum is 4/(1 − 1/2) = 8.",
+      "commonMistake": "Answering 7 by adding only the first few terms and stopping too early."
+    },
+    {
+      "id": "isc-11-math-q-seq-05",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If a, b and c are in arithmetic progression, then:",
+      "options": [
+        "2b = a + c",
+        "b² = ac",
+        "b = a + c",
+        "ab = c"
+      ],
+      "correctIndex": 0,
+      "answer": "2b = a + c",
+      "explanation": "The middle term of an AP is the average of its neighbours, so b = (a + c)/2 and therefore 2b = a + c.",
+      "commonMistake": "Choosing b² = ac, which is the condition for a geometric progression."
+    },
+    {
+      "id": "isc-11-math-q-seq-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The geometric mean of 4 and 9 is:",
+      "options": [
+        "6 exactly",
+        "6.5 exactly",
+        "13 exactly",
+        "36 exactly"
+      ],
+      "correctIndex": 0,
+      "answer": "6 exactly",
+      "explanation": "The geometric mean is √(4 × 9) = √36 = 6. The arithmetic mean would be 6.5, which is larger, as AM ≥ GM requires.",
+      "commonMistake": "Answering 6.5, which is the arithmetic mean."
+    },
+    {
+      "id": "isc-11-math-q-seq-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the nth term of an arithmetic progression with first term a and common difference d is ________.",
+      "answer": "a + (n − 1)d",
+      "explanation": "The first term has no difference added, the second has one, and so on, so the nth term has n − 1 differences."
+    },
+    {
+      "id": "isc-11-math-q-seq-08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the sum of the first n terms of a geometric progression with first term a and ratio r ≠ 1 is ________.",
+      "answer": "a(1 − rⁿ)/(1 − r)",
+      "explanation": "Multiplying the sum by r and subtracting removes all the intermediate terms, leaving a − arⁿ, which gives the formula after division by 1 − r."
+    },
+    {
+      "id": "isc-11-math-q-seq-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the arithmetic mean of two numbers a and b is ________.",
+      "answer": "(a + b)/2",
+      "explanation": "The arithmetic mean is the number exactly halfway between them, so it is half their sum."
+    },
+    {
+      "id": "isc-11-math-q-seq-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the 15th term of the arithmetic progression 7, 11, 15, …",
+      "answer": "a = 7 and d = 4, so a₁₅ = 7 + 14 × 4 = 63.",
+      "explanation": "The 15th term is reached after 14 equal steps of 4 from the first term, so add 56 to 7.",
+      "commonMistake": "Adding 15 steps and obtaining 67."
+    },
+    {
+      "id": "isc-11-math-q-seq-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the sum of the first 12 terms of the arithmetic progression with first term 5 and common difference 3.",
+      "answer": "S₁₂ = 12/2[2 × 5 + 11 × 3] = 6(10 + 33) = 258.",
+      "explanation": "The last term is 5 + 11 × 3 = 38, so the average of the first and last terms is 21.5 and twelve times that is 258.",
+      "commonMistake": "Using 2a + nd instead of 2a + (n − 1)d, which adds one extra difference."
+    },
+    {
+      "id": "isc-11-math-q-seq-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the sum of the infinite geometric series 1 + 1/3 + 1/9 + …",
+      "answer": "a = 1 and r = 1/3, so S∞ = 1/(1 − 1/3) = 1/(2/3) = 3/2.",
+      "explanation": "The ratio is less than one in size, so the sum converges. Simplifying the fraction gives 3/2, not 2/3.",
+      "commonMistake": "Inverting the fraction and answering 2/3."
+    },
+    {
+      "id": "isc-11-math-q-seq-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Three positive numbers are in geometric progression, their sum is 26 and their product is 216. Find the numbers.",
+      "answer": "Write the numbers as a/r, a and ar. Their product is a³ = 216, so a = 6. Their sum gives 6/r + 6 + 6r = 26, so 6/r + 6r = 20, which multiplies to 3r² − 10r + 3 = 0. Hence r = 3 or r = 1/3. Both give the same set of numbers: 2, 6 and 18.",
+      "explanation": "The symmetric choice of terms makes the product depend only on a. The two values of r simply reverse the order of the same three numbers, which is why both are accepted.",
+      "commonMistake": "Rejecting r = 1/3 as a second answer, when it produces the same numbers in reverse order."
+    },
+    {
+      "id": "isc-11-math-q-seq-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "The arithmetic mean of two positive numbers is 10 and their geometric mean is 8. Find the numbers and verify the inequality between the means.",
+      "answer": "Let the numbers be a and b. Then (a + b)/2 = 10, so a + b = 20, and √(ab) = 8, so ab = 64. The numbers are the roots of t² − 20t + 64 = 0, which factorises as (t − 16)(t − 4) = 0, so the numbers are 16 and 4. Their harmonic mean is 2 × 64/20 = 6.4, and indeed 6.4 ≤ 8 ≤ 10.",
+      "explanation": "The sum and product of the two numbers are enough to rebuild them as the roots of a quadratic. The three means of 16 and 4 are 10, 8 and 6.4, which confirms the ordering HM ≤ GM ≤ AM.",
+      "commonMistake": "Using the geometric mean as the product, which gives ab = 8 instead of ab = 64."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

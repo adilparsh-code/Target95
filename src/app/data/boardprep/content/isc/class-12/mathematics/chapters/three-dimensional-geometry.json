@@ -4,7 +4,7 @@
   "title": "Three-Dimensional Geometry",
   "kind": "mathematics",
   "tagline": "Direction cosines, lines in space, skew lines, planes and the angles and distances between them.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Mathematics syllabus (Unit 5 — Three-Dimensional Geometry; subject code 860, examination year 2027). No board examination paper was consulted, so every question is original practice and not a previous year question. Topic selection follows the Unit 5 description in the ISC Mathematics (860) 2027 syllabus, read from a publicly hosted copy of the syllabus document rather than the cisce.org original, so the exact wording of the unit description is UNVERIFIED in this environment.",
     "thirdParty": "Based on the publicly documented CISCE ISC Mathematics (860) syllabus for examinations in 2027; no textbook passage has been reproduced."
@@ -12,11 +12,26 @@
   "overview": {
     "intro": "Unit 5 carries 6 of the 80 theory marks and turns the vectors of Unit 4 into equations. A direction in space is fixed by direction ratios, and the direction cosines are the cosines of the angles the line makes with the axes, tied together by l² + m² + n² = 1. A line is then a point plus a direction, written either in vector form r = a + λb or in Cartesian symmetric form. Two lines in space need not meet at all: lines that are neither parallel nor intersecting are skew, and the shortest distance between them is measured along their common perpendicular. A plane is a point plus a normal, and the same dot product that gave projections now gives the angle between two planes, the angle between a line and a plane, and the perpendicular distance from a point to a plane.",
     "facts": [
-      { "label": "Unit weightage", "value": "6 of 80 theory marks" },
-      { "label": "Paper I", "value": "Theory, 3 hours, 80 marks" },
-      { "label": "Paper II", "value": "Project work, 20 marks" },
-      { "label": "Examination year", "value": "2027" },
-      { "label": "Syllabus structure", "value": "Seven compulsory units, no optional section" }
+      {
+        "label": "Unit weightage",
+        "value": "6 of 80 theory marks"
+      },
+      {
+        "label": "Paper I",
+        "value": "Theory, 3 hours, 80 marks"
+      },
+      {
+        "label": "Paper II",
+        "value": "Project work, 20 marks"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      },
+      {
+        "label": "Syllabus structure",
+        "value": "Seven compulsory units, no optional section"
+      }
     ]
   },
   "learningOutcomes": [
@@ -51,12 +66,32 @@
         {
           "type": "table",
           "caption": "Direction ratios and direction cosines of a line joining two points",
-          "columns": ["Quantity", "Formula", "Relation between them"],
+          "columns": [
+            "Quantity",
+            "Formula",
+            "Relation between them"
+          ],
           "rows": [
-            ["Direction ratios", "a = x₂ − x₁, b = y₂ − y₁, c = z₂ − z₁", "Any non-zero multiple gives the same line direction"],
-            ["Length PQ", "√(a² + b² + c²)", "Always positive for distinct points"],
-            ["Direction cosines", "l = a/PQ, m = b/PQ, n = c/PQ", "l² + m² + n² = 1"],
-            ["Angle with an axis", "cos α = l, cos β = m, cos γ = n", "α, β, γ lie in [0, π]"]
+            [
+              "Direction ratios",
+              "a = x₂ − x₁, b = y₂ − y₁, c = z₂ − z₁",
+              "Any non-zero multiple gives the same line direction"
+            ],
+            [
+              "Length PQ",
+              "√(a² + b² + c²)",
+              "Always positive for distinct points"
+            ],
+            [
+              "Direction cosines",
+              "l = a/PQ, m = b/PQ, n = c/PQ",
+              "l² + m² + n² = 1"
+            ],
+            [
+              "Angle with an axis",
+              "cos α = l, cos β = m, cos γ = n",
+              "α, β, γ lie in [0, π]"
+            ]
           ]
         },
         {
@@ -97,12 +132,32 @@
         {
           "type": "table",
           "caption": "Forms of the equation of a line",
-          "columns": ["Form", "Equation", "Data needed"],
+          "columns": [
+            "Form",
+            "Equation",
+            "Data needed"
+          ],
           "rows": [
-            ["Vector", "r = a + λb", "A point a and a parallel vector b"],
-            ["Cartesian symmetric", "(x − x₁)/a = (y − y₁)/b = (z − z₁)/c", "A point and the direction ratios"],
-            ["Through two points", "(x − x₁)/(x₂ − x₁) = (y − y₁)/(y₂ − y₁) = (z − z₁)/(z₂ − z₁)", "The two points"],
-            ["Parallel to an axis", "Two fixed coordinates and one free", "The axis and the fixed coordinates"]
+            [
+              "Vector",
+              "r = a + λb",
+              "A point a and a parallel vector b"
+            ],
+            [
+              "Cartesian symmetric",
+              "(x − x₁)/a = (y − y₁)/b = (z − z₁)/c",
+              "A point and the direction ratios"
+            ],
+            [
+              "Through two points",
+              "(x − x₁)/(x₂ − x₁) = (y − y₁)/(y₂ − y₁) = (z − z₁)/(z₂ − z₁)",
+              "The two points"
+            ],
+            [
+              "Parallel to an axis",
+              "Two fixed coordinates and one free",
+              "The axis and the fixed coordinates"
+            ]
           ]
         },
         {
@@ -181,13 +236,37 @@
         {
           "type": "table",
           "caption": "Standard plane equations and the data they need",
-          "columns": ["Form", "Equation", "Data needed"],
+          "columns": [
+            "Form",
+            "Equation",
+            "Data needed"
+          ],
           "rows": [
-            ["Normal (vector)", "r·n = d", "A normal n and the constant d"],
-            ["General (Cartesian)", "ax + by + cz = d", "Components of the normal and d"],
-            ["Intercept", "x/p + y/q + z/r = 1", "The three non-zero axis intercepts"],
-            ["Through a point, given normal", "a(x − x₁) + b(y − y₁) + c(z − z₁) = 0", "A point and the normal"],
-            ["Through three points", "(r − OA)·(AB × AC) = 0", "Three non-collinear points"]
+            [
+              "Normal (vector)",
+              "r·n = d",
+              "A normal n and the constant d"
+            ],
+            [
+              "General (Cartesian)",
+              "ax + by + cz = d",
+              "Components of the normal and d"
+            ],
+            [
+              "Intercept",
+              "x/p + y/q + z/r = 1",
+              "The three non-zero axis intercepts"
+            ],
+            [
+              "Through a point, given normal",
+              "a(x − x₁) + b(y − y₁) + c(z − z₁) = 0",
+              "A point and the normal"
+            ],
+            [
+              "Through three points",
+              "(r − OA)·(AB × AC) = 0",
+              "Three non-collinear points"
+            ]
           ]
         },
         {
@@ -232,12 +311,32 @@
         {
           "type": "table",
           "caption": "Formulae for angles and distances in three dimensions",
-          "columns": ["Quantity", "Formula", "Note"],
+          "columns": [
+            "Quantity",
+            "Formula",
+            "Note"
+          ],
           "rows": [
-            ["Angle between lines", "cos θ = |b₁·b₂|/(|b₁||b₂|)", "Uses direction vectors"],
-            ["Angle between planes", "cos θ = |n₁·n₂|/(|n₁||n₂|)", "Uses normal vectors"],
-            ["Angle between line and plane", "sin θ = |b·n|/(|b||n|)", "Complement of the angle with the normal"],
-            ["Point to plane distance", "|ax₀ + by₀ + cz₀ − d|/√(a² + b² + c²)", "Absolute value makes it non-negative"]
+            [
+              "Angle between lines",
+              "cos θ = |b₁·b₂|/(|b₁||b₂|)",
+              "Uses direction vectors"
+            ],
+            [
+              "Angle between planes",
+              "cos θ = |n₁·n₂|/(|n₁||n₂|)",
+              "Uses normal vectors"
+            ],
+            [
+              "Angle between line and plane",
+              "sin θ = |b·n|/(|b||n|)",
+              "Complement of the angle with the normal"
+            ],
+            [
+              "Point to plane distance",
+              "|ax₀ + by₀ + cz₀ − d|/√(a² + b² + c²)",
+              "Absolute value makes it non-negative"
+            ]
           ]
         },
         {
@@ -313,21 +412,66 @@
     "Finding the distance of a point from a plane and the coordinates of the foot of the perpendicular."
   ],
   "vocabulary": [
-    { "word": "Direction ratios", "meaning": "Three numbers proportional to the components of a direction vector." },
-    { "word": "Direction cosines", "meaning": "The cosines of the angles a line makes with the positive coordinate axes." },
-    { "word": "Symmetric form", "meaning": "The Cartesian form of a line equation with the direction ratios in the denominators." },
-    { "word": "Skew lines", "meaning": "Lines in space that are neither parallel nor intersecting." },
-    { "word": "Coplanar lines", "meaning": "Lines that lie in a single common plane, and therefore meet or are parallel." },
-    { "word": "Common perpendicular", "meaning": "The line perpendicular to both skew lines, along which their shortest distance is measured." },
-    { "word": "Normal vector", "meaning": "A vector perpendicular to a plane, whose components are the coefficients in the plane equation." },
-    { "word": "Intercept form", "meaning": "The plane equation x/p + y/q + z/r = 1 written using its three axis intercepts." },
-    { "word": "Collinear points", "meaning": "Points lying on one straight line." },
-    { "word": "Coplanar points", "meaning": "Points lying in one plane." },
-    { "word": "Foot of the perpendicular", "meaning": "The point where the perpendicular from a point meets a plane or line." },
-    { "word": "Angle between a line and a plane", "meaning": "The angle between the line and its projection on the plane, whose sine is |b·n|/(|b||n|)." },
-    { "word": "Scalar triple product", "meaning": "The number (a₂ − a₁)·(b₁ × b₂) measuring the displacement of one line out of the plane of the other." },
-    { "word": "Parallel planes", "meaning": "Planes with proportional normal vectors and different constants." },
-    { "word": "Position vector", "meaning": "The vector from the origin to a point, used as a in the equation r = a + λb." }
+    {
+      "word": "Direction ratios",
+      "meaning": "Three numbers proportional to the components of a direction vector."
+    },
+    {
+      "word": "Direction cosines",
+      "meaning": "The cosines of the angles a line makes with the positive coordinate axes."
+    },
+    {
+      "word": "Symmetric form",
+      "meaning": "The Cartesian form of a line equation with the direction ratios in the denominators."
+    },
+    {
+      "word": "Skew lines",
+      "meaning": "Lines in space that are neither parallel nor intersecting."
+    },
+    {
+      "word": "Coplanar lines",
+      "meaning": "Lines that lie in a single common plane, and therefore meet or are parallel."
+    },
+    {
+      "word": "Common perpendicular",
+      "meaning": "The line perpendicular to both skew lines, along which their shortest distance is measured."
+    },
+    {
+      "word": "Normal vector",
+      "meaning": "A vector perpendicular to a plane, whose components are the coefficients in the plane equation."
+    },
+    {
+      "word": "Intercept form",
+      "meaning": "The plane equation x/p + y/q + z/r = 1 written using its three axis intercepts."
+    },
+    {
+      "word": "Collinear points",
+      "meaning": "Points lying on one straight line."
+    },
+    {
+      "word": "Coplanar points",
+      "meaning": "Points lying in one plane."
+    },
+    {
+      "word": "Foot of the perpendicular",
+      "meaning": "The point where the perpendicular from a point meets a plane or line."
+    },
+    {
+      "word": "Angle between a line and a plane",
+      "meaning": "The angle between the line and its projection on the plane, whose sine is |b·n|/(|b||n|)."
+    },
+    {
+      "word": "Scalar triple product",
+      "meaning": "The number (a₂ − a₁)·(b₁ × b₂) measuring the displacement of one line out of the plane of the other."
+    },
+    {
+      "word": "Parallel planes",
+      "meaning": "Planes with proportional normal vectors and different constants."
+    },
+    {
+      "word": "Position vector",
+      "meaning": "The vector from the origin to a point, used as a in the equation r = a + λb."
+    }
   ],
   "figures": [
     {
@@ -668,5 +812,6 @@
       "explanation": "Parallelism is established by the zero dot product of direction and normal, which also guarantees that all points of the line are equidistant from the plane. That is what allows the distance to be computed from any single convenient point on the line.",
       "commonMistake": "Using a point that is not on the line, or reporting a zero distance after finding the line parallel to the plane."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

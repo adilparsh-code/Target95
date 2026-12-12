@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-pnc",
+  "title": "Permutations and Combinations",
+  "kind": "mathematics",
+  "tagline": "Counting arrangements and selections without listing them",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, permutations and combinations, examination year 2027). Every explanation, example and question is original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was copied."
+  },
+  "overview": {
+    "intro": "Counting questions look different from one another, but they reduce to two decisions: does the order matter, and may an object be used more than once? If order matters the answer is a permutation; if it does not, the answer is a combination. Once that decision is made, the counting principle does the rest: multiply the choices at each stage when the stages are independent, and add the counts when the cases are alternatives. The chapter builds the formulae from that principle, so you can rebuild them in an exam instead of recalling them.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Algebra"
+      },
+      {
+        "label": "Permutation",
+        "value": "nPr = n!/(n − r)!, order matters"
+      },
+      {
+        "label": "Combination",
+        "value": "nCr = n!/(r!(n − r)!), order does not matter"
+      },
+      {
+        "label": "Key relation",
+        "value": "nPr = r! × nCr"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Apply the fundamental principle of counting to a multi-stage choice.",
+    "Evaluate factorials and expressions involving nPr and nCr.",
+    "Decide whether a problem asks for an arrangement or a selection.",
+    "Count arrangements when some objects are identical.",
+    "Handle restrictions such as 'always together', 'never together' and 'at least one'.",
+    "Use the relation nCr + nC(r−1) = (n+1)Cr to simplify a sum of combinations."
+  ],
+  "learn": [
+    {
+      "id": "counting-principle",
+      "title": "The fundamental principle and factorials",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If one task can be done in m ways and a second independent task in n ways, the two tasks together can be done in m × n ways. This multiplication principle extends to any number of stages: a four-letter code from 26 letters with repetition allowed has 26⁴ possibilities. When the stages are alternatives rather than successive steps, the counts add instead. Almost every counting formula is this principle written in shorthand."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Factorial: n! = n × (n − 1) × … × 2 × 1 for n ≥ 1, and 0! = 1 by definition.",
+            "The number of arrangements of n distinct objects in a row is n!.",
+            "The number of ways to arrange r objects chosen from n distinct objects is nPr = n!/(n − r)!.",
+            "The number of ways to choose r objects from n distinct objects is nCr = n!/(r!(n − r)!).",
+            "nCr = nC(n − r), because choosing r objects is the same as leaving out n − r.",
+            "nPr = r! × nCr, because each selection of r objects can be arranged in r! orders.",
+            "nC0 = nCn = 1 and nC1 = n."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A menu offers 4 starters, 6 main courses and 3 desserts. How many different three-course meals are possible?",
+              "note": "The choices are successive and independent, so multiply: 4 × 6 × 3 = 72 meals."
+            },
+            {
+              "text": "Evaluate 7P3 and 7C3.",
+              "note": "7P3 = 7 × 6 × 5 = 210, using three descending factors. 7C3 = 7P3/3! = 210/6 = 35. The difference is that the 6 orders of each chosen triple count separately in 7P3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrangements-with-repetition",
+      "title": "Arrangements when some objects are identical",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If n objects are arranged in a row and a group of them are identical, the naive count n! overcounts, because swapping two identical objects does not produce a new arrangement. Divide by the factorial of each group of identical objects. For a word with letters appearing p, q and r times, the number of distinct arrangements is n!/(p! q! r!). This single formula covers all anagram questions at this level."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The denominator contains one factorial for each set of repeated objects.",
+            "The formula counts distinct strings, not distinct letters.",
+            "If all objects are distinct, the denominator is 1 and the formula reduces to n!.",
+            "For a circular arrangement of n distinct objects, the number of arrangements is (n − 1)!.",
+            "A necklace or a garland can be turned over, so its count is (n − 1)!/2 for n ≥ 3.",
+            "For 'always together', tie the group into one block, arrange the blocks, then arrange inside the block.",
+            "For 'never together', subtract the 'always together' count from the total."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "How many distinct arrangements are there of the letters of LEVEL?",
+              "note": "The word has 5 letters with L twice and E twice, so the count is 5!/(2! 2!) = 120/4 = 30."
+            },
+            {
+              "text": "In how many ways can 5 people sit around a round table?",
+              "note": "Fix one person to remove the rotational symmetry, then arrange the other four: (5 − 1)! = 24. Without fixing a reference point, every seating would be counted five times."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restrictions-and-selections",
+      "title": "Restrictions, committees and 'at least' questions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A restriction usually splits a problem into cases. For a committee with 'at least two women', add the cases of exactly two, exactly three and so on, or subtract the complement from the total. Choose the shorter route, but be careful that the cases do not overlap. For 'always together', treat the group as a single block and multiply by the internal arrangements. For 'never together', subtract the together count from the unrestricted count."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Selecting a committee is a combination question; assigning posts is a permutation question.",
+            "'At least one' is usually quickest as total minus 'none'.",
+            "'At least two' often needs several cases, or the complement of zero and one.",
+            "When a committee must contain a particular person, reserve that place and choose the rest.",
+            "When two people refuse to serve together, subtract the committees containing both.",
+            "Check that each case is counted once and that no case is missing."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "From 6 men and 4 women, how many committees of 4 contain exactly 2 women?",
+              "note": "Choose 2 women from 4 and 2 men from 6: 4C2 × 6C2 = 6 × 15 = 90."
+            },
+            {
+              "text": "From 6 men and 4 women, how many committees of 4 contain at least 1 woman?",
+              "note": "Total committees are 10C4 = 210. Committees with no woman are 6C4 = 15. So at least one woman gives 210 − 15 = 195."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Tree diagram for a two-stage choice",
+      "description": "A first branching point splits into three labelled branches, representing three choices for the first stage. Each of those branches splits again into two, representing two choices for the second stage. The six endpoints are numbered, and a note beside the diagram shows the multiplication 3 × 2 = 6.",
+      "labels": [
+        "starting point",
+        "three first-stage branches",
+        "two second-stage branches per choice",
+        "six endpoints",
+        "multiplication note 3 × 2"
+      ]
+    },
+    {
+      "caption": "Figure: Choosing two objects from three, with and without order",
+      "description": "Three labelled objects A, B and C are shown on the left. On the right, six ordered pairs are listed in a column: AB, AC, BA, BC, CA and CB. A bracket groups the pairs into three sets of two, and each set is labelled with the unordered selection it represents, showing that six permutations collapse to three combinations.",
+      "labels": [
+        "objects A, B, C",
+        "six ordered pairs",
+        "three grouped pairs",
+        "unordered selections",
+        "bracket showing division by 2!"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Multiply the number of choices at each independent stage; add the counts of alternative cases.",
+    "0! = 1, and n! counts the arrangements of n distinct objects.",
+    "nPr counts arrangements and nCr counts selections of the same r objects.",
+    "nPr = r! × nCr, because each selection has r! orders.",
+    "nCr = nC(n − r), which often simplifies a calculation.",
+    "Divide by the factorials of repeated objects when some objects are identical.",
+    "'Always together' uses a block; 'never together' subtracts from the total.",
+    "'At least one' is usually fastest as the total minus the case with none."
+  ],
+  "examFocus": [
+    "Deciding between a permutation and a combination in a word problem.",
+    "Counting arrangements of a word with repeated letters.",
+    "Committee selections with a stated number of men and women.",
+    "Using nCr + nC(r−1) = (n+1)Cr to evaluate a sum.",
+    "Restrictions such as two people sitting together or refusing to sit together.",
+    "Circular arrangements, where fixing one object removes the rotational overcount."
+  ],
+  "vocabulary": [
+    {
+      "word": "Factorial",
+      "meaning": "The product of all positive integers up to n, with 0! defined as 1."
+    },
+    {
+      "word": "Permutation",
+      "meaning": "An arrangement in which order matters."
+    },
+    {
+      "word": "Combination",
+      "meaning": "A selection in which order does not matter."
+    },
+    {
+      "word": "nPr",
+      "meaning": "The number of ordered arrangements of r objects chosen from n."
+    },
+    {
+      "word": "nCr",
+      "meaning": "The number of unordered selections of r objects chosen from n."
+    },
+    {
+      "word": "Fundamental principle",
+      "meaning": "The rule that successive independent choices multiply."
+    },
+    {
+      "word": "Complementary counting",
+      "meaning": "Counting the cases you do not want and subtracting from the total."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-pnc-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of 5! is:",
+      "options": [
+        "120",
+        "60",
+        "25",
+        "24"
+      ],
+      "correctIndex": 0,
+      "answer": "120",
+      "explanation": "5! = 5 × 4 × 3 × 2 × 1 = 120. The value 24 is 4!, and 25 is the square of 5.",
+      "commonMistake": "Multiplying 5 by 4 only, which gives 20, or confusing 5! with 5²."
+    },
+    {
+      "id": "isc-11-math-q-pnc-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of 5P2 is:",
+      "options": [
+        "20",
+        "10",
+        "25",
+        "120"
+      ],
+      "correctIndex": 0,
+      "answer": "20",
+      "explanation": "5P2 = 5!/(5 − 2)! = 5 × 4 = 20. There are five choices for the first place and four for the second.",
+      "commonMistake": "Answering 10, which is 5C2 and counts selections rather than arrangements."
+    },
+    {
+      "id": "isc-11-math-q-pnc-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of 6C2 is:",
+      "options": [
+        "15",
+        "30",
+        "12",
+        "20"
+      ],
+      "correctIndex": 0,
+      "answer": "15",
+      "explanation": "6C2 = 6!/(2! 4!) = (6 × 5)/2 = 15. The division by 2 removes the double counting of the two orders of each pair.",
+      "commonMistake": "Answering 30, which is 6P2 and counts each pair twice."
+    },
+    {
+      "id": "isc-11-math-q-pnc-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The number of distinct arrangements of the letters of the word LEVEL is:",
+      "options": [
+        "30",
+        "60",
+        "120",
+        "20"
+      ],
+      "correctIndex": 0,
+      "answer": "30",
+      "explanation": "There are 5 letters with L repeated twice and E repeated twice, so the count is 5!/(2! × 2!) = 120/4 = 30.",
+      "commonMistake": "Answering 120 by treating the two identical Ls and the two identical Es as different."
+    },
+    {
+      "id": "isc-11-math-q-pnc-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The number of diagonals of a regular octagon is:",
+      "options": [
+        "20",
+        "16",
+        "28",
+        "8"
+      ],
+      "correctIndex": 0,
+      "answer": "20",
+      "explanation": "Every pair of the 8 vertices determines a segment, giving 8C2 = 28 segments. Eight of these are sides, so the diagonals number 28 − 8 = 20.",
+      "commonMistake": "Answering 28 by counting the sides as diagonals."
+    },
+    {
+      "id": "isc-11-math-q-pnc-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The number of ways to choose 3 books from 7 different books is:",
+      "options": [
+        "35",
+        "210",
+        "21",
+        "343"
+      ],
+      "correctIndex": 0,
+      "answer": "35",
+      "explanation": "The order of the chosen books does not matter, so the count is 7C3 = (7 × 6 × 5)/6 = 35.",
+      "commonMistake": "Answering 210, which is 7P3 and counts the 6 orders of each triple."
+    },
+    {
+      "id": "isc-11-math-q-pnc-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: by definition, 0! equals ________.",
+      "answer": "1 (one)",
+      "explanation": "The empty arrangement is counted once, and defining 0! = 1 keeps formulae such as nCr valid when r = 0 or r = n."
+    },
+    {
+      "id": "isc-11-math-q-pnc-08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: nCr = n! divided by ________.",
+      "answer": "r!(n − r)!",
+      "explanation": "The numerator counts ordered arrangements, and the denominator removes the r! orders of the chosen objects and the (n − r)! orders of the objects left out."
+    },
+    {
+      "id": "isc-11-math-q-pnc-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the number of permutations of n distinct objects taken all at a time is ________.",
+      "answer": "n!",
+      "explanation": "The first place has n choices, the second n − 1, and so on down to 1, so the product is n!."
+    },
+    {
+      "id": "isc-11-math-q-pnc-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Evaluate 7P3.",
+      "answer": "7P3 = 7 × 6 × 5 = 210.",
+      "explanation": "There are 7 choices for the first position, 6 for the second and 5 for the third, and the product is 210.",
+      "commonMistake": "Dividing by 3! as well, which gives 35, the combination count."
+    },
+    {
+      "id": "isc-11-math-q-pnc-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "How many four-letter words can be formed from the letters of the word TRIANGLE if no letter is repeated?",
+      "answer": "The word has 8 distinct letters, so the count is 8P4 = 8 × 7 × 6 × 5 = 1680.",
+      "explanation": "Order matters because different orders form different words, and repetition is not allowed, so each position reduces the pool by one.",
+      "commonMistake": "Using 8C4 = 70, which counts sets of letters rather than arrangements."
+    },
+    {
+      "id": "isc-11-math-q-pnc-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "From 6 men and 4 women, how many committees of 4 can be formed with exactly 2 women?",
+      "answer": "Choose 2 women from 4 and 2 men from 6: 4C2 × 6C2 = 6 × 15 = 90 committees.",
+      "explanation": "The two choices are independent, so their counts multiply. Each committee is counted once because the order within each group is irrelevant.",
+      "commonMistake": "Adding 6 and 15 instead of multiplying, or using permutations and counting the same committee several times."
+    },
+    {
+      "id": "isc-11-math-q-pnc-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the number of distinct arrangements of the letters of the word STATISTICS.",
+      "answer": "The word has 10 letters: S appears 3 times, T 3 times, I 2 times, and A and C once each. The number of distinct arrangements is 10!/(3! 3! 2!) = 3628800/(6 × 6 × 2) = 3628800/72 = 50400.",
+      "explanation": "Each group of identical letters must be divided out. The single A and C contribute a factor of one and do not change the count.",
+      "commonMistake": "Dividing by 3! only once, which leaves the arrangements of the three Ts counted as different."
+    },
+    {
+      "id": "isc-11-math-q-pnc-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Prove that nCr + nC(r−1) = (n+1)Cr, and use it to evaluate 10C4 + 10C3.",
+      "answer": "Write both terms over the common denominator r!(n − r + 1)!: nCr = n!/(r!(n − r)!) = n!(n − r + 1)/(r!(n − r + 1)!) and nC(r−1) = n!/((r − 1)!(n − r + 1)!) = n! r/(r!(n − r + 1)!). Adding gives n!(n + 1)/(r!(n + 1 − r)!) = (n+1)!/(r!(n + 1 − r)!) = (n+1)Cr. Hence 10C4 + 10C3 = 11C4 = (11 × 10 × 9 × 8)/24 = 330.",
+      "explanation": "The identity is Pascal's rule written with combinations. The numerical check is 210 + 120 = 330, which agrees.",
+      "commonMistake": "Adding the numerators without a common denominator, which loses the (n + 1) factor."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

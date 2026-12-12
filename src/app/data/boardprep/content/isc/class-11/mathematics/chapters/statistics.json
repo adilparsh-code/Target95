@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-statistics",
+  "title": "Statistics",
+  "kind": "mathematics",
+  "tagline": "Mean deviation, variance and standard deviation of raw and grouped data",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Statistics and Probability, statistics, examination year 2027). Every explanation, example and question was written for BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "A mean tells you where the centre of a data set lies, but not how spread out the values are. Two data sets can share a mean and behave very differently. This chapter measures spread in two ways. Mean deviation averages the distances of the observations from a central value. Variance averages the squares of those distances, and its square root, the standard deviation, returns to the original units. The coefficient of variation then compares spread across data sets with different means or units.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Statistics and Probability"
+      },
+      {
+        "label": "Variance",
+        "value": "σ² = (1/n) Σ(xᵢ − x̄)²"
+      },
+      {
+        "label": "Standard deviation",
+        "value": "σ = √(variance)"
+      },
+      {
+        "label": "Coefficient of variation",
+        "value": "(σ/x̄) × 100 per cent"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Find the mean of raw data and of grouped data using class midpoints.",
+    "Find the mean deviation about the mean and about the median.",
+    "Compute the variance and standard deviation of raw data.",
+    "Compute the variance and standard deviation of grouped data.",
+    "Use the shortcut formula σ² = (Σfx²/n) − x̄² to reduce arithmetic.",
+    "Compare two data sets with the coefficient of variation."
+  ],
+  "learn": [
+    {
+      "id": "mean-and-mean-deviation",
+      "title": "Mean, median and mean deviation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The arithmetic mean of n observations is their sum divided by n. For grouped data, each class is represented by its midpoint, and the mean is Σfx/Σf, where f is the class frequency. The mean deviation about a central value is the average of the absolute deviations from that value: MD = (1/n) Σ|xᵢ − a|. The absolute value matters, because positive and negative deviations would otherwise cancel and always give zero."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Mean of raw data: x̄ = (Σxᵢ)/n.",
+            "Mean of grouped data: x̄ = (Σfx)/Σf, with x the class midpoint.",
+            "Mean deviation about the mean: (1/n) Σ|xᵢ − x̄|.",
+            "Mean deviation about the median: (1/n) Σ|xᵢ − M|.",
+            "The mean deviation about the median is never larger than the mean deviation about the mean.",
+            "The sum of the deviations from the mean, without absolute values, is always zero."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the mean deviation about the mean for 2, 4, 6, 8, 10.",
+              "note": "The mean is 6. The absolute deviations are 4, 2, 0, 2 and 4, whose sum is 12. Dividing by 5 gives a mean deviation of 2.4."
+            },
+            {
+              "text": "Find the mean of the grouped data with classes 0–10, 10–20, 20–30 and frequencies 4, 6, 8.",
+              "note": "The midpoints are 5, 15 and 25. Then Σfx = 20 + 90 + 200 = 310 and Σf = 18, so the mean is 310/18 ≈ 17.22."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variance-and-standard-deviation",
+      "title": "Variance and standard deviation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The variance is the average of the squared deviations from the mean: σ² = (1/n) Σ(xᵢ − x̄)². Squaring removes the signs and gives extra weight to observations far from the mean, which is why the variance reacts strongly to outliers. The standard deviation is its positive square root, so it is measured in the same units as the data. For grouped data the same formulae apply with frequencies, using σ² = (Σfx²/Σf) − x̄²."
+        },
+        {
+          "type": "table",
+          "caption": "Formulae for raw and grouped data",
+          "columns": [
+            "Quantity",
+            "Raw data",
+            "Grouped data"
+          ],
+          "rows": [
+            [
+              "Mean",
+              "Σx/n",
+              "Σfx/Σf"
+            ],
+            [
+              "Variance",
+              "(1/n) Σ(x − x̄)²",
+              "(Σfx²/Σf) − x̄²"
+            ],
+            [
+              "Standard deviation",
+              "√variance",
+              "√variance"
+            ],
+            [
+              "Mean deviation",
+              "(1/n) Σ|x − x̄|",
+              "(Σf|x − x̄|)/Σf"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Variance is never negative, and it is zero only when every observation equals the mean.",
+            "Adding a constant to every observation leaves the variance unchanged.",
+            "Multiplying every observation by k multiplies the variance by k² and the standard deviation by |k|.",
+            "The shortcut formula σ² = (Σx²/n) − x̄² is usually faster than computing every deviation.",
+            "The standard deviation has the same units as the data; the variance has squared units.",
+            "For grouped data, use class midpoints and treat each midpoint as repeated f times."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the variance and standard deviation of 2, 4, 6, 8, 10.",
+              "note": "The mean is 6 and the squared deviations are 16, 4, 0, 4 and 16, whose sum is 40. The variance is 40/5 = 8 and the standard deviation is √8 = 2√2 ≈ 2.83."
+            },
+            {
+              "text": "Find the variance of 3, 5, 7, 9 using the shortcut formula.",
+              "note": "The mean is 6 and Σx² = 9 + 25 + 49 + 81 = 164. So σ² = 164/4 − 36 = 41 − 36 = 5, which agrees with the deviation method."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coefficient-of-variation",
+      "title": "Comparing spread: the coefficient of variation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The standard deviation alone cannot compare two data sets with different means or different units. The coefficient of variation divides the standard deviation by the mean and expresses the result as a percentage: CV = (σ/x̄) × 100. A smaller coefficient means the data are more consistent relative to their mean. This is the measure used to compare the consistency of two batsmen, two machines or two groups of students."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "CV is unit-free, so it can compare quantities measured in different units.",
+            "A smaller CV means greater consistency relative to the mean.",
+            "CV is undefined when the mean is zero.",
+            "A data set with a larger standard deviation can still have a smaller CV if its mean is much larger.",
+            "The coefficient of variation is not the same as the variance; one is a percentage and the other has squared units."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A data set has mean 40 and standard deviation 8. Find its coefficient of variation.",
+              "note": "CV = (8/40) × 100 = 20 per cent. A second set with mean 50 and standard deviation 8 would have CV = 16 per cent, so the second set is relatively more consistent."
+            },
+            {
+              "text": "Two groups have means 60 and 80 with standard deviations 9 and 10. Which is more consistent?",
+              "note": "The first has CV = 15 per cent and the second 12.5 per cent. The second group is more consistent, even though its standard deviation is larger, because its mean is larger still."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Two data sets with the same mean and different spread",
+      "description": "Two dot plots are drawn one above the other on the same horizontal scale, with a vertical dashed line marking the common mean. The upper plot has dots clustered tightly around the mean, and the lower plot has dots spread widely to both sides. Brackets mark the typical distance from the mean in each plot, showing the smaller and larger standard deviation.",
+      "labels": [
+        "common horizontal scale",
+        "dashed mean line",
+        "tightly clustered dots",
+        "widely spread dots",
+        "brackets for typical distance",
+        "small and large standard deviation"
+      ]
+    },
+    {
+      "caption": "Figure: Histogram with class midpoints marked",
+      "description": "A histogram shows four adjacent bars of different heights on a horizontal axis divided into equal class intervals. A dot is placed at the top centre of each bar, and a dashed vertical line drops from each dot to the midpoint of its class interval. The midpoints are labelled, and a note explains that each midpoint represents all the observations in its class.",
+      "labels": [
+        "four bars",
+        "equal class intervals",
+        "class midpoints",
+        "dots at bar centres",
+        "dashed vertical lines",
+        "frequency axis"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The mean locates the centre of the data; the variance and standard deviation measure spread.",
+    "Mean deviation uses absolute deviations, so positive and negative distances do not cancel.",
+    "Variance is the average of the squared deviations from the mean.",
+    "Standard deviation is the positive square root of the variance and has the original units.",
+    "Adding a constant to every observation does not change the variance.",
+    "Multiplying every observation by k multiplies the variance by k².",
+    "For grouped data, use class midpoints and weight each by its frequency.",
+    "The coefficient of variation compares spread relative to the mean and is unit-free."
+  ],
+  "examFocus": [
+    "Computing the variance and standard deviation of a small raw data set.",
+    "Computing the mean and variance of grouped data from a frequency table.",
+    "Using the shortcut formula to avoid long deviation tables.",
+    "Finding the mean deviation about the mean or the median.",
+    "Explaining the effect of adding or multiplying every observation by a constant.",
+    "Comparing two data sets with the coefficient of variation and stating which is more consistent."
+  ],
+  "vocabulary": [
+    {
+      "word": "Mean",
+      "meaning": "The sum of the observations divided by their number."
+    },
+    {
+      "word": "Median",
+      "meaning": "The middle value when the observations are arranged in order."
+    },
+    {
+      "word": "Mean deviation",
+      "meaning": "The average of the absolute deviations from a central value."
+    },
+    {
+      "word": "Variance",
+      "meaning": "The average of the squared deviations from the mean."
+    },
+    {
+      "word": "Standard deviation",
+      "meaning": "The positive square root of the variance."
+    },
+    {
+      "word": "Coefficient of variation",
+      "meaning": "The standard deviation expressed as a percentage of the mean."
+    },
+    {
+      "word": "Class midpoint",
+      "meaning": "The average of the lower and upper limits of a class interval."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-stats-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The variance of the data 2, 4, 6, 8, 10 is:",
+      "options": [
+        "8 exactly",
+        "4 exactly",
+        "10 exactly",
+        "2√2 exactly"
+      ],
+      "correctIndex": 0,
+      "answer": "8 exactly",
+      "explanation": "The mean is 6 and the squared deviations are 16, 4, 0, 4 and 16, whose sum is 40. The variance is 40/5 = 8.",
+      "commonMistake": "Answering 2√2, which is the standard deviation rather than the variance."
+    },
+    {
+      "id": "isc-11-math-q-stats-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The standard deviation of the data 2, 4, 6, 8, 10 is:",
+      "options": [
+        "2√2",
+        "8",
+        "4",
+        "√10"
+      ],
+      "correctIndex": 0,
+      "answer": "2√2",
+      "explanation": "The variance is 8, so the standard deviation is √8 = 2√2, approximately 2.83.",
+      "commonMistake": "Answering 8, which is the variance."
+    },
+    {
+      "id": "isc-11-math-q-stats-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The mean deviation about the mean for 2, 4, 6, 8, 10 is:",
+      "options": [
+        "2.4",
+        "2",
+        "8",
+        "12"
+      ],
+      "correctIndex": 0,
+      "answer": "2.4",
+      "explanation": "The mean is 6 and the absolute deviations are 4, 2, 0, 2 and 4, whose sum is 12. Dividing by 5 gives 2.4.",
+      "commonMistake": "Answering 12, which is the total of the absolute deviations rather than the average."
+    },
+    {
+      "id": "isc-11-math-q-stats-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If 5 is added to every observation of a data set, the variance:",
+      "options": [
+        "stays the same",
+        "increases by 5",
+        "increases by 25",
+        "is multiplied by 5"
+      ],
+      "correctIndex": 0,
+      "answer": "stays the same",
+      "explanation": "Adding a constant shifts every observation and the mean by the same amount, so each deviation from the mean is unchanged. The spread does not change.",
+      "commonMistake": "Assuming that shifting the data changes its spread."
+    },
+    {
+      "id": "isc-11-math-q-stats-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If every observation is multiplied by 3, the variance is multiplied by:",
+      "options": [
+        "9 times",
+        "3 times",
+        "6 times",
+        "1 time"
+      ],
+      "correctIndex": 0,
+      "answer": "9 times",
+      "explanation": "Each deviation is multiplied by 3, so each squared deviation is multiplied by 9, and the average of the squared deviations is multiplied by 9.",
+      "commonMistake": "Answering 3, which is the factor for the standard deviation, not the variance."
+    },
+    {
+      "id": "isc-11-math-q-stats-06",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The coefficient of variation of a data set with mean 40 and standard deviation 8 is:",
+      "options": [
+        "20%",
+        "5%",
+        "32%",
+        "80%"
+      ],
+      "correctIndex": 0,
+      "answer": "20%",
+      "explanation": "CV = (standard deviation/mean) × 100 = (8/40) × 100 = 20 per cent.",
+      "commonMistake": "Inverting the ratio and answering 500 per cent."
+    },
+    {
+      "id": "isc-11-math-q-stats-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the variance of n observations with mean x̄ is ________.",
+      "answer": "(1/n) Σ(xᵢ − x̄)²",
+      "explanation": "The variance averages the squared distances of the observations from their mean, which is why it is never negative."
+    },
+    {
+      "id": "isc-11-math-q-stats-08",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the standard deviation is the ________ of the variance.",
+      "answer": "positive square root",
+      "explanation": "Taking the square root returns the measure to the original units. The positive root is taken because a standard deviation cannot be negative."
+    },
+    {
+      "id": "isc-11-math-q-stats-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the coefficient of variation is calculated as ________.",
+      "answer": "(standard deviation/mean) × 100",
+      "explanation": "Dividing by the mean removes the units and the scale, so two data sets with different means can be compared directly."
+    },
+    {
+      "id": "isc-11-math-q-stats-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the mean and variance of 3, 5, 7, 9.",
+      "answer": "The mean is 24/4 = 6. The squared deviations are 9, 1, 1 and 9, whose sum is 20, so the variance is 20/4 = 5.",
+      "explanation": "The deviations from 6 are −3, −1, 1 and 3. Squaring removes the signs and the average of the squares is 5.",
+      "commonMistake": "Dividing the sum of squared deviations by 3 instead of 4."
+    },
+    {
+      "id": "isc-11-math-q-stats-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the standard deviation of 5, 10, 15, 20, 25.",
+      "answer": "The mean is 15. The squared deviations are 100, 25, 0, 25 and 100, whose sum is 250, so the variance is 50 and the standard deviation is √50 = 5√2 ≈ 7.07.",
+      "explanation": "The data are equally spaced around 15, so the deviations come in pairs. Simplifying √50 gives 5√2.",
+      "commonMistake": "Leaving the answer as √50 without simplifying, or reporting 50 as the standard deviation."
+    },
+    {
+      "id": "isc-11-math-q-stats-12",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "A data set has mean 40 and standard deviation 8. Find its coefficient of variation and state what it measures.",
+      "answer": "CV = (8/40) × 100 = 20 per cent. It measures the spread of the data as a percentage of the mean, so data sets with different means can be compared.",
+      "explanation": "The coefficient of variation is unit-free. A smaller value indicates that the observations are more tightly clustered relative to their mean.",
+      "commonMistake": "Reporting 0.2 without converting to a percentage, or treating the value as a variance."
+    },
+    {
+      "id": "isc-11-math-q-stats-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "The classes 0–10, 10–20, 20–30 and 30–40 have frequencies 4, 6, 8 and 2. Find the mean and variance of the grouped data.",
+      "answer": "The midpoints are 5, 15, 25 and 35, and Σf = 20. Then Σfx = 20 + 90 + 200 + 70 = 380, so the mean is 19. Also Σfx² = 100 + 1350 + 5000 + 2450 = 8900, so the variance is 8900/20 − 19² = 445 − 361 = 84. The standard deviation is √84 = 2√21 ≈ 9.17.",
+      "explanation": "Each midpoint stands for every observation in its class. The shortcut formula subtracts the square of the mean from the mean of the squares.",
+      "commonMistake": "Using the class limits instead of the midpoints, which shifts the mean and inflates the variance."
+    },
+    {
+      "id": "isc-11-math-q-stats-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Ten observations have mean 20 and the sum of their squares is 4500. Find the variance and the standard deviation.",
+      "answer": "The mean of the squares is 4500/10 = 450. The variance is 450 − 20² = 450 − 400 = 50, so the standard deviation is √50 = 5√2 ≈ 7.07.",
+      "explanation": "The shortcut formula σ² = (Σx²/n) − x̄² uses only the sum of squares and the mean, so the individual observations are not needed.",
+      "commonMistake": "Subtracting 20 instead of 400, which confuses the mean with its square."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

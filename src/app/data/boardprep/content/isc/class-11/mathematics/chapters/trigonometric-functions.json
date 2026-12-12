@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-trigonometry",
+  "title": "Trigonometric Functions",
+  "kind": "mathematics",
+  "tagline": "Radians, the unit circle, compound angles and general solutions",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Unit 1 — Sets and Functions, topic Trigonometric Functions, examination year 2027). The explanations, worked examples and all fourteen questions were written for BoardPrep; no textbook exercise, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "Trigonometry begins as the geometry of a right triangle and becomes, in Class XI, the study of a function on the real line. The change is made by measuring angles in radians, so that an angle is a real number and its sine can be plotted. From there the chapter builds four layers: the sign and value of each ratio in each quadrant, the identities that hold for every angle, the compound and multiple angle formulae, and finally the general solution of a trigonometric equation, which must list every angle and not only the one in the first quadrant.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Unit 1 — Sets and Functions"
+      },
+      {
+        "label": "Radian relation",
+        "value": "π radians = 180°, so 1 radian ≈ 57°18′"
+      },
+      {
+        "label": "Arc length",
+        "value": "s = rθ, with θ in radians"
+      },
+      {
+        "label": "General solution of sin x = 0",
+        "value": "x = nπ, where n is an integer"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Convert between degrees and radians and use radian measure for arc length and sector area.",
+    "State the sign of each trigonometric ratio in each quadrant and use it to reduce an angle to a standard angle.",
+    "Prove and apply the Pythagorean identities, including the forms that involve sec, cosec and cot.",
+    "Expand sin(A ± B), cos(A ± B) and tan(A ± B), and use them to find exact values.",
+    "Derive and use double angle and triple angle formulae to simplify expressions.",
+    "Write the general solution of equations of the form sin x = k, cos x = k and tan x = k.",
+    "Prove a stated trigonometric identity by starting from one side and reaching the other."
+  ],
+  "learn": [
+    {
+      "id": "radian-measure",
+      "title": "Radians, arc length and sector area",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A radian is the angle subtended at the centre of a circle by an arc whose length equals the radius. Because the whole circumference is 2π radii, a full turn is 2π radians, and therefore π radians equal 180°. To convert degrees to radians, multiply by π/180; to convert radians to degrees, multiply by 180/π. Radian measure is not a convenience: it is the only measure in which the derivative of sine is cosine without an extra constant."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Arc length: s = rθ, where θ is in radians.",
+            "Sector area: A = ½r²θ, where θ is in radians.",
+            "Perimeter of a sector: P = 2r + rθ, because both radii count.",
+            "30° = π/6, 45° = π/4, 60° = π/3, 90° = π/2, 180° = π, 360° = 2π.",
+            "One radian is approximately 57°17′45″, which is why a radians answer is usually left in terms of π."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Convert 150° to radians.",
+              "note": "150 × π/180 = 5π/6. Dividing numerator and denominator by 30 gives the simplest form."
+            },
+            {
+              "text": "A sector has radius 6 cm and angle 2π/3. Find its arc length and area.",
+              "note": "s = 6 × 2π/3 = 4π cm. Area = ½ × 36 × 2π/3 = 12π cm². The perimeter is 12 + 4π cm because the two radii are straight edges."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-circle-and-signs",
+      "title": "The unit circle, signs and standard angles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place an angle θ at the centre of a unit circle, measured anticlockwise from the positive x-axis. The point where the rotating radius meets the circle has coordinates (cos θ, sin θ). This single picture defines sine and cosine for every real θ, including negative angles and angles beyond 2π, and it shows why each is periodic. The signs follow from the quadrant of the meeting point: all ratios are positive in the first quadrant, sine in the second, tangent in the third and cosine in the fourth."
+        },
+        {
+          "type": "table",
+          "caption": "Values of the trigonometric ratios at standard angles",
+          "columns": [
+            "Angle (degrees)",
+            "Angle (radians)",
+            "sin",
+            "cos",
+            "tan"
+          ],
+          "rows": [
+            [
+              "0°",
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "30°",
+              "π/6",
+              "1/2",
+              "√3/2",
+              "1/√3"
+            ],
+            [
+              "45°",
+              "π/4",
+              "1/√2",
+              "1/√2",
+              "1"
+            ],
+            [
+              "60°",
+              "π/3",
+              "√3/2",
+              "1/2",
+              "√3"
+            ],
+            [
+              "90°",
+              "π/2",
+              "1",
+              "0",
+              "Not defined"
+            ],
+            [
+              "180°",
+              "π",
+              "0",
+              "−1",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "sin(−θ) = −sin θ and cos(−θ) = cos θ, so sine is odd and cosine is even.",
+            "sin(π − θ) = sin θ and cos(π − θ) = −cos θ.",
+            "sin(π + θ) = −sin θ and cos(π + θ) = −cos θ.",
+            "sin(2π − θ) = −sin θ, and adding 2π leaves both sine and cosine unchanged.",
+            "Pythagorean identities: sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ and 1 + cot²θ = cosec²θ.",
+            "Sine and cosine lie between −1 and 1; sec and cosec lie outside (−1, 1); tan takes every real value."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find sin(5π/6) and cos(5π/6).",
+              "note": "5π/6 = π − π/6, so sin(5π/6) = sin(π/6) = 1/2 and cos(5π/6) = −cos(π/6) = −√3/2. The angle is in the second quadrant, where sine is positive and cosine is negative."
+            },
+            {
+              "text": "Find sec(7π/4).",
+              "note": "7π/4 = 2π − π/4, so cos(7π/4) = cos(π/4) = 1/√2. Hence sec(7π/4) = √2, positive because the angle is in the fourth quadrant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compound-and-multiple-angles",
+      "title": "Compound angles, double angles and triple angles",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The compound angle formulae express the sine, cosine or tangent of a sum or difference in terms of the ratios of the separate angles. They are the engine of the chapter: the double angle formulae are the compound formulae with B = A, and the triple angle formulae follow by writing 3A as 2A + A. Learn the cosine formula with its sign reversal first, because the sine formula is the easier one and the reversal is the detail that is most often lost."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "sin(A + B) = sin A cos B + cos A sin B, and sin(A − B) = sin A cos B − cos A sin B.",
+            "cos(A + B) = cos A cos B − sin A sin B, and cos(A − B) = cos A cos B + sin A sin B.",
+            "tan(A + B) = (tan A + tan B)/(1 − tan A tan B) for values where the expression is defined.",
+            "sin 2A = 2 sin A cos A.",
+            "cos 2A = cos²A − sin²A = 1 − 2sin²A = 2cos²A − 1.",
+            "tan 2A = 2 tan A/(1 − tan²A).",
+            "sin 3A = 3 sin A − 4 sin³A and cos 3A = 4 cos³A − 3 cos A."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The three forms of cos 2A are not three different results; they are one result rewritten with sin²A + cos²A = 1. Choosing the right form is the main skill. If the rest of the expression is in sines, use 1 − 2sin²A; if it is in cosines, use 2cos²A − 1. The product-to-sum formulae, such as 2 sin A cos B = sin(A + B) + sin(A − B), run the compound formulae backwards and are useful when a product must be turned into a sum."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the exact value of sin 75°.",
+              "note": "Write 75° = 45° + 30°. Then sin 75° = sin45 cos30 + cos45 sin30 = (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2) = (√6 + √2)/4."
+            },
+            {
+              "text": "Simplify (1 − cos 2x)/sin 2x.",
+              "note": "Use 1 − cos 2x = 2sin²x and sin 2x = 2 sin x cos x. The ratio becomes 2sin²x/(2 sin x cos x) = sin x/cos x = tan x, valid where sin x ≠ 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general-solutions",
+      "title": "General solutions of trigonometric equations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A trigonometric equation usually has infinitely many solutions, because sine and cosine repeat every 2π and tangent repeats every π. A general solution lists them all with an integer parameter. The three base results are sin θ = 0 gives θ = nπ; cos θ = 0 gives θ = (2n + 1)π/2; tan θ = 0 gives θ = nπ. For a non-zero value, sin θ = sin α gives θ = nπ + (−1)ⁿ α, cos θ = cos α gives θ = 2nπ ± α, and tan θ = tan α gives θ = nπ + α."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "sin θ = sin α gives θ = nπ + (−1)ⁿ α, which alternates the sign of α as n changes.",
+            "cos θ = cos α gives θ = 2nπ ± α, which is symmetric about the x-axis.",
+            "tan θ = tan α gives θ = nπ + α, because tangent has period π rather than 2π.",
+            "Equations of the form a sin θ + b cos θ = c are solved by writing the left side as R sin(θ + φ).",
+            "Always check whether the equation lost solutions when both sides were divided by a trigonometric factor.",
+            "State the integer parameter explicitly: an answer such as 'x = π/3' is incomplete for a general solution."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Solve 2cos²x − 3cos x + 1 = 0.",
+              "note": "Factor as (2cos x − 1)(cos x − 1) = 0. So cos x = 1/2 gives x = 2nπ ± π/3, and cos x = 1 gives x = 2nπ. Both families must be listed."
+            },
+            {
+              "text": "Solve sin 2x = sin x for all real x.",
+              "note": "Either 2x = nπ + (−1)ⁿ x, or use sin 2x − sin x = 0, which gives 2 cos(3x/2) sin(x/2) = 0. The second form is safer: sin(x/2) = 0 gives x = 2nπ, and cos(3x/2) = 0 gives 3x/2 = (2n + 1)π/2, so x = (2n + 1)π/3."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Unit circle with quadrant signs and standard angles",
+      "description": "A circle of radius one is drawn on coordinate axes. The four quadrants are marked with the ratios that are positive there: all in the first, sine in the second, tangent in the third and cosine in the fourth. Radii are drawn to the points at 30, 45, 60 and 90 degrees, and each point is labelled with its coordinates in the form (cos θ, sin θ).",
+      "labels": [
+        "unit circle",
+        "coordinate axes",
+        "four quadrant sign labels",
+        "radius at 30 degrees",
+        "radius at 45 degrees",
+        "radius at 60 degrees",
+        "coordinates (cos θ, sin θ)"
+      ]
+    },
+    {
+      "caption": "Figure: Graph of y = sin x over one period",
+      "description": "The curve starts at the origin, rises to a maximum of one at x = π/2, returns to zero at π, falls to a minimum of −1 at 3π/2 and returns to zero at 2π. Dashed horizontal lines mark y = 1 and y = −1 as the bounds of the curve, and dashed vertical lines mark the quarter-period points on the x-axis.",
+      "labels": [
+        "horizontal axis in radians",
+        "vertical axis",
+        "maximum at π/2",
+        "zero at π",
+        "minimum at 3π/2",
+        "period 2π",
+        "amplitude bounds y = ±1"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "π radians equal 180°, and all calculus formulae assume radian measure.",
+    "Arc length is rθ and sector area is ½r²θ, with θ in radians.",
+    "The point (cos θ, sin θ) on the unit circle defines both functions for every real θ.",
+    "sin²θ + cos²θ = 1, and its two rearrangements give the sec and cosec identities.",
+    "cos(A + B) = cos A cos B − sin A sin B, with the minus sign that the sine formula does not have.",
+    "cos 2A has three equivalent forms, and the choice between them depends on the other terms in the expression.",
+    "General solutions repeat with nπ or 2nπ and must include the integer parameter.",
+    "Never divide both sides of an equation by a trigonometric factor without first checking where that factor is zero."
+  ],
+  "examFocus": [
+    "Converting an angle and using radian measure in an arc length or sector area problem.",
+    "Finding an exact value such as sin 75° or cos 15° from a compound angle formula.",
+    "Proving an identity by transforming one side, with the double angle formulae as the usual tool.",
+    "Solving an equation that factorises into two trigonometric equations.",
+    "Writing a complete general solution, including the parameter n and both signs where cosine is involved.",
+    "Reducing an angle outside the first quadrant to a standard angle with the correct sign."
+  ],
+  "vocabulary": [
+    {
+      "word": "Radian",
+      "meaning": "The angle subtended by an arc equal in length to the radius."
+    },
+    {
+      "word": "Arc length",
+      "meaning": "The distance along a circle between two points, equal to rθ in radians."
+    },
+    {
+      "word": "Sector",
+      "meaning": "The region of a circle between two radii and their arc."
+    },
+    {
+      "word": "Periodic function",
+      "meaning": "A function that repeats its values at a fixed interval, called the period."
+    },
+    {
+      "word": "Amplitude",
+      "meaning": "Half the distance between the maximum and minimum values of a periodic function."
+    },
+    {
+      "word": "Compound angle",
+      "meaning": "An angle written as the sum or difference of two angles."
+    },
+    {
+      "word": "Double angle",
+      "meaning": "An angle of the form 2A, whose ratios are expressed through those of A."
+    },
+    {
+      "word": "General solution",
+      "meaning": "A formula that lists every solution of a trigonometric equation using an integer parameter."
+    },
+    {
+      "word": "Principal solution",
+      "meaning": "The solution lying in the standard restricted interval, usually [0, 2π) or (−π, π]."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-trig-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "One radian is approximately equal to:",
+      "options": [
+        "45°",
+        "57°18′",
+        "60°",
+        "90°"
+      ],
+      "correctIndex": 1,
+      "answer": "57°18′",
+      "explanation": "Since π radians equal 180°, one radian is 180/π degrees, which is approximately 57.2958°, that is 57°17′45″. It is not a standard angle in degrees.",
+      "commonMistake": "Confusing one radian with 60°, which is π/3 radians and a different angle."
+    },
+    {
+      "id": "isc-11-math-q-trig-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of sin(5π/6) is:",
+      "options": [
+        "−1/2",
+        "1/2",
+        "√3/2",
+        "−√3/2"
+      ],
+      "correctIndex": 1,
+      "answer": "1/2",
+      "explanation": "5π/6 lies in the second quadrant, where sine is positive. Also 5π/6 = π − π/6, so sin(5π/6) = sin(π/6) = 1/2.",
+      "commonMistake": "Choosing −1/2 by using the reference angle but forgetting that sine is positive in the second quadrant."
+    },
+    {
+      "id": "isc-11-math-q-trig-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "For any angle x, cos 2x is equal to:",
+      "options": [
+        "1 − 2sin²x",
+        "2sin²x − 1",
+        "1 + 2cos²x",
+        "2sin x cos x"
+      ],
+      "correctIndex": 0,
+      "answer": "1 − 2sin²x",
+      "explanation": "cos 2x = cos²x − sin²x = (1 − sin²x) − sin²x = 1 − 2sin²x. The option 2sin²x − 1 is its negative, and 2sin x cos x is sin 2x.",
+      "commonMistake": "Choosing 2sin²x − 1, which is −cos 2x, not cos 2x."
+    },
+    {
+      "id": "isc-11-math-q-trig-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The general solution of sin x = 0 is:",
+      "options": [
+        "x = 2nπ",
+        "x = nπ",
+        "x = (2n + 1)π/2",
+        "x = nπ/2"
+      ],
+      "correctIndex": 1,
+      "answer": "x = nπ",
+      "explanation": "Sine is zero at 0, π, 2π and also at −π, −2π, so the solutions are all integer multiples of π. The option 2nπ gives only the even multiples and misses π.",
+      "commonMistake": "Writing x = 2nπ, which lists only half of the solutions."
+    },
+    {
+      "id": "isc-11-math-q-trig-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The denominator in the formula for tan(A + B) is:",
+      "options": [
+        "1 + tan A tan B",
+        "1 − tan A tan B",
+        "tan A + tan B",
+        "1 + tan A + tan B"
+      ],
+      "correctIndex": 1,
+      "answer": "1 − tan A tan B",
+      "explanation": "tan(A + B) = (tan A + tan B)/(1 − tan A tan B). The minus sign in the denominator mirrors the sign reversal in the cosine formula.",
+      "commonMistake": "Using a plus sign in the denominator, which comes from copying the sign in the numerator."
+    },
+    {
+      "id": "isc-11-math-q-trig-06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The exact value of sin 75° is:",
+      "options": [
+        "(√6 − √2)/4",
+        "(√6 + √2)/4",
+        "(√3 + 1)/2",
+        "(√3 − 1)/2"
+      ],
+      "correctIndex": 1,
+      "answer": "(√6 + √2)/4",
+      "explanation": "sin 75° = sin(45° + 30°) = sin45 cos30 + cos45 sin30 = (√3 + 1)/(2√2). Multiplying numerator and denominator by √2 gives (√6 + √2)/4.",
+      "commonMistake": "Choosing the minus form, which is sin 15°."
+    },
+    {
+      "id": "isc-11-math-q-trig-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the length of an arc of a circle of radius r subtending an angle θ at the centre is ________, where θ is in radians.",
+      "answer": "rθ",
+      "explanation": "In radians the arc length is the radius multiplied by the angle. The formula fails if θ is given in degrees, so convert first."
+    },
+    {
+      "id": "isc-11-math-q-trig-08",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: for every angle x, sin²x + cos²x = ________.",
+      "answer": "1 (unity)",
+      "explanation": "This is the Pythagorean identity. On the unit circle it says that the point (cos x, sin x) lies on a circle of radius one, so the sum of the squares of its coordinates is 1."
+    },
+    {
+      "id": "isc-11-math-q-trig-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: cos(A − B) = cos A cos B ________ sin A sin B.",
+      "answer": "+ (plus)",
+      "explanation": "The cosine of a difference adds the product of the sines, while the cosine of a sum subtracts it. The reversal is easy to remember by checking A = B = 0, where cos 0 = 1."
+    },
+    {
+      "id": "isc-11-math-q-trig-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Convert 120° to radians and find the arc length it subtends in a circle of radius 9 cm.",
+      "answer": "120° = 120 × π/180 = 2π/3 radians. Arc length = 9 × 2π/3 = 6π cm, approximately 18.85 cm.",
+      "explanation": "The conversion must come first, because the arc length formula needs radians. Multiplying 9 by 2π/3 cancels a factor of 3 and leaves 6π.",
+      "commonMistake": "Substituting 120 directly into s = rθ, which gives 1080 cm."
+    },
+    {
+      "id": "isc-11-math-q-trig-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Using a compound angle formula, find the exact value of sin 75° and simplify the result to the form (√a + √b)/c.",
+      "answer": "sin 75° = sin(45° + 30°) = (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2) = (√6 + √2)/4.",
+      "explanation": "The last step multiplies numerator and denominator by √2 to clear the surd in the denominator. Both forms are exact; the second is the usual answer.",
+      "commonMistake": "Using sin(A + B) = sin A + sin B, which is false: sin 45° + sin 30° is about 1.21, far above the true value 0.966."
+    },
+    {
+      "id": "isc-11-math-q-trig-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Prove that (1 − cos 2x)/sin 2x = tan x, stating any restriction on x.",
+      "answer": "Using 1 − cos 2x = 2sin²x and sin 2x = 2 sin x cos x, the left side becomes 2sin²x/(2 sin x cos x) = sin x/cos x = tan x. The result holds where sin 2x ≠ 0, that is where x is not a multiple of π/2, and where cos x ≠ 0.",
+      "explanation": "The identity is proved by rewriting the numerator and denominator with double angle formulae, then cancelling the common factor 2 sin x.",
+      "commonMistake": "Cancelling sin x without noting that the original expression is undefined when sin x = 0."
+    },
+    {
+      "id": "isc-11-math-q-trig-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Solve 2cos²x − 3cos x + 1 = 0 and give the general solution.",
+      "answer": "Let t = cos x. Then 2t² − 3t + 1 = 0, so (2t − 1)(t − 1) = 0 and t = 1/2 or t = 1. From cos x = 1/2, x = 2nπ ± π/3. From cos x = 1, x = 2nπ. The general solution is x = 2nπ ± π/3 or x = 2nπ, with n an integer.",
+      "explanation": "The equation is a quadratic in cos x. Each root then supplies its own family of solutions, and both families are needed because both roots are valid cosines.",
+      "commonMistake": "Reporting only x = π/3 and x = 0, which gives the principal solutions but not the general solution."
+    },
+    {
+      "id": "isc-11-math-q-trig-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Prove that cos 20° cos 40° cos 80° = 1/8.",
+      "answer": "Multiply both sides by sin 20°. By the double angle formula, sin 20° cos 20° = ½ sin 40°, then ½ sin 40° cos 40° = ¼ sin 80°, and ¼ sin 80° cos 80° = ⅛ sin 160°. Since sin 160° = sin 20°, the product sin 20° × (cos 20° cos 40° cos 80°) equals ⅛ sin 20°. Dividing by sin 20°, which is not zero, gives the product equal to 1/8.",
+      "explanation": "The trick is to create a chain of double angle applications by multiplying by a sine that cancels at the end. The final step uses sin(180° − θ) = sin θ.",
+      "commonMistake": "Multiplying by sin 20° and forgetting to divide by it at the end, which leaves ⅛ sin 20° instead of 1/8."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

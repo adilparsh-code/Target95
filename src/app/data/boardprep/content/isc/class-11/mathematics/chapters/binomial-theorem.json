@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-binomial",
+  "title": "Binomial Theorem",
+  "kind": "mathematics",
+  "tagline": "Expanding (a + b)ⁿ and picking out one term",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Algebra, binomial theorem for a positive integral index, examination year 2027). All explanations, worked examples and the fourteen questions were written for BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "Multiplying out (a + b)ⁿ by hand becomes impossible very quickly, but the result has a simple pattern. Every term has the form nCr aⁿ⁻ʳ bʳ, the powers of a fall from n to 0 while the powers of b rise from 0 to n, and the coefficients are the binomial coefficients. The chapter shows how to write the general term and use it to answer the questions that actually appear in examinations: find one coefficient, find the middle term, or find the term that does not contain x at all.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Algebra"
+      },
+      {
+        "label": "Number of terms",
+        "value": "(a + b)ⁿ has n + 1 terms"
+      },
+      {
+        "label": "General term",
+        "value": "T(r+1) = nCr aⁿ⁻ʳ bʳ"
+      },
+      {
+        "label": "Sum of coefficients",
+        "value": "2ⁿ, obtained by setting a = b = 1"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Write the expansion of (a + b)ⁿ using the binomial coefficients.",
+    "Identify the general term and use it to find a stated coefficient.",
+    "Find the middle term or terms of an expansion for even and odd n.",
+    "Find the term independent of x in an expansion of the form (x + k/x)ⁿ.",
+    "Use a substitution such as a = b = 1 to find the sum of all coefficients.",
+    "Separate the sums of the even-position and odd-position coefficients using 1 and −1."
+  ],
+  "learn": [
+    {
+      "id": "expansion-pattern",
+      "title": "The expansion and why the coefficients are nCr",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The expansion of (a + b)ⁿ is nC0 aⁿ + nC1 aⁿ⁻¹b + nC2 aⁿ⁻²b² + … + nCn bⁿ. There are n + 1 terms, because the exponent of b runs through 0, 1, 2, …, n. The coefficient nCr counts the number of ways to choose b from r of the n brackets, which is exactly the number of times the term aⁿ⁻ʳbʳ appears when the brackets are multiplied out."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The powers of a and b in every term add to n.",
+            "The binomial coefficients are symmetric: nCr = nC(n−r), so the expansion reads the same forwards and backwards when a = b = 1.",
+            "The general term is T(r+1) = nCr aⁿ⁻ʳ bʳ, where r runs from 0 to n.",
+            "The middle term exists once when n is even and twice when n is odd.",
+            "Setting a = 1 and b = x gives (1 + x)ⁿ, whose coefficients are nC0, nC1, …, nCn.",
+            "Setting a = 1 and b = −x alternates the signs of the coefficients."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Expand (x + 2)³.",
+              "note": "The coefficients are 1, 3, 3, 1, so the expansion is x³ + 3x²(2) + 3x(2²) + 2³ = x³ + 6x² + 12x + 8."
+            },
+            {
+              "text": "Expand (1 − x)⁴.",
+              "note": "The coefficients are 1, 4, 6, 4, 1 and the signs alternate, giving 1 − 4x + 6x² − 4x³ + x⁴."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finding-one-term",
+      "title": "The general term and a stated coefficient",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Most binomial questions ask for one term rather than the whole expansion. Write the general term, collect the powers of x into a single power, and then choose r so that the power matches what the question asks for. This turns the problem into a small linear equation in r. For a term independent of x, set the total power of x to zero; for the coefficient of xᵏ, set the power to k."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Collect the powers of x before solving for r; do not compare the exponent inside a bracket.",
+            "A negative power contributes a negative exponent, so subtract it when combining.",
+            "Check that the value of r is a whole number between 0 and n. If it is not, the requested term does not exist.",
+            "The coefficient includes the binomial coefficient and any numerical factor raised to the power r.",
+            "A term independent of x is also called the constant term.",
+            "For (x + k/x)ⁿ, the power of x is n − 2r, so a constant term exists only when n is even."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the coefficient of x⁵ in (1 + 2x)⁷.",
+              "note": "The general term is 7Cr (2x)ʳ = 7Cr 2ʳ xʳ, so x⁵ corresponds to r = 5. The coefficient is 7C5 × 2⁵ = 21 × 32 = 672."
+            },
+            {
+              "text": "Find the term independent of x in (x + 2/x)⁴.",
+              "note": "The general term is 4Cr x⁴⁻ʳ (2/x)ʳ = 4Cr 2ʳ x⁴⁻²ʳ. Setting 4 − 2r = 0 gives r = 2, so the constant term is 4C2 × 2² = 6 × 4 = 24."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middle-terms-and-sums",
+      "title": "Middle terms and sums of coefficients",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When n is even, the expansion has an odd number of terms and a single middle term, which is the (n/2 + 1)th term. When n is odd, the number of terms is even and there are two middle terms, the ((n+1)/2)th and the ((n+3)/2)th. Separately, the sum of all the coefficients of (a + b)ⁿ is found by putting a = b = 1, which gives 2ⁿ. Putting a = 1 and b = −1 gives the alternating sum, and adding or subtracting the two results separates the even-position coefficients from the odd-position ones."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "n even: one middle term, T(n/2 + 1).",
+            "n odd: two middle terms, T((n+1)/2) and T((n+3)/2).",
+            "Sum of all coefficients: set a = b = 1, giving 2ⁿ.",
+            "Alternating sum: set a = 1 and b = −1, giving 0 for n ≥ 1.",
+            "nC0 + nC2 + nC4 + … = 2ⁿ⁻¹ for n ≥ 1.",
+            "nC1 + nC3 + nC5 + … = 2ⁿ⁻¹ for n ≥ 1.",
+            "The sum of the coefficients of the even powers of x in (1 + x)ⁿ is the first of these two sums."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the middle term in the expansion of (x + 3)⁶.",
+              "note": "Here n = 6, so the middle term is the 4th term, with r = 3. It is 6C3 x³ 3³ = 20 × 27 x³ = 540x³."
+            },
+            {
+              "text": "Find the sum of the coefficients in (2x − 1)⁵.",
+              "note": "Set x = 1, which gives (2 − 1)⁵ = 1. The sum of the coefficients is 1, not 2⁵, because the coefficient of x is 2 rather than 1."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Pascal's triangle up to the fifth row",
+      "description": "Numbers are arranged in a triangle. The top row contains 1. Each lower row begins and ends with 1, and every other entry is the sum of the two entries directly above it. The rows read 1; 1 1; 1 2 1; 1 3 3 1; 1 4 6 4 1. Arrows show two entries adding to the one below them, and the row number is written at the left of each row.",
+      "labels": [
+        "row 0",
+        "row 1",
+        "row 2",
+        "row 3",
+        "row 4",
+        "arrows showing addition",
+        "symmetry of each row"
+      ]
+    },
+    {
+      "caption": "Figure: Binomial coefficients as a path count",
+      "description": "A triangular grid of points has a start at the top and rows of points below it. Two diagonal arrows leave each point, one to the left and one to the right, representing a choice of a or b at each bracket. The number of paths reaching each point is written beside it, and the numbers in each row match the binomial coefficients.",
+      "labels": [
+        "starting point",
+        "left and right arrows",
+        "grid of points",
+        "path counts beside points",
+        "matching binomial coefficients"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "(a + b)ⁿ has n + 1 terms, with powers of a and b adding to n in every term.",
+    "The general term is T(r+1) = nCr aⁿ⁻ʳ bʳ.",
+    "To find a stated term, collect the power of x and solve for r.",
+    "The constant term exists only when the resulting r is a whole number in the allowed range.",
+    "For even n there is one middle term; for odd n there are two.",
+    "The sum of all coefficients comes from setting every variable equal to 1.",
+    "Setting b = −1 gives the alternating sum, which separates even and odd coefficients.",
+    "nCr = nC(n−r) explains the symmetry of the coefficients."
+  ],
+  "examFocus": [
+    "Finding the coefficient of a stated power of x in a binomial expansion.",
+    "Finding the term independent of x in an expression such as (x + k/x)ⁿ.",
+    "Identifying the middle term or terms from the parity of n.",
+    "Finding the sum of the coefficients by substitution.",
+    "Using the even and odd coefficient sums, which follow from setting b = ±1.",
+    "Expanding a small power correctly, where the coefficient of the inner term must also be raised to the power r."
+  ],
+  "vocabulary": [
+    {
+      "word": "Binomial",
+      "meaning": "An expression with two terms, such as a + b."
+    },
+    {
+      "word": "Binomial coefficient",
+      "meaning": "The number nCr multiplying a term in the expansion."
+    },
+    {
+      "word": "General term",
+      "meaning": "The term T(r+1) that represents every term of the expansion for a chosen r."
+    },
+    {
+      "word": "Middle term",
+      "meaning": "The central term of the expansion, unique when n is even."
+    },
+    {
+      "word": "Constant term",
+      "meaning": "The term that contains no variable, also called the term independent of x."
+    },
+    {
+      "word": "Pascal's triangle",
+      "meaning": "A triangular array in which each entry is the sum of the two above it, giving the binomial coefficients."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-binom-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The number of terms in the expansion of (a + b)ⁿ is:",
+      "options": [
+        "n",
+        "n + 1",
+        "n − 1",
+        "2n"
+      ],
+      "correctIndex": 1,
+      "answer": "n + 1",
+      "explanation": "The exponent of b runs from 0 to n inclusive, which gives n + 1 different terms. For example, (a + b)³ has four terms.",
+      "commonMistake": "Answering n, which counts the gaps between exponents rather than the exponents themselves."
+    },
+    {
+      "id": "isc-11-math-q-binom-02",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The coefficient of x⁵ in the expansion of (1 + x)⁸ is:",
+      "options": [
+        "56",
+        "8",
+        "28",
+        "70"
+      ],
+      "correctIndex": 0,
+      "answer": "56",
+      "explanation": "The general term is 8Cr xʳ, so the coefficient of x⁵ is 8C5 = 8!/(5! 3!) = 56.",
+      "commonMistake": "Answering 28, which is 8C2 and equals 8C6, the coefficient of x⁶."
+    },
+    {
+      "id": "isc-11-math-q-binom-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The general term in the expansion of (a + b)ⁿ is:",
+      "options": [
+        "nCr aⁿ⁻ʳ bʳ",
+        "nCr aʳ bⁿ⁻ʳ only",
+        "nPr aⁿ⁻ʳ bʳ",
+        "nCr aⁿ bⁿ"
+      ],
+      "correctIndex": 0,
+      "answer": "nCr aⁿ⁻ʳ bʳ",
+      "explanation": "The coefficient is a combination because the order in which the brackets are chosen does not matter. The exponents of a and b add to n in every term.",
+      "commonMistake": "Using nPr, which would count different orders of the same choice as different terms."
+    },
+    {
+      "id": "isc-11-math-q-binom-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "In the expansion of (a + b)⁷, the number of middle terms is:",
+      "options": [
+        "1 middle term",
+        "2 middle terms",
+        "3 middle terms",
+        "0 middle terms"
+      ],
+      "correctIndex": 1,
+      "answer": "2 middle terms",
+      "explanation": "There are 8 terms, so two terms stand in the middle: the 4th and the 5th. A single middle term occurs only when n is even.",
+      "commonMistake": "Answering 1 because the word 'middle' suggests a single term, which is true only for even n."
+    },
+    {
+      "id": "isc-11-math-q-binom-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The coefficient of x² in the expansion of (1 + 2x)⁵ is:",
+      "options": [
+        "40",
+        "10",
+        "80",
+        "20"
+      ],
+      "correctIndex": 0,
+      "answer": "40",
+      "explanation": "The term with x² has r = 2 and is 5C2 (2x)² = 10 × 4x² = 40x². The factor 2 must also be squared.",
+      "commonMistake": "Answering 10 by using only 5C2 and forgetting to raise 2 to the power 2."
+    },
+    {
+      "id": "isc-11-math-q-binom-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The sum of all the coefficients in the expansion of (1 + x)ⁿ is:",
+      "options": [
+        "2ⁿ",
+        "n",
+        "n²",
+        "1"
+      ],
+      "correctIndex": 0,
+      "answer": "2ⁿ",
+      "explanation": "Setting x = 1 turns every term into its coefficient, so the sum is (1 + 1)ⁿ = 2ⁿ. For example, the coefficients 1, 3, 3, 1 of (1 + x)³ add to 8.",
+      "commonMistake": "Answering 1, which comes from setting x = 0 and gives only the constant term."
+    },
+    {
+      "id": "isc-11-math-q-binom-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the expansion of (a + b)ⁿ contains ________ terms.",
+      "answer": "n + 1",
+      "explanation": "The power of b takes each value from 0 to n, and each value produces one term, so there are n + 1 terms."
+    },
+    {
+      "id": "isc-11-math-q-binom-08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: in the expansion of (a + b)ⁿ, the term T(r+1) equals ________.",
+      "answer": "nCr aⁿ⁻ʳ bʳ",
+      "explanation": "The index r counts how many times b is chosen, so b has power r, a has the remaining power n − r, and the coefficient is the number of ways to make that choice."
+    },
+    {
+      "id": "isc-11-math-q-binom-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: when n is even, the middle term of (a + b)ⁿ is the ________th term.",
+      "answer": "(n/2 + 1)",
+      "explanation": "There are n + 1 terms, so the middle one has position (n + 2)/2, which is n/2 + 1. For n = 6 the middle term is the 4th."
+    },
+    {
+      "id": "isc-11-math-q-binom-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Expand (x + 2)³.",
+      "answer": "x³ + 6x² + 12x + 8.",
+      "explanation": "Using the coefficients 1, 3, 3, 1: x³ + 3x²(2) + 3x(2²) + 2³ = x³ + 6x² + 12x + 8.",
+      "commonMistake": "Writing x³ + 2³, which omits the two middle terms."
+    },
+    {
+      "id": "isc-11-math-q-binom-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the coefficient of x⁴ in the expansion of (1 − x)⁷.",
+      "answer": "The term is 7C4 (−x)⁴ = 35x⁴, so the coefficient is 35.",
+      "explanation": "The fourth power of −x is positive, so the coefficient is +35. The general term is 7Cr (−1)ʳ xʳ.",
+      "commonMistake": "Reporting −35 by carrying the minus sign from the bracket without raising it to an even power."
+    },
+    {
+      "id": "isc-11-math-q-binom-12",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the term independent of x in the expansion of (x + 2/x)⁴.",
+      "answer": "The general term is 4Cr x⁴⁻ʳ (2/x)ʳ = 4Cr 2ʳ x⁴⁻²ʳ. Setting 4 − 2r = 0 gives r = 2, so the constant term is 4C2 × 2² = 6 × 4 = 24.",
+      "explanation": "The power of x in the second factor is −r, so the exponents combine as 4 − r − r = 4 − 2r. The constant term occurs where this exponent is zero.",
+      "commonMistake": "Setting r = 4, which gives the term in x⁻⁴ and not the constant term."
+    },
+    {
+      "id": "isc-11-math-q-binom-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the term independent of x in the expansion of (2x² − 1/x)⁹.",
+      "answer": "The general term is 9Cr (2x²)⁹⁻ʳ (−1/x)ʳ = 9Cr 2⁹⁻ʳ (−1)ʳ x¹⁸⁻³ʳ. Setting 18 − 3r = 0 gives r = 6. The term is 9C6 × 2³ × (−1)⁶ = 84 × 8 = 672.",
+      "explanation": "The exponent of x is 2(9 − r) − r = 18 − 3r, and the sign is positive because r is even. The coefficient also includes 2⁹⁻⁶ = 8.",
+      "commonMistake": "Solving 2(9 − r) = r as 18 − r = r, which gives r = 9 and the wrong term."
+    },
+    {
+      "id": "isc-11-math-q-binom-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Prove that nC0 + nC2 + nC4 + … = 2ⁿ⁻¹ for n ≥ 1.",
+      "answer": "Put a = b = 1 in (a + b)ⁿ. This gives nC0 + nC1 + nC2 + … + nCn = 2ⁿ. Put a = 1 and b = −1, which gives nC0 − nC1 + nC2 − … = 0. Adding the two equations cancels every odd-index coefficient and leaves 2(nC0 + nC2 + …) = 2ⁿ, so the sum of the even-index coefficients is 2ⁿ⁻¹.",
+      "explanation": "The two substitutions isolate the even and odd parts of the coefficient sum. Subtracting instead of adding gives the odd-index sum, which is also 2ⁿ⁻¹.",
+      "commonMistake": "Adding the two equations but forgetting to divide by 2 at the end."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

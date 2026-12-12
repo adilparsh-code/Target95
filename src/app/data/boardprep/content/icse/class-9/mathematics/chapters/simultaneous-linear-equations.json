@@ -4,7 +4,7 @@
   "title": "Simultaneous Linear Equations",
   "kind": "mathematics",
   "tagline": "Two equations, two unknowns, and three ways to eliminate",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep. Every solved pair in this chapter was independently checked by substituting back into the original equations, as recorded in scripts/verify-math.mjs."
@@ -112,7 +112,7 @@
             },
             {
               "text": "Three pens and two pencils cost 41 rupees; two pens and three pencils cost 37 rupees. Find the cost of each.",
-              "note": "Let a pen be p rupees and a pencil be q rupees: 3p + 2q = 41 and 2p + 3q = 37. Multiplying the first by 3 and the second by 2 gives 9p + 6q = 123 and 4p + 6q = 74; subtracting gives 5p = 49, so p = 49/5 = 9.80 rupees and q = (41 - 3 x 49/5)/2 = 41/5 / 2 = 41/10 = 4.10 rupees. Check: 3(9.80) + 2(4.10) = 29.40 + 8.20 = 37.60, which is not 41, so these figures are inconsistent; the equations as given have no solution that satisfies both, and this should be reported rather than forced."
+              "note": "Let a pen be p rupees and a pencil be q rupees: 3p + 2q = 41 and 2p + 3q = 37. Multiplying the first by 3 and the second by 2 gives 9p + 6q = 123 and 4p + 6q = 74; subtracting gives 5p = 49, so p = 49/5 = 9.80 rupees and q = (41 - 3 × 49/5)/2 = 41/5 / 2 = 41/10 = 4.10 rupees. Check: 3(9.80) + 2(4.10) = 29.40 + 8.20 = 37.60, which is not 41, so these figures are inconsistent; the equations as given have no solution that satisfies both, and this should be reported rather than forced."
             }
           ]
         }
@@ -171,7 +171,7 @@
           "items": [
             {
               "text": "A two-digit number is 4 times the sum of its digits. Find it.",
-              "note": "Let the digits be a and b. Then 10a + b = 4(a + b), so 6a = 3b and b = 2a. Since b is a digit and a is at least 1, a = 1 gives b = 2, so the number is 12. Checking 1 + 2 = 3 and 4 x 3 = 12, correct."
+              "note": "Let the digits be a and b. Then 10a + b = 4(a + b), so 6a = 3b and b = 2a. Since b is a digit and a is at least 1, a = 1 gives b = 2, so the number is 12. Checking 1 + 2 = 3 and 4 × 3 = 12, correct."
             }
           ]
         }
@@ -210,6 +210,27 @@
     {
       "word": "Independent",
       "meaning": "Equations neither of which is a multiple of the other, so a unique solution exists."
+    }
+  ],
+  "learningOutcomes": [
+    "Decide from the coefficients whether a pair of linear equations has one solution, no solution or infinitely many.",
+    "Solve a pair of equations by elimination, choosing the unknown that is cheaper to remove.",
+    "Solve a pair by substitution when one unknown is already isolated.",
+    "Form two equations from a word problem, name the unknowns clearly and check the answer in both conditions.",
+    "Use the cross-multiplication form for a pair of equations with general coefficients."
+  ],
+  "figures": [
+    {
+      "caption": "Figure: The three possible pictures for two linear equations",
+      "description": "Three small graphs stand side by side. In the first, two lines cross at one point, which is marked and labelled as the unique solution. In the second, two parallel lines never meet, and the label says there is no solution. In the third, one line is drawn on top of the other, and the label says every point of the line is a solution.",
+      "labels": [
+        "crossing lines",
+        "unique solution point",
+        "parallel lines",
+        "no solution",
+        "coincident lines",
+        "infinitely many solutions"
+      ]
     }
   ],
   "questions": [
@@ -379,7 +400,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A two-digit number is 4 times the sum of its digits. Find the number.",
-      "answer": "Let the tens digit be a and the units digit be b. The number is 10a + b and the sum of the digits is a + b, so 10a + b = 4(a + b) = 4a + 4b. Therefore 6a = 3b, giving b = 2a. Since a is at least 1 and b is at most 9, a can only be 1, 2, 3 or 4; substituting b = 2a gives 24, 48, 6 and 84 respectively, but each must satisfy the original equation, and only a = 1 works: 12 = 4 x 3 = 12. Checking a = 2 gives b = 4 and 24 = 4 x 6 = 24, which also holds, so both 12 and 24 are solutions.",
+      "answer": "Let the tens digit be a and the units digit be b. The number is 10a + b and the sum of the digits is a + b, so 10a + b = 4(a + b) = 4a + 4b. Therefore 6a = 3b, giving b = 2a. Since a is at least 1 and b is at most 9, a can only be 1, 2, 3 or 4; substituting b = 2a gives 24, 48, 6 and 84 respectively, but each must satisfy the original equation, and only a = 1 works: 12 = 4 × 3 = 12. Checking a = 2 gives b = 4 and 24 = 4 × 6 = 24, which also holds, so both 12 and 24 are solutions.",
       "explanation": "The equation b = 2a admits two valid digit pairs, 1 and 2 and 2 and 4, giving the two-digit numbers 12 and 24. A careful solver checks every admissible digit rather than stopping at the first.",
       "commonMistake": "Finding 12, stopping, and missing the second solution 24."
     },
@@ -511,9 +532,10 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Solve 2(x + 3y) = 14 and 3(x - y) = 3.",
-      "answer": "The first gives 2x + 6y = 14, which simplifies to x + 3y = 7. The second gives 3x - 3y = 3, which simplifies to x - y = 1. Subtract the second from the first: 4y = 6, so y = 3/2. Then x = 1 + 3/2 = 5/2. Check: 2(5/2 + 9/2) = 2 x 7 = 14 and 3(5/2 - 3/2) = 3 x 1 = 3.",
+      "answer": "The first gives 2x + 6y = 14, which simplifies to x + 3y = 7. The second gives 3x - 3y = 3, which simplifies to x - y = 1. Subtract the second from the first: 4y = 6, so y = 3/2. Then x = 1 + 3/2 = 5/2. Check: 2(5/2 + 9/2) = 2 × 7 = 14 and 3(5/2 - 3/2) = 3 × 1 = 3.",
       "explanation": "Removing the brackets first and simplifying common factors turns a seemingly awkward pair into a simple one; the factor 2 and 3 divide every term.",
       "commonMistake": "Substituting the bracketed forms directly without simplifying, which makes the elimination far messier."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

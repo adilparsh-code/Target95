@@ -4,7 +4,7 @@
   "title": "Rectilinear Figures",
   "kind": "mathematics",
   "tagline": "Parallelograms, rhombuses, rectangles, squares and area theorems",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep. Every area and perimeter result in this chapter was independently recomputed from the standard formulas by scripts/verify-math.mjs."
@@ -54,7 +54,7 @@
           "items": [
             {
               "text": "A parallelogram has sides 8 cm and 5 cm and perpendicular height 6 cm corresponding to the side of 8 cm. Find its area.",
-              "note": "Area = base multiplied by height = 8 x 6 = 48 square cm. The 5 cm side is irrelevant to this calculation."
+              "note": "Area = base multiplied by height = 8 × 6 = 48 square cm. The 5 cm side is irrelevant to this calculation."
             }
           ]
         }
@@ -87,7 +87,7 @@
           "items": [
             {
               "text": "A rhombus has diagonals 12 cm and 16 cm. Find its area and its side.",
-              "note": "Area = (12 x 16)/2 = 96 square cm. The half-diagonals are 6 and 8, so the side is root(36 + 64) = root 100 = 10 cm, using the 6, 8, 10 triple."
+              "note": "Area = (12 × 16)/2 = 96 square cm. The half-diagonals are 6 and 8, so the side is √(36 + 64) = √100 = 10 cm, using the 6, 8, 10 triple."
             }
           ]
         }
@@ -105,7 +105,7 @@
           "type": "bullets",
           "items": [
             "Rectangle: opposite sides equal, all angles 90 degrees, diagonals equal and bisecting each other, area = length multiplied by breadth.",
-            "Square: four equal sides, four right angles, equal diagonals, area = side squared, perimeter = 4 multiplied by side, diagonal = side multiplied by root 2.",
+            "Square: four equal sides, four right angles, equal diagonals, area = side squared, perimeter = 4 multiplied by side, diagonal = side multiplied by √2.",
             "A parallelogram with equal diagonals is a rectangle, and one with perpendicular diagonals is a rhombus.",
             "The diagonals of a square are equal, perpendicular and bisect the vertex angles."
           ]
@@ -119,11 +119,11 @@
           "items": [
             {
               "text": "A rectangle has length 15 cm and breadth 8 cm. Find its diagonal.",
-              "note": "Diagonal = root(15^2 + 8^2) = root(225 + 64) = root 289 = 17 cm, using the 8, 15, 17 triple."
+              "note": "Diagonal = √(15² + 8²) = √(225 + 64) = √289 = 17 cm, using the 8, 15, 17 triple."
             },
             {
               "text": "A square has diagonal 10 cm. Find its side and area.",
-              "note": "Side = 10/root 2 = 5 root 2 cm, so the area is (5 root 2)^2 = 50 square cm."
+              "note": "Side = 10/√2 = 5 √2 cm, so the area is (5 √2)² = 50 square cm."
             }
           ]
         }
@@ -155,7 +155,7 @@
           "items": [
             {
               "text": "A triangle has base 14 cm and perpendicular height 9 cm. Find its area.",
-              "note": "Area = (1/2) x 14 x 9 = 63 square cm."
+              "note": "Area = (1/2) × 14 × 9 = 63 square cm."
             }
           ]
         }
@@ -167,7 +167,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A regular polygon has all sides equal and all angles equal. For a polygon with n sides the sum of the interior angles is (2n - 4) right angles, or (n - 2) x 180 degrees, and each interior angle of a regular polygon is therefore (n - 2) x 180/n degrees."
+          "text": "A regular polygon has all sides equal and all angles equal. For a polygon with n sides the sum of the interior angles is (2n - 4) right angles, or (n - 2) × 180 degrees, and each interior angle of a regular polygon is therefore (n - 2) × 180/n degrees."
         },
         {
           "type": "bullets",
@@ -183,11 +183,11 @@
           "items": [
             {
               "text": "Find each interior angle of a regular hexagon.",
-              "note": "For n = 6 the sum is (2 x 6 - 4) = 8 right angles, so each angle is 8/6 right angles = 120 degrees."
+              "note": "For n = 6 the sum is (2 × 6 - 4) = 8 right angles, so each angle is 8/6 right angles = 120 degrees."
             },
             {
               "text": "Find the number of diagonals of a regular octagon.",
-              "note": "The number of diagonals of an n-sided polygon is n(n - 3)/2, so for 8 it is 8 x 5 / 2 = 20."
+              "note": "The number of diagonals of an n-sided polygon is n(n - 3)/2, so for 8 it is 8 × 5 / 2 = 20."
             }
           ]
         }
@@ -201,7 +201,7 @@
     "The diagonals of a rhombus bisect each other at right angles and bisect the vertex angles.",
     "Area of a rhombus is half the product of its diagonals.",
     "A parallelogram with equal diagonals is a rectangle; with perpendicular diagonals, a rhombus.",
-    "The diagonal of a square is side multiplied by root 2.",
+    "The diagonal of a square is side multiplied by √2.",
     "Area of a triangle is half the base multiplied by the perpendicular height.",
     "Triangles on the same base and between the same parallels have equal areas.",
     "The interior angle sum for n sides is (2n - 4) right angles."
@@ -234,6 +234,28 @@
       "meaning": "The shortest distance between two parallel sides."
     }
   ],
+  "learningOutcomes": [
+    "State and use the properties of a parallelogram, including the diagonals bisecting each other.",
+    "Distinguish a rhombus, a rectangle and a square by their diagonals and angles.",
+    "Find the area of a rhombus from its diagonals and of a parallelogram from base and height.",
+    "Use the theorem that triangles on the same base and between the same parallels have equal areas.",
+    "Find the interior angle sum of a polygon and the interior angle of a regular polygon."
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Parallelogram with both diagonals and the height",
+      "description": "Parallelogram ABCD is drawn with the diagonal AC and the diagonal BD crossing at O. The equal halves AO = OC and BO = OD are marked with matching ticks. A perpendicular from D to the base AB is drawn as a dashed line and labelled h, while the sloping side AD is labelled separately, so the height is clearly not the side.",
+      "labels": [
+        "parallelogram ABCD",
+        "diagonal AC",
+        "diagonal BD",
+        "intersection O",
+        "equal half-diagonals",
+        "perpendicular height h",
+        "base AB"
+      ]
+    }
+  ],
   "questions": [
     {
       "id": "icse-9-math-q-rec-01",
@@ -250,7 +272,7 @@
       ],
       "correctIndex": 0,
       "answer": "60 square cm",
-      "explanation": "Area = base multiplied by perpendicular height = 12 x 5 = 60 square cm. The slanting side is not used at all.",
+      "explanation": "Area = base multiplied by perpendicular height = 12 × 5 = 60 square cm. The slanting side is not used at all.",
       "commonMistake": "Using a slanted side as though it were the height."
     },
     {
@@ -268,7 +290,7 @@
       ],
       "correctIndex": 0,
       "answer": "120 square cm",
-      "explanation": "Area of a rhombus is half the product of the diagonals: (10 x 24)/2 = 120 square cm.",
+      "explanation": "Area of a rhombus is half the product of the diagonals: (10 × 24)/2 = 120 square cm.",
       "commonMistake": "Multiplying the diagonals without halving, which gives twice the area."
     },
     {
@@ -286,7 +308,7 @@
       ],
       "correctIndex": 1,
       "answer": "13 cm",
-      "explanation": "Diagonal = root(12^2 + 5^2) = root(144 + 25) = root 169 = 13 cm, using the 5, 12, 13 triple.",
+      "explanation": "Diagonal = √(12² + 5²) = √(144 + 25) = √169 = 13 cm, using the 5, 12, 13 triple.",
       "commonMistake": "Adding the sides to get 17, or multiplying to get 119."
     },
     {
@@ -322,7 +344,7 @@
       ],
       "correctIndex": 0,
       "answer": "32 square cm",
-      "explanation": "The diagonal of a square is side multiplied by root 2, so the side is 8/root 2 = 4 root 2 cm and the area is (4 root 2)^2 = 32 square cm. Equivalently, the area is half of the square of the diagonal, giving 64/2 = 32.",
+      "explanation": "The diagonal of a square is side multiplied by √2, so the side is 8/√2 = 4 √2 cm and the area is (4 √2)² = 32 square cm. Equivalently, the area is half of the square of the diagonal, giving 64/2 = 32.",
       "commonMistake": "Treating the diagonal as the side and answering 64."
     },
     {
@@ -343,7 +365,7 @@
       "origin": "practice",
       "prompt": "A triangle has base 18 cm and height 7 cm. Its area is ________",
       "answer": "63 square cm",
-      "explanation": "Area = (1/2) x 18 x 7 = 63 square cm."
+      "explanation": "Area = (1/2) × 18 × 7 = 63 square cm."
     },
     {
       "id": "icse-9-math-q-rec-08",
@@ -352,7 +374,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "A parallelogram has base 15 cm and perpendicular height 8 cm. Find its area and state which measurement was used.",
-      "answer": "Area = 15 x 8 = 120 square cm. The measurement used is the perpendicular height, not any slanting side.",
+      "answer": "Area = 15 × 8 = 120 square cm. The measurement used is the perpendicular height, not any slanting side.",
       "explanation": "The parallelogram is tilted, so only the perpendicular distance between the parallel sides contributes to the area.",
       "commonMistake": "Using a side given as, say, 17 cm, which would be the slanting side."
     },
@@ -363,7 +385,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "A rhombus has diagonals 12 cm and 16 cm. Find its area and the length of one side.",
-      "answer": "Area = (12 x 16)/2 = 96 square cm. The diagonals bisect each other at right angles, so the half-diagonals 6 cm and 8 cm with a side form a right triangle; the side is root(6^2 + 8^2) = root 100 = 10 cm.",
+      "answer": "Area = (12 × 16)/2 = 96 square cm. The diagonals bisect each other at right angles, so the half-diagonals 6 cm and 8 cm with a side form a right triangle; the side is √(6² + 8²) = √100 = 10 cm.",
       "explanation": "The right triangle formed by the half-diagonals uses the 6, 8, 10 triple, so the side comes out without a messy root.",
       "commonMistake": "Using the full diagonals with the side as the hypotenuse, which is impossible since the full diagonals are longer than any side."
     },
@@ -374,7 +396,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "A rectangle has length 15 cm and breadth 8 cm. Find its diagonal and its area.",
-      "answer": "Diagonal = root(15^2 + 8^2) = root(225 + 64) = root 289 = 17 cm. Area = 15 x 8 = 120 square cm.",
+      "answer": "Diagonal = √(15² + 8²) = √(225 + 64) = √289 = 17 cm. Area = 15 × 8 = 120 square cm.",
       "explanation": "The diagonal of a rectangle is found with Pythagoras, and the area is base multiplied by height because the sides are perpendicular.",
       "commonMistake": "Using 15 + 8 for the diagonal."
     },
@@ -385,7 +407,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "The diagonals of a parallelogram are 20 cm and 24 cm and they bisect each other at right angles. Find the area of the parallelogram and the length of one side.",
-      "answer": "Since the diagonals are perpendicular, the parallelogram is a rhombus, so the area is (20 x 24)/2 = 240 square cm. The half-diagonals are 10 cm and 12 cm, forming a right triangle with the side as hypotenuse, so the side is root(10^2 + 12^2) = root 244 = 2 root 61 cm, approximately 15.62 cm.",
+      "answer": "Since the diagonals are perpendicular, the parallelogram is a rhombus, so the area is (20 × 24)/2 = 240 square cm. The half-diagonals are 10 cm and 12 cm, forming a right triangle with the side as hypotenuse, so the side is √(10² + 12²) = √244 = 2 √61 cm, approximately 15.62 cm.",
       "explanation": "Perpendicular diagonals are a property of a rhombus, which is what allows the rhombus area formula to be used.",
       "commonMistake": "Using base multiplied by height, which is not available since no side or height is given."
     },
@@ -407,7 +429,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "In a parallelogram ABCD, AB = 16 cm and BC = 11 cm, and the perpendicular height corresponding to AB is 8 cm. Find the area and the perimeter.",
-      "answer": "Area = base multiplied by height = 16 x 8 = 128 square cm. The perimeter is 2(AB + BC) = 2(16 + 11) = 54 cm. The height of 8 cm plays no part in the perimeter, and BC is the slanting side, which is why the height is less than it.",
+      "answer": "Area = base multiplied by height = 16 × 8 = 128 square cm. The perimeter is 2(AB + BC) = 2(16 + 11) = 54 cm. The height of 8 cm plays no part in the perimeter, and BC is the slanting side, which is why the height is less than it.",
       "explanation": "Area and perimeter use different measurements: the perpendicular height for the area, and the slanting sides for the perimeter.",
       "commonMistake": "Using 8 cm in the perimeter in place of one of the sides, or using BC in place of the height in the area."
     },
@@ -418,7 +440,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A square has a side of 10 cm. A rhombus has the same perimeter. If the rhombus has a diagonal of 12 cm, find the other diagonal and the area of the rhombus.",
-      "answer": "The square's perimeter is 4 x 10 = 40 cm, so the rhombus's perimeter is also 40 cm and each side is 40/4 = 10 cm. The diagonals bisect each other at right angles, giving a right triangle with hypotenuse 10 cm and one leg 6 cm. The other leg is root(100 - 36) = root 64 = 8 cm, so the other diagonal is 16 cm. The area is (12 x 16)/2 = 96 square cm.",
+      "answer": "The square's perimeter is 4 × 10 = 40 cm, so the rhombus's perimeter is also 40 cm and each side is 40/4 = 10 cm. The diagonals bisect each other at right angles, giving a right triangle with hypotenuse 10 cm and one leg 6 cm. The other leg is √(100 - 36) = √64 = 8 cm, so the other diagonal is 16 cm. The area is (12 × 16)/2 = 96 square cm.",
       "explanation": "Equal perimeters give equal sides, and the half-diagonals with a side form a right triangle in which the side is the hypotenuse.",
       "commonMistake": "Treating 6 cm as a full diagonal, which would halve the answer."
     },
@@ -440,7 +462,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A triangle has base 12 cm and perpendicular height 10 cm. A parallelogram on the same base has twice the area. Find the perpendicular height of the parallelogram.",
-      "answer": "The triangle's area is (1/2) x 12 x 10 = 60 square cm, so the parallelogram's area is 120 square cm. Since the area is base multiplied by height and the base is also 12 cm, the height is 120/12 = 10 cm. This confirms the theorem that a parallelogram and a triangle on the same base between the same parallels have areas in the ratio 2:1.",
+      "answer": "The triangle's area is (1/2) × 12 × 10 = 60 square cm, so the parallelogram's area is 120 square cm. Since the area is base multiplied by height and the base is also 12 cm, the height is 120/12 = 10 cm. This confirms the theorem that a parallelogram and a triangle on the same base between the same parallels have areas in the ratio 2:1.",
       "explanation": "Twice the area on the same base necessarily means twice the height, which is exactly what the equal-area theorem states.",
       "commonMistake": "Halving the height to 5 cm, which would halve rather than double the area."
     },
@@ -462,7 +484,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A parallelogram has area 96 square cm and base 16 cm. Find its height, and state what would be true if the height were greater than the slanting side.",
-      "answer": "Height = area divided by base = 96/16 = 6 cm. The height can never be greater than the slanting side, because the height is the perpendicular distance between the parallel sides, which is the shortest distance between them, and the slanting side runs from one line to the other. A slanting side of length s with horizontal offset d and height h satisfies s^2 = d^2 + h^2, so s is always at least h.",
+      "answer": "Height = area divided by base = 96/16 = 6 cm. The height can never be greater than the slanting side, because the height is the perpendicular distance between the parallel sides, which is the shortest distance between them, and the slanting side runs from one line to the other. A slanting side of length s with horizontal offset d and height h satisfies s² = d² + h², so s is always at least h.",
       "explanation": "The height is a perpendicular distance and is necessarily the shortest gap between the parallel sides, which is why it can never exceed a slanting side.",
       "commonMistake": "Assuming a slanting side can be shorter than the height, which contradicts the definition of perpendicular distance."
     },
@@ -473,7 +495,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find each interior angle of a regular hexagon.",
-      "answer": "For n = 6 the interior angle sum is (2 x 6 - 4) = 8 right angles. Since the hexagon is regular, each interior angle is 8/6 right angles, that is 120 degrees.",
+      "answer": "For n = 6 the interior angle sum is (2 × 6 - 4) = 8 right angles. Since the hexagon is regular, each interior angle is 8/6 right angles, that is 120 degrees.",
       "explanation": "Divide the total angle sum by the number of sides, converting right angles to degrees by multiplying by 90."
     },
     {
@@ -483,7 +505,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find the number of diagonals of a regular octagon.",
-      "answer": "The number of diagonals of an n-sided polygon is n(n - 3)/2. For n = 8 this is 8 x 5 / 2 = 20.",
+      "answer": "The number of diagonals of an n-sided polygon is n(n - 3)/2. For n = 8 this is 8 × 5 / 2 = 20.",
       "explanation": "From each of the 8 vertices a diagonal can be drawn to 5 vertices other than itself and its two neighbours; each diagonal is counted twice.",
       "commonMistake": "Counting sides as well as diagonals."
     },
@@ -494,7 +516,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "A rhombus has side 13 cm and one diagonal 10 cm. Find the other diagonal and the area.",
-      "answer": "The half-diagonals and the side form a right triangle with hypotenuse 13, so one leg is 5 (since 5, 12, 13 is a triple) and the other is root(169 - 25) = 12. The diagonals are therefore 10 cm and 24 cm, and the area is (10 x 24)/2 = 120 square cm.",
+      "answer": "The half-diagonals and the side form a right triangle with hypotenuse 13, so one leg is 5 (since 5, 12, 13 is a triple) and the other is √(169 - 25) = 12. The diagonals are therefore 10 cm and 24 cm, and the area is (10 × 24)/2 = 120 square cm.",
       "explanation": "The side is the hypotenuse of the right triangle formed by the half-diagonals, so Pythagoras recovers the missing half-diagonal directly.",
       "commonMistake": "Using 13 as a leg rather than as the hypotenuse, since the diagonals of a rhombus are shorter than a side."
     },
@@ -527,9 +549,10 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "The area of a parallelogram is 180 square cm. Its base is 15 cm and its slanting side is 13 cm. Find the perpendicular height and state the relationship between the three.",
-      "answer": "Height = area divided by base = 180/15 = 12 cm. The height 12 cm is less than the slanting side 13 cm, as it must be, and the two form a right triangle with a horizontal offset of root(13^2 - 12^2) = root(169 - 144) = 5 cm, using the 5, 12, 13 triple. The slanting side is the hypotenuse, the height is one leg, and the other leg is the horizontal distance by which the figure leans.",
+      "answer": "Height = area divided by base = 180/15 = 12 cm. The height 12 cm is less than the slanting side 13 cm, as it must be, and the two form a right triangle with a horizontal offset of √(13² - 12²) = √(169 - 144) = 5 cm, using the 5, 12, 13 triple. The slanting side is the hypotenuse, the height is one leg, and the other leg is the horizontal distance by which the figure leans.",
       "explanation": "The perpendicular height and the slanting side are two sides of a right triangle whose third side is the lean of the parallelogram.",
       "commonMistake": "Assuming the slanting side and the height are equal, which is only true for a rectangle."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

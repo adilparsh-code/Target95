@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-straight-line",
+  "title": "Straight Line",
+  "kind": "mathematics",
+  "tagline": "Slope, the forms of a line, angles and perpendicular distances",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Coordinate Geometry, straight line, examination year 2027). All explanations, examples and the fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was copied."
+  },
+  "overview": {
+    "intro": "A straight line is the simplest curve in coordinate geometry, and almost every question about it uses one of three ideas. The first is slope, which measures how steeply the line rises and which also gives the conditions for parallel and perpendicular lines. The second is the equation, which can be written in several equivalent forms, each convenient for a different set of given information. The third is distance, which measures how far a point lies from a line and therefore decides whether a line is a tangent or a chord of a circle.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Coordinate Geometry"
+      },
+      {
+        "label": "Slope",
+        "value": "m = (y₂ − y₁)/(x₂ − x₁)"
+      },
+      {
+        "label": "Perpendicular condition",
+        "value": "m₁m₂ = −1"
+      },
+      {
+        "label": "Distance from a point to a line",
+        "value": "|ax₁ + by₁ + c|/√(a² + b²)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Find the slope of a line from two points or from its equation.",
+    "Write the equation of a line in slope-intercept, point-slope, two-point and intercept form.",
+    "Use the conditions for parallel and perpendicular lines to find an unknown coefficient.",
+    "Find the angle between two lines and recognise the special cases of parallel and perpendicular lines.",
+    "Find the distance of a point from a line and the distance between two parallel lines.",
+    "Find the foot of the perpendicular from a point to a line and use it in a geometry problem."
+  ],
+  "learn": [
+    {
+      "id": "slope-and-forms",
+      "title": "Slope and the four forms of a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The slope of a line through two points is the change in y divided by the change in x. A horizontal line has slope zero, a vertical line has no finite slope, and a line that rises from left to right has positive slope. For a line written as ax + by + c = 0, the slope is −a/b when b ≠ 0. Any one point and the slope determine the line completely, which is why point-slope form is the most useful starting point."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Slope-intercept form: y = mx + c, where c is the y-intercept.",
+            "Point-slope form: y − y₁ = m(x − x₁).",
+            "Two-point form: (y − y₁)/(x − x₁) = (y₂ − y₁)/(x₂ − x₁), with the vertical case treated separately.",
+            "Intercept form: x/a + y/b = 1, where a and b are the intercepts on the axes.",
+            "General form: ax + by + c = 0, which includes vertical lines that the slope form cannot describe.",
+            "A line parallel to ax + by + c = 0 has the form ax + by + k = 0 for some k.",
+            "A line perpendicular to ax + by + c = 0 has the form bx − ay + k = 0."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the equation of the line through (2, −1) and (4, 3).",
+              "note": "The slope is (3 + 1)/(4 − 2) = 2. Using the first point, y + 1 = 2(x − 2), so y = 2x − 5."
+            },
+            {
+              "text": "Find the intercepts of 2x + 3y = 6.",
+              "note": "Setting y = 0 gives x = 3 and setting x = 0 gives y = 2. In intercept form the line is x/3 + y/2 = 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel-perpendicular-angles",
+      "title": "Parallel lines, perpendicular lines and the angle between two lines",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Two non-vertical lines are parallel exactly when their slopes are equal, and perpendicular exactly when the product of their slopes is −1. For lines in general form, the same conditions can be read from the coefficients: a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0 are parallel when a₁b₂ = a₂b₁, and perpendicular when a₁a₂ + b₁b₂ = 0. The angle between two lines with slopes m₁ and m₂ satisfies tan θ = |(m₁ − m₂)/(1 + m₁m₂)|, which is the tangent of the acute angle."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Parallel: m₁ = m₂, or a₁b₂ = a₂b₁ in general form.",
+            "Perpendicular: m₁m₂ = −1, or a₁a₂ + b₁b₂ = 0.",
+            "The tangent of the acute angle is |(m₁ − m₂)/(1 + m₁m₂)|.",
+            "If m₁m₂ = −1, the denominator is zero, which corresponds to a right angle.",
+            "A horizontal line has slope 0 and is perpendicular to every vertical line.",
+            "Three lines are concurrent when the intersection of two of them also lies on the third."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find k so that 2x + 3y − 5 = 0 and kx + 6y + 7 = 0 are parallel.",
+              "note": "Parallel needs 2 × 6 = 3 × k, so k = 4. The second line is then a multiple of the first, with a different constant."
+            },
+            {
+              "text": "Find the angle between the lines y = x and y = −x.",
+              "note": "The slopes are 1 and −1, whose product is −1, so the lines are perpendicular and the angle is 90°. The formula would have a zero denominator, which signals the same conclusion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distance-from-a-line",
+      "title": "Distance from a point to a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The perpendicular distance from the point (x₁, y₁) to the line ax + by + c = 0 is |ax₁ + by₁ + c|/√(a² + b²). The absolute value is essential, because distance is never negative and the expression inside can have either sign depending on which side of the line the point lies. To find the distance between two parallel lines, write both in the same form with the same a and b, then divide the difference of the constants by √(a² + b²)."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The formula gives the shortest distance, measured along the perpendicular.",
+            "The denominator is the square root of the sum of the squares of the coefficients of x and y.",
+            "For two parallel lines ax + by + c₁ = 0 and ax + by + c₂ = 0, the distance is |c₁ − c₂|/√(a² + b²).",
+            "The foot of the perpendicular is found by intersecting the given line with the perpendicular through the point.",
+            "A point lies on the line exactly when the numerator is zero.",
+            "Distance is useful for deciding whether a line cuts, touches or misses a circle."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the distance from (3, 4) to 3x + 4y − 5 = 0.",
+              "note": "Substitute: |9 + 16 − 5|/√(9 + 16) = 20/5 = 4. The point is 4 units from the line."
+            },
+            {
+              "text": "Find the distance between 3x + 4y = 7 and 3x + 4y = 22.",
+              "note": "The coefficients already match, so the distance is |22 − 7|/5 = 3. The constant of the second line must be moved to the same side as the first before subtracting."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Slope as rise over run",
+      "description": "A straight line is drawn on coordinate axes, with two points marked on it. A horizontal segment labelled run joins the x-coordinates, and a vertical segment labelled rise joins the y-coordinates, forming a right triangle with the line as its hypotenuse. The angle between the line and the horizontal is marked θ, and the slope is annotated as rise divided by run, equal to tan θ.",
+      "labels": [
+        "coordinate axes",
+        "straight line",
+        "two marked points",
+        "horizontal run",
+        "vertical rise",
+        "right triangle",
+        "angle θ",
+        "slope = tan θ"
+      ]
+    },
+    {
+      "caption": "Figure: Perpendicular distance from a point to a line",
+      "description": "A line is drawn across the plane and a point P lies away from it. A dashed segment leaves P and meets the line at a right angle, with a small square marking the right angle at the foot. The length of the dashed segment is labelled d, and a second, slanted segment from P to another point on the line is shown longer than d to emphasise that the perpendicular is the shortest path.",
+      "labels": [
+        "line",
+        "point P",
+        "perpendicular dashed segment",
+        "right-angle marker",
+        "distance d",
+        "longer slanted segment"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The slope of a line through two points is the change in y divided by the change in x.",
+    "Parallel lines have equal slopes; perpendicular lines have slopes whose product is −1.",
+    "Point-slope form is the quickest way to write a line when one point and the slope are known.",
+    "The general form ax + by + c = 0 can represent vertical lines, which the slope forms cannot.",
+    "The distance from a point to a line uses the absolute value of ax₁ + by₁ + c over √(a² + b²).",
+    "The distance between parallel lines is the difference of their constants over the same denominator.",
+    "The foot of the perpendicular is the intersection of the given line with the perpendicular through the point.",
+    "A zero numerator in the distance formula means the point lies on the line."
+  ],
+  "examFocus": [
+    "Finding the equation of a line from two points or from a point and a slope.",
+    "Using the parallel and perpendicular conditions to find an unknown coefficient.",
+    "Finding the distance from a point to a line, where the absolute value and the denominator are both marked.",
+    "Finding the distance between two parallel lines after matching their coefficients.",
+    "Finding the foot of the perpendicular and using it to find a reflection or a shortest distance.",
+    "Finding the angle between two lines from their slopes."
+  ],
+  "vocabulary": [
+    {
+      "word": "Slope",
+      "meaning": "The steepness of a line, measured as the change in y per unit change in x."
+    },
+    {
+      "word": "Intercept",
+      "meaning": "The coordinate where a line meets an axis."
+    },
+    {
+      "word": "Point-slope form",
+      "meaning": "The equation y − y₁ = m(x − x₁) for a line through a known point."
+    },
+    {
+      "word": "General form",
+      "meaning": "The equation ax + by + c = 0, which covers every straight line."
+    },
+    {
+      "word": "Parallel",
+      "meaning": "Two lines that never meet, with equal slopes."
+    },
+    {
+      "word": "Perpendicular",
+      "meaning": "Two lines that meet at a right angle, with slopes whose product is −1."
+    },
+    {
+      "word": "Foot of the perpendicular",
+      "meaning": "The point where the perpendicular from a point meets a line."
+    },
+    {
+      "word": "Concurrent",
+      "meaning": "Three or more lines that pass through a single point."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-line-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The slope of the line through (2, 3) and (4, 7) is:",
+      "options": [
+        "2 units",
+        "1/2 unit",
+        "−2 units",
+        "4 units"
+      ],
+      "correctIndex": 0,
+      "answer": "2 units",
+      "explanation": "The slope is (7 − 3)/(4 − 2) = 4/2 = 2. The line rises two units for every one unit to the right.",
+      "commonMistake": "Inverting the fraction to get 1/2 by dividing the change in x by the change in y."
+    },
+    {
+      "id": "isc-11-math-q-line-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The slope of a line perpendicular to y = 2x + 3 is:",
+      "options": [
+        "−1/2",
+        "1/2",
+        "2",
+        "−2"
+      ],
+      "correctIndex": 0,
+      "answer": "−1/2",
+      "explanation": "The given slope is 2, and perpendicular slopes multiply to −1, so the required slope is −1/2.",
+      "commonMistake": "Choosing −2, which is the negative of the original slope rather than its negative reciprocal."
+    },
+    {
+      "id": "isc-11-math-q-line-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The distance from the point (3, 4) to the line 3x + 4y − 5 = 0 is:",
+      "options": [
+        "4 units",
+        "3 units",
+        "5 units",
+        "20 units"
+      ],
+      "correctIndex": 0,
+      "answer": "4 units",
+      "explanation": "The distance is |3(3) + 4(4) − 5|/√(9 + 16) = |9 + 16 − 5|/5 = 20/5 = 4.",
+      "commonMistake": "Answering 20 by omitting the division by the square root of 25."
+    },
+    {
+      "id": "isc-11-math-q-line-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The x-intercept of the line 2x + 3y = 6 is:",
+      "options": [
+        "3 units",
+        "2 units",
+        "6 units",
+        "−3 units"
+      ],
+      "correctIndex": 0,
+      "answer": "3 units",
+      "explanation": "Set y = 0, giving 2x = 6 and x = 3. The y-intercept is 2, found by setting x = 0.",
+      "commonMistake": "Swapping the intercepts by dividing the constant by the wrong coefficient."
+    },
+    {
+      "id": "isc-11-math-q-line-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The equation of the line through (1, 2) with slope 3 is:",
+      "options": [
+        "y = 3x − 1",
+        "y = 3x + 1",
+        "y = 3x + 2",
+        "y = x + 1"
+      ],
+      "correctIndex": 0,
+      "answer": "y = 3x − 1",
+      "explanation": "Point-slope form gives y − 2 = 3(x − 1) = 3x − 3, so y = 3x − 1. Substituting x = 1 gives y = 2 as required.",
+      "commonMistake": "Writing y = 3x + 2 by using the y-coordinate as the intercept."
+    },
+    {
+      "id": "isc-11-math-q-line-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The angle between the lines y = x and y = −x is:",
+      "options": [
+        "90°",
+        "45°",
+        "60°",
+        "0°"
+      ],
+      "correctIndex": 0,
+      "answer": "90°",
+      "explanation": "The slopes are 1 and −1, whose product is −1, so the lines are perpendicular and the angle is 90°.",
+      "commonMistake": "Answering 45° by taking the angle of one line with the x-axis instead of the angle between the lines."
+    },
+    {
+      "id": "isc-11-math-q-line-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the slope of the line through (x₁, y₁) and (x₂, y₂) is ________, provided x₁ ≠ x₂.",
+      "answer": "(y₂ − y₁)/(x₂ − x₁)",
+      "explanation": "Slope is the change in the vertical coordinate divided by the change in the horizontal coordinate. The order of subtraction must be the same in the numerator and the denominator."
+    },
+    {
+      "id": "isc-11-math-q-line-08",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: two non-vertical lines are parallel if and only if their slopes are ________.",
+      "answer": "equal",
+      "explanation": "Parallel lines rise at the same rate, so their slopes agree. The intercepts may differ, which is what keeps the lines apart."
+    },
+    {
+      "id": "isc-11-math-q-line-09",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the distance from the point (x₁, y₁) to the line ax + by + c = 0 is ________.",
+      "answer": "|ax₁ + by₁ + c|/√(a² + b²)",
+      "explanation": "The numerator measures how far the point is from satisfying the line equation, and the denominator converts that measure into a true perpendicular distance."
+    },
+    {
+      "id": "isc-11-math-q-line-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the equation of the line through (2, −1) and (4, 3).",
+      "answer": "The slope is (3 + 1)/(4 − 2) = 2, so y + 1 = 2(x − 2) and therefore y = 2x − 5.",
+      "explanation": "Using either point in point-slope form gives the same line. Substituting x = 4 gives y = 3, which checks the second point.",
+      "commonMistake": "Substituting the second point and then forgetting to simplify the constant."
+    },
+    {
+      "id": "isc-11-math-q-line-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the distance between the parallel lines 3x + 4y = 7 and 3x + 4y = 22.",
+      "answer": "The coefficients match, so the distance is |22 − 7|/√(9 + 16) = 15/5 = 3.",
+      "explanation": "Both lines must be written with the same coefficients before the constants can be subtracted. The denominator is the same for both lines.",
+      "commonMistake": "Subtracting the constants before checking that the coefficients are identical."
+    },
+    {
+      "id": "isc-11-math-q-line-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the equation of the line whose intercepts on the axes are 3 and −2.",
+      "answer": "Using x/3 + y/(−2) = 1, multiply by 6 to get 2x − 3y = 6.",
+      "explanation": "The intercept form uses the intercepts directly. Multiplying through by the product of the intercepts clears the fractions and gives the general form.",
+      "commonMistake": "Writing x/3 + y/2 = 1 and losing the negative sign of the y-intercept."
+    },
+    {
+      "id": "isc-11-math-q-line-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the foot of the perpendicular from (1, 1) to the line x + y = 4, and hence the distance from the point to the line.",
+      "answer": "The given line has slope −1, so the perpendicular has slope 1. Its equation through (1, 1) is y − 1 = x − 1, that is y = x. Solving y = x with x + y = 4 gives x = y = 2, so the foot is (2, 2). The distance is √((2 − 1)² + (2 − 1)²) = √2, which agrees with |1 + 1 − 4|/√2 = 2/√2 = √2.",
+      "explanation": "The foot is found by intersecting the line with the perpendicular through the point. Computing the distance directly from the foot is a useful check on the distance formula.",
+      "commonMistake": "Using the slope of the given line for the perpendicular instead of its negative reciprocal."
+    },
+    {
+      "id": "isc-11-math-q-line-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the values of k for which the lines 2x + 3y − 5 = 0 and kx + 6y + 7 = 0 are (i) parallel and (ii) perpendicular.",
+      "answer": "(i) Parallel needs 2 × 6 = 3 × k, so k = 4. (ii) Perpendicular needs 2k + 18 = 0, so k = −9. The two conditions give different values, so no single k makes the lines both parallel and perpendicular.",
+      "explanation": "In general form a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0 are parallel when a₁b₂ = a₂b₁ and perpendicular when a₁a₂ + b₁b₂ = 0. Substituting the coefficients and solving each condition separately gives the two answers.",
+      "commonMistake": "Using the slope condition m₁ = m₂ with the coefficients in the wrong order, which gives k = 1 instead of 4."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

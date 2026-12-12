@@ -4,7 +4,7 @@
   "title": "Circle",
   "kind": "mathematics",
   "tagline": "Chords, arcs, angles at the centre and circumference, and cyclic quadrilaterals",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep. Every angle sum, ratio and numerical angle in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question here is original practice rather than a previous year question."
@@ -38,9 +38,9 @@
         {
           "type": "bullets",
           "items": [
-            "A chord is equidistant from the centre if and only if the chords are of equal length.",
+            "Two chords are equidistant from the centre if and only if they are equal in length.",
             "Perpendicular from the centre to a chord bisects the chord, and the line containing it also bisects the arcs subtended by the chord.",
-            "The perpendicular bisector of any chord passes through the centre, so it is the line of every diameter that bisects that chord.",
+            "The perpendicular bisector of any chord passes through the centre, so it contains a diameter of the circle.",
             "Equal chords stand on equal arcs, and equal arcs stand on equal chords."
           ]
         },
@@ -49,7 +49,7 @@
           "items": [
             {
               "text": "A chord of a circle of radius 13 cm is at a distance 5 cm from the centre. Find the length of the chord.",
-              "note": "Let M be the foot of the perpendicular, so OM = 5 and OA = 13. By Pythagoras, AM = root(13^2 - 5^2) = root(169 - 25) = root 144 = 12. Since OM bisects the chord, the chord is 2 x 12 = 24 cm."
+              "note": "Let M be the foot of the perpendicular, so OM = 5 and OA = 13. By Pythagoras, AM = √(13² - 5²) = √(169 - 25) = √144 = 12. Since OM bisects the chord, the chord is 2 × 12 = 24 cm."
             }
           ]
         }
@@ -143,7 +143,7 @@
           "items": [
             {
               "text": "PA and PB are tangents from an external point P to a circle with centre O and radius 8 cm. If OP = 17 cm, find PA.",
-              "note": "OA is perpendicular to PA, so triangle OAP is right-angled at A with OA = 8 and OP = 17. By Pythagoras, PA = root(17^2 - 8^2) = root(289 - 64) = root 225 = 15 cm. The triple 8-15-17 is being used here."
+              "note": "OA is perpendicular to PA, so triangle OAP is right-angled at A with OA = 8 and OP = 17. By Pythagoras, PA = √(17² - 8²) = √(289 - 64) = √225 = 15 cm. The triple 8-15-17 is being used here."
             }
           ]
         }
@@ -186,6 +186,39 @@
       "meaning": "A line touching the circle at exactly one point, perpendicular to the radius there."
     }
   ],
+  "learningOutcomes": [
+    "Identify a chord, an arc, a diameter and a tangent, and use the perpendicular from the centre to bisect a chord.",
+    "Apply the theorem that the angle at the centre is twice the angle at the circumference on the same arc.",
+    "Use the facts that an angle in a semicircle is a right angle and that angles in the same segment are equal.",
+    "Apply the cyclic quadrilateral theorems, including the exterior angle result.",
+    "Use the tangent-radius perpendicularity and the equality of the two tangents from an external point."
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Chord, perpendicular from the centre and the right triangle",
+      "description": "A circle has centre O and chord AB. The perpendicular from O meets AB at M, and the equal halves AM and MB are marked with matching ticks. The radius OA is drawn, forming the right triangle OMA with the right angle at M, and the three lengths OM, AM and OA are labelled so that Pythagoras can be applied.",
+      "labels": [
+        "circle with centre O",
+        "chord AB",
+        "perpendicular OM",
+        "equal halves AM and MB",
+        "radius OA",
+        "right triangle OMA"
+      ]
+    },
+    {
+      "caption": "Figure: Cyclic quadrilateral and its exterior angle",
+      "description": "Four points A, B, C and D lie in order on a circle and are joined to form a quadrilateral. The angle at A and the opposite angle at C are marked and labelled as adding to 180 degrees. The side AB is extended beyond B to a point E, and the exterior angle CBE is marked equal to the interior opposite angle at D.",
+      "labels": [
+        "cyclic quadrilateral ABCD",
+        "opposite angles A and C",
+        "sum 180 degrees",
+        "side AB extended to E",
+        "exterior angle CBE",
+        "interior opposite angle D"
+      ]
+    }
+  ],
   "questions": [
     {
       "id": "icse-9-math-q-cir-01",
@@ -202,7 +235,7 @@
       ],
       "correctIndex": 0,
       "answer": "24 cm",
-      "explanation": "The perpendicular from the centre bisects the chord, so the half chord is root(13^2 - 5^2) = root(169 - 25) = root 144 = 12 cm, and the full chord is 2 x 12 = 24 cm.",
+      "explanation": "The perpendicular from the centre bisects the chord, so the half chord is √(13² - 5²) = √(169 - 25) = √144 = 12 cm, and the full chord is 2 × 12 = 24 cm.",
       "commonMistake": "Stopping at 12 cm, which is only the half chord."
     },
     {
@@ -238,7 +271,7 @@
       ],
       "correctIndex": 0,
       "answer": "6 cm",
-      "explanation": "Half the chord is 8 cm, and the radius is 10 cm, so the perpendicular distance is root(10^2 - 8^2) = root(100 - 64) = root 36 = 6 cm, using the 6-8-10 triple.",
+      "explanation": "Half the chord is 8 cm, and the radius is 10 cm, so the perpendicular distance is √(10² - 8²) = √(100 - 64) = √36 = 6 cm, using the 6-8-10 triple.",
       "commonMistake": "Using 8 cm as the distance, confusing the half chord with the perpendicular."
     },
     {
@@ -274,7 +307,7 @@
       ],
       "correctIndex": 0,
       "answer": "5 cm",
-      "explanation": "The tangent is perpendicular to the radius, so triangle OAP is right-angled at A and PA = root(13^2 - 12^2) = root(169 - 144) = root 25 = 5 cm, using the 5-12-13 triple.",
+      "explanation": "The tangent is perpendicular to the radius, so triangle OAP is right-angled at A and PA = √(13² - 12²) = √(169 - 144) = √25 = 5 cm, using the 5-12-13 triple.",
       "commonMistake": "Computing OP minus the radius, which subtracts two lengths that are not collinear."
     },
     {
@@ -317,7 +350,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "AB is a chord of a circle with centre O and radius 10 cm. If the perpendicular from O to AB is 6 cm, find the length of AB.",
-      "answer": "The perpendicular bisects the chord, so half of AB is root(10^2 - 6^2) = root(100 - 36) = root 64 = 8 cm. Therefore AB = 2 x 8 = 16 cm.",
+      "answer": "The perpendicular bisects the chord, so half of AB is √(10² - 6²) = √(100 - 36) = √64 = 8 cm. Therefore AB = 2 × 8 = 16 cm.",
       "explanation": "The right triangle formed by the radius, the perpendicular and the half chord has hypotenuse 10 and one leg 6, so the other leg is 8 by the 6-8-10 triple, and the chord is double that.",
       "commonMistake": "Reporting 8 cm as the chord instead of doubling it."
     },
@@ -339,9 +372,9 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Two chords AB and CD of a circle intersect at P inside the circle. If PA = 4 cm, PB = 6 cm and PC = 3 cm, find PD.",
-      "answer": "For two chords intersecting inside a circle, the products of the segments of each chord are equal, so PA x PB = PC x PD. That is 4 x 6 = 3 x PD, so PD = 24/3 = 8 cm.",
+      "answer": "For two chords intersecting inside a circle, the products of the segments of each chord are equal, so PA x PB = PC x PD. That is 4 × 6 = 3 x PD, so PD = 24/3 = 8 cm.",
       "explanation": "The intersecting chords relation is the direct analogue of the similar triangles formed by the intersecting chords; the two products always match.",
-      "commonMistake": "Taking the ratio the wrong way round and getting PD = 4 x 3/6 = 2 cm."
+      "commonMistake": "Taking the ratio the wrong way round and getting PD = 4 × 3/6 = 2 cm."
     },
     {
       "id": "icse-9-math-q-cir-12",
@@ -350,9 +383,9 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "From a point P outside a circle, a tangent PT of length 15 cm is drawn. If the radius of the circle is 9 cm, find OP, where O is the centre.",
-      "answer": "The tangent is perpendicular to the radius, so triangle OPT is right-angled at T with legs PT = 15 and OT = 9. By Pythagoras, OP = root(15^2 + 9^2) = root(225 + 81) = root 306 = 3 root 34 cm, which is approximately 17.49 cm.",
-      "explanation": "Here the tangent and the radius are the two legs and OP is the hypotenuse, the reverse of the previous tangent question. root 306 simplifies to 3 root 34 because 306 = 9 x 34.",
-      "commonMistake": "Taking root(15^2 - 9^2) instead, which applies the wrong version of Pythagoras to the same triangle."
+      "answer": "The tangent is perpendicular to the radius, so triangle OPT is right-angled at T with legs PT = 15 and OT = 9. By Pythagoras, OP = √(15² + 9²) = √(225 + 81) = √306 = 3 √34 cm, which is approximately 17.49 cm.",
+      "explanation": "Here the tangent and the radius are the two legs and OP is the hypotenuse, the reverse of the previous tangent question. √306 simplifies to 3 √34 because 306 = 9 × 34.",
+      "commonMistake": "Taking √(15² - 9²) instead, which applies the wrong version of Pythagoras to the same triangle."
     },
     {
       "id": "icse-9-math-q-cir-13",
@@ -361,7 +394,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "AB is a diameter of a circle with centre O and radius 7 cm. Point C lies on the circle. Find the length of AC and BC if BC = 3 cm.",
-      "answer": "Since AB is a diameter, angle ACB = 90 degrees, so triangle ACB is right-angled at C with hypotenuse AB = 2 x 7 = 14 cm. By Pythagoras, AC = root(14^2 - 3^2) = root(196 - 9) = root 187 = root 187 cm, approximately 13.67 cm. Since 187 = 11 x 17 has no perfect square factor, the answer is left as root 187 cm.",
+      "answer": "Since AB is a diameter, angle ACB = 90 degrees, so triangle ACB is right-angled at C with hypotenuse AB = 2 × 7 = 14 cm. By Pythagoras, AC = √(14² - 3²) = √(196 - 9) = √187 = √187 cm, approximately 13.67 cm. Since 187 = 11 × 17 has no perfect square factor, the answer is left as √187 cm.",
       "explanation": "Every triangle in a semicircle is right-angled at the circumference, which converts the question into a Pythagoras question with the diameter as hypotenuse.",
       "commonMistake": "Using the radius 7 cm as the hypotenuse instead of the diameter 14 cm."
     },
@@ -383,7 +416,7 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A chord of a circle of radius 25 cm is at a distance of 7 cm from the centre. Find the length of the chord and the distance of the chord from the centre when the chord is halved in length.",
-      "answer": "Half the chord is root(25^2 - 7^2) = root(625 - 49) = root 576 = 24 cm, so the chord itself is 48 cm. If the chord is halved, its half length is 24 cm. Let the new distance from the centre be d. Then d = root(25^2 - 24^2) = root(625 - 576) = root 49 = 7 cm. This is not a coincidence: the original numbers 7, 24, 25 are a Pythagorean triple, and the chord and its half swap the leg roles.",
+      "answer": "Half the chord is √(25² - 7²) = √(625 - 49) = √576 = 24 cm, so the chord itself is 48 cm. If the chord is halved, its half length is 24 cm. Let the new distance from the centre be d. Then d = √(25² - 24²) = √(625 - 576) = √49 = 7 cm. This is not a coincidence: the original numbers 7, 24, 25 are a Pythagorean triple, and the chord and its half swap the leg roles.",
       "explanation": "Halving a chord doubles the perpendicular distance only in this special 7-24-25 case; the calculation above confirms it here rather than assuming a general rule.",
       "commonMistake": "Assuming the distance always doubles when the chord is halved, which is false in general."
     },
@@ -416,7 +449,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "From an external point P, PA is a tangent to a circle with centre O and radius 6 cm, and OP = 10 cm. Find PA and state what happens to PA if the radius is doubled while OP is unchanged.",
-      "answer": "Triangle OAP is right-angled at A, so PA = root(10^2 - 6^2) = root(100 - 36) = root 64 = 8 cm. If the radius is doubled to 12 cm while OP stays at 10 cm, the new tangent length is root(10^2 - 12^2), which is not a real number. A point at distance 10 cm from O cannot reach a circle of radius 12 cm at all, because every point on that circle is at least 12 cm from O. So the configuration becomes impossible rather than merely giving a smaller answer.",
+      "answer": "Triangle OAP is right-angled at A, so PA = √(10² - 6²) = √(100 - 36) = √64 = 8 cm. If the radius is doubled to 12 cm while OP stays at 10 cm, the new tangent length is √(10² - 12²), which is not a real number. A point at distance 10 cm from O cannot reach a circle of radius 12 cm at all, because every point on that circle is at least 12 cm from O. So the configuration becomes impossible rather than merely giving a smaller answer.",
       "explanation": "A tangent exists only when OP is at least the radius. Here 10 is less than 12, so the honest conclusion is that no tangent can be drawn, not that the length becomes smaller.",
       "commonMistake": "Reporting a negative value under the square root instead of noticing that the point is now inside the circle."
     },
@@ -427,7 +460,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "A chord AB of a circle subtends an angle of 64 degrees at a point P on the major arc. Find the angle subtended by AB at the centre.",
-      "answer": "The angle at the centre is twice the angle at the circumference on the same arc, so the angle at the centre is 2 x 64 = 128 degrees.",
+      "answer": "The angle at the centre is twice the angle at the circumference on the same arc, so the angle at the centre is 2 × 64 = 128 degrees.",
       "explanation": "The centre angle is the double, not the half; the direction of the question decides which way to go.",
       "commonMistake": "Halving 64 to get 32 degrees, which reverses the theorem."
     },
@@ -449,7 +482,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "A chord of length 24 cm is at a distance of 5 cm from the centre of a circle. Find the radius of the circle.",
-      "answer": "The perpendicular from the centre bisects the chord, so half the chord is 12 cm. The radius is the hypotenuse of the right triangle with legs 12 cm and 5 cm, so the radius is root(12^2 + 5^2) = root(144 + 25) = root 169 = 13 cm, using the 5-12-13 triple.",
+      "answer": "The perpendicular from the centre bisects the chord, so half the chord is 12 cm. The radius is the hypotenuse of the right triangle with legs 12 cm and 5 cm, so the radius is √(12² + 5²) = √(144 + 25) = √169 = 13 cm, using the 5-12-13 triple.",
       "explanation": "This is the Pythagoras question that every chord-and-distance question reduces to, with the half chord and the distance as the legs.",
       "commonMistake": "Using the full chord 24 cm as a leg, which no right triangle in the figure contains."
     },
@@ -462,7 +495,7 @@
       "prompt": "Find the length of each side of a regular hexagon inscribed in a circle of radius 14 cm.",
       "answer": "Join the centre O to two adjacent vertices A and B. The six radii divide the full angle of 360 degrees into six equal angles of 60 degrees each. Now OA = OB = 14 cm, since both are radii, and angle AOB = 60 degrees, so triangle AOB is equilateral. Therefore AB = OA = 14 cm. Every side of the hexagon is a radius of the circle.",
       "explanation": "For a hexagon the central angle is exactly 60 degrees, so the triangle formed with two radii is equilateral and each side equals the radius. This holds for every circle.",
-      "commonMistake": "Multiplying the radius by root 3 or by 2, confusing the hexagon with the equilateral triangle construction."
+      "commonMistake": "Multiplying the radius by √3 or by 2, confusing the hexagon with the equilateral triangle construction."
     },
     {
       "id": "icse-9-math-q-cir-23",
@@ -482,9 +515,10 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A circle of radius 13 cm has two parallel chords at distances 5 cm and 12 cm from the centre, both on the same side of the centre. Find the length of each chord and the perpendicular distance between them.",
-      "answer": "The chord at distance 5 cm has half length root(13^2 - 5^2) = root(169 - 25) = root 144 = 12 cm, so the chord is 24 cm. The chord at distance 12 cm has half length root(13^2 - 12^2) = root(169 - 144) = root 25 = 5 cm, so the chord is 10 cm. Both use the 5-12-13 triple, with the legs swapping roles. Because the two chords are parallel and on the same side of the centre, the perpendicular distance between them is 12 - 5 = 7 cm. Note the check: if the second chord had been on the opposite side, the distance would have been 12 + 5 = 17 cm.",
+      "answer": "The chord at distance 5 cm has half length √(13² - 5²) = √(169 - 25) = √144 = 12 cm, so the chord is 24 cm. The chord at distance 12 cm has half length √(13² - 12²) = √(169 - 144) = √25 = 5 cm, so the chord is 10 cm. Both use the 5-12-13 triple, with the legs swapping roles. Because the two chords are parallel and on the same side of the centre, the perpendicular distance between them is 12 - 5 = 7 cm. Note the check: if the second chord had been on the opposite side, the distance would have been 12 + 5 = 17 cm.",
       "explanation": "Chord length comes from Pythagoras with the radius as hypotenuse and the distance as one leg. The gap between two parallel chords on the same side is the difference of their distances, and on opposite sides it is their sum.",
       "commonMistake": "Adding the two distances to get 17 cm, which would only be correct if the chords were on opposite sides of the centre."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

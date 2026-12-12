@@ -1,0 +1,457 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-math-circles",
+  "title": "Circles",
+  "kind": "mathematics",
+  "tagline": "Centre, radius, the general equation and the tangent condition",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Mathematics syllabus (Coordinate Geometry, circles, examination year 2027). The explanations, examples and all fourteen questions are original to BoardPrep; no textbook, guidebook, specimen paper or previous year question was reproduced."
+  },
+  "overview": {
+    "intro": "A circle is the set of points at a fixed distance from a fixed point, and that definition immediately gives the standard equation (x − h)² + (y − k)² = r². Expanding it produces the general equation x² + y² + 2gx + 2fy + c = 0, from which the centre (−g, −f) and the radius √(g² + f² − c) can be read. The rest of the chapter is about the boundary: whether a line cuts the circle, touches it or misses it, which is decided by comparing the perpendicular distance from the centre with the radius.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Coordinate Geometry"
+      },
+      {
+        "label": "Standard equation",
+        "value": "(x − h)² + (y − k)² = r²"
+      },
+      {
+        "label": "General equation",
+        "value": "x² + y² + 2gx + 2fy + c = 0"
+      },
+      {
+        "label": "Centre and radius",
+        "value": "Centre (−g, −f), radius √(g² + f² − c)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Write the equation of a circle from its centre and radius.",
+    "Read the centre and radius from the general equation by completing the square.",
+    "Find the equation of a circle passing through three given points.",
+    "Find the equation of a circle with a given diameter.",
+    "Find the length of a tangent from an external point to a circle.",
+    "Use the distance from the centre to decide whether a line is a tangent, a chord or neither."
+  ],
+  "learn": [
+    {
+      "id": "standard-and-general-form",
+      "title": "The standard and general equations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The circle with centre (h, k) and radius r has equation (x − h)² + (y − k)² = r². Expanding and collecting terms gives x² + y² − 2hx − 2ky + h² + k² − r² = 0, which has the shape x² + y² + 2gx + 2fy + c = 0 with g = −h, f = −k and c = h² + k² − r². Comparing coefficients is therefore the quickest way to read the centre and the radius from a general equation, and completing the square is the way to prove the result."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The coefficients of x² and y² must both be 1 before the formulae apply.",
+            "There is no xy term in the equation of a circle.",
+            "Centre = (−g, −f) and radius = √(g² + f² − c).",
+            "A real circle needs g² + f² − c > 0. If the expression is zero the circle is a single point; if it is negative there is no real circle.",
+            "The circle x² + y² = r² has its centre at the origin.",
+            "A circle through the origin has c = 0 in the general form."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Reading a circle from its equation",
+          "columns": [
+            "Equation",
+            "Centre",
+            "Radius"
+          ],
+          "rows": [
+            [
+              "x² + y² = 25",
+              "(0, 0)",
+              "5"
+            ],
+            [
+              "(x − 2)² + (y + 3)² = 16",
+              "(2, −3)",
+              "4"
+            ],
+            [
+              "x² + y² − 4x + 6y − 12 = 0",
+              "(2, −3)",
+              "5"
+            ],
+            [
+              "x² + y² − 6x + 8y − 11 = 0",
+              "(3, −4)",
+              "6"
+            ],
+            [
+              "x² + y² + 2x + 2y + 5 = 0",
+              "(−1, −1)",
+              "No real circle"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the centre and radius of x² + y² − 4x + 6y − 12 = 0.",
+              "note": "Here 2g = −4 and 2f = 6, so g = −2, f = 3 and c = −12. The centre is (2, −3) and the radius is √(4 + 9 + 12) = √25 = 5."
+            },
+            {
+              "text": "Find the equation of the circle with centre (2, −3) passing through (5, 1).",
+              "note": "The radius squared is (5 − 2)² + (1 + 3)² = 9 + 16 = 25, so the equation is (x − 2)² + (y + 3)² = 25."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circles-through-points",
+      "title": "Circles through given points and with a given diameter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Three non-collinear points determine a circle. Substitute each point into the general equation to obtain three linear equations in g, f and c, then solve them. If one of the points is the origin, c = 0 immediately. A circle with a given diameter is simpler: its centre is the midpoint of the diameter, and its radius is half the length of the diameter. The angle in a semicircle is a right angle, which is the geometric reason the diameter condition is enough."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Three points: substitute into x² + y² + 2gx + 2fy + c = 0 and solve for g, f, c.",
+            "A point on the circle satisfies the equation exactly, not approximately.",
+            "Diameter form: (x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0 for endpoints (x₁, y₁) and (x₂, y₂).",
+            "Centre from a diameter: the midpoint of the endpoints.",
+            "Radius from a diameter: half the distance between the endpoints.",
+            "Four points lie on a circle only when they are concyclic, which is a separate condition to check."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the circle through (0, 0), (4, 0) and (0, 3).",
+              "note": "Since the circle passes through the origin, c = 0. Substituting (4, 0) gives 16 + 8g = 0, so g = −2. Substituting (0, 3) gives 9 + 6f = 0, so f = −3/2. The equation is x² + y² − 4x − 3y = 0, with centre (2, 3/2) and radius 5/2."
+            },
+            {
+              "text": "Find the circle with diameter endpoints (1, 2) and (5, 6).",
+              "note": "The centre is the midpoint (3, 4). The diameter length is √(16 + 16) = 4√2, so the radius is 2√2 and r² = 8. The equation is (x − 3)² + (y − 4)² = 8."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tangents-and-distance",
+      "title": "Tangents, chords and the distance test",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A line meets a circle in zero, one or two points, and the number is decided by the perpendicular distance d from the centre to the line. If d > r the line misses the circle, if d = r it is a tangent, and if d < r it is a chord. For a tangent at a point on the circle, the radius to that point is perpendicular to the tangent, so the tangent's slope is the negative reciprocal of the radius slope. The length of a tangent from an external point P to a circle with centre C and radius r is √(PC² − r²), by Pythagoras."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Tangent condition: distance from the centre equals the radius.",
+            "At the point (x₁, y₁) on x² + y² = r², the tangent is x x₁ + y y₁ = r².",
+            "The radius at the point of contact is perpendicular to the tangent.",
+            "Tangent length from P: √(PC² − r²), where C is the centre.",
+            "Two tangents from the same external point have equal lengths.",
+            "A chord's perpendicular from the centre bisects the chord, which gives a right triangle for chord-length problems."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the tangent to x² + y² = 25 at the point (3, 4).",
+              "note": "The point lies on the circle because 9 + 16 = 25. The tangent is 3x + 4y = 25, which is perpendicular to the radius with slope 4/3."
+            },
+            {
+              "text": "Find the length of the tangent from (5, 4) to x² + y² = 25.",
+              "note": "The distance from the centre to the point is √(25 + 16) = √41, so the tangent length is √(41 − 25) = √16 = 4."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Circle with centre, radius and a tangent at a point",
+      "description": "A circle is drawn with its centre marked and a dashed radius drawn to a point on the circumference. At that point a straight line touches the circle without crossing it, and a small right-angle square marks the angle between the radius and the tangent. A second point outside the circle is joined to the circle by a tangent segment whose length is labelled.",
+      "labels": [
+        "circle",
+        "centre C",
+        "dashed radius",
+        "point of contact",
+        "tangent line",
+        "right-angle marker",
+        "external point",
+        "tangent length"
+      ]
+    },
+    {
+      "caption": "Figure: Line and circle showing the three distance cases",
+      "description": "Three copies of the same circle are stacked. In the top copy a line passes far from the centre and does not meet the circle. In the middle copy a line touches the circle at exactly one point. In the bottom copy a line cuts the circle at two points, forming a chord. In each copy a dashed perpendicular from the centre to the line is drawn, with its length compared to the radius.",
+      "labels": [
+        "three circles",
+        "dashed perpendiculars",
+        "line missing the circle",
+        "tangent line",
+        "chord line",
+        "comparison of d with r"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The standard equation of a circle is (x − h)² + (y − k)² = r².",
+    "The general equation is x² + y² + 2gx + 2fy + c = 0, with centre (−g, −f) and radius √(g² + f² − c).",
+    "The coefficients of x² and y² must both be 1 before reading g, f and c.",
+    "Three non-collinear points determine a circle; substitute each into the general equation.",
+    "The centre of a circle with a given diameter is the midpoint of the endpoints.",
+    "A line is a tangent exactly when its distance from the centre equals the radius.",
+    "The tangent at a point is perpendicular to the radius at that point.",
+    "The tangent length from an external point is √(PC² − r²)."
+  ],
+  "examFocus": [
+    "Reading the centre and radius from a general equation, including the case with no real circle.",
+    "Finding a circle through three points or with a given diameter.",
+    "Proving that a line is a tangent by comparing the distance with the radius.",
+    "Finding the tangent at a point on the circle.",
+    "Finding the length of a tangent from an external point.",
+    "Using the perpendicular from the centre to find a chord length."
+  ],
+  "vocabulary": [
+    {
+      "word": "Circle",
+      "meaning": "The set of points at a fixed distance from a fixed point."
+    },
+    {
+      "word": "Centre",
+      "meaning": "The fixed point from which every point of the circle is equally distant."
+    },
+    {
+      "word": "Radius",
+      "meaning": "The distance from the centre to any point of the circle."
+    },
+    {
+      "word": "Chord",
+      "meaning": "A segment joining two points of the circle."
+    },
+    {
+      "word": "Diameter",
+      "meaning": "A chord passing through the centre, twice the radius."
+    },
+    {
+      "word": "Tangent",
+      "meaning": "A line that meets the circle at exactly one point."
+    },
+    {
+      "word": "Secant",
+      "meaning": "A line that meets the circle at two points."
+    },
+    {
+      "word": "General equation",
+      "meaning": "The expanded form x² + y² + 2gx + 2fy + c = 0 of a circle."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-math-q-circle-01",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The centre and radius of x² + y² − 4x + 6y − 12 = 0 are:",
+      "options": [
+        "(2, −3) and 5",
+        "(−2, 3) and 5",
+        "(2, −3) and 25",
+        "(4, −6) and 5"
+      ],
+      "correctIndex": 0,
+      "answer": "(2, −3) and 5",
+      "explanation": "Here g = −2, f = 3 and c = −12, so the centre is (−g, −f) = (2, −3) and the radius is √(4 + 9 + 12) = 5.",
+      "commonMistake": "Reporting the radius as 25, which is r² rather than r."
+    },
+    {
+      "id": "isc-11-math-q-circle-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The equation of the circle with centre (1, 2) and radius 3 is:",
+      "options": [
+        "(x − 1)² + (y − 2)² = 9",
+        "(x + 1)² + (y + 2)² = 9",
+        "(x − 1)² + (y − 2)² = 3",
+        "(x − 1)² + (y + 2)² = 9"
+      ],
+      "correctIndex": 0,
+      "answer": "(x − 1)² + (y − 2)² = 9",
+      "explanation": "The standard form is (x − h)² + (y − k)² = r² with h = 1, k = 2 and r² = 9.",
+      "commonMistake": "Writing r on the right side instead of r²."
+    },
+    {
+      "id": "isc-11-math-q-circle-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The length of the tangent from (5, 4) to the circle x² + y² = 25 is:",
+      "options": [
+        "4 units",
+        "√41 units",
+        "3 units",
+        "9 units"
+      ],
+      "correctIndex": 0,
+      "answer": "4 units",
+      "explanation": "The distance from the centre to the point is √(25 + 16) = √41, so the tangent length is √(41 − 25) = √16 = 4.",
+      "commonMistake": "Answering √41, which is the distance to the centre rather than the tangent length."
+    },
+    {
+      "id": "isc-11-math-q-circle-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The tangent to x² + y² = 25 at the point (3, 4) is:",
+      "options": [
+        "3x + 4y = 25",
+        "4x + 3y = 25",
+        "3x − 4y = 25",
+        "x + y = 7"
+      ],
+      "correctIndex": 0,
+      "answer": "3x + 4y = 25",
+      "explanation": "For x² + y² = r², the tangent at (x₁, y₁) is x x₁ + y y₁ = r². Substituting gives 3x + 4y = 25.",
+      "commonMistake": "Swapping the coefficients and writing 4x + 3y = 25, which is not perpendicular to the radius."
+    },
+    {
+      "id": "isc-11-math-q-circle-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The circle with diameter endpoints (1, 2) and (5, 6) has equation:",
+      "options": [
+        "(x − 3)² + (y − 4)² = 8",
+        "(x − 3)² + (y − 4)² = 16",
+        "(x − 2)² + (y − 2)² = 8",
+        "(x − 3)² + (y − 4)² = 4"
+      ],
+      "correctIndex": 0,
+      "answer": "(x − 3)² + (y − 4)² = 8",
+      "explanation": "The centre is the midpoint (3, 4). The diameter is √(16 + 16) = 4√2, so the radius is 2√2 and r² = 8.",
+      "commonMistake": "Using the diameter as the radius, which gives r² = 32."
+    },
+    {
+      "id": "isc-11-math-q-circle-06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The equation x² + y² + 2x + 2y + 5 = 0 represents:",
+      "options": [
+        "no real circle",
+        "a circle of radius 1",
+        "a circle of radius √5",
+        "a single point"
+      ],
+      "correctIndex": 0,
+      "answer": "no real circle",
+      "explanation": "Here g = 1, f = 1 and c = 5, so g² + f² − c = 1 + 1 − 5 = −3. A negative value has no real square root, so the equation has no real points.",
+      "commonMistake": "Ignoring the sign and reporting a radius of √3."
+    },
+    {
+      "id": "isc-11-math-q-circle-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the general equation of a circle is x² + y² + 2gx + 2fy + c = 0, and its centre is ________.",
+      "answer": "(−g, −f)",
+      "explanation": "Completing the square shows that the centre is the point that makes both squared terms zero, which occurs at x = −g and y = −f."
+    },
+    {
+      "id": "isc-11-math-q-circle-08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the radius of x² + y² + 2gx + 2fy + c = 0 is ________.",
+      "answer": "√(g² + f² − c)",
+      "explanation": "Completing the square produces (x + g)² + (y + f)² = g² + f² − c, so the right side is r² and the radius is its square root."
+    },
+    {
+      "id": "isc-11-math-q-circle-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: a line is a tangent to a circle when its perpendicular distance from the centre is ________ the radius.",
+      "answer": "equal to",
+      "explanation": "If the distance is equal to the radius the line touches the circle at exactly one point. A smaller distance gives a chord and a larger one gives no intersection."
+    },
+    {
+      "id": "isc-11-math-q-circle-10",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the centre and radius of x² + y² − 6x + 8y − 11 = 0.",
+      "answer": "g = −3, f = 4 and c = −11, so the centre is (3, −4) and the radius is √(9 + 16 + 11) = 6.",
+      "explanation": "The centre is (−g, −f) and the radius is the square root of g² + f² − c. The negative constant increases the radius.",
+      "commonMistake": "Subtracting the constant instead of adding it, which gives √14."
+    },
+    {
+      "id": "isc-11-math-q-circle-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the equation of the circle with centre (2, −3) that passes through (5, 1).",
+      "answer": "The radius squared is (5 − 2)² + (1 + 3)² = 9 + 16 = 25, so the equation is (x − 2)² + (y + 3)² = 25.",
+      "explanation": "The distance from the centre to the given point is the radius. Expand only if the general form is requested.",
+      "commonMistake": "Writing (y − 3)² because the centre's y-coordinate is negative; the bracket must be y + 3."
+    },
+    {
+      "id": "isc-11-math-q-circle-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Show that (3, 4) lies on x² + y² = 25 and find the equation of the tangent at that point.",
+      "answer": "9 + 16 = 25, so the point lies on the circle. The tangent is 3x + 4y = 25.",
+      "explanation": "The tangent at (x₁, y₁) on x² + y² = r² is x x₁ + y y₁ = r². The radius has slope 4/3, so the tangent has slope −3/4, which the equation confirms.",
+      "commonMistake": "Using the radius slope for the tangent and writing a line through the origin."
+    },
+    {
+      "id": "isc-11-math-q-circle-13",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the equation of the circle passing through (0, 0), (4, 0) and (0, 3), and state its centre and radius.",
+      "answer": "Write the circle as x² + y² + 2gx + 2fy + c = 0. The point (0, 0) gives c = 0. The point (4, 0) gives 16 + 8g = 0, so g = −2. The point (0, 3) gives 9 + 6f = 0, so f = −3/2. The equation is x² + y² − 4x − 3y = 0, with centre (2, 3/2) and radius √(4 + 9/4) = 5/2.",
+      "explanation": "Each point supplies one linear equation, and the origin immediately fixes c. The three points form a right triangle at the origin, so the hypotenuse is the diameter and its midpoint is the centre.",
+      "commonMistake": "Forgetting that c = 0 when the circle passes through the origin, which makes the other two equations harder than necessary."
+    },
+    {
+      "id": "isc-11-math-q-circle-14",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the values of k for which the line y = x + k is a tangent to the circle x² + y² = 8.",
+      "answer": "Write the line as x − y + k = 0. Its distance from the centre (0, 0) is |k|/√2. Tangency requires this distance to equal the radius 2√2, so |k|/√2 = 2√2 and therefore |k| = 4. The values are k = 4 and k = −4.",
+      "explanation": "The distance condition is equivalent to saying the quadratic obtained by substituting the line into the circle has a repeated root. Both signs are valid because the line can be tangent above or below the circle.",
+      "commonMistake": "Reporting only k = 4 and missing the tangent on the other side of the circle."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 10 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
+}

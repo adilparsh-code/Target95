@@ -68,15 +68,6 @@ export function proxy(request) {
   }
 
   const response = NextResponse.next();
-  if (pathname.toLowerCase().startsWith("/java")) {
-    const rawPath = new URL(request.url).pathname;
-    response.headers.set("X-Debug-Raw-Path", rawPath);
-    response.headers.set("X-Debug-Next-Path", pathname);
-    for (const key of ["x-original-url", "x-rewrite-url", "x-invoke-path", "x-matched-path"]) {
-      const value = request.headers.get(key);
-      if (value) response.headers.set(`X-Debug-${key.replaceAll("_", "-")}`, value.slice(0, 200));
-    }
-  }
   if (isProtected || authPages.has(pathname)) return noindex(response);
 
   // Public pages receive a query-free HTTP canonical. The lowercase Java

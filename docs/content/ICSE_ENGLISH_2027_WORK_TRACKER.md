@@ -44,7 +44,7 @@
 - [ ] Teacher review of all five lessons and question-answer correctness.
 - [x] Expand all five Class X Language practice banks to 15 questions each; add an original 607-word guided comprehension passage and task-specific model-response guidance.
 - [x] Add timed Paper 1 practice sections and teacher-use rubrics across Class IX composition/comprehension and Class X composition, letter, notice-email and grammar modules.
-- [ ] Complete a fully integrated five-task timed Paper 1 mock for each class and teacher-review the practice rubrics.
+- [x] Add an original integrated five-task Paper 1 practice mock for Class IX and Class X, including unseen prose, task prompts and teacher-use review guidance; subject-teacher review pending.
 - [ ] Verify all content and UX on student-facing routes.
 
 ## Migration and repository baseline

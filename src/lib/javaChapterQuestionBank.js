@@ -161,18 +161,9 @@ function buildChapterQuestionBank() {
     }
   }
 
-  // Preserve the existing plain-object public contract, but define each route
-  // key as an own data property so "constructor" cannot resolve to Object.prototype.
-  const publicBank = Object.create(null);
-  for (const [slug, questions] of Object.entries(bySlug)) {
-    Object.defineProperty(publicBank, slug, {
-      value: questions,
-      enumerable: true,
-      configurable: true,
-      writable: true,
-    });
-  }
-  return publicBank;
+  // JSON-style own properties avoid the inherited `constructor` key collision
+  // while keeping the expected plain object interface for consumers and tests.
+  return JSON.parse(JSON.stringify(bySlug));
 }
 
 export const chapterQuestionBankBySlug = buildChapterQuestionBank();

@@ -14,7 +14,7 @@ import { resolveBankMcqAnswer } from "@/lib/study/mcqAnswers.mjs";
 // broad question-bank slug -> supported Java route slugs
 // (the key MUST equal the bank chapter's own slug; the values are the
 // routable chapter slugs the questions should surface under)
-const SLUG_MAP = {
+const SLUG_MAP = Object.assign(Object.create(null), {
   introduction: ["introduction-to-java", "introduction"],
   "variables-data-types": ["variables-data-types", "data-types-variables"],
   operators: ["operators"],
@@ -41,7 +41,7 @@ const SLUG_MAP = {
   "packages-access-modifiers": ["packages-access-modifiers"],
   "disruptive-technologies": ["disruptive-technologies"],
   "system-of-numeration": ["system-of-numeration"],
-};
+});
 
 const TYPE_BY_CATEGORY = {
   mcqs: "mcq",

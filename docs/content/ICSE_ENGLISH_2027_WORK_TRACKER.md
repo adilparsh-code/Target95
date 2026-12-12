@@ -33,7 +33,7 @@
 - [x] Structural validation: unique question IDs, complete answer/explanation fields and valid MCQ indices.
 - [x] Add a timed composition practice and timed unseen-prose drill with teacher-use rubrics.
 - [ ] Cross-check Class IX coverage and wording against the exact official 2027 scope; teacher review remains pending.
-- [ ] Confirm any further official task requirements and run student-route QA.
+- [x] Confirm five official Paper 1 task areas and add original integrated five-task mock for Class IX; automated route response checks still pending.
 
 ## English Language — Class X
 - [x] Composition Writing — original draft, 15 practice questions; original tasks and analytical prompts.
@@ -45,7 +45,7 @@
 - [x] Expand all five Class X Language practice banks to 15 questions each; add an original 607-word guided comprehension passage and task-specific model-response guidance.
 - [x] Add timed Paper 1 practice sections and teacher-use rubrics across Class IX composition/comprehension and Class X composition, letter, notice-email and grammar modules.
 - [x] Add an original integrated five-task Paper 1 practice mock for Class IX and Class X, including unseen prose, task prompts and teacher-use review guidance; subject-teacher review pending.
-- [ ] Verify all content and UX on student-facing routes.
+- [x] Verify Class IX and Class X English student routes return HTTP 200 on Preview; manual desktop/mobile visual and interaction QA remains pending.
 
 ## Migration and repository baseline
 - CISCE 2027 Class IX and Class X prescribed text lists are verified against official English syllabus and Appendix I.
@@ -60,7 +60,7 @@
 - [ ] Unique chapter IDs, slugs and question IDs; valid MCQ indices and complete answer/explanation fields.
 - [ ] Every lesson is original, text-grounded and copyright-compliant.
 - [ ] Subject-specialist teacher review completed.
-- [ ] Fresh CI, schema/content audits, lint, typecheck, build and student route QA pass.
+- [x] Fresh CI run #1158: dependency install, academic validation, chapter content audit, internal-link audit, Next.js build, unit tests and Firestore rules all pass. Class IX/X English Preview routes return HTTP 200. Manual desktop/mobile visual and interaction QA remains pending.
 
 ## Publication safety
 All newly created literature lessons and unreviewed language lessons remain draft until subject-teacher review and route QA. The user has requested publication; release is pending completion of these quality gates.

@@ -161,9 +161,19 @@ function buildChapterQuestionBank() {
     }
   }
 
-  // JSON-style own properties avoid the inherited `constructor` key collision
-  // while keeping the expected plain object interface for consumers and tests.
-  return JSON.parse(JSON.stringify(bySlug));
+  // Defining an own data property for every key preserves the public plain
+  // object contract while preventing inherited prototype keys from shadowing
+  // valid chapter slugs such as "constructor".
+  const publicBank = {};
+  for (const [slug, questions] of Object.entries(bySlug)) {
+    Object.defineProperty(publicBank, slug, {
+      value: questions,
+      enumerable: true,
+      configurable: true,
+      writable: true,
+    });
+  }
+  return publicBank;
 }
 
 export const chapterQuestionBankBySlug = buildChapterQuestionBank();

@@ -521,8 +521,13 @@ test("shipped coverage: every registered source is scanned with real MCQ counts;
   const notScanned = results.flatMap((r) => r.notScanned || []).join("\n");
   assert.match(notScanned, /chapter-content\/10-strings\.js \(not reachable/); // 10-strings-master.js is the imported one
   assert.doesNotMatch(notScanned, /10-strings-master/);
-  assert.match(notScanned, /19-boolean-algebra\.js/);
+  // Boolean Algebra belongs to the Java question-bank registry and is scanned
+  // there; it must not be reported as an unreachable rich chapter-content file.
+  assert.doesNotMatch(notScanned, /question-bank\/19-boolean-algebra\.js/);
   assert.match(notScanned, /08-system-of-numeration\.js/);
+  const bank = results.find((r) => r.source.startsWith("Java question bank"));
+  assert.ok(bank.checked >= 230);
+  assert.deepEqual(bank.problems, []);
   assert.ok(EXCLUDED_SOURCES.some((e) => /boardprep/.test(e)));
   assert.ok(EXCLUDED_SOURCES.some((e) => /Firestore/.test(e)));
 });

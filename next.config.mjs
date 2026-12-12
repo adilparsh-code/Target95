@@ -4,7 +4,6 @@ const nextConfig = {
   // The chat preview runs the dev server behind a per-session hostname. Read it
   // from the environment so no preview host is committed, and production keeps
   // the default origin checks.
-  allowedDevOrigins: [process.env.PREVIEW_DEV_ORIGIN].filter(Boolean),
   // Keep page-data collection within the memory budget on constrained CI/hosting
   // runners while still allowing Next.js to parallelise route work.
   experimental: {

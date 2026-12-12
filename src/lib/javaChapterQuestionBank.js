@@ -141,7 +141,12 @@ function buildChapterQuestionBank() {
 
     if (normalized.length === 0) continue;
     for (const targetSlug of targetSlugs) {
-      bySlug[targetSlug] = normalized.map((question) => ({ ...question, chapter: targetSlug }));
+      Object.defineProperty(bySlug, targetSlug, {
+        configurable: true,
+        enumerable: true,
+        writable: true,
+        value: normalized.map((question) => ({ ...question, chapter: targetSlug })),
+      });
     }
   }
 

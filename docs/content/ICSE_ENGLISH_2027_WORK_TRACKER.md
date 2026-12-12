@@ -3,28 +3,28 @@
 ## Class IX — Literature in English
 - [x] Julius Caesar — Acts I–II (existing draft; teacher review pending)
 - [x] Bonku Babu's Friend — Satyajit Ray (draft lesson committed; teacher review pending)
-- [ ] Oliver Asks for More — Charles Dickens
-- [ ] The Model Millionaire — Oscar Wilde
-- [ ] The Home-coming — Rabindranath Tagore
-- [ ] The Boy Who Broke the Bank — Ruskin Bond
-- [ ] The Night Mail — W. H. Auden
-- [ ] Skimbleshanks: The Railway Cat — T. S. Eliot
-- [ ] I Remember, I Remember — Thomas Hood
-- [ ] A Doctor's Journal Entry for August 6, 1945 — Vikram Seth
-- [ ] A Work of Artifice — Marge Piercy
+- [x] Oliver Asks for More — Charles Dickens (original draft companion; teacher review pending)
+- [x] The Model Millionaire — Oscar Wilde (original draft companion; teacher review pending)
+- [x] The Home-coming — Rabindranath Tagore (original draft companion; teacher review pending)
+- [x] The Boy Who Broke the Bank — Ruskin Bond (original draft companion; teacher review pending)
+- [x] The Night Mail — W. H. Auden (original draft companion; teacher review pending)
+- [x] Skimbleshanks: The Railway Cat — T. S. Eliot (original draft companion; teacher review pending)
+- [x] I Remember, I Remember — Thomas Hood (original draft companion; teacher review pending)
+- [x] A Doctor's Journal Entry for August 6, 1945 — Vikram Seth (original draft companion; teacher review pending)
+- [x] A Work of Artifice — Marge Piercy (original draft companion; teacher review pending)
 
 ## Class X — Literature in English
-- [ ] Julius Caesar — Acts III–V
+- [x] Julius Caesar — Acts III–V (original draft companion; teacher review pending)
 - [x] With the Photographer — Stephen Leacock (draft; teacher review pending)
-- [ ] The Elevator — William Sleator
-- [ ] The Girl Who Can — Ama Ata Aidoo
+- [x] The Elevator — William Sleator (original draft companion; teacher review pending)
+- [x] The Girl Who Can — Ama Ata Aidoo (original draft companion; teacher review pending)
 - [x] The Pedestrian — Ray Bradbury (migrated draft; teacher review pending)
 - [x] The Last Lesson — Alphonse Daudet (migrated draft; teacher review pending)
 - [x] Haunted Houses — H. W. Longfellow (migrated draft; teacher review pending)
 - [x] The Glove and the Lions — Leigh Hunt (migrated draft; teacher review pending)
 - [x] When Great Trees Fall — Maya Angelou (migrated draft; teacher review pending)
 - [x] A Considerable Speck — Robert Frost (migrated draft; teacher review pending)
-- [ ] The Power of Music — Sukumar Ray
+- [x] The Power of Music — Sukumar Ray (original draft companion; teacher review pending)
 
 ## English Language — Class IX
 - [x] Existing lesson files: essay writing, letter writing, comprehension skills and five grammar areas.
@@ -50,17 +50,17 @@
 ## Migration and repository baseline
 - CISCE 2027 Class IX and Class X prescribed text lists are verified against official English syllabus and Appendix I.
 - Six existing legacy Class IX stored literature files have Class X copies with Class X chapter IDs and unique Class X question IDs; Class X registry links the copies. Original legacy files remain untouched until dependent-reference checks.
-- Class IX registry matches the 2027 list. Two Literature items have linked draft lessons.
-- Class X has seven linked Literature draft lessons; four prescribed works remain pending.
+- Class IX registry matches the 2027 list. All 11 prescribed Literature entries now resolve to chapter files (Julius Caesar Acts I–II remains an existing published entry; the other 10 are draft pending review).
+- Class X registry matches the 2027 list. All 11 prescribed Literature entries now resolve to chapter files (all new/unreviewed entries remain draft pending review).
 - Both English Language registries now reference draft content. Class IX has eight existing Language draft references; Class X has five new Language drafts.
 - CISCE Examination Year 2028 text list remains pending verification; do not infer it from 2027.
 
 ## Quality gates
-- [ ] All prescribed entries resolve to real files with correct subject-relative paths.
+- [x] All 22 prescribed Literature entries now have subject-relative chapter file references; path and schema validation still pending.
 - [ ] Unique chapter IDs, slugs and question IDs; valid MCQ indices and complete answer/explanation fields.
 - [ ] Every lesson is original, text-grounded and copyright-compliant.
 - [ ] Subject-specialist teacher review completed.
 - [ ] Fresh CI, schema/content audits, lint, typecheck, build and student route QA pass.
 
 ## Publication safety
-All new or previously unreviewed content remains draft until academic review. No merge, publication or production deployment is included.
+All newly created literature lessons and unreviewed language lessons remain draft until subject-teacher review and route QA. The user has requested publication; release is pending completion of these quality gates.

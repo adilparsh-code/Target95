@@ -40,7 +40,6 @@ const SLUG_MAP = Object.assign(Object.create(null), {
   "exception-handling": ["exception-handling"],
   "packages-access-modifiers": ["packages-access-modifiers"],
   "disruptive-technologies": ["disruptive-technologies"],
-  "system-of-numeration": ["system-of-numeration"],
 });
 
 const TYPE_BY_CATEGORY = {
@@ -122,20 +121,12 @@ function buildChapterQuestionBank() {
   // Prototype-free dictionary keeps the valid "constructor" slug addressable.
   const bySlug = Object.create(null);
 
-  const supplemental = questionBank.getSupplementalQuestionSets?.() || {};
-  const supplementalBySlug = Object.assign(Object.create(null), {
-    "system-of-numeration": supplemental.systemOfNumeration,
-  });
-
   for (const [bankSlug, targetSlugs] of Object.entries(SLUG_MAP)) {
-    const chapter = supplementalBySlug[bankSlug] || (questionBank.getChapterBySlug
+    const chapter = questionBank.getChapterBySlug
       ? questionBank.getChapterBySlug(bankSlug)
-      : questionBank.chapters.find((ch) => ch.slug === bankSlug));
+      : questionBank.chapters.find((ch) => ch.slug === bankSlug);
     if (!chapter) continue;
 
-    const chapterMetadata = bankSlug === "system-of-numeration"
-      ? { board: "ISC", class: "ISC XI", subject: "Computer Science", syllabusUnit: "Computer Number System", topic: "System of Numeration", difficulty: "Intermediate" }
-      : null;
     const normalized = [];
     for (const category of Object.keys(TYPE_BY_CATEGORY)) {
       const items = chapter[category];
@@ -144,7 +135,7 @@ function buildChapterQuestionBank() {
         const question = normalizeRealQuestion(item, TYPE_BY_CATEGORY[category], targetSlugs[0], (problem) =>
           invalidBankQuestions.push({ ...problem, bankSlug, category })
         );
-        if (question) normalized.push(chapterMetadata ? { ...question, ...chapterMetadata } : question);
+        if (question) normalized.push(question);
       }
     }
 

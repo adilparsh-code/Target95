@@ -18,7 +18,7 @@ const protectedPrefixes = [
 ];
 
 const authPages = new Set(["/login", "/register", "/forgot-password"]);
-const canonicalOrigin = "https://target95.web.app";
+const canonicalOrigin = "https://target95.vercel.app";
 
 function noindex(response) {
   response.headers.set("X-Robots-Tag", "noindex, nofollow");

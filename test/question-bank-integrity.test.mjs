@@ -144,6 +144,22 @@ test('programming solutions have balanced braces', () => {
   assert.deepEqual(unbalanced, [], `unbalanced solutions: ${unbalanced.join(', ')}`);
 });
 
+test('ISC supplemental datasets are excluded from the canonical ICSE Java route adapter', async () => {
+  const { chapterQuestionBankBySlug } = await import('../src/lib/javaChapterQuestionBank.js');
+  assert.equal(Object.hasOwn(chapterQuestionBankBySlug, 'system-of-numeration'), false);
+  assert.ok(questionBank.getSupplementalQuestionSets().systemOfNumeration);
+});
+
+test('Chapter 19 and 20 programming examples include complete executable solutions', () => {
+  const chapter19 = questionBank.getChapterBySlug('oop-concepts');
+  const chapter20 = questionBank.getChapterBySlug('disruptive-technologies');
+  for (const question of [...(chapter19.programmingQuestions || []), ...(chapter20.programmingQuestions || [])]) {
+    assert.ok(typeof question.solution === 'string' && question.solution.includes('public static void main'), `${question.id} must include a runnable main method`);
+    assert.equal(braceBalance(question.solution), 0, `${question.id} must have balanced braces`);
+    assert.ok(question.output, `${question.id} must document sample output`);
+  }
+});
+
 test('regressions: answers corrected after running the code in Java', () => {
   const find = (id) => allQuestions.find(({ question }) => question.id === id)?.question;
   // "Mississippi" contains "iss" twice, so both are replaced.

@@ -9,12 +9,10 @@ import {
 } from '../src/lib/boardprepCurriculum.mjs';
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
-// Counts cover published chapters only. The 56 official CISCE Mathematics chapters
-// were published on 10 December 2026 after internal QA. On 11 December 2026 the
-// ICSE IX Biology (11), ICSE X Physics (8), ICSE X Chemistry (12) and ISC XII
-// Chemistry (10) banks were published after strict QA. The supplementary ISC XI
-// induction chapter stays planned. That is the 136 -> 177 and 2168 -> 2960 rise.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 191, questions: 3268 };
+// BoardPrep content changes across independent subject PRs. Validate stable
+// curriculum dimensions here; chapter/question totals are derived from the data
+// and reported below rather than pinned to a branch-specific snapshot.
+const expected = { boards: 3, classes: 6, subjects: 75 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

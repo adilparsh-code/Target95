@@ -93,19 +93,40 @@ test('MCQs that refer to other options keep their option order', () => {
 /** Count braces outside string/char literals and comments. */
 function braceBalance(source) {
   let balance = 0;
+  let state = "code";
   for (let i = 0; i < source.length; i += 1) {
     const char = source[i];
-    if (char === '/' && source[i + 1] === '/') { while (i < source.length && source[i] !== '\n') i += 1; continue; }
-    if (char === '/' && source[i + 1] === '*') { i = source.indexOf('*/', i + 2); if (i < 0) return NaN; i += 1; continue; }
-    if (char === '"' || char === "'") {
-      i += 1;
-      while (i < source.length && source[i] !== char) { if (source[i] === '\\') i += 1; i += 1; }
+    const next = source[i + 1];
+
+    if (state === "line-comment") {
+      if (char === "\n") state = "code";
       continue;
     }
-    if (char === '{') balance += 1;
-    if (char === '}') balance -= 1;
+    if (state === "block-comment") {
+      if (char === "*" && next === "/") { state = "code"; i += 1; }
+      continue;
+    }
+    if (state === "string" || state === "char") {
+      if (char === "\\\\") { i += 1; continue; }
+      if ((state === "string" && char === '"') || (state === "char" && char === "'")) state = "code";
+      continue;
+    }
+    if (state === "template") {
+      if (char === "\\\\") { i += 1; continue; }
+      if (char === "`") state = "code";
+      continue;
+    }
+
+    if (char === "/" && next === "/") { state = "line-comment"; i += 1; continue; }
+    if (char === "/" && next === "*") { state = "block-comment"; i += 1; continue; }
+    if (char === '"') { state = "string"; continue; }
+    if (char === "'") { state = "char"; continue; }
+    if (char === "`") { state = "template"; continue; }
+    if (char === "{") balance += 1;
+    if (char === "}") balance -= 1;
+    if (balance < 0) return NaN;
   }
-  return balance;
+  return state === "code" || state === "line-comment" ? balance : NaN;
 }
 
 test('programming solutions have balanced braces', () => {

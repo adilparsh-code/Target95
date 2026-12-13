@@ -107,7 +107,7 @@ function braceBalance(source) {
       continue;
     }
     if (state === "string" || state === "char") {
-      if (char === "\\\\") { i += 1; continue; }
+      if (char === "\\") { i += 1; continue; }
       if ((state === "string" && char === '"') || (state === "char" && char === "'")) state = "code";
       continue;
     }

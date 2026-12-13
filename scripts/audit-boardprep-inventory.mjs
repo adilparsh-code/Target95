@@ -150,6 +150,7 @@ for (const board of report.boards) for (const cls of board.classes) for (const s
 report.totals = totals;
 
 const artifactsDir = path.join(process.cwd(), 'artifacts');
+// The script must work from a clean checkout where no generated output folder exists.
 fs.mkdirSync(artifactsDir, { recursive: true });
 fs.writeFileSync(path.join(artifactsDir, 'boardprep-inventory.json'), JSON.stringify(report, null, 2));
 

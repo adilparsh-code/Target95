@@ -32,9 +32,9 @@
   },
   "learningOutcomes": [
     "Distinguish heat from temperature and state appropriate units for heat and temperature.",
-    "Define heat capacity and specific heat capacity and use their relations in calculations.",
+    "Define heat capacity and specific heat capacity, use their relations in calculations, convert calorie and joule, and recall standard specific-heat values for ice, water and copper.",
     "Explain calorimetry and the principle of method of mixtures, including the heat-balance equation.",
-    "Solve numerical problems involving heat loss, heat gain and specific heat capacity.",
+    "Solve numerical problems involving heat loss, heat gain, specific heat capacity and calorie-joule conversion.",
     "Explain change of state, the heating curve of water and specific latent heat of fusion, and solve simple fusion numericals."
   ],
   "learn": [
@@ -117,6 +117,30 @@
       ]
     },
     {
+      "id": "specific-heat-values-and-water",
+      "title": "Calorie, Specific-Heat Values and Water",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Heat is measured in joules (J), the SI unit, and also in calories (cal). One small calorie is the heat required to raise the temperature of 1 g of water by 1 °C (approximately, under standard conditions). The conversion is 1 cal = 4.186 J (approximately); therefore 1 kcal = 1000 cal = 4186 J. Convert calories to joules by multiplying by 4.186, and joules to calories by dividing by 4.186."
+        },
+        {
+          "type": "paragraph",
+          "text": "Approximate specific heat capacities commonly used for school-level comparisons are: ice = 2,100 J kg⁻¹ K⁻¹ (0.5 cal g⁻¹ °C⁻¹), water = 4,200 J kg⁻¹ K⁻¹ (1 cal g⁻¹ °C⁻¹), and copper = 390 J kg⁻¹ K⁻¹ (about 0.093 cal g⁻¹ °C⁻¹). These are rounded reference values; use any different value supplied in a numerical question."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Water has a much higher specific heat capacity than many common materials, so a large amount of heat is needed to change its temperature by a given amount.",
+            "Large water bodies warm and cool slowly. Coastal areas therefore often have a smaller daily and seasonal temperature range than inland areas.",
+            "Sea and land breezes are linked to the different rates at which land and water heat and cool; the detailed meteorology is not required here.",
+            "Water can moderate temperature in aquatic habitats and is useful as a coolant in car radiators and industrial systems.",
+            "In simple comparisons, always compare equal masses receiving or losing equal heat: the substance with the larger specific heat capacity has the smaller temperature change."
+          ]
+        }
+      ]
+    },
+    {
       "id": "change-of-state",
       "title": "Change of State and Heating Curve",
       "blocks": [
@@ -183,6 +207,9 @@
     "Heat capacity C = Q/ΔT; its SI unit is J K⁻¹.",
     "Specific heat capacity c = Q/(mΔT); its SI unit is J kg⁻¹ K⁻¹.",
     "For a temperature change without a change of state, Q = mcΔT.",
+    "1 small calorie ≈ 4.186 J; 1 kcal = 1000 cal ≈ 4186 J.",
+    "Approximate specific heat capacities: ice 2,100, water 4,200 and copper 390 J kg⁻¹ K⁻¹.",
+    "The high specific heat capacity of water moderates temperatures, slows warming and cooling of large water bodies, and supports its use as a coolant.",
     "The method of mixtures uses heat lost = heat gained when the system is effectively insulated.",
     "During melting of a pure substance, temperature remains constant while latent heat is absorbed.",
     "Specific latent heat of fusion L_f is heat needed to melt unit mass at the melting point; Q = mL_f.",
@@ -191,6 +218,9 @@
   "examFocus": [
     "Define heat, temperature, heat capacity and specific heat capacity, with SI units.",
     "Derive or use Q = mcΔT and solve specific-heat-capacity numericals.",
+    "Convert heat between calories and joules using 1 cal ≈ 4.186 J.",
+    "Recall and compare the approximate specific heat capacities of ice, water and copper.",
+    "Explain natural phenomena and practical consequences of water's high specific heat capacity, including moderation of coastal temperatures and its use as a coolant.",
     "State the principle of method of mixtures and apply heat lost = heat gained.",
     "Solve mixture numericals involving masses, specific heat capacities and initial/final temperatures.",
     "Explain the heating curve of water and identify the melting plateau.",
@@ -245,6 +275,10 @@
     {
       "word": "Heating curve",
       "meaning": "Graph showing temperature changes and phase-change plateaus as heat is supplied."
+    },
+    {
+      "word": "Calorie",
+      "meaning": "A non-SI unit of heat energy; one small calorie is approximately 4.186 joules."
     }
   ],
   "questions": [
@@ -386,22 +420,36 @@
     },
     {
       "id": "icse-10-phy-q-heat-09",
-      "type": "fill-blank",
+      "type": "mcq",
       "difficulty": "easy",
       "marks": 1,
-      "prompt": "The quantity of heat required to raise a whole body's temperature by 1 K is its ________.",
-      "answer": "heat capacity",
-      "explanation": "Heat capacity refers to a body, not unit mass.",
+      "prompt": "One small calorie is approximately equal to:",
+      "options": [
+        "0.4186 J",
+        "4.186 J",
+        "41.86 J",
+        "418.6 J"
+      ],
+      "correctIndex": 1,
+      "answer": "4.186 J",
+      "explanation": "The small calorie is a non-SI heat unit; 1 cal ≈ 4.186 J.",
       "origin": "practice"
     },
     {
       "id": "icse-10-phy-q-heat-10",
-      "type": "fill-blank",
+      "type": "mcq",
       "difficulty": "medium",
       "marks": 1,
-      "prompt": "The principle used in calorimetry of mixtures is heat lost = heat ________.",
-      "answer": "gained",
-      "explanation": "The thermal energy lost by a hotter body is gained by colder bodies when surroundings are ignored.",
+      "prompt": "Which substance has the greatest specific heat capacity among the following approximate values?",
+      "options": [
+        "Copper (390 J kg⁻¹ K⁻¹)",
+        "Ice (2,100 J kg⁻¹ K⁻¹)",
+        "Water (4,200 J kg⁻¹ K⁻¹)",
+        "All are equal"
+      ],
+      "correctIndex": 2,
+      "answer": "Water (4,200 J kg⁻¹ K⁻¹)",
+      "explanation": "Water's high specific heat capacity means more heat is required per kilogram for each kelvin rise.",
       "origin": "practice"
     },
     {
@@ -409,9 +457,9 @@
       "type": "fill-blank",
       "difficulty": "medium",
       "marks": 1,
-      "prompt": "The SI unit of specific latent heat of fusion is ________.",
-      "answer": "J kg⁻¹",
-      "explanation": "Latent heat of fusion is heat per unit mass.",
+      "prompt": "The approximate specific heat capacity of copper is ________ J kg⁻¹ K⁻¹.",
+      "answer": "390",
+      "explanation": "A commonly used rounded school-level value for copper is about 390 J kg⁻¹ K⁻¹.",
       "origin": "practice"
     },
     {
@@ -419,29 +467,29 @@
       "type": "short",
       "difficulty": "easy",
       "marks": 2,
-      "prompt": "Define specific heat capacity and state its SI unit.",
-      "answer": "Specific heat capacity is the heat required to raise the temperature of unit mass of a substance by 1 K. Its SI unit is J kg⁻¹ K⁻¹.",
-      "explanation": "The definition must include unit mass and one-kelvin temperature rise.",
+      "prompt": "State the approximate specific heat capacities of ice, water and copper in SI units.",
+      "answer": "Ice: 2,100 J kg⁻¹ K⁻¹; water: 4,200 J kg⁻¹ K⁻¹; copper: 390 J kg⁻¹ K⁻¹. These are approximate reference values.",
+      "explanation": "Accept suitably rounded values consistent with the reference values taught.",
       "origin": "practice"
     },
     {
       "id": "icse-10-phy-q-heat-13",
       "type": "short",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "marks": 2,
-      "prompt": "Distinguish between heat and temperature.",
-      "answer": "Heat is energy transferred because of a temperature difference and is measured in joules. Temperature indicates the thermal state of a body and is measured in kelvin or degrees Celsius.",
-      "explanation": "Heat is energy transfer; temperature is a measure of thermal state.",
+      "prompt": "Give two consequences of the high specific heat capacity of water.",
+      "answer": "Large water bodies warm and cool slowly, which moderates the climate of nearby coastal areas. Water is also useful as a coolant because it can absorb much heat with a relatively small temperature rise.",
+      "explanation": "Any two valid consequences or applications of water's high specific heat capacity earn credit.",
       "origin": "practice"
     },
     {
       "id": "icse-10-phy-q-heat-14",
       "type": "short",
-      "difficulty": "medium",
-      "marks": 3,
-      "prompt": "State the principle of method of mixtures.",
-      "answer": "When bodies at different temperatures are placed in an effectively insulated system, heat lost by the hotter body equals heat gained by the colder body or bodies until thermal equilibrium is reached.",
-      "explanation": "Mention conservation of energy and the insulated-system condition.",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Convert 5 kcal into joules, taking 1 cal = 4.186 J.",
+      "answer": "5 kcal = 5,000 cal. Heat = 5,000 × 4.186 = 20,930 J.",
+      "explanation": "Convert kilocalories to calories first, then multiply by 4.186 J per calorie.",
       "origin": "practice"
     },
     {
@@ -525,5 +573,5 @@
       "origin": "practice"
     }
   ],
-  "reviewNote": "Created 13 December 2026 against the official CISCE ICSE Examination Year 2027 Physics syllabus, Section 5 Heat. Coverage is limited to calorimetry, method of mixtures, heat capacity, specific heat capacity, heat loss/gain numericals and latent heat of fusion. The question bank is independently authored; external subject-expert sign-off has not been recorded."
+  "reviewNote": "Created 13 December 2026 against the official CISCE ICSE Examination Year 2027 Physics syllabus, Section 5 Heat. Includes calorie-joule conversion, approximate reference specific-heat values for ice, water and copper, consequences of water's high specific heat, calorimetry, method of mixtures, heat loss/gain numericals and latent heat of fusion. Values are rounded school-level references; accept question-supplied data. The question bank is independently authored; external subject-expert sign-off has not been recorded."
 }

@@ -112,8 +112,9 @@ function braceBalance(source) {
       continue;
     }
     if (state === "template") {
-      if (char === "\\\\") { i += 1; continue; }
+      if (char === "\\") { i += 1; continue; }
       if (char === "`") state = "code";
+      // Template text is data: ignore its braces when scanning Java source.
       continue;
     }
 

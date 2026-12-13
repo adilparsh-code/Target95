@@ -108,7 +108,7 @@ function renderContent(content) {
       return <h3 key={index} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), index)}</h3>;
     }
 
-    const codeMatch = text.match(/^\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\\n([\\s\\S]*?)\\n\x60\x60\x60$/);
+    const codeMatch = text.match(/^\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)\n\x60\x60\x60$/);
     if (codeMatch) {
       return (
         <pre key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
@@ -117,7 +117,7 @@ function renderContent(content) {
       );
     }
 
-    const lines = text.split("\\n").map((line) => line.trim()).filter(Boolean);
+    const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
     const isMarkdownTable = lines.length >= 3
       && lines.every((line) => line.startsWith("|") && line.endsWith("|"))
       && lines[1].split("|").slice(1, -1).every((cell) => /^:?-{3,}:?$/.test(cell.trim()));

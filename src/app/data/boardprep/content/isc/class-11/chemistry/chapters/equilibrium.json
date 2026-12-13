@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-chem-equilibrium",
+  "title": "Equilibrium",
+  "kind": "chemistry",
+  "tagline": "Dynamic chemical equilibrium, equilibrium constants and the behaviour of acids, bases and salts in water.",
+  "reviewStatus": "draft",
+  "reviewNote": "Draft authored 13 December 2026. Requires Chemistry teacher review, independent numerical checking and syllabus-specific assessment review before publication.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original BoardPrep lesson draft for the CISCE ISC Class XI Chemistry Year 2027 unit Equilibrium. Independently written; no textbook passage or examination paper reproduced."
+  },
+  "overview": {
+    "intro": "Chemical equilibrium is a dynamic state in which forward and reverse reaction rates are equal. This chapter develops equilibrium constants, gas-phase relations, reaction quotients and Le Chatelier's principle. It then considers ionic equilibria in aqueous solutions: strong and weak acids and bases, pH, buffers, salt hydrolysis and solubility product. Quantitative problems require balanced equations, correctly written equilibrium expressions and careful use of approximations.",
+    "facts": [
+      {
+        "label": "Equilibrium condition",
+        "value": "Forward rate = reverse rate"
+      },
+      {
+        "label": "Concentration constant",
+        "value": "Kc = product concentrations raised to coefficients / reactant concentrations raised to coefficients"
+      },
+      {
+        "label": "Gas relation",
+        "value": "Kp = Kc(RT)^Delta n_g"
+      },
+      {
+        "label": "Reaction quotient",
+        "value": "Q compared with K predicts the direction of net change"
+      },
+      {
+        "label": "pH",
+        "value": "pH = -log10[H+] for dilute aqueous solutions"
+      },
+      {
+        "label": "Solubility product",
+        "value": "Ksp is the product of equilibrium ion concentrations raised to stoichiometric powers"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain dynamic equilibrium in a closed system.",
+    "Write Kc and Kp expressions for homogeneous and heterogeneous equilibria.",
+    "Relate Kp and Kc using gaseous mole change.",
+    "Use Q versus K to predict the direction of reaction.",
+    "Apply Le Chatelier's principle to concentration, pressure and temperature changes.",
+    "Calculate pH for strong acids and bases and estimate weak-acid ionisation.",
+    "Explain buffers and the common-ion effect.",
+    "Write Ksp expressions and calculate simple solubility values."
+  ],
+  "learn": [
+    {
+      "id": "the-nature-of-equilibrium",
+      "title": "The nature of chemical equilibrium",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A reversible reaction proceeds in both directions. At the beginning, the forward rate may be large because reactants are abundant. As products accumulate, the reverse rate increases. In a closed system the rates can become equal. The concentrations then remain constant, but both reactions continue at molecular level; this is dynamic equilibrium. Equal rates do not require equal concentrations."
+        },
+        {
+          "type": "paragraph",
+          "text": "Equilibrium is established for a given temperature and set of conditions. A homogeneous equilibrium has all reacting species in one phase. A heterogeneous equilibrium involves more than one phase. The activity of a pure solid or pure liquid is constant and is omitted from the usual equilibrium-constant expression. The equilibrium constant is specific to the balanced reaction as written; reversing the equation gives its reciprocal and multiplying coefficients by a factor raises K to that power."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Dynamic equilibrium",
+              "meaning": "A condition where forward and reverse reaction rates are equal and concentrations remain constant."
+            },
+            {
+              "term": "Homogeneous equilibrium",
+              "meaning": "An equilibrium in which all reacting species are in the same phase."
+            },
+            {
+              "term": "Heterogeneous equilibrium",
+              "meaning": "An equilibrium involving species in more than one phase."
+            },
+            {
+              "term": "Equilibrium constant",
+              "meaning": "The equilibrium value of the reaction quotient at a specified temperature."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Why do concentrations remain constant at equilibrium?",
+              "note": "The forward and reverse reaction rates are equal, so each species is formed and consumed at the same rate."
+            },
+            {
+              "text": "Write the equilibrium expression for CaCO3(s) ⇌ CaO(s) + CO2(g).",
+              "note": "Kp = P_CO2. Pure solids CaCO3 and CaO are omitted from the expression."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equilibrium-constant-and-le-chatelier",
+      "title": "Equilibrium constants, Q and Le Chatelier's principle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For aA + bB reversible reaction cC + dD, Kc = [C]^c[D]^d/[A]^a[B]^b, using equilibrium concentrations and omitting pure solids and liquids. For gaseous species, Kp is written with partial pressures. The relationship is Kp = Kc(RT)^Delta n_g, where Delta n_g is total gaseous product coefficients minus gaseous reactant coefficients. Use a balanced equation and include only gaseous species in Delta n_g."
+        },
+        {
+          "type": "paragraph",
+          "text": "The reaction quotient Q has the same form as K but uses the current composition. If Q is less than K, net forward reaction occurs; if Q is greater than K, net reverse reaction occurs; if they are equal, the system is at equilibrium. Le Chatelier's principle says a system at equilibrium shifts in a direction that tends to oppose a change in concentration, pressure or temperature. A catalyst increases forward and reverse rates but does not change K or the equilibrium composition at fixed temperature."
+        },
+        {
+          "type": "table",
+          "caption": "Common disturbances and equilibrium response",
+          "columns": [
+            "Disturbance",
+            "Typical shift",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "Add reactant",
+              "Toward products",
+              "Consumes added reactant"
+            ],
+            [
+              "Remove product",
+              "Toward products",
+              "Replaces removed product"
+            ],
+            [
+              "Increase pressure",
+              "Toward fewer gas moles",
+              "Only when gaseous mole counts differ"
+            ],
+            [
+              "Increase temperature",
+              "Endothermic direction",
+              "Heat is treated as a reactant or product"
+            ],
+            [
+              "Add catalyst",
+              "No change in position",
+              "Both rates increase"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "For N2(g) + 3H2(g) ⇌ 2NH3(g), calculate Delta n_g.",
+              "note": "Delta n_g = 2 - (1 + 3) = -2. Thus Kp = Kc(RT)^-2."
+            },
+            {
+              "text": "For N2O4(g) ⇌ 2NO2(g), [N2O4] = 0.20 M and [NO2] = 0.40 M at equilibrium. Calculate Kc.",
+              "note": "Kc = [NO2]^2/[N2O4] = 0.40^2/0.20 = 0.16."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ionic-equilibrium-and-ph",
+      "title": "Ionic equilibrium: acids, bases and pH",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A strong acid or base is treated as essentially completely ionised in dilute water. For a monoprotic strong acid, [H+] is approximately its concentration. A weak acid HA ionises partially: HA ⇌ H+ + A-, with Ka = [H+][A-]/[HA]. A weak base B reacts with water to form its conjugate acid and hydroxide, and Kb measures the equilibrium. For conjugate acid-base pairs at 25 C, Ka Kb = Kw, where Kw is the ionic product of water, approximately 1.0 x 10^-14."
+        },
+        {
+          "type": "paragraph",
+          "text": "pH = -log10[H+] and pOH = -log10[OH-]. At 25 C for dilute aqueous solutions, pH + pOH = 14. For a weak monoprotic acid of initial concentration C with small ionisation x, Ka = x^2/(C-x), which can be approximated as x = sqrt(Ka C) only if x is small compared with C. Check the assumption after calculating x; if it is not small, solve the quadratic."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Calculate the pH of 1.0 x 10^-3 M HCl at 25 C.",
+              "note": "HCl is a strong monoprotic acid, so [H+] = 1.0 x 10^-3 M. pH = -log10(10^-3) = 3."
+            },
+            {
+              "text": "Ka = 1.0 x 10^-5 and initial HA concentration is 0.10 M. Estimate [H+].",
+              "note": "[H+] approximately sqrt(Ka C) = sqrt(1.0 x 10^-5 x 0.10) = 1.0 x 10^-3 M, which is 1% of 0.10 M; the small-ionisation approximation is reasonable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buffers-hydrolysis-and-solubility",
+      "title": "Buffers, salt hydrolysis and solubility product",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A buffer contains a weak acid and its conjugate base, or a weak base and its conjugate acid. It resists a large pH change when small amounts of acid or base are added. For an acidic buffer, pH = pKa + log([salt]/[acid]) under the dilute-solution approximation. Added H+ is consumed by the conjugate base; added OH- is consumed by the weak acid."
+        },
+        {
+          "type": "paragraph",
+          "text": "Salt hydrolysis occurs when ions from a dissolved salt react with water. A salt of a strong acid and strong base is approximately neutral at 25 C; a salt of a weak acid and strong base tends to give a basic solution; a salt of a strong acid and weak base tends to give an acidic solution. A sparingly soluble salt establishes a dissolution equilibrium. For AgCl(s) ⇌ Ag+ + Cl-, Ksp = [Ag+][Cl-]. For CaF2(s) ⇌ Ca2+ + 2F-, Ksp = [Ca2+][F-]^2. A common ion generally lowers solubility by shifting the dissolution equilibrium toward the solid."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Write Ksp for CaF2.",
+              "note": "Ksp = [Ca2+][F-]^2. The pure solid is omitted and the fluoride concentration is squared."
+            },
+            {
+              "text": "Why does acetate buffer resist added acid?",
+              "note": "The acetate ion consumes added H+ to form weak ethanoic acid, so the free hydrogen-ion concentration does not rise as much as it would in an unbuffered solution."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Dynamic equilibrium concentration-time curves",
+      "description": "Plot concentration against time for a reversible reaction. Reactant concentration decreases and levels off; product concentration increases and levels off. Label the plateau as equilibrium, not completion.",
+      "labels": [
+        "concentration",
+        "time",
+        "forward rate equals reverse rate",
+        "constant concentrations"
+      ]
+    },
+    {
+      "caption": "Le Chatelier pressure shift",
+      "description": "Two gas containers show the same reversible reaction before and after compression. An arrow indicates the equilibrium shift toward the side with fewer gaseous particles.",
+      "labels": [
+        "compression",
+        "fewer gas moles",
+        "equilibrium shift",
+        "constant temperature"
+      ]
+    },
+    {
+      "caption": "Buffer action",
+      "description": "A weak acid HA and conjugate base A- are shown in solution. Added H+ is captured by A- to form HA; added OH- is neutralised by HA to form A- and water.",
+      "labels": [
+        "weak acid HA",
+        "conjugate base A-",
+        "added H+",
+        "added OH-",
+        "water"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Equilibrium is dynamic: forward and reverse reaction rates are equal.",
+    "K expressions omit pure solids and liquids; Kp and Kc are related through gaseous Delta n_g.",
+    "Q below K means net forward reaction; Q above K means net reverse reaction.",
+    "A catalyst changes rate, not K or equilibrium composition.",
+    "Strong acids and bases are treated as fully ionised in dilute school-level calculations.",
+    "Use the small-ionisation approximation for weak acids only after checking it.",
+    "Buffers contain a weak acid/base and its conjugate partner.",
+    "Ksp omits the pure solid and uses ion concentrations with stoichiometric powers."
+  ],
+  "examFocus": [
+    "Write a correctly balanced expression before substituting values.",
+    "Count only gaseous moles for Kp/Kc.",
+    "Use an ICE table for equilibrium concentration calculations.",
+    "State temperature when quoting a K value.",
+    "Show the approximation and verify that ionisation is small.",
+    "Write the complete Ksp expression before calculating solubility."
+  ],
+  "vocabulary": [
+    {
+      "word": "Equilibrium constant",
+      "meaning": "The reaction quotient evaluated at equilibrium for a specified temperature.",
+      "context": "Kc for N2O4 ⇌ 2NO2 is [NO2]^2/[N2O4]."
+    },
+    {
+      "word": "Reaction quotient",
+      "meaning": "The equilibrium-expression form evaluated at current rather than equilibrium composition.",
+      "context": "Comparing Q with K predicts the direction of net change."
+    },
+    {
+      "word": "Common-ion effect",
+      "meaning": "Suppression of ionisation or solubility by adding an ion already present in an equilibrium.",
+      "context": "Adding chloride ion lowers AgCl solubility."
+    },
+    {
+      "word": "Buffer",
+      "meaning": "A solution that resists small additions of acid or base.",
+      "context": "Ethanoic acid and sodium ethanoate form an acidic buffer."
+    },
+    {
+      "word": "Hydrolysis",
+      "meaning": "Reaction of an ion with water to form acidic or basic species.",
+      "context": "Ammonium ion hydrolysis makes ammonium chloride solution acidic."
+    },
+    {
+      "word": "Solubility product",
+      "meaning": "The equilibrium product of dissolved-ion activities for a sparingly soluble salt.",
+      "context": "Ksp of AgCl is [Ag+][Cl-]."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-chem-q-equil-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "At dynamic equilibrium in a closed system:",
+      "options": [
+        "Forward and reverse reactions stop",
+        "Forward and reverse rates are equal",
+        "Reactant and product concentrations must be equal",
+        "The reaction has zero activation energy"
+      ],
+      "correctIndex": 1,
+      "answer": "Forward and reverse rates are equal",
+      "explanation": "Dynamic equilibrium is reached when opposing reaction rates are equal, so macroscopic concentrations remain constant.",
+      "commonMistake": "Assuming equal rates means equal amounts of reactants and products."
+    },
+    {
+      "id": "isc-11-chem-q-equil-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "For aA + bB ⇌ cC + dD, the Kc expression uses:",
+      "options": [
+        "Only solid concentrations",
+        "Equilibrium concentrations with stoichiometric powers",
+        "Initial concentrations only",
+        "Rate constants added together"
+      ],
+      "correctIndex": 1,
+      "answer": "Equilibrium concentrations with stoichiometric powers",
+      "explanation": "The law of mass action uses equilibrium concentrations raised to the coefficients, omitting pure solids and liquids.",
+      "commonMistake": "Using initial concentrations instead of equilibrium values."
+    },
+    {
+      "id": "isc-11-chem-q-equil-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "A catalyst added to a system at equilibrium:",
+      "options": [
+        "Increases Kc",
+        "Decreases Kc",
+        "Does not change Kc",
+        "Shifts equilibrium only to products"
+      ],
+      "correctIndex": 2,
+      "answer": "Does not change Kc",
+      "explanation": "A catalyst speeds forward and reverse reactions and changes the time to equilibrium, not the equilibrium constant.",
+      "commonMistake": "Thinking a catalyst changes the thermodynamic position of equilibrium."
+    },
+    {
+      "id": "isc-11-chem-q-equil-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "For an exothermic equilibrium, increasing temperature generally shifts equilibrium:",
+      "options": [
+        "Toward products",
+        "Toward reactants",
+        "Without any change",
+        "Only if a catalyst is present"
+      ],
+      "correctIndex": 1,
+      "answer": "Toward reactants",
+      "explanation": "Heat behaves like a product in an exothermic forward reaction, so added heat favours the reverse direction.",
+      "commonMistake": "Treating heat as a catalyst rather than a thermodynamic condition."
+    },
+    {
+      "id": "isc-11-chem-q-equil-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "For N2(g) + 3H2(g) ⇌ 2NH3(g), the relation between Kp and Kc is:",
+      "options": [
+        "Kp = Kc(RT)^2",
+        "Kp = Kc(RT)^-2",
+        "Kp = Kc(RT)^4",
+        "Kp = Kc"
+      ],
+      "correctIndex": 1,
+      "answer": "Kp = Kc(RT)^-2",
+      "explanation": "Delta n_g = 2 - (1 + 3) = -2, so Kp = Kc(RT)^Delta n_g = Kc(RT)^-2.",
+      "commonMistake": "Subtracting reactant coefficients in the wrong order."
+    },
+    {
+      "id": "isc-11-chem-q-equil-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The pH of 1.0 x 10^-3 mol L^-1 HCl at 25 C is approximately:",
+      "options": [
+        "2",
+        "3",
+        "7",
+        "11"
+      ],
+      "correctIndex": 1,
+      "answer": "3",
+      "explanation": "HCl is a strong acid, so [H+] is approximately 1.0 x 10^-3 mol L^-1 and pH = 3.",
+      "commonMistake": "Using pOH rather than pH."
+    },
+    {
+      "id": "isc-11-chem-q-equil-07",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "A buffer solution resists change in pH because it contains:",
+      "options": [
+        "Only a strong acid",
+        "A weak acid and its conjugate base, or a weak base and its conjugate acid",
+        "Only water",
+        "A concentrated salt of a strong acid"
+      ],
+      "correctIndex": 1,
+      "answer": "A weak acid and its conjugate base, or a weak base and its conjugate acid",
+      "explanation": "The conjugate pair consumes small additions of acid or base, limiting the pH change.",
+      "commonMistake": "Calling any salt solution a buffer."
+    },
+    {
+      "id": "isc-11-chem-q-equil-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "For AgCl(s) ⇌ Ag+(aq) + Cl-(aq), Ksp is:",
+      "options": [
+        "[AgCl]",
+        "[Ag+][Cl-]",
+        "[Ag+]/[Cl-]",
+        "[AgCl]/[Ag+][Cl-]"
+      ],
+      "correctIndex": 1,
+      "answer": "[Ag+][Cl-]",
+      "explanation": "The activity of a pure solid is unity and is omitted from the solubility-product expression.",
+      "commonMistake": "Including the concentration of the pure solid."
+    },
+    {
+      "id": "isc-11-chem-q-equil-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The negative logarithm of hydrogen-ion activity is called ________.",
+      "answer": "pH",
+      "explanation": "pH is defined as the negative base-ten logarithm of hydrogen-ion activity; concentration is used for dilute school-level solutions.",
+      "commonMistake": "Writing pOH instead of pH."
+    },
+    {
+      "id": "isc-11-chem-q-equil-10",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "For a gaseous equilibrium, Kp = Kc(RT) to the power ________.",
+      "answer": "Delta n_g",
+      "explanation": "Delta n_g is gaseous product stoichiometric moles minus gaseous reactant stoichiometric moles.",
+      "commonMistake": "Using total moles of all species including solids and liquids."
+    },
+    {
+      "id": "isc-11-chem-q-equil-11",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Explain why chemical equilibrium is described as dynamic.",
+      "answer": "At equilibrium the forward and reverse reactions continue to occur, but at equal rates. Because the rates are equal, concentrations remain constant even though molecules keep reacting in both directions.",
+      "explanation": "Dynamic equilibrium is not a state in which molecular change stops.",
+      "commonMistake": "Saying that the reaction has stopped because the concentrations are constant."
+    },
+    {
+      "id": "isc-11-chem-q-equil-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State Le Chatelier's principle.",
+      "answer": "When a system at equilibrium is disturbed by a change in concentration, pressure or temperature, it shifts in a direction that tends to oppose the imposed change and establish a new equilibrium.",
+      "explanation": "The principle predicts direction of shift after a disturbance, not the speed of response.",
+      "commonMistake": "Claiming that a catalyst shifts equilibrium."
+    },
+    {
+      "id": "isc-11-chem-q-equil-13",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Why does a catalyst not change the equilibrium constant?",
+      "answer": "A catalyst lowers activation energy for both forward and reverse reactions. It increases both rates without changing the standard Gibbs energy difference between reactants and products, so the equilibrium constant remains unchanged.",
+      "explanation": "K is thermodynamic and depends on temperature, not on reaction pathway speed.",
+      "commonMistake": "Assuming the faster reaction must give a larger equilibrium yield."
+    },
+    {
+      "id": "isc-11-chem-q-equil-14",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "What is a buffer solution? Give one example.",
+      "answer": "A buffer solution resists a large change in pH when small amounts of acid or base are added. An acidic buffer can be made from ethanoic acid and sodium ethanoate; a basic buffer can be made from ammonia and ammonium chloride.",
+      "explanation": "A buffer contains a weak acid/base and its conjugate partner in appreciable amounts.",
+      "commonMistake": "Using a strong acid with a neutral salt as a typical buffer."
+    },
+    {
+      "id": "isc-11-chem-q-equil-15",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Differentiate between Kc and Qc and explain how Qc predicts the direction of reaction.",
+      "answer": "Kc is the reaction quotient evaluated at equilibrium at a given temperature. Qc has the same mathematical form but is evaluated at the current concentrations. If Qc is less than Kc, the reaction proceeds forward; if Qc is greater than Kc, it proceeds in reverse; if they are equal, the system is at equilibrium.",
+      "explanation": "Both expressions use the same stoichiometric powers, but only K is defined at equilibrium.",
+      "commonMistake": "Comparing Qc with zero rather than with Kc."
+    },
+    {
+      "id": "isc-11-chem-q-equil-16",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Explain the effect of concentration, pressure and temperature on the Haber equilibrium.",
+      "answer": "For N2 + 3H2 ⇌ 2NH3, adding nitrogen or hydrogen shifts equilibrium toward ammonia. Removing ammonia also favours more product. Increasing pressure favours the side with fewer gaseous moles: two moles on the product side compared with four on the reactant side, so it favours ammonia. The forward reaction is exothermic, so lowering temperature favours ammonia at equilibrium, although the rate becomes slower. A catalyst increases the rate at which equilibrium is reached but does not change equilibrium composition.",
+      "explanation": "Use the balanced equation to count gaseous moles and identify the forward reaction as exothermic.",
+      "commonMistake": "Saying pressure favours the side with more gas molecules."
+    },
+    {
+      "id": "isc-11-chem-q-equil-17",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Describe how an acidic buffer made from ethanoic acid and sodium ethanoate resists pH change.",
+      "answer": "Ethanoic acid is a weak acid and partially ionises: CH3COOH ⇌ H+ + CH3COO-. Sodium ethanoate supplies a high concentration of CH3COO-. Added acid is consumed by acetate to form ethanoic acid; added base is consumed by ethanoic acid to form acetate and water. The ratio of conjugate base to weak acid changes only slightly for small additions, so pH changes relatively little. The Henderson-Hasselbalch relation is pH = pKa + log([CH3COO-]/[CH3COOH]) for a dilute solution.",
+      "explanation": "The common-ion acetate limits weak-acid ionisation, and the buffer consumes small additions of acid and base.",
+      "commonMistake": "Describing the buffer as neutralising only added acid but not added base."
+    },
+    {
+      "id": "isc-11-chem-q-equil-18",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "For N2O4(g) ⇌ 2NO2(g), the equilibrium concentrations are [N2O4] = 0.20 M and [NO2] = 0.40 M. Calculate Kc.",
+      "answer": "Kc = [NO2]^2/[N2O4] = (0.40)^2/0.20 = 0.16.",
+      "explanation": "Substitute equilibrium concentrations and raise each term to its stoichiometric coefficient.",
+      "commonMistake": "Forgetting to square the NO2 concentration."
+    },
+    {
+      "id": "isc-11-chem-q-equil-19",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "For H2(g) + I2(g) ⇌ 2HI(g), Kc = 64. Initially [H2] = [I2] = 1.0 M and [HI] = 0. Calculate equilibrium [HI] using an ICE table.",
+      "answer": "Let x M of H2 and I2 react. At equilibrium H2 = 1 - x, I2 = 1 - x and HI = 2x. Kc = (2x)^2/(1 - x)^2 = 64. Taking the positive square root gives 2x/(1 - x) = 8, so 2x = 8 - 8x and x = 0.80 M. Therefore [HI] = 1.60 M and [H2] = [I2] = 0.20 M.",
+      "explanation": "Use the positive root because concentrations cannot be negative.",
+      "commonMistake": "Setting HI equal to x instead of 2x because its coefficient is two."
+    },
+    {
+      "id": "isc-11-chem-q-equil-20",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Calculate the pH of 0.010 M HCl at 25 C, assuming complete ionisation.",
+      "answer": "For a strong monoprotic acid, [H+] = 0.010 mol L^-1 = 1.0 x 10^-2 M. pH = -log10(1.0 x 10^-2) = 2.00.",
+      "explanation": "A strong monoprotic acid contributes one mole of H+ per mole of acid.",
+      "commonMistake": "Using the concentration exponent as the pH without checking the logarithm."
+    },
+    {
+      "id": "isc-11-chem-q-equil-21",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "A saturated AgCl solution has [Ag+] = [Cl-] = 1.3 x 10^-5 M. Calculate Ksp.",
+      "answer": "Ksp = [Ag+][Cl-] = (1.3 x 10^-5)^2 = 1.69 x 10^-10.",
+      "explanation": "For a 1:1 salt, the ion concentrations are equal in pure water when no common ion is present.",
+      "commonMistake": "Multiplying by the solid AgCl concentration."
+    },
+    {
+      "id": "isc-11-chem-q-equil-22",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "At 298 K, Kc for a reaction is 4.0 x 10^2. Calculate Delta G degree using Delta G degree = -RT ln K. Use R = 8.314 J mol^-1 K^-1.",
+      "answer": "Delta G degree = -(8.314)(298) ln(400). Since ln(400) = 5.991, Delta G degree = -14840 J mol^-1, approximately -14.8 kJ mol^-1.",
+      "explanation": "Use the natural logarithm and convert joules to kilojoules at the end.",
+      "commonMistake": "Using log base 10 without multiplying by 2.303."
+    }
+  ]
+}

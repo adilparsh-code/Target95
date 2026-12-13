@@ -1,0 +1,657 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-chem-thermodynamics",
+  "title": "Chemical Thermodynamics",
+  "kind": "chemistry",
+  "tagline": "A quantitative account of heat, work, energy and the direction of chemical change.",
+  "reviewStatus": "draft",
+  "reviewNote": "Draft authored 13 December 2026. Requires Chemistry teacher review, numerical audit and question-key verification before publication; external subject-expert sign-off is not claimed.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original BoardPrep lesson draft for the CISCE ISC Class XI Chemistry Year 2027 unit Chemical Thermodynamics. Independently written; no textbook passage or examination paper reproduced."
+  },
+  "overview": {
+    "intro": "Chemical thermodynamics studies energy changes during physical and chemical processes. It gives precise language for systems, surroundings, heat, work and state functions, then uses the first law to track energy. Enthalpy and calorimetry make heat changes measurable; Hess's law calculates reaction enthalpy from known steps. Entropy describes energy dispersal and the number of accessible microscopic arrangements. Gibbs free energy combines enthalpy and entropy to predict spontaneity at constant temperature and pressure. Thermodynamics predicts feasibility, not reaction speed.",
+    "facts": [
+      {
+        "label": "First law",
+        "value": "Delta U = q + w (work done on the system is positive)"
+      },
+      {
+        "label": "Pressure-volume work",
+        "value": "w = -P_ext Delta V at constant external pressure"
+      },
+      {
+        "label": "Enthalpy",
+        "value": "H = U + PV; at constant pressure, q_p = Delta H"
+      },
+      {
+        "label": "Hess's law",
+        "value": "Enthalpy change depends only on initial and final states"
+      },
+      {
+        "label": "Gibbs energy",
+        "value": "Delta G = Delta H - T Delta S"
+      },
+      {
+        "label": "Spontaneity at constant T and P",
+        "value": "Delta G < 0 spontaneous; Delta G = 0 equilibrium; Delta G > 0 non-spontaneous"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Classify open, closed and isolated systems and intensive and extensive properties.",
+    "Distinguish state functions from path functions.",
+    "Apply the first law using the chemistry sign convention.",
+    "Calculate pressure-volume work and internal-energy changes.",
+    "Relate internal energy, enthalpy and calorimetry.",
+    "Apply Hess's law and formation enthalpies.",
+    "Explain entropy qualitatively and calculate Gibbs energy.",
+    "Use Delta G = Delta H - T Delta S to determine temperature-dependent spontaneity."
+  ],
+  "learn": [
+    {
+      "id": "systems-and-thermodynamic-language",
+      "title": "Systems, surroundings and thermodynamic properties",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A thermodynamic system is the part of the universe chosen for study; everything outside it is the surroundings. A boundary separates them. An open system exchanges matter and energy, a closed system exchanges energy but not matter, and an isolated system exchanges neither. A beaker open to air is approximately open; a sealed vessel is closed; a well-insulated sealed container approximates an isolated system."
+        },
+        {
+          "type": "paragraph",
+          "text": "A property is extensive if it depends on the amount of material, such as mass, volume and internal energy. It is intensive if it does not depend on sample size, such as temperature, pressure and density. A state function depends only on the present state, not the path used to reach it. Internal energy, enthalpy, pressure, volume and temperature are state functions. Heat and work describe energy transferred during a process; they are path functions."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "System",
+              "meaning": "The selected part of the universe under thermodynamic study."
+            },
+            {
+              "term": "Surroundings",
+              "meaning": "Everything outside the chosen system."
+            },
+            {
+              "term": "State function",
+              "meaning": "A property whose change depends only on initial and final states."
+            },
+            {
+              "term": "Path function",
+              "meaning": "A quantity whose value depends on the route followed during a process."
+            },
+            {
+              "term": "Extensive property",
+              "meaning": "A property proportional to the amount of material, such as mass or volume."
+            },
+            {
+              "term": "Intensive property",
+              "meaning": "A property independent of sample size, such as temperature or pressure."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Classify an unsealed beaker of water being heated.",
+              "note": "The system exchanges heat with its surroundings and water vapour can leave. The system is open."
+            },
+            {
+              "text": "Is temperature extensive or intensive?",
+              "note": "Temperature is intensive: combining two portions at the same temperature does not double the temperature."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-law-heat-and-work",
+      "title": "The first law: internal energy, heat and work",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The first law is conservation of energy applied to a system. The change in internal energy is heat supplied to the system plus work done on it: Delta U = q + w. Heat entering is positive and heat leaving is negative. Work done on the system is positive; work done by it is negative. In expansion against constant external pressure, the system does work on its surroundings and w = -P_ext Delta V. Expansion therefore gives negative work, while compression gives positive work."
+        },
+        {
+          "type": "paragraph",
+          "text": "For free expansion into vacuum, external pressure is zero, so pressure-volume work is zero. In a cyclic process the system returns to its initial state, so the net Delta U for the complete cycle is zero even though heat and work individually need not be zero."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A system absorbs 350 J of heat and does 125 J of work. Find Delta U.",
+              "note": "q = +350 J and w = -125 J. Delta U = q + w = 350 - 125 = +225 J."
+            },
+            {
+              "text": "A gas is compressed and 80 J of work is done on it while it loses 30 J of heat. Find Delta U.",
+              "note": "w = +80 J and q = -30 J. Delta U = -30 + 80 = +50 J."
+            },
+            {
+              "text": "A gas expands by 2.0 L against 1.5 bar. Calculate w.",
+              "note": "w = -(1.5)(2.0) = -3.0 L bar. Since 1 L bar = 100 J, w = -300 J."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enthalpy-and-calorimetry",
+      "title": "Enthalpy, heat capacity and calorimetry",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Enthalpy is H = U + PV. For a process at constant pressure with only pressure-volume work, heat exchanged equals the enthalpy change, q_p = Delta H. An exothermic reaction releases heat and has negative Delta H; an endothermic reaction absorbs heat and has positive Delta H. At constant volume, with no non-PV work, q_v = Delta U. For ideal gases, Delta H = Delta U + Delta n_g RT, where Delta n_g is gaseous product moles minus gaseous reactant moles."
+        },
+        {
+          "type": "paragraph",
+          "text": "Heat capacity is the heat required to raise a sample's temperature by one kelvin. Specific heat capacity is per unit mass, so q = m c Delta T. In a simple calorimetry experiment, heat lost by the hotter part equals heat gained by the cooler part if heat loss to the surroundings is negligible. A coffee-cup calorimeter operates approximately at constant pressure; a bomb calorimeter is a rigid constant-volume vessel."
+        },
+        {
+          "type": "table",
+          "caption": "Common thermodynamic quantities",
+          "columns": [
+            "Quantity",
+            "Meaning",
+            "Common unit"
+          ],
+          "rows": [
+            [
+              "q",
+              "Heat transferred to the system",
+              "J or kJ"
+            ],
+            [
+              "w",
+              "Work transferred to the system",
+              "J or kJ"
+            ],
+            [
+              "U",
+              "Internal energy",
+              "J or kJ"
+            ],
+            [
+              "H",
+              "Enthalpy",
+              "J or kJ"
+            ],
+            [
+              "c",
+              "Specific heat capacity",
+              "J g^-1 K^-1"
+            ],
+            [
+              "C_m",
+              "Molar heat capacity",
+              "J mol^-1 K^-1"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "How much heat warms 100 g of water from 20.0 C to 30.0 C? Use c = 4.18 J g^-1 K^-1.",
+              "note": "q = mcDeltaT = 100 x 4.18 x 10.0 = 4180 J = 4.18 kJ."
+            },
+            {
+              "text": "Delta U = -120 kJ mol^-1 and Delta n_g = -2 at 298 K. Find Delta H. R = 8.314 J mol^-1 K^-1.",
+              "note": "Delta H = Delta U + Delta n_g RT = -120.0 + [(-2)(8.314)(298)/1000] = -124.96 kJ mol^-1, approximately -125.0 kJ mol^-1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enthalpy-of-reaction-and-hess-law",
+      "title": "Reaction enthalpy and Hess's law",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Standard enthalpy of formation is the enthalpy change when one mole of a compound forms from its elements in their standard states. The standard enthalpy of formation of an element in its standard state is zero by definition. Enthalpy of combustion is the enthalpy change when one mole of a substance burns completely in oxygen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hess's law follows because enthalpy is a state function. If a reaction is represented as several steps, the overall enthalpy change is the sum of the step changes. Reversing an equation reverses the sign of Delta H; multiplying an equation by a factor multiplies Delta H by the same factor. Delta_r H degree = sum n Delta_f H degree(products) - sum n Delta_f H degree(reactants)."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Calculate Delta_r H for H2(g) + 1/2 O2(g) -> H2O(l), given Delta_f H degree[H2O(l)] = -285.8 kJ mol^-1.",
+              "note": "The elemental reactants are in their standard states and have formation enthalpy zero. Delta_r H degree = -285.8 kJ mol^-1."
+            },
+            {
+              "text": "A -> B has Delta H = +40 kJ. Find Delta H for 2B -> 2A.",
+              "note": "Reverse gives B -> A, Delta H = -40 kJ. Multiplying by 2 gives -80 kJ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entropy-and-gibbs-energy",
+      "title": "Entropy, Gibbs energy and spontaneity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Entropy S is a state function associated with energy dispersal and accessible microscopic arrangements. For a given substance, entropy generally increases from solid to liquid to gas, and usually increases when a gas expands or the number of independently moving gas particles increases. For reversible heat transfer at temperature T, Delta S = q_rev/T. Molar entropy is measured in J mol^-1 K^-1."
+        },
+        {
+          "type": "paragraph",
+          "text": "At constant temperature and pressure, Gibbs energy provides a convenient test: Delta G = Delta H - T Delta S. A negative value means the forward process is spontaneous; zero means equilibrium; positive means the forward process is not spontaneous. A spontaneous process can still be slow because thermodynamics does not provide reaction rate."
+        },
+        {
+          "type": "table",
+          "caption": "Effect of enthalpy and entropy signs on temperature",
+          "columns": [
+            "Delta H",
+            "Delta S",
+            "Spontaneity from Delta G"
+          ],
+          "rows": [
+            [
+              "negative",
+              "positive",
+              "Spontaneous at all temperatures"
+            ],
+            [
+              "positive",
+              "negative",
+              "Non-spontaneous at all temperatures"
+            ],
+            [
+              "negative",
+              "negative",
+              "Spontaneous at sufficiently low temperature"
+            ],
+            [
+              "positive",
+              "positive",
+              "Spontaneous at sufficiently high temperature"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Calculate Delta G at 298 K when Delta H = -40.0 kJ mol^-1 and Delta S = -50.0 J mol^-1 K^-1.",
+              "note": "Convert entropy to -0.0500 kJ mol^-1 K^-1. Delta G = -40.0 - 298(-0.0500) = -25.1 kJ mol^-1. The process is spontaneous at 298 K."
+            },
+            {
+              "text": "Delta H = +24 kJ mol^-1 and Delta S = +80 J mol^-1 K^-1. Above what temperature is the process spontaneous?",
+              "note": "Set Delta G = 0 at the boundary: T = Delta H/Delta S = 24000/80 = 300 K. It is spontaneous above 300 K."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "System and surroundings boundary",
+      "description": "A closed piston-cylinder containing gas. The cylinder wall is the boundary; gas is the system; air and weights outside are surroundings. Heat arrows enter and a piston arrow shows expansion work.",
+      "labels": [
+        "system",
+        "boundary",
+        "surroundings",
+        "heat q",
+        "work w"
+      ]
+    },
+    {
+      "caption": "Enthalpy profile for exothermic and endothermic reactions",
+      "description": "Two energy-level diagrams. In the exothermic diagram products lie below reactants and a downward arrow is labelled Delta H negative. In the endothermic diagram products lie above reactants and an upward arrow is labelled Delta H positive.",
+      "labels": [
+        "reactants",
+        "products",
+        "Delta H < 0",
+        "Delta H > 0"
+      ]
+    },
+    {
+      "caption": "Hess cycle",
+      "description": "A reaction from A to C has a direct arrow Delta H and an indirect route A to B to C with arrows Delta H1 and Delta H2, labelled Delta H = Delta H1 + Delta H2.",
+      "labels": [
+        "A",
+        "B",
+        "C",
+        "Delta H",
+        "Delta H1",
+        "Delta H2"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The first law is Delta U = q + w; q and w are positive when energy enters the system.",
+    "For expansion against constant external pressure, w = -P_ext Delta V.",
+    "At constant pressure q_p = Delta H; at constant volume q_v = Delta U when only PV work occurs.",
+    "For ideal gases, Delta H = Delta U + Delta n_g RT.",
+    "Hess's law works because enthalpy is a state function.",
+    "Delta_r H degree = sum n Delta_f H degree(products) - sum n Delta_f H degree(reactants).",
+    "Entropy is a state function and increases for spontaneous change of the universe.",
+    "At constant T and P, Delta G = Delta H - T Delta S; negative Delta G indicates spontaneity."
+  ],
+  "examFocus": [
+    "Always write the sign convention before substituting q and w.",
+    "Convert L bar to joules using 1 L bar = 100 J.",
+    "Keep Delta U, Delta H and q_p/q_v conceptually distinct.",
+    "Reverse and scale thermochemical equations with the same operations on Delta H.",
+    "Convert entropy from J to kJ when combining it with enthalpy in kJ.",
+    "Use Kelvin in T Delta S and state whether Delta G is positive, zero or negative."
+  ],
+  "vocabulary": [
+    {
+      "word": "Internal energy",
+      "meaning": "The total microscopic kinetic and potential energy of a system.",
+      "context": "The first law relates its change to heat and work."
+    },
+    {
+      "word": "Enthalpy",
+      "meaning": "A state function defined by H = U + PV.",
+      "context": "At constant pressure, its change equals heat exchanged."
+    },
+    {
+      "word": "Calorimetry",
+      "meaning": "Measurement of heat changes using temperature change and heat capacity.",
+      "context": "q = m c Delta T."
+    },
+    {
+      "word": "Hess's law",
+      "meaning": "The total enthalpy change is independent of the route between the same initial and final states.",
+      "context": "It allows indirect calculation of reaction enthalpy."
+    },
+    {
+      "word": "Entropy",
+      "meaning": "A state function associated with energy dispersal and accessible microscopic arrangements.",
+      "context": "Gas expansion generally increases entropy."
+    },
+    {
+      "word": "Gibbs energy",
+      "meaning": "G = H - TS; its change predicts spontaneity at constant temperature and pressure.",
+      "context": "A negative Delta G indicates a spontaneous forward process."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-chem-q-thermo-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Which of the following is a state function?",
+      "options": [
+        "Heat",
+        "Work",
+        "Internal energy",
+        "Path length"
+      ],
+      "correctIndex": 2,
+      "answer": "Internal energy",
+      "explanation": "Internal energy depends only on the thermodynamic state, not on the path used to reach it.",
+      "commonMistake": "Treating heat and work as stored properties rather than energy transfers."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "A system absorbs 50 J of heat. What is the sign of q for the system?",
+      "options": [
+        "Negative",
+        "Positive",
+        "Zero",
+        "Cannot be determined"
+      ],
+      "correctIndex": 1,
+      "answer": "Positive",
+      "explanation": "Heat entering the system is positive under the chemistry sign convention.",
+      "commonMistake": "Using the sign convention for heat lost by the surroundings."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "For an exothermic reaction at constant pressure, Delta H is:",
+      "options": [
+        "Positive",
+        "Negative",
+        "Always zero",
+        "Equal to temperature"
+      ],
+      "correctIndex": 1,
+      "answer": "Negative",
+      "explanation": "An exothermic reaction releases heat from the system, so its enthalpy decreases.",
+      "commonMistake": "Confusing heat released with a positive energy change of the reacting system."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The SI unit of molar entropy is:",
+      "options": [
+        "J mol^-1 K^-1",
+        "J mol K",
+        "kJ mol^-1",
+        "Pa m"
+      ],
+      "correctIndex": 0,
+      "answer": "J mol^-1 K^-1",
+      "explanation": "Entropy is energy divided by temperature; a molar entropy is also divided by amount of substance.",
+      "commonMistake": "Omitting the inverse kelvin factor."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "For expansion against a constant external pressure, pressure-volume work is:",
+      "options": [
+        "P_ext Delta V",
+        "-P_ext Delta V",
+        "P_ext/Delta V",
+        "Zero in every expansion"
+      ],
+      "correctIndex": 1,
+      "answer": "-P_ext Delta V",
+      "explanation": "Expansion means Delta V is positive and the system does work on the surroundings, so work on the system is negative.",
+      "commonMistake": "Using the physics sign convention without checking the chemistry convention."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "At constant pressure, with only pressure-volume work, the heat exchanged is equal to:",
+      "options": [
+        "Delta U",
+        "Delta H",
+        "Delta S",
+        "Delta G"
+      ],
+      "correctIndex": 1,
+      "answer": "Delta H",
+      "explanation": "By definition and the first law, q_p = Delta H under these conditions.",
+      "commonMistake": "Writing q_p = Delta U, which is associated with constant volume."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-07",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Hess's law follows from the fact that enthalpy is:",
+      "options": [
+        "A path function",
+        "A state function",
+        "Always zero",
+        "Independent of temperature"
+      ],
+      "correctIndex": 1,
+      "answer": "A state function",
+      "explanation": "Only the initial and final states determine an enthalpy change, so different routes have the same total change.",
+      "commonMistake": "Thinking Hess's law is a special exception to energy conservation."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "At constant temperature and pressure, a negative Delta G indicates:",
+      "options": [
+        "A spontaneous forward change",
+        "A reaction that is at equilibrium",
+        "A non-spontaneous forward change",
+        "A reaction that must be fast"
+      ],
+      "correctIndex": 0,
+      "answer": "A spontaneous forward change",
+      "explanation": "Negative Gibbs energy change gives the thermodynamic criterion for forward spontaneity at fixed T and P.",
+      "commonMistake": "Assuming a spontaneous reaction must also be fast."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The first law of thermodynamics is written as Delta U = ________ in the chemistry sign convention.",
+      "answer": "q + w",
+      "explanation": "The internal-energy change is the heat supplied to the system plus work done on it.",
+      "commonMistake": "Writing q - w without defining a different sign convention."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-10",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "For a constant external pressure, the pressure-volume work is w = ________.",
+      "answer": "-P_ext Delta V",
+      "explanation": "The negative sign makes expansion work negative when the system does work on its surroundings.",
+      "commonMistake": "Dropping the negative sign for an expansion."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-11",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Distinguish an open system from a closed system.",
+      "answer": "An open system can exchange both matter and energy with its surroundings. A closed system can exchange energy but cannot exchange matter across its boundary.",
+      "explanation": "The distinction is whether matter, energy or both can cross the system boundary.",
+      "commonMistake": "Calling a closed system isolated; an isolated system exchanges neither matter nor energy."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Why are heat and work called path functions?",
+      "answer": "Their values depend on the particular process or path followed between two states. The same initial and final states can be connected by different paths with different amounts of heat and work, even though the change in internal energy is fixed.",
+      "explanation": "The first law fixes q + w for a given Delta U, not q or w separately.",
+      "commonMistake": "Assuming that q and w are state properties because they appear in the first law."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-13",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State Hess's law of constant heat summation.",
+      "answer": "The total enthalpy change for a chemical reaction is the same whether the reaction occurs in one step or through several steps, provided the initial and final states are identical.",
+      "explanation": "Enthalpy is a state function, so the route does not affect its net change.",
+      "commonMistake": "Adding enthalpy values for equations without first making the equations add to the target reaction."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-14",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Why does a spontaneous process not necessarily occur rapidly?",
+      "answer": "Spontaneity is a thermodynamic question about the direction of change and Gibbs energy. The rate is a kinetic question controlled by activation energy and mechanism. A process can have negative Delta G but proceed very slowly if its activation barrier is large.",
+      "explanation": "Thermodynamics predicts feasibility; kinetics predicts speed.",
+      "commonMistake": "Using negative Delta G as evidence that a reaction is instantaneous."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-15",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Explain the difference between Delta U and Delta H for a reaction involving gases.",
+      "answer": "Internal energy is the total microscopic energy of the system, while enthalpy is H = U + PV. For an ideal-gas reaction, Delta H = Delta U + Delta n_g RT, where Delta n_g is gaseous product moles minus gaseous reactant moles. The two changes are equal only when Delta n_g is zero or the correction is negligible.",
+      "explanation": "The PV term accounts for the expansion or contraction associated with changes in gaseous mole count.",
+      "commonMistake": "Assuming Delta H and Delta U are interchangeable for all reactions."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-16",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Describe how a coffee-cup calorimeter can be used to estimate the enthalpy change of a reaction.",
+      "answer": "A known volume or mass of solution is placed in an insulated cup and its initial temperature is recorded. The reactants are mixed, the maximum or minimum temperature is measured, and the temperature change is found. The heat absorbed by the solution is estimated from q_solution = m c Delta T. The reaction heat is the negative of this value, assuming the cup heat capacity and heat loss are negligible. Since the cup is approximately at constant pressure, the reaction heat estimates Delta H for the amount reacted; divide by moles reacted to obtain a molar enthalpy change.",
+      "explanation": "The response should mention insulation, initial and final temperatures, q = mcDeltaT and the opposite sign for the reaction.",
+      "commonMistake": "Reporting the solution's heat gain as the reaction's heat release with the same sign."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-17",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Explain how the signs of Delta H and Delta S determine the temperature dependence of spontaneity.",
+      "answer": "At constant temperature and pressure, Delta G = Delta H - T Delta S. If Delta H is negative and Delta S positive, both terms favour negative Delta G at all temperatures. If Delta H is positive and Delta S negative, Delta G stays positive. If both are negative, the positive term -TDeltaS opposes spontaneity, so low temperature favours the process. If both are positive, the negative -TDeltaS term dominates at sufficiently high temperature and the process becomes spontaneous.",
+      "explanation": "Use Delta G = Delta H - TDeltaS and test the sign at low and high temperature.",
+      "commonMistake": "Forgetting that the entropy term is subtracted in the Gibbs equation."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-18",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "A system absorbs 500 J of heat and has 180 J of work done on it. Calculate its change in internal energy.",
+      "answer": "q = +500 J and w = +180 J. Delta U = q + w = 500 + 180 = +680 J.",
+      "explanation": "Both heat and work enter the system, so both are positive.",
+      "commonMistake": "Giving 320 J by subtracting work that was done on the system."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-19",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "A gas expands by 3.0 L against a constant external pressure of 2.0 bar. Calculate its pressure-volume work in joules.",
+      "answer": "w = -P_ext Delta V = -(2.0)(3.0) = -6.0 L bar. Since 1 L bar = 100 J, w = -600 J.",
+      "explanation": "Expansion gives negative work; convert L bar to joules after multiplying pressure by volume change.",
+      "commonMistake": "Reporting +600 J or forgetting the unit conversion."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-20",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "For an ideal-gas reaction, Delta U = -75.0 kJ mol^-1, Delta n_g = +2 and T = 300 K. Calculate Delta H using R = 8.314 J mol^-1 K^-1.",
+      "answer": "Delta H = Delta U + Delta n_g RT. The correction is 2 x 8.314 x 300 = 4988 J mol^-1 = 4.988 kJ mol^-1. Therefore Delta H = -75.0 + 4.988 = -70.0 kJ mol^-1 (to three significant figures).",
+      "explanation": "Convert RT from joules to kilojoules before adding it to Delta U.",
+      "commonMistake": "Adding 4988 directly to a value expressed in kilojoules."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-21",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Calculate Delta G at 298 K for a process with Delta H = +35.0 kJ mol^-1 and Delta S = +120 J mol^-1 K^-1. State whether it is spontaneous.",
+      "answer": "Convert Delta S = 0.120 kJ mol^-1 K^-1. Delta G = Delta H - TDeltaS = 35.0 - (298 x 0.120) = 35.0 - 35.76 = -0.76 kJ mol^-1. Since Delta G is negative, the process is spontaneous at 298 K.",
+      "explanation": "The entropy must be converted into the same energy units as enthalpy before multiplication by temperature.",
+      "commonMistake": "Using 120 as kJ mol^-1 K^-1 and obtaining an enormous, meaningless value."
+    },
+    {
+      "id": "isc-11-chem-q-thermo-22",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "A reaction has standard enthalpy change -92.4 kJ mol^-1. Calculate the heat released when 0.250 mol reacts completely at constant pressure.",
+      "answer": "At constant pressure q_p = Delta H for the amount reacting. q_p = 0.250 x (-92.4) = -23.1 kJ. Thus 23.1 kJ of heat is released to the surroundings.",
+      "explanation": "Multiply the molar enthalpy by the actual amount in moles and interpret the negative sign as heat released.",
+      "commonMistake": "Reporting -92.4 kJ for the full reaction equation instead of scaling it to 0.250 mol."
+    }
+  ]
+}

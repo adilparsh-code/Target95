@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-chem-redox",
+  "title": "Redox Reactions",
+  "kind": "chemistry",
+  "tagline": "Electron transfer, oxidation numbers and systematic balancing of redox equations.",
+  "reviewStatus": "draft",
+  "reviewNote": "Draft authored 13 December 2026. Requires Chemistry teacher review and reaction-equation/charge verification before publication.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original BoardPrep lesson draft for the CISCE ISC Class XI Chemistry Year 2027 unit Redox Reactions. Independently written; no textbook passage or examination paper reproduced."
+  },
+  "overview": {
+    "intro": "Redox chemistry follows the transfer of electrons through oxidation and reduction. Oxidation numbers provide a bookkeeping method for identifying electron changes and the oxidising and reducing agents. Redox processes include combination, decomposition, displacement and disproportionation. Equations in solution can be balanced by oxidation-number changes or by the ion-electron method, which conserves both atoms and electrical charge.",
+    "facts": [
+      {
+        "label": "Oxidation",
+        "value": "Loss of electrons; oxidation number increases"
+      },
+      {
+        "label": "Reduction",
+        "value": "Gain of electrons; oxidation number decreases"
+      },
+      {
+        "label": "Oxidising agent",
+        "value": "Accepts electrons and is itself reduced"
+      },
+      {
+        "label": "Reducing agent",
+        "value": "Donates electrons and is itself oxidised"
+      },
+      {
+        "label": "Oxidation-number sum",
+        "value": "Equals zero in a neutral compound and the net charge in an ion"
+      },
+      {
+        "label": "Half-reaction method",
+        "value": "Balance atoms and charge using H2O, H+ or OH- and electrons"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Assign oxidation numbers in elements, compounds and ions.",
+    "Identify oxidised and reduced species and both agents.",
+    "Recognise combination, decomposition, displacement and disproportionation reactions.",
+    "Balance redox equations by oxidation-number and ion-electron methods.",
+    "Balance equations in acidic and basic media and verify atoms and charge."
+  ],
+  "learn": [
+    {
+      "id": "oxidation-and-reduction",
+      "title": "Oxidation, reduction and redox agents",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Oxidation and reduction always occur together. In electron-transfer language, oxidation is loss of electrons and reduction is gain of electrons. OIL RIG is a useful memory aid: Oxidation Is Loss, Reduction Is Gain. The species that loses electrons is oxidised and acts as the reducing agent; the species that gains electrons is reduced and acts as the oxidising agent. In Zn + Cu2+ -> Zn2+ + Cu, zinc loses two electrons and copper(II) ions accept them."
+        },
+        {
+          "type": "paragraph",
+          "text": "Historically oxidation was linked with addition of oxygen and reduction with removal of oxygen, but the electron-transfer definition is more general. Oxidation can also mean removal of hydrogen or increase in oxidation number. Reduction can mean addition of hydrogen or decrease in oxidation number. A redox reaction must involve a corresponding electron loss and gain."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Oxidation",
+              "meaning": "Loss of electrons or an increase in oxidation number."
+            },
+            {
+              "term": "Reduction",
+              "meaning": "Gain of electrons or a decrease in oxidation number."
+            },
+            {
+              "term": "Oxidising agent",
+              "meaning": "A species that accepts electrons and is reduced."
+            },
+            {
+              "term": "Reducing agent",
+              "meaning": "A species that donates electrons and is oxidised."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Identify agents in Zn + Cu2+ -> Zn2+ + Cu.",
+              "note": "Zn goes from 0 to +2 and loses electrons, so it is the reducing agent. Cu2+ goes from +2 to 0 and gains electrons, so it is the oxidising agent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oxidation-numbers",
+      "title": "Oxidation numbers and identifying redox changes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An oxidation number is an assigned charge used to track electron redistribution. A free element has oxidation number zero. A monatomic ion has oxidation number equal to its charge. The sum in a neutral compound is zero; in a polyatomic ion it equals the ion's overall charge. Group 1 metals are usually +1, group 2 metals +2, fluorine -1, oxygen usually -2 and hydrogen usually +1 with non-metals. Exceptions include peroxides, where oxygen is -1; superoxides, where average oxygen is -1/2; and metal hydrides, where hydrogen is -1."
+        },
+        {
+          "type": "paragraph",
+          "text": "An increase in oxidation number indicates oxidation; a decrease indicates reduction. In disproportionation, the same element in one oxidation state is simultaneously oxidised and reduced to two different oxidation states. In 2H2O2 -> 2H2O + O2, oxygen starts at -1, becomes -2 in water and 0 in oxygen gas. The same element undergoes both changes."
+        },
+        {
+          "type": "table",
+          "caption": "Common oxidation-number rules",
+          "columns": [
+            "Rule",
+            "Usual value",
+            "Important note"
+          ],
+          "rows": [
+            [
+              "Free element",
+              "0",
+              "Includes O2, H2, Na and S8"
+            ],
+            [
+              "Group 1 metal",
+              "+1",
+              "In ordinary compounds"
+            ],
+            [
+              "Oxygen",
+              "Usually -2",
+              "Peroxide oxygen is -1"
+            ],
+            [
+              "Hydrogen",
+              "Usually +1",
+              "Metal hydrides contain H at -1"
+            ],
+            [
+              "Polyatomic ion",
+              "Net ionic charge",
+              "Sum all oxidation numbers"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the oxidation number of sulfur in H2SO4.",
+              "note": "Let sulfur be x. 2(+1) + x + 4(-2) = 0, so x = +6."
+            },
+            {
+              "text": "Find manganese's oxidation number in KMnO4.",
+              "note": "Potassium is +1 and oxygen is -2. +1 + x + 4(-2) = 0, so x = +7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balancing-redox-equations",
+      "title": "Balancing redox equations in solution",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The oxidation-number method assigns oxidation numbers to atoms that change, identifies the increase and decrease per formula unit, and chooses coefficients so total increase equals total decrease. Balance other atoms, then oxygen with water and hydrogen with H+ in acidic medium. For alkaline medium, add OH- to neutralise H+ and simplify water. Verify every atom and total charge."
+        },
+        {
+          "type": "paragraph",
+          "text": "The ion-electron method splits the reaction into oxidation and reduction half-reactions. Balance elements other than oxygen and hydrogen. Add H2O to balance oxygen, H+ to balance hydrogen in acidic solution, and electrons to balance charge. Multiply the half-reactions so electron loss and gain are equal, add them, cancel common species and check atoms and charge. In basic solution, add OH- to both sides to neutralise H+, then cancel excess water."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Balance MnO4- + Fe2+ -> Mn2+ + Fe3+ in acidic solution.",
+              "note": "Reduction: MnO4- + 8H+ + 5e- -> Mn2+ + 4H2O. Oxidation: Fe2+ -> Fe3+ + e-. Multiply oxidation by five and add: MnO4- + 8H+ + 5Fe2+ -> Mn2+ + 4H2O + 5Fe3+. Total charge is +17 on both sides."
+            },
+            {
+              "text": "Balance Cl2 + OH- -> Cl- + ClO- + H2O in cold dilute alkali.",
+              "note": "Cl2 + 2OH- -> Cl- + ClO- + H2O. Chlorine is reduced from 0 to -1 and oxidised from 0 to +1. Atoms and total charge balance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redox-types-and-practical-checks",
+      "title": "Redox reaction types and verification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In combination, decomposition and displacement reactions, oxidation numbers can change. A metal may reduce a less reactive metal ion; a halogen may oxidise the halide ion of a less reactive halogen. In disproportionation the same element is both oxidised and reduced. In comproportionation, two oxidation states of the same element combine to form an intermediate oxidation state."
+        },
+        {
+          "type": "paragraph",
+          "text": "A balanced ionic redox equation must conserve atoms and electrical charge. The electron count in the oxidation half-reaction must equal the electron count in the reduction half-reaction. Do not balance only the atoms and assume charge will follow; check both sides explicitly, especially when polyatomic ions and water or hydroxide ions are used."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Show why 2H2O2 -> 2H2O + O2 is disproportionation.",
+              "note": "Oxygen is -1 in H2O2, -2 in H2O and 0 in O2. It is both reduced and oxidised."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Electron transfer in a zinc-copper reaction",
+      "description": "Show zinc metal releasing two electrons to copper(II) ions. Zinc becomes Zn2+; Cu2+ accepts two electrons and becomes copper metal. Label oxidation at zinc and reduction at copper.",
+      "labels": [
+        "Zn",
+        "Zn2+",
+        "Cu2+",
+        "Cu",
+        "two electrons"
+      ]
+    },
+    {
+      "caption": "Half-reaction balancing workflow",
+      "description": "A flow sequence: split oxidation and reduction half-reactions; balance non-H/O atoms; balance O with water; balance H with H+; balance charge with electrons; equalise electrons; add and cancel; verify atoms and charge.",
+      "labels": [
+        "split",
+        "balance atoms",
+        "water",
+        "H+",
+        "electrons",
+        "combine",
+        "verify"
+      ]
+    },
+    {
+      "caption": "Disproportionation of peroxide oxygen",
+      "description": "Show peroxide oxygen at -1 splitting to a product path at -2 in water and another at 0 in oxygen gas. Arrows indicate one oxidation and one reduction.",
+      "labels": [
+        "H2O2 oxygen -1",
+        "H2O oxygen -2",
+        "O2 oxygen 0",
+        "reduction",
+        "oxidation"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Oxidation means electron loss; reduction means electron gain.",
+    "Oxidising agents accept electrons and are reduced; reducing agents donate electrons and are oxidised.",
+    "The sum of oxidation numbers equals the species charge.",
+    "Peroxide oxygen is -1; oxygen is usually -2 in compounds.",
+    "Disproportionation means the same element is both oxidised and reduced.",
+    "Redox balancing must conserve atoms and total charge."
+  ],
+  "examFocus": [
+    "State oxidation-number rules before solving unfamiliar compounds or ions.",
+    "Identify oxidised/reduced species and both agents separately.",
+    "Balance changes in oxidation number before balancing oxygen and hydrogen.",
+    "In half-reaction balancing, verify total charge as well as every atom.",
+    "Specify acidic or basic conditions before writing water, H+ or OH-."
+  ],
+  "vocabulary": [
+    {
+      "word": "Oxidation number",
+      "meaning": "An assigned number that tracks electron redistribution in a species.",
+      "context": "Sulfur is +6 in sulfuric acid."
+    },
+    {
+      "word": "Disproportionation",
+      "meaning": "A redox process in which one element is both oxidised and reduced.",
+      "context": "Peroxide oxygen changes from -1 to -2 and 0."
+    },
+    {
+      "word": "Half-reaction",
+      "meaning": "The oxidation or reduction part of a redox reaction written separately with electrons.",
+      "context": "Permanganate reduction in acid is a five-electron half-reaction."
+    },
+    {
+      "word": "Oxidising agent",
+      "meaning": "A species that accepts electrons and is itself reduced.",
+      "context": "Permanganate ion can oxidise Fe2+ in acidic solution."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-chem-q-redox-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Oxidation is best defined as:",
+      "options": [
+        "Gain of electrons",
+        "Loss of electrons",
+        "Gain of neutrons",
+        "Loss of protons"
+      ],
+      "correctIndex": 1,
+      "answer": "Loss of electrons",
+      "explanation": "Oxidation is electron loss; reduction is electron gain, remembered by OIL RIG.",
+      "commonMistake": "Defining oxidation only as oxygen addition and missing electron transfer."
+    },
+    {
+      "id": "isc-11-chem-q-redox-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The oxidation number of sulfur in H2SO4 is:",
+      "options": [
+        "+2",
+        "+4",
+        "+6",
+        "-2"
+      ],
+      "correctIndex": 2,
+      "answer": "+6",
+      "explanation": "Let sulfur be x: 2(+1) + x + 4(-2) = 0, so x = +6.",
+      "commonMistake": "Assigning oxygen as -1 in an ordinary oxide acid."
+    },
+    {
+      "id": "isc-11-chem-q-redox-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In Zn + Cu2+ -> Zn2+ + Cu, the oxidising agent is:",
+      "options": [
+        "Zn",
+        "Cu2+",
+        "Zn2+",
+        "Cu"
+      ],
+      "correctIndex": 1,
+      "answer": "Cu2+",
+      "explanation": "Cu2+ gains electrons and is reduced, so it causes zinc to be oxidised and acts as the oxidising agent.",
+      "commonMistake": "Calling the species oxidised the oxidising agent."
+    },
+    {
+      "id": "isc-11-chem-q-redox-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The oxidation number of an element in its free elemental form is:",
+      "options": [
+        "+1",
+        "-1",
+        "0",
+        "Equal to its valency"
+      ],
+      "correctIndex": 2,
+      "answer": "0",
+      "explanation": "An element in its free elemental form has oxidation number zero.",
+      "commonMistake": "Confusing elemental diatomic molecules with ions."
+    },
+    {
+      "id": "isc-11-chem-q-redox-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which element undergoes disproportionation in 2H2O2 -> 2H2O + O2?",
+      "options": [
+        "Hydrogen",
+        "Oxygen",
+        "Both hydrogen and oxygen",
+        "Neither element"
+      ],
+      "correctIndex": 1,
+      "answer": "Oxygen",
+      "explanation": "Oxygen is -1 in peroxide, becomes -2 in water and 0 in oxygen gas; the same element is both reduced and oxidised.",
+      "commonMistake": "Treating peroxide oxygen as -2 before the reaction."
+    },
+    {
+      "id": "isc-11-chem-q-redox-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "In acidic medium, MnO4- is commonly reduced to:",
+      "options": [
+        "MnO2",
+        "Mn2+",
+        "MnO4^2-",
+        "Mn metal"
+      ],
+      "correctIndex": 1,
+      "answer": "Mn2+",
+      "explanation": "Permanganate is a strong oxidising agent in acidic solution and manganese is reduced from +7 to +2.",
+      "commonMistake": "Using the neutral or alkaline product without checking the medium."
+    },
+    {
+      "id": "isc-11-chem-q-redox-07",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The oxidation number of chromium in Cr2O7^2- is:",
+      "options": [
+        "+3",
+        "+4",
+        "+6",
+        "+7"
+      ],
+      "correctIndex": 2,
+      "answer": "+6",
+      "explanation": "Let Cr be x: 2x + 7(-2) = -2, giving x = +6.",
+      "commonMistake": "Forgetting the overall -2 charge."
+    },
+    {
+      "id": "isc-11-chem-q-redox-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which change represents reduction?",
+      "options": [
+        "Fe2+ -> Fe3+",
+        "Cl- -> Cl2",
+        "Cu2+ -> Cu",
+        "Na -> Na+"
+      ],
+      "correctIndex": 2,
+      "answer": "Cu2+ -> Cu",
+      "explanation": "Copper gains two electrons as Cu2+ is converted to Cu, so its oxidation number decreases.",
+      "commonMistake": "Treating oxidation-number increase as reduction."
+    },
+    {
+      "id": "isc-11-chem-q-redox-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The species that accepts electrons during a redox reaction is called the ________ agent.",
+      "answer": "oxidising",
+      "explanation": "The oxidising agent accepts electrons and is itself reduced.",
+      "commonMistake": "Writing reducing agent, which donates electrons."
+    },
+    {
+      "id": "isc-11-chem-q-redox-10",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The sum of oxidation numbers in a polyatomic ion equals its overall ________.",
+      "answer": "charge",
+      "explanation": "The algebraic sum of oxidation numbers must equal the net ionic charge.",
+      "commonMistake": "Setting the sum to zero for an ion."
+    },
+    {
+      "id": "isc-11-chem-q-redox-11",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Define oxidation and reduction in terms of electron transfer.",
+      "answer": "Oxidation is the loss of one or more electrons by a species. Reduction is the gain of one or more electrons by a species. They occur together because electrons lost by one species are gained by another.",
+      "explanation": "A redox reaction couples electron donation and electron acceptance.",
+      "commonMistake": "Defining oxidation as oxygen gain only."
+    },
+    {
+      "id": "isc-11-chem-q-redox-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State two rules used to assign oxidation numbers.",
+      "answer": "An element in its free form has oxidation number zero. The sum of oxidation numbers in a neutral compound is zero, while the sum in a polyatomic ion equals the ion's net charge. Hydrogen is usually +1 and oxygen usually -2, subject to known exceptions.",
+      "explanation": "State the general rules and identify that oxidation numbers are assigned algebraically.",
+      "commonMistake": "Ignoring the overall charge when calculating an ion."
+    },
+    {
+      "id": "isc-11-chem-q-redox-13",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "What is a disproportionation reaction? Give one example.",
+      "answer": "A disproportionation reaction is one in which the same element in one oxidation state is simultaneously oxidised and reduced to two different oxidation states. For example, in 2H2O2 -> 2H2O + O2, peroxide oxygen at -1 forms water oxygen at -2 and oxygen gas at zero.",
+      "explanation": "The same element must appear in products at both a higher and a lower oxidation state.",
+      "commonMistake": "Calling any reaction with two products disproportionation."
+    },
+    {
+      "id": "isc-11-chem-q-redox-14",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Differentiate between an oxidising agent and a reducing agent.",
+      "answer": "An oxidising agent accepts electrons and causes another species to lose electrons; it is reduced itself. A reducing agent donates electrons and causes another species to gain electrons; it is oxidised itself.",
+      "explanation": "Name the electron transfer and state what happens to the agent itself.",
+      "commonMistake": "Saying the oxidising agent is the species that gets oxidised."
+    },
+    {
+      "id": "isc-11-chem-q-redox-15",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Why must oxidation and reduction occur together in an ordinary redox reaction?",
+      "answer": "Electrons are conserved. When one species loses electrons, another species must accept the same number of electrons. Therefore oxidation and reduction are simultaneous parts of one electron-transfer process, and the total electron loss equals the total electron gain.",
+      "explanation": "Conservation of charge and electrons links the two half-reactions.",
+      "commonMistake": "Describing oxidation and reduction as independent events that need not balance."
+    },
+    {
+      "id": "isc-11-chem-q-redox-16",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Explain the oxidation-number method for balancing a redox equation.",
+      "answer": "Assign oxidation numbers to atoms that change. Identify which atom is oxidised and which is reduced, then calculate the increase and decrease in oxidation number per formula unit. Choose coefficients so the total increase equals the total decrease. Balance other atoms, then oxygen with water and hydrogen with H+ in acidic medium. In alkaline medium, add OH- to neutralise H+ and simplify water. Finally check both atoms and total charge on each side.",
+      "explanation": "A complete method balances electron change before finishing oxygen, hydrogen and charge.",
+      "commonMistake": "Balancing hydrogen and oxygen first without equalising electron transfer."
+    },
+    {
+      "id": "isc-11-chem-q-redox-17",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Describe the ion-electron method for balancing a redox reaction in acidic solution.",
+      "answer": "Split the reaction into oxidation and reduction half-reactions. Balance atoms other than O and H. Add H2O to balance oxygen, then H+ to balance hydrogen. Add electrons to balance charge in each half-reaction. Multiply half-reactions so electrons lost and gained are equal, add them, cancel common species and verify atoms and total charge. In basic solution, use OH- to remove any H+ and cancel extra water.",
+      "explanation": "The half-reaction method balances mass and charge before the equations are combined.",
+      "commonMistake": "Adding electrons to both sides of the same half-reaction."
+    },
+    {
+      "id": "isc-11-chem-q-redox-18",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Find the oxidation number of manganese in KMnO4.",
+      "answer": "Potassium is +1 and each oxygen is -2. Let manganese be x. +1 + x + 4(-2) = 0, so x = +7.",
+      "explanation": "Use the zero sum for a neutral compound.",
+      "commonMistake": "Taking potassium as +2 because it is in group 2."
+    },
+    {
+      "id": "isc-11-chem-q-redox-19",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Identify the oxidising agent and reducing agent in Zn + CuSO4 -> ZnSO4 + Cu.",
+      "answer": "Zinc changes from 0 to +2 and loses two electrons, so Zn is oxidised and is the reducing agent. Copper changes from +2 to 0 and gains two electrons, so Cu2+ in CuSO4 is reduced and is the oxidising agent.",
+      "explanation": "Track oxidation-number changes for both metal atoms.",
+      "commonMistake": "Calling zinc the oxidising agent because it is the metal reacting."
+    },
+    {
+      "id": "isc-11-chem-q-redox-20",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Balance MnO4- + Fe2+ -> Mn2+ + Fe3+ in acidic solution.",
+      "answer": "Reduction: MnO4- + 8H+ + 5e- -> Mn2+ + 4H2O. Oxidation: Fe2+ -> Fe3+ + e-. Multiply the iron half-reaction by 5 and add: MnO4- + 8H+ + 5Fe2+ -> Mn2+ + 4H2O + 5Fe3+. Atoms and total charge (+17 on each side) balance.",
+      "explanation": "The five-electron change of manganese requires five Fe2+ ions.",
+      "commonMistake": "Using one Fe2+ per permanganate ion and leaving charge unbalanced."
+    },
+    {
+      "id": "isc-11-chem-q-redox-21",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Balance Cr2O7^2- + I- -> Cr3+ + I2 in acidic solution.",
+      "answer": "Reduction: Cr2O7^2- + 14H+ + 6e- -> 2Cr3+ + 7H2O. Oxidation: 2I- -> I2 + 2e-. Multiply the iodide half-reaction by 3 and add: Cr2O7^2- + 14H+ + 6I- -> 2Cr3+ + 3I2 + 7H2O. Total charge is +6 on both sides.",
+      "explanation": "The dichromate reduction consumes six electrons, so six iodide ions are required.",
+      "commonMistake": "Using only two iodide ions because iodine is diatomic."
+    },
+    {
+      "id": "isc-11-chem-q-redox-22",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Balance Cl2 + OH- -> Cl- + ClO- + H2O in cold dilute alkali.",
+      "answer": "Chlorine changes from 0 to -1 in Cl- and from 0 to +1 in ClO-. The balanced equation is Cl2 + 2OH- -> Cl- + ClO- + H2O. Atoms: Cl 2, O 2, H 2; charge is -2 on both sides.",
+      "explanation": "One chlorine atom is reduced and the other is oxidised; two hydroxide ions balance hydrogen and oxygen.",
+      "commonMistake": "Using the hot concentrated alkali chlorate product for the cold dilute condition."
+    }
+  ]
+}

@@ -10,10 +10,10 @@ import {
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
 // Counts cover published chapters only. The 56 official CISCE Mathematics chapters
-// and 8 ICSE Class X Physics chapters were published after internal QA; the
+// and 10 ICSE Class X Physics chapters were published after internal QA; the
 // supplementary ISC XI induction chapter stays planned. That is 80 -> 144 chapters
 // and 1008 -> 2344 questions.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 144, questions: 2344 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 146, questions: 2388 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

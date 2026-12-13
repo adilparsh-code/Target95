@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-phy-heat",
+  "title": "Heat",
+  "kind": "physics",
+  "tagline": "Understand calorimetry, specific heat capacity, heat exchange and latent heat of fusion.",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Mapped to the official CISCE ICSE Examination Year 2027 Physics syllabus, Section 5 Heat (official PDF: https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf). Scope includes calorimetry, method of mixtures, specific heat capacity and numerical problems, and latent heat for fusion only. Content is independently authored for Target95 BoardPrep.",
+    "boardprep": "Original explanations, examples, figure descriptions and practice questions drafted for revision; not copied from textbooks or question banks."
+  },
+  "overview": {
+    "intro": "Heat is energy transferred because of a temperature difference. This chapter covers heat and temperature, heat capacity and specific heat capacity, calorimetry, the method of mixtures, heat-loss and heat-gain calculations, change of state and specific latent heat of fusion. The prescribed Class X latent-heat treatment here is restricted to fusion.",
+    "facts": [
+      {
+        "label": "Heat capacity",
+        "value": "C = Q/ΔT (J K⁻¹)"
+      },
+      {
+        "label": "Specific heat capacity",
+        "value": "c = Q/(mΔT) (J kg⁻¹ K⁻¹)"
+      },
+      {
+        "label": "Calorimetry",
+        "value": "Heat lost = heat gained (isolated system)"
+      },
+      {
+        "label": "Latent heat of fusion",
+        "value": "Q = mL_f (J kg⁻¹)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Distinguish heat from temperature and state appropriate units for heat and temperature.",
+    "Define heat capacity and specific heat capacity and use their relations in calculations.",
+    "Explain calorimetry and the principle of method of mixtures, including the heat-balance equation.",
+    "Solve numerical problems involving heat loss, heat gain and specific heat capacity.",
+    "Explain change of state, the heating curve of water and specific latent heat of fusion, and solve simple fusion numericals."
+  ],
+  "learn": [
+    {
+      "id": "heat-and-temperature",
+      "title": "Heat, Temperature and Heat Capacity",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Heat is energy transferred from a body at higher temperature to a body at lower temperature because of the temperature difference. Heat is not a substance stored in a body; the energy possessed by a body is part of its internal energy. The SI unit of heat is joule (J). Temperature indicates the degree of hotness or coldness and determines the direction of heat transfer. It is measured in kelvin (K) or, commonly, degrees Celsius (°C)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Heat capacity C of a body is the heat required to raise the temperature of the whole body by one kelvin. C = Q/ΔT and its SI unit is J K⁻¹. Specific heat capacity c is the heat required to raise the temperature of unit mass of a substance by one kelvin. c = Q/(mΔT), so Q = mcΔT; its SI unit is J kg⁻¹ K⁻¹."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "For the same substance, heat capacity depends on the mass of the body; specific heat capacity is a property of the material.",
+            "A larger specific heat capacity means more heat is needed to produce the same temperature rise in equal masses.",
+            "A temperature difference of 1 °C is equal in size to a temperature difference of 1 K.",
+            "Do not confuse heat (energy transferred, J) with temperature (°C or K)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calorimetry",
+      "title": "Calorimetry and Method of Mixtures",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Calorimetry is the measurement of heat exchanged during a physical process. A calorimeter is arranged to reduce heat exchange with the surroundings. When hot and cold substances are mixed in an insulated system, heat flows from the hotter substance to the colder substance until thermal equilibrium is reached."
+        },
+        {
+          "type": "paragraph",
+          "text": "The principle of method of mixtures follows conservation of energy: if heat loss to the surroundings and the calorimeter are negligible, heat lost by the hotter substance equals heat gained by the colder substance. For two substances with no change of state, m₁c₁(T₁ − T_f) = m₂c₂(T_f − T₂), where T_f is the final common temperature."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Write the initial temperatures and the final equilibrium temperature first.",
+            "For a cooling substance use the positive temperature fall T_initial − T_final.",
+            "For a warming substance use the positive temperature rise T_final − T_initial.",
+            "If the calorimeter absorbs heat, include its heat gain when the question provides the necessary data."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "specific-heat-numericals",
+      "title": "Specific Heat Capacity and Numerical Problems",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a mass m whose temperature changes by ΔT without a change of state, the heat exchanged is Q = mcΔT. Rearranging gives c = Q/(mΔT). Use SI units consistently: Q in joules, m in kilograms and ΔT in kelvin or degrees Celsius as a temperature interval."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A 0.5 kg metal sample absorbs 4,500 J and its temperature rises by 20 °C. c = 4,500 ÷ (0.5 × 20) = 450 J kg⁻¹ K⁻¹.",
+              "note": "Convert mass to kg and use the temperature change."
+            },
+            {
+              "text": "If 0.2 kg of water (c = 4,200 J kg⁻¹ K⁻¹) cools by 10 °C, the heat released is Q = 0.2 × 4,200 × 10 = 8,400 J.",
+              "note": "Use the magnitude of the temperature fall for heat released."
+            }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Heat capacity C = mc for a uniform body made of one material.",
+            "Specific heat capacity c = Q/(mΔT).",
+            "The relation Q = mcΔT applies when there is no change of state.",
+            "State the formula, substitution, answer and unit in numerical solutions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "change-of-state",
+      "title": "Change of State and Heating Curve",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A substance changes state when it changes between solid, liquid and gas. During melting, a solid changes into a liquid; during freezing, a liquid changes into a solid. For a pure substance at its melting point, heat may be supplied while the temperature remains constant because the energy is used to change the state rather than raise the temperature."
+        },
+        {
+          "type": "paragraph",
+          "text": "A heating curve for ice and water shows temperature rising while ice warms, remaining constant during melting, rising while liquid water warms, and reaching a constant-temperature region at boiling. In the prescribed latent-heat coverage for this Class X section, numerical treatment is limited to fusion (melting/freezing); do not extend the assessment to latent heat of vaporisation."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Melting: solid to liquid; freezing: liquid to solid.",
+            "During melting of a pure substance at its melting point, temperature remains constant while latent heat is absorbed.",
+            "During freezing, the same latent heat per unit mass is released.",
+            "The horizontal part of a heating curve represents a change of state at constant temperature."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latent-heat-fusion",
+      "title": "Specific Latent Heat of Fusion",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Specific latent heat of fusion L_f is the heat required to change unit mass of a substance from solid to liquid at its melting point without a change in temperature. Its SI unit is J kg⁻¹. The heat required to melt mass m is Q = mL_f. The same magnitude of heat is released when the same mass freezes at the same temperature."
+        },
+        {
+          "type": "paragraph",
+          "text": "For water, ice melts at 0 °C at standard atmospheric pressure. During melting, supplied heat breaks the arrangement that holds the solid structure together; it does not increase the temperature until the change of state is complete. For numerical problems, identify the mass and the specific latent heat and use Q = mL_f."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Use Q = mL_f only for the change of state at the melting/freezing point.",
+            "Do not include a temperature-rise term during the phase change itself.",
+            "When warming ice before melting or warming water after melting, use Q = mcΔT for those separate stages.",
+            "The prescribed numerical scope in this chapter is latent heat of fusion only."
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Calorimeter and method of mixtures",
+      "description": "A labelled calorimeter containing water with thermometer and stirrer, showing an insulated outer jacket and the transfer of heat from a hot sample to cooler water."
+    },
+    {
+      "caption": "Heating curve for ice and water",
+      "description": "A temperature-versus-time or heat-supplied graph showing warming of ice, a horizontal melting plateau at 0 °C, warming of water and a labelled boiling plateau without assessing latent heat of vaporisation numerically."
+    },
+    {
+      "caption": "Heat balance in a mixture",
+      "description": "A simple energy-flow diagram showing heat lost by the hotter object equals heat gained by the colder object in an insulated calorimetry experiment."
+    }
+  ],
+  "keyPoints": [
+    "Heat is energy transferred because of a temperature difference; its SI unit is joule.",
+    "Temperature is measured in kelvin or degrees Celsius; temperature intervals in K and °C have the same numerical size.",
+    "Heat capacity C = Q/ΔT; its SI unit is J K⁻¹.",
+    "Specific heat capacity c = Q/(mΔT); its SI unit is J kg⁻¹ K⁻¹.",
+    "For a temperature change without a change of state, Q = mcΔT.",
+    "The method of mixtures uses heat lost = heat gained when the system is effectively insulated.",
+    "During melting of a pure substance, temperature remains constant while latent heat is absorbed.",
+    "Specific latent heat of fusion L_f is heat needed to melt unit mass at the melting point; Q = mL_f.",
+    "The prescribed numerical latent-heat scope is fusion only."
+  ],
+  "examFocus": [
+    "Define heat, temperature, heat capacity and specific heat capacity, with SI units.",
+    "Derive or use Q = mcΔT and solve specific-heat-capacity numericals.",
+    "State the principle of method of mixtures and apply heat lost = heat gained.",
+    "Solve mixture numericals involving masses, specific heat capacities and initial/final temperatures.",
+    "Explain the heating curve of water and identify the melting plateau.",
+    "Define specific latent heat of fusion and solve Q = mL_f problems.",
+    "Distinguish a temperature change from a change of state."
+  ],
+  "vocabulary": [
+    {
+      "word": "Heat",
+      "meaning": "Energy transferred from a hotter body to a colder body because of a temperature difference."
+    },
+    {
+      "word": "Temperature",
+      "meaning": "A physical quantity that indicates thermal state and determines the direction of heat transfer."
+    },
+    {
+      "word": "Calorimetry",
+      "meaning": "Measurement of heat exchanged during a physical process."
+    },
+    {
+      "word": "Calorimeter",
+      "meaning": "An apparatus designed to measure heat exchange while reducing heat transfer to surroundings."
+    },
+    {
+      "word": "Heat capacity",
+      "meaning": "Heat required to raise the temperature of a whole body by one kelvin; C = Q/ΔT."
+    },
+    {
+      "word": "Specific heat capacity",
+      "meaning": "Heat required to raise unit mass of a substance by one kelvin; c = Q/(mΔT)."
+    },
+    {
+      "word": "Method of mixtures",
+      "meaning": "Calorimetry method based on heat lost by a hot body equalling heat gained by colder bodies in an insulated system."
+    },
+    {
+      "word": "Thermal equilibrium",
+      "meaning": "State in which bodies in thermal contact have the same temperature and there is no net heat transfer."
+    },
+    {
+      "word": "Change of state",
+      "meaning": "Conversion of a substance from solid, liquid or gas to another state."
+    },
+    {
+      "word": "Melting",
+      "meaning": "Change from solid to liquid at the melting point."
+    },
+    {
+      "word": "Specific latent heat of fusion",
+      "meaning": "Heat required to change unit mass of a solid into liquid at its melting point without temperature change."
+    },
+    {
+      "word": "Heating curve",
+      "meaning": "Graph showing temperature changes and phase-change plateaus as heat is supplied."
+    }
+  ],
+  "questions": [
+    {
+      "id": "icse-10-phy-q-heat-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The SI unit of heat is:",
+      "options": [
+        "watt",
+        "joule",
+        "kelvin",
+        "newton"
+      ],
+      "correctIndex": 1,
+      "answer": "joule",
+      "explanation": "Heat is energy transferred and is measured in joules.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The SI unit of specific heat capacity is:",
+      "options": [
+        "J K⁻¹",
+        "J kg⁻¹ K⁻¹",
+        "J kg⁻¹",
+        "W kg⁻¹"
+      ],
+      "correctIndex": 1,
+      "answer": "J kg⁻¹ K⁻¹",
+      "explanation": "Specific heat capacity is heat per unit mass per unit temperature rise.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The heat required to raise the temperature of mass m by ΔT is:",
+      "options": [
+        "Q = mL",
+        "Q = mcΔT",
+        "Q = m/ cΔT",
+        "Q = c/(mΔT)"
+      ],
+      "correctIndex": 1,
+      "answer": "Q = mcΔT",
+      "explanation": "This relation applies when there is no change of state.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The principle of method of mixtures is based on:",
+      "options": [
+        "conservation of charge",
+        "conservation of energy",
+        "Newton's third law",
+        "conservation of mass only"
+      ],
+      "correctIndex": 1,
+      "answer": "conservation of energy",
+      "explanation": "In an insulated system the heat lost by the hotter body equals the heat gained by colder bodies.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "During melting of pure ice at 0 °C, its temperature:",
+      "options": [
+        "rises steadily",
+        "falls steadily",
+        "remains constant until melting is complete",
+        "becomes negative"
+      ],
+      "correctIndex": 2,
+      "answer": "remains constant until melting is complete",
+      "explanation": "The absorbed latent heat changes the state rather than raising temperature.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Specific latent heat of fusion is measured in:",
+      "options": [
+        "J kg⁻¹",
+        "J kg⁻¹ K⁻¹",
+        "J K⁻¹",
+        "W"
+      ],
+      "correctIndex": 0,
+      "answer": "J kg⁻¹",
+      "explanation": "It is energy required per unit mass for fusion.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-07",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "prompt": "If equal heat is supplied to equal masses of two substances, the one with greater specific heat capacity has:",
+      "options": [
+        "a greater temperature rise",
+        "a smaller temperature rise",
+        "no temperature change always",
+        "a lower melting point"
+      ],
+      "correctIndex": 1,
+      "answer": "a smaller temperature rise",
+      "explanation": "For fixed Q and m, ΔT = Q/(mc), so greater c gives smaller ΔT.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-08",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "prompt": "The heat required to melt mass m at its melting point is:",
+      "options": [
+        "Q = mcΔT",
+        "Q = mL_f",
+        "Q = C/ΔT",
+        "Q = m/c"
+      ],
+      "correctIndex": 1,
+      "answer": "Q = mL_f",
+      "explanation": "Latent heat of fusion is multiplied by mass.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The quantity of heat required to raise a whole body's temperature by 1 K is its ________.",
+      "answer": "heat capacity",
+      "explanation": "Heat capacity refers to a body, not unit mass.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-10",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The principle used in calorimetry of mixtures is heat lost = heat ________.",
+      "answer": "gained",
+      "explanation": "The thermal energy lost by a hotter body is gained by colder bodies when surroundings are ignored.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-11",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The SI unit of specific latent heat of fusion is ________.",
+      "answer": "J kg⁻¹",
+      "explanation": "Latent heat of fusion is heat per unit mass.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-12",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Define specific heat capacity and state its SI unit.",
+      "answer": "Specific heat capacity is the heat required to raise the temperature of unit mass of a substance by 1 K. Its SI unit is J kg⁻¹ K⁻¹.",
+      "explanation": "The definition must include unit mass and one-kelvin temperature rise.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-13",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Distinguish between heat and temperature.",
+      "answer": "Heat is energy transferred because of a temperature difference and is measured in joules. Temperature indicates the thermal state of a body and is measured in kelvin or degrees Celsius.",
+      "explanation": "Heat is energy transfer; temperature is a measure of thermal state.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-14",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "State the principle of method of mixtures.",
+      "answer": "When bodies at different temperatures are placed in an effectively insulated system, heat lost by the hotter body equals heat gained by the colder body or bodies until thermal equilibrium is reached.",
+      "explanation": "Mention conservation of energy and the insulated-system condition.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-15",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Define specific latent heat of fusion and write the equation for heat absorbed during melting.",
+      "answer": "Specific latent heat of fusion is the heat required to convert unit mass of a solid into liquid at its melting point without a temperature change. Q = mL_f.",
+      "explanation": "The definition includes unit mass, melting point and constant temperature.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-16",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "prompt": "Explain the principle of calorimetry and describe the method of mixtures.",
+      "answer": "Calorimetry measures heat exchanged. In the method of mixtures a known mass of hot material is placed in or mixed with a known mass of colder material in an insulated calorimeter. They exchange heat until a common final temperature is reached. If heat exchange with the surroundings and calorimeter is negligible, heat lost by the hot body equals heat gained by the cold body. Record masses and initial/final temperatures and apply the heat-balance equation.",
+      "explanation": "Use insulation, a common final temperature and the heat-balance principle.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-17",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Describe the heating curve of ice changing into water and explain the melting plateau.",
+      "answer": "Ice first warms until it reaches its melting point. During melting, the temperature remains constant even though heat continues to be supplied; this energy is the latent heat of fusion and is used to change the state. After all the ice has melted, further heat raises the temperature of liquid water. The horizontal part of the graph represents melting at constant temperature.",
+      "explanation": "Explain why temperature remains constant during the phase change.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-18",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "prompt": "Derive the heat-balance equation for hot and cold substances mixed in an insulated calorimeter.",
+      "answer": "For a hot substance of mass m₁ and specific heat capacity c₁ cooling from T₁ to T_f, heat lost = m₁c₁(T₁ − T_f). For a colder substance of mass m₂ and specific heat capacity c₂ warming from T₂ to T_f, heat gained = m₂c₂(T_f − T₂). By the principle of mixtures, m₁c₁(T₁ − T_f) = m₂c₂(T_f − T₂), assuming negligible heat exchange with surroundings and calorimeter.",
+      "explanation": "Use temperature fall for the hot body and temperature rise for the cold body.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-19",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 4,
+      "prompt": "A 0.4 kg metal block absorbs 3,600 J of heat and its temperature rises by 30 °C. Calculate its specific heat capacity.",
+      "answer": "c = Q/(mΔT) = 3,600/(0.4 × 30) = 300 J kg⁻¹ K⁻¹.",
+      "explanation": "Substitute heat, mass and temperature rise in c = Q/(mΔT).",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-20",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 5,
+      "prompt": "A 0.2 kg piece of metal at 100 °C is placed in 0.3 kg of water at 20 °C. The final temperature is 25 °C. Taking the specific heat capacity of water as 4,200 J kg⁻¹ K⁻¹ and neglecting the calorimeter, calculate the specific heat capacity of the metal.",
+      "answer": "Heat gained by water = 0.3 × 4,200 × (25 − 20) = 6,300 J. Heat lost by metal = 0.2 × c × (100 − 25) = 15c. Hence 15c = 6,300 and c = 420 J kg⁻¹ K⁻¹.",
+      "explanation": "Apply heat lost = heat gained and use the temperature fall of the metal.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-21",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 4,
+      "prompt": "Calculate the heat needed to melt 0.5 kg of ice at 0 °C if the specific latent heat of fusion of ice is 3.34 × 10⁵ J kg⁻¹.",
+      "answer": "Q = mL_f = 0.5 × 3.34 × 10⁵ = 1.67 × 10⁵ J.",
+      "explanation": "Use Q = mL_f because the ice is already at its melting point.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-heat-22",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 5,
+      "prompt": "A 0.1 kg metal sample at 90 °C is placed in 0.2 kg of water at 20 °C. The final temperature is 25 °C. If c of water is 4,200 J kg⁻¹ K⁻¹, find the specific heat capacity of the metal. Assume no heat is lost.",
+      "answer": "Heat gained by water = 0.2 × 4,200 × 5 = 4,200 J. Heat lost by metal = 0.1 × c × (90 − 25) = 6.5c. Thus 6.5c = 4,200, so c ≈ 646 J kg⁻¹ K⁻¹.",
+      "explanation": "Set heat lost equal to heat gained and solve for c.",
+      "origin": "practice"
+    }
+  ],
+  "reviewNote": "Created 13 December 2026 against the official CISCE ICSE Examination Year 2027 Physics syllabus, Section 5 Heat. Coverage is limited to calorimetry, method of mixtures, heat capacity, specific heat capacity, heat loss/gain numericals and latent heat of fusion. The question bank is independently authored; external subject-expert sign-off has not been recorded."
+}

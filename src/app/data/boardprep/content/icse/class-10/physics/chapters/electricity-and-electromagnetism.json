@@ -10,7 +10,7 @@
     "boardprep": "Original explanations, examples, figure descriptions and practice questions drafted for revision; not copied from textbooks or question banks."
   },
   "overview": {
-    "intro": "This chapter covers current electricity, resistance and Ohm’s law, household electrical circuits and safety, the magnetic effect of current, electromagnets, the principle and main parts of a D.C. motor, elementary electromagnetic induction, the A.C. generator and transformer types and uses.",
+    "intro": "This chapter covers current electricity, e.m.f. and potential difference, Ohm’s law and V–I characteristics, resistance and specific resistance, internal resistance and superconductors, electrical power and energy, household circuits and safety, the magnetic effect of current, electromagnets, the D.C. motor, electromagnetic induction, the A.C. generator and transformers.",
     "facts": [
       {
         "label": "Current",
@@ -27,13 +27,22 @@
       {
         "label": "Neutral point",
         "value": "Opposing magnetic fields cancel; resultant field is zero"
+      },
+      {
+        "label": "Resistivity",
+        "value": "ρ = RA/l (ohm metre)"
+      },
+      {
+        "label": "Cell terminal pd",
+        "value": "V = E − Ir while supplying current"
       }
     ]
   },
   "learningOutcomes": [
-    "Explain electric current, charge, potential difference, emf, resistance and Ohm’s law, and solve simple circuit problems.",
-    "Analyse series and parallel resistor circuits and calculate electrical power and energy.",
-    "Explain household wiring, colour coding, protective devices and electrical safety.",
+    "Explain current, charge, e.m.f., potential difference, resistance and Ohm’s law, and solve simple circuit problems.",
+    "Interpret V–I graphs, distinguish ohmic and non-ohmic resistors, and explain factors affecting resistance and specific resistance.",
+    "Explain internal resistance of a cell, superconductors, series/parallel combinations, electrical power and energy.",
+    "Explain household wiring, switches, fuses, earthing, three-pin plugs, colour coding and electrical safety.",
     "Describe the magnetic effect of current, electromagnets and the D.C. motor, including Fleming’s Left Hand Rule and energy transfer.",
     "Give an elementary account of electromagnetic induction, Fleming’s Right Hand Rule, the A.C. generator and transformer types, coil characteristics and uses."
   ],
@@ -60,6 +69,10 @@
             "Use conventional current direction from higher to lower potential in the external circuit.",
             "Ammeter is connected in series and voltmeter in parallel when measuring circuit quantities."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The e.m.f. (E) of a cell is the energy supplied by the source per unit charge. When the cell supplies current I, some potential is lost inside the cell because of its internal resistance r. The terminal potential difference is V = E − Ir, or E = V + Ir. Internal resistance is the resistance within the cell itself."
         }
       ]
     },
@@ -117,6 +130,10 @@
         {
           "type": "paragraph",
           "text": "A fuse or circuit breaker protects a circuit against excessive current. A switch is placed in the live wire so that switching off disconnects the appliance from the live supply."
+        },
+        {
+          "type": "paragraph",
+          "text": "A household ring circuit distributes the supply to socket outlets around the circuit. A three-pin plug has separate live, neutral and earth connections; the earth pin is a safety connection to the appliance’s exposed metal body. Follow the conventional wire-colour identification prescribed in the course and never treat the earth wire as a normal current-carrying return path."
         }
       ]
     },
@@ -192,6 +209,38 @@
           ]
         }
       ]
+    },
+    {
+      "id": "resistance-v-i-specific-resistance",
+      "title": "V–I Characteristics, Resistance and Specific Resistance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ohm’s law can be verified by connecting the test wire and ammeter in series with a cell, key and rheostat, and connecting a voltmeter in parallel across the test wire. Change the current with the rheostat, record several pairs of current I and potential difference V, and plot V on the vertical axis against I on the horizontal axis. For an ohmic conductor at constant temperature, the graph is a straight line through the origin; its slope V/I gives the resistance R."
+        },
+        {
+          "type": "paragraph",
+          "text": "An ohmic conductor obeys Ohm’s law over the measured range, so its V–I graph is linear at constant temperature. A non-ohmic device does not have a straight-line V–I graph; examples include a filament lamp (whose resistance changes as it heats) and a semiconductor diode."
+        },
+        {
+          "type": "paragraph",
+          "text": "The resistance R of a uniform wire depends on its length l, cross-sectional area A, material and temperature. For a given material and temperature, resistance increases with length and decreases as area increases. Specific resistance (resistivity) ρ is a material property defined by ρ = RA/l, or R = ρl/A. Its SI unit is ohm metre (Ω m)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A superconductor is a material whose electrical resistance becomes zero below a characteristic critical temperature. In a cell, internal resistance is the resistance within the source; when current is drawn, terminal potential difference is smaller than the e.m.f. by the internal drop Ir."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Ohmic resistor: straight-line V–I graph through the origin (at constant temperature).",
+            "Non-ohmic device: non-linear V–I graph, for example a filament lamp or diode.",
+            "Resistance increases with length and decreases with cross-sectional area, for a given material and temperature.",
+            "Resistivity ρ = RA/l; its SI unit is Ω m.",
+            "For a cell supplying current: E = V + Ir, so terminal pd V = E − Ir."
+          ]
+        }
+      ]
     }
   ],
   "figures": [
@@ -218,15 +267,29 @@
     {
       "caption": "Step-up and step-down transformers",
       "description": "Two simple labelled transformer diagrams comparing primary and secondary coil turns, showing more secondary turns for step-up and fewer for step-down."
+    },
+    {
+      "caption": "V–I characteristic of an ohmic resistor",
+      "description": "A straight-line graph of potential difference V on the vertical axis against current I on the horizontal axis, passing through the origin; label the slope V/I = R."
+    },
+    {
+      "caption": "V–I characteristics of ohmic and non-ohmic devices",
+      "description": "Compare a straight-line V–I graph for an ohmic resistor with a curved characteristic for a non-ohmic device such as a filament lamp."
     }
   ],
   "keyPoints": [
-    "Current I = Q/t; potential difference V = W/Q; resistance is measured in ohms.",
+    "Current I = Q/t; potential difference V = W/Q; e.m.f. is energy supplied per unit charge.",
+    "For a cell supplying current: terminal pd V = E − Ir; r is the cell’s internal resistance.",
     "Ohm’s law: V = IR when temperature and other physical conditions remain constant.",
+    "An ohmic resistor has a straight-line V–I graph through the origin; the slope of V against I is R.",
+    "Non-ohmic devices such as filament lamps and diodes do not have a linear V–I characteristic.",
+    "Resistance depends on length, cross-sectional area, material and temperature; for a uniform wire R = ρl/A.",
+    "Specific resistance (resistivity) ρ = RA/l and is measured in Ω m.",
+    "A superconductor has zero electrical resistance below its critical temperature.",
     "Series resistors: same current and R = R1 + R2 + ... .",
     "Parallel resistors: same potential difference and reciprocal-resistance rule.",
     "Electrical power P = VI = I²R = V²/R; energy E = Pt.",
-    "Household appliances are connected in parallel; fuses/MCBs, earthing, correct wiring and live-wire switching improve safety.",
+    "Household appliances are connected in parallel; fuses/MCBs, earthing, three-pin plugs, wire identification and live-wire switching improve safety.",
     "A current-carrying conductor and solenoid produce magnetic fields; use the right-hand thumb rule for field direction.",
     "An electromagnet uses a current-carrying coil and a soft iron core.",
     "A D.C. motor converts electrical energy into mechanical energy; use Fleming’s Left Hand Rule for force direction.",
@@ -235,10 +298,14 @@
     "A transformer changes A.C. voltage by electromagnetic induction; step-up and step-down transformers differ in secondary-coil turns."
   ],
   "examFocus": [
-    "Define current, potential difference, e.m.f. and resistance and state Ohm’s law.",
+    "Define current, e.m.f., potential difference, resistance and internal resistance; state Ohm’s law.",
+    "Describe the experimental verification of Ohm’s law and draw/interpret a V–I graph; obtain resistance from its slope.",
+    "Distinguish ohmic and non-ohmic resistors using their V–I characteristics.",
+    "Explain how length, area, material and temperature affect resistance; define specific resistance and use R = ρl/A.",
+    "Explain internal resistance and use E = V + Ir for a cell supplying current; define a superconductor.",
     "Solve numerical problems using V = IR and series/parallel resistance formulae.",
     "Calculate electrical power and energy consumed in kWh.",
-    "Explain household wiring, fuse/MCB, earthing, three-pin plugs and safety precautions.",
+    "Explain household wiring, fuse/MCB, earthing, three-pin plugs, wire colour identification and safety precautions.",
     "Draw/describe magnetic field patterns around a straight conductor and a solenoid; state uses of electromagnets.",
     "State Fleming’s Left Hand Rule; draw a simple labelled D.C. motor and state its energy conversion.",
     "Explain electromagnetic induction at an elementary level and state Fleming’s Right Hand Rule.",
@@ -473,20 +540,22 @@
       "type": "fill-blank",
       "difficulty": "easy",
       "marks": 1,
-      "prompt": "The SI unit of electric current is the ________.",
-      "answer": "ampere",
-      "explanation": "Current is measured in amperes (A).",
-      "origin": "practice"
+      "prompt": "The material property defined by ρ = RA/l is called ________.",
+      "answer": "specific resistance (resistivity)",
+      "explanation": "Resistivity is a property of the material; its SI unit is ohm metre (Ω m).",
+      "origin": "practice",
+      "commonMistake": "Do not confuse resistivity with resistance: resistance also depends on a conductor’s dimensions."
     },
     {
       "id": "icse-10-phy-q-elec-10",
       "type": "fill-blank",
       "difficulty": "medium",
       "marks": 1,
-      "prompt": "The opposition offered to current flow is called ________.",
-      "answer": "resistance",
-      "explanation": "Resistance is measured in ohms.",
-      "origin": "practice"
+      "prompt": "A material whose electrical resistance becomes zero below a critical temperature is called a ________.",
+      "answer": "superconductor",
+      "explanation": "A superconductor exhibits zero electrical resistance below its critical temperature.",
+      "origin": "practice",
+      "commonMistake": "A superconductor is not simply a very good ordinary conductor; the defining feature is zero resistance below the critical temperature."
     },
     {
       "id": "icse-10-phy-q-elec-11",
@@ -512,10 +581,10 @@
       "id": "icse-10-phy-q-elec-13",
       "type": "short",
       "difficulty": "easy",
-      "marks": 2,
-      "prompt": "Define potential difference and state its SI unit.",
-      "answer": "Potential difference is the work done per unit charge in moving charge between two points. Its SI unit is volt (V).",
-      "explanation": "Use V = W/Q and state the unit.",
+      "marks": 3,
+      "prompt": "Define the e.m.f. of a cell and its internal resistance. State the relation between e.m.f. and terminal potential difference when the cell supplies current.",
+      "answer": "The e.m.f. E is the energy supplied by the cell per unit charge. Internal resistance r is the resistance within the cell. When current I is drawn, terminal potential difference V = E − Ir, or E = V + Ir.",
+      "explanation": "The internal drop Ir makes the terminal potential difference lower than the e.m.f. while the cell supplies current.",
       "origin": "practice"
     },
     {
@@ -523,9 +592,9 @@
       "type": "short",
       "difficulty": "medium",
       "marks": 3,
-      "prompt": "State Ohm’s law and mention the condition under which it is valid.",
-      "answer": "At constant temperature and other physical conditions, the current through a conductor is directly proportional to the potential difference across it. V = IR.",
-      "explanation": "The constant-conditions qualification is essential.",
+      "prompt": "State Ohm’s law and describe the V–I characteristics of ohmic and non-ohmic resistors.",
+      "answer": "At constant temperature and other physical conditions, current through a conductor is directly proportional to the potential difference across it, so V = IR. An ohmic resistor has a straight-line V–I graph through the origin. A non-ohmic device, such as a filament lamp or diode, has a non-linear V–I graph.",
+      "explanation": "The proportionality holds only when physical conditions such as temperature remain constant.",
       "origin": "practice"
     },
     {
@@ -533,10 +602,11 @@
       "type": "short",
       "difficulty": "medium",
       "marks": 3,
-      "prompt": "A charge of 12 C passes through a conductor in 4 s. Calculate the current.",
-      "answer": "I = Q/t = 12/4 = 3 A.",
-      "explanation": "Divide charge by time and include ampere as the unit.",
-      "origin": "practice"
+      "prompt": "Describe how you would verify Ohm’s law experimentally. State which graph is plotted and how resistance is obtained.",
+      "answer": "Connect the test wire, ammeter, cell, key and rheostat in series, and a voltmeter in parallel across the test wire. Vary the current with the rheostat and record several pairs of V and I. Plot V on the vertical axis against I on the horizontal axis. A straight line through the origin verifies Ohm’s law, and the slope V/I gives the resistance R.",
+      "explanation": "Keep the conductor’s temperature approximately constant while taking readings. The V–I graph slope is resistance.",
+      "origin": "practice",
+      "commonMistake": "Do not interchange the axes: for a V-versus-I graph, plot V vertically and I horizontally."
     },
     {
       "id": "icse-10-phy-q-elec-16",

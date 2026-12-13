@@ -2,7 +2,7 @@ name: Target95 Validation
 
 on:
   push:
-    branches: [main, development]
+    branches: [main, development, "feat/boardprep-icse-isc-completion"]
   pull_request:
     branches: [main, development]
 
@@ -35,6 +35,14 @@ jobs:
         shell: bash
         run: npm run validate:data
 
+      - name: Strict ISC XI Chemistry draft audit
+        shell: bash
+        run: node scripts/audit-boardprep-strict.mjs isc/class-11/chemistry
+
+      - name: Validate BoardPrep migration
+        shell: bash
+        run: npm run validate:boardprep
+
       - name: Audit chapter content
         shell: bash
         run: npm run audit:chapters
@@ -42,6 +50,14 @@ jobs:
       - name: Audit internal links
         shell: bash
         run: npm run audit:links
+
+      - name: Lint
+        shell: bash
+        run: npm run lint
+
+      - name: Typecheck
+        shell: bash
+        run: npm run typecheck
 
       - name: Build application
         env:

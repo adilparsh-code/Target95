@@ -6,7 +6,6 @@ import { getBoards, getPublishedChapters, getSubjects } from "@/lib/boardprepCur
 import { officeApps } from "@/data/office";
 
 const siteUrl = "https://target95.vercel.app";
-const lastModified = "2026-10-15";
 
 // Every routable /Java/[chapter] page (same slugs the route pre-renders),
 // so chapter pages are discoverable instead of only 9 hardcoded ones.
@@ -83,7 +82,7 @@ export default async function sitemap() {
   const blogEntries = [
     {
       url: `${siteUrl}/blog`,
-      lastModified: newestDate(articles) || lastModified,
+      ...(newestDate(articles) ? { lastModified: newestDate(articles) } : {}),
       changeFrequency: "weekly",
       priority: 0.7,
     },
@@ -93,14 +92,14 @@ export default async function sitemap() {
       if (!inCategory.length) return null;
       return {
         url: `${siteUrl}/blog/${category}`,
-        lastModified: newestDate(inCategory) || lastModified,
+        ...(newestDate(inCategory) ? { lastModified: newestDate(inCategory) } : {}),
         changeFrequency: "weekly",
         priority: 0.5,
       };
     }).filter(Boolean),
     ...articles.map((article) => ({
       url: `${siteUrl}${articlePath(article)}`,
-      lastModified: toIsoDate(article.updatedAt || article.publishedAt) || lastModified,
+      ...(toIsoDate(article.updatedAt || article.publishedAt) ? { lastModified: toIsoDate(article.updatedAt || article.publishedAt) } : {}),
       changeFrequency: "monthly",
       priority: 0.6,
     })),
@@ -138,7 +137,6 @@ export default async function sitemap() {
   return uniqueEntries([
     ...routes.map((route) => ({
       url: `${siteUrl}${route}`,
-      lastModified,
       changeFrequency: route === "" ? "weekly" : "monthly",
       priority: route === "" ? 1 : 0.8,
     })),

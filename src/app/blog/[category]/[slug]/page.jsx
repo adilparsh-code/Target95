@@ -108,7 +108,36 @@ function renderContent(content) {
       return <h3 key={index} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), index)}</h3>;
     }
 
-    const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
+    const codeMatch = text.match(/^\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\\n([\\s\\S]*?)\\n\x60\x60\x60$/);
+    if (codeMatch) {
+      return (
+        <pre key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
+          <code>{codeMatch[1]}</code>
+        </pre>
+      );
+    }
+
+    const lines = text.split("\\n").map((line) => line.trim()).filter(Boolean);
+    const isMarkdownTable = lines.length >= 3
+      && lines.every((line) => line.startsWith("|") && line.endsWith("|"))
+      && lines[1].split("|").slice(1, -1).every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
+    if (isMarkdownTable) {
+      const cells = (line) => line.split("|").slice(1, -1).map((cell) => cell.trim());
+      return (
+        <div key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+          <table className="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800">
+            <thead className="bg-slate-100 dark:bg-slate-900">
+              <tr>{cells(lines[0]).map((cell, i) => <th key={i} scope="col" className="px-4 py-3 font-extrabold text-slate-900 dark:text-white">{cell}</th>)}</tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+              {lines.slice(2).map((line, rowIndex) => (
+                <tr key={rowIndex}>{cells(line).map((cell, cellIndex) => <td key={cellIndex} className="px-4 py-3 text-slate-700 dark:text-slate-300">{cell}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
     if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
       return (
         <ul key={index} className={`mt-5 list-disc space-y-2 pl-6 ${bodyText}`}>

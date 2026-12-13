@@ -141,9 +141,8 @@ export default function AboutPage() {
                 <span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-300">Growing Every Day</span>
                 <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">Our Impact</h2>
               </div>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
                 {[
-                  { number: "10,000+", label: "Students Learning" },
                   { number: "5,000+", label: "Practice Questions" },
                   { number: "12", label: "Topics Covered" },
                   { number: "200+", label: "Practice Tests" },

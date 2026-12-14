@@ -5,45 +5,51 @@ import {
   normalizeCisceSearchFilters,
 } from "../src/lib/content/searchFilters.mjs";
 
-test("normalizes CISCE personalization IDs into canonical catalog filters", () => {
-  assert.deepEqual(
-    normalizeCisceSearchFilters({ board: "cisce", className: "IX", subject: "java" }),
-    { board: "ICSE", className: "ICSE IX", subject: "computer" },
-  );
-  assert.deepEqual(
-    normalizeCisceSearchFilters({ board: "ISC", className: "XI", subject: "Computer Science (Java)" }),
-    { board: "ISC", className: "ISC XI", subject: "computer" },
-  );
-  assert.deepEqual(
-    normalizeCisceSearchFilters({ board: "ICSE", className: "ICSE X", subject: "Computer Applications" }),
-    { board: "ICSE", className: "ICSE X", subject: "computer" },
-  );
+const expected = (boards, className, subjects) => ({
+  boards,
+  classNames: [className],
+  subjects,
 });
 
-test("normalizes class labels with optional CLASS prefix and Arabic numerals", () => {
-  assert.deepEqual(normalizeCisceSearchFilters({ board: "cisce", className: "Class IX", subject: "java" }), {
-    board: "ICSE", className: "ICSE IX", subject: "computer",
-  });
-  assert.deepEqual(normalizeCisceSearchFilters({ board: "ICSE", className: "Class 9", subject: "java" }), {
-    board: "ICSE", className: "ICSE IX", subject: "computer",
-  });
+test("normalizes CISCE Java personalization IDs for ICSE IX and ICSE X", () => {
+  const icseJavaSubjects = ["Computer Applications", "Computer Science"];
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "cisce", className: { id: "icse-class-9", label: "IX" }, subject: "java" }),
+    expected(["ICSE", "ISC"], "ICSE IX", icseJavaSubjects));
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "cisce", className: { id: "icse-class-10", label: "X" }, subject: "java" }),
+    expected(["ICSE", "ISC"], "ICSE X", icseJavaSubjects));
 });
 
-test("matches questions using the same normalized board/class/subject vocabulary", () => {
-  const filters = normalizeCisceSearchFilters({ board: "cisce", className: "IX", subject: "java" });
-  assert.equal(matchesNormalizedQuestionFilters({
-    board: "ICSE", class: "ICSE IX", subject: "Computer Applications",
-  }, filters), true);
-  assert.equal(matchesNormalizedQuestionFilters({
-    board: "ISC", class: "ISC XI", subject: "Computer Science (Java)",
-  }, filters), false);
-  assert.equal(matchesNormalizedQuestionFilters({
-    board: "ICSE", class: "ICSE X", subject: "Computer Applications",
-  }, filters), false);
+test("normalizes ISC Java personalization IDs for XI and XII", () => {
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "ISC", className: { id: "isc-class-11", label: "XI" }, subject: "java" }),
+    expected(["ISC"], "ISC XI", ["Computer Science"]));
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "ISC", className: { id: "isc-class-12", label: "XII" }, subject: "java" }),
+    expected(["ISC"], "ISC XII", ["Computer Science"]));
 });
 
-test("does not treat missing metadata as a match for active personalization filters", () => {
-  const filters = normalizeCisceSearchFilters({ board: "cisce", className: "IX", subject: "java" });
-  assert.equal(matchesNormalizedQuestionFilters({ board: null, class: null, subject: "" }, filters), false);
-  assert.equal(matchesNormalizedQuestionFilters({ board: "ICSE", class: "ICSE IX", subject: "" }, filters), false);
+test("matches Java question records using each board's canonical subject metadata", () => {
+  for (const [board, className, subject, id] of [
+    ["ICSE", "IX", "Computer Applications", "icse-class-9"],
+    ["ICSE", "X", "Computer Applications", "icse-class-10"],
+    ["ISC", "XI", "Computer Science", "isc-class-11"],
+    ["ISC", "XII", "Computer Science", "isc-class-12"],
+  ]) {
+    const filters = normalizeCisceSearchFilters({ board, className: { id, label: className }, subject: "java" });
+    assert.equal(matchesNormalizedQuestionFilters({ board, class: `${board} ${className}`, subject }, filters), true,
+      `${board} ${className} should match Java personalization`);
+    assert.equal(matchesNormalizedQuestionFilters({ board, class: `${board} ${className}`, subject: "Mathematics" }, filters), false,
+      `${board} ${className} must exclude unrelated subjects`);
+  }
+});
+
+test("normalizes AI personalization IDs to distinct subject metadata variants", () => {
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "ISC", className: "XII", subject: "ai" }),
+    expected(["ISC"], "XII", ["Artificial Intelligence", "ISC AI 883", "Robotics & AI"]));
+  assert.deepEqual(normalizeCisceSearchFilters({ board: "ICSE", className: "X", subject: "ai" }),
+    expected(["ICSE"], "X", ["Artificial Intelligence", "ISC AI 883", "Robotics & AI"]));
+});
+
+test("missing metadata does not match an active academic filter", () => {
+  const filters = normalizeCisceSearchFilters({ board: "ISC", className: "XI", subject: "java" });
+  assert.equal(matchesNormalizedQuestionFilters({ board: "ISC", class: "ISC XI" }, filters), false);
+  assert.equal(matchesNormalizedQuestionFilters({ board: "ISC", class: "ISC XI", subject: "Computer Science" }, filters), true);
 });

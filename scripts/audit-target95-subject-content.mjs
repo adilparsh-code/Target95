@@ -275,6 +275,244 @@ const legacyEvidence = sourceFiles
     counts: null,
   }));
 
+
+
+// Allowlisted legacy source adapters. Only balanced top-level data literals are
+// parsed; no application module is imported or evaluated.
+function extractBalancedLiteral(source, startIndex) {
+  const open = source[startIndex];
+  const close = open === "[" ? "]" : open === "{" ? "}" : null;
+  if (!close) return null;
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  let lineComment = false;
+  let blockComment = false;
+  for (let i = startIndex; i < source.length; i += 1) {
+    const char = source[i];
+    const next = source[i + 1];
+    if (lineComment) { if (char === "\n") lineComment = false; continue; }
+    if (blockComment) { if (char === "*" && next === "/") { blockComment = false; i += 1; } continue; }
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (char === "\\") { escaped = true; continue; }
+      if (char === quote) quote = null;
+      continue;
+    }
+    if (char === "/" && next === "/") { lineComment = true; i += 1; continue; }
+    if (char === "/" && next === "*") { blockComment = true; i += 1; continue; }
+    if (char === "'" || char === '"' || char === "`") { quote = char; continue; }
+    if (char === open) depth += 1;
+    if (char === close) {
+      depth -= 1;
+      if (depth === 0) return source.slice(startIndex, i + 1);
+    }
+  }
+  return null;
+}
+
+function readExportLiteral(relativePath, exportName, expectedRootType) {
+  const file = path.join(ROOT, relativePath);
+  if (!fs.existsSync(file)) return { value: null, error: "source-file-missing" };
+  const source = fs.readFileSync(file, "utf8");
+  const declaration = new RegExp(`(?:export\\s+)?const\\s+${exportName}\\s*=`, "m").exec(source);
+  if (!declaration) return { value: null, error: `export-not-found:${exportName}` };
+  const valueStart = source.indexOf("=", declaration.index) + 1;
+  const literalStart = source.slice(valueStart).search(/[\\[{]/);
+  if (literalStart < 0) return { value: null, error: "literal-not-found" };
+  const start = valueStart + literalStart;
+  const literal = extractBalancedLiteral(source, start);
+  if (!literal) return { value: null, error: "unterminated-literal" };
+  try {
+    const value = JSON.parse(literal
+      .replace(/([{,]\\s*)([A-Za-z_$][\\w$]*)\\s*:/g, '$1"$2":')
+      .replace(/,\\s*([}\\]])/g, "$1")
+      .replace(/'/g, '"'));
+    if (expectedRootType === "array" && !Array.isArray(value)) return { value: null, error: "unexpected-root-type" };
+    if (expectedRootType === "object" && (!value || Array.isArray(value) || typeof value !== "object")) return { value: null, error: "unexpected-root-type" };
+    return { value, error: null };
+  } catch (error) {
+    return { value: null, error: `literal-parse-failed:${error.message}` };
+  }
+}
+
+function summarizeQuestionRows(rows) {
+  const questions = Array.isArray(rows) ? rows : [];
+  const summary = questionSummary(questions);
+  const missingAnswerRows = questions.filter(q => isPlaceholder(q?.answer) && isPlaceholder(q?.correctAnswer) && isPlaceholder(q?.solution)).length;
+  const missingExplanationRows = questions.filter(q => isPlaceholder(q?.explanation)).length;
+  return { ...summary, missingAnswerRows, missingExplanationRows };
+}
+
+function summarizeContentObjects(objects, { questionFields = [], sectionFields = [], practicalFields = [] } = {}) {
+  const rows = Array.isArray(objects) ? objects : [];
+  const allQuestions = questionFields.flatMap(field => rows.flatMap(row => Array.isArray(row?.[field]) ? row[field] : []));
+  const totalSections = rows.reduce((count, row) => count + sectionFields.reduce((n, field) => n + (Array.isArray(row?.[field]) ? row[field].length : 0), 0), 0);
+  const totalBlocks = rows.reduce((count, row) => count + sectionFields.reduce((n, field) => n + (Array.isArray(row?.[field]) ? row[field].reduce((m, section) => m + (Array.isArray(section?.blocks) ? section.blocks.length : 0), 0) : 0), 0), 0);
+  return {
+    records: rows.length,
+    lessonSections: totalSections,
+    lessonBlocks: totalBlocks,
+    questions: summarizeQuestionRows(allQuestions),
+    practicalRecords: practicalFields.reduce((sum, field) => sum + rows.reduce((n, row) => n + (Array.isArray(row?.[field]) ? row[field].length : 0), 0), 0),
+  };
+}
+
+function questionArrayStats(rows, field) {
+  return summarizeQuestionRows(rows.flatMap(row => Array.isArray(row?.[field]) ? row[field] : []));
+}
+
+function practicalFieldStats(rows, fields) {
+  const objects = rows.flatMap(row => fields.map(field => row?.[field]).filter(v => v && typeof v === "object"));
+  const fieldNames = ["programStatement", "solution", "expectedOutput", "statement", "answer", "output"];
+  const completeness = Object.fromEntries(fieldNames.map(field => [
+    field,
+    objects.filter(row => isPlaceholder(row[field])).length,
+  ]));
+  const totalSlots = objects.length * fieldNames.length;
+  const missingSlots = Object.values(completeness).reduce((sum, n) => sum + n, 0);
+  return {
+    records: objects.length,
+    authoredRecords: objects.filter(row => fieldNames.every(field => !isPlaceholder(row[field]))).length,
+    placeholderFields: completeness,
+    authoredFieldPercent: totalSlots ? Math.round(((totalSlots - missingSlots) / totalSlots) * 10000) / 100 : 0,
+  };
+}
+
+const legacyAdapters = [];
+const adapterErrors = [];
+const collectAdapter = (id, sourcePath, exportName, rootType, transform) => {
+  const result = readExportLiteral(sourcePath, exportName, rootType);
+  if (result.error) {
+    adapterErrors.push({ id, source: sourcePath, exportName, error: result.error });
+    return;
+  }
+  legacyAdapters.push({ id, source: relative(path.join(ROOT, sourcePath)), ...transform(result.value) });
+};
+
+// ISC XI Computer Science: top-level topic array, with MCQs and practice rows.
+collectAdapter("ISC_XI_COMPUTER_SCIENCE", "src/app/data/iscClassXIContent.js", "ISC_XI_CONTENT", "array", rows => ({
+  board: "ISC", class: "XI", subject: "Computer Science",
+  counts: {
+    topics: rows.length,
+    questionRecords: questionArrayStats(rows, "mcqs").total + questionArrayStats(rows, "practice").total,
+    mcqs: questionArrayStats(rows, "mcqs"),
+    practice: questionArrayStats(rows, "practice"),
+    learningObjectives: rows.reduce((n, row) => n + (Array.isArray(row.learningObjectives) ? row.learningObjectives.length : 0), 0),
+    keyConcepts: rows.reduce((n, row) => n + (Array.isArray(row.keyConcepts) ? row.keyConcepts.length : 0), 0),
+    practicalRecords: rows.reduce((n, row) => n + (Array.isArray(row.practicalTasks) ? row.practicalTasks.length : 0), 0),
+  },
+}));
+
+// ISC XII Computer Science Java/Python: object keyed by chapter slug.
+collectAdapter("ISC_XII_COMPUTER_SCIENCE", "src/app/data/iscXIIJavaPythonContent.js", "ISC_XII_JAVA_PYTHON_CONTENT", "object", catalog => {
+  const rows = Object.entries(catalog).map(([slug, value]) => ({ slug, ...value }));
+  const mcqs = rows.flatMap(row => row.mcqs || row.questions || []);
+  const exercises = rows.flatMap(row => row.practice || row.exercises || []);
+  const projects = rows.flatMap(row => row.projects || []);
+  return {
+    board: "ISC", class: "XII", subject: "Computer Science",
+    counts: {
+      chapterKeys: rows.length,
+      lessonSections: rows.reduce((n, row) => n + (Array.isArray(row.sections) ? row.sections.length : Array.isArray(row.learn) ? row.learn.length : 0), 0),
+      lessonBlocks: rows.reduce((n, row) => n + (Array.isArray(row.learn) ? row.learn.reduce((m, s) => m + (Array.isArray(s.blocks) ? s.blocks.length : 0), 0) : 0), 0),
+      mcqs: summarizeQuestionRows(mcqs),
+      practice: summarizeQuestionRows(exercises),
+      projects: projects.length,
+    },
+  };
+});
+
+// ISC AI 883: XI/XII practice banks remain separate from ISC Computer Science.
+collectAdapter("ISC_AI_883", "src/app/data/iscArtificialIntelligencePractice.js", "ISC_AI_883_PRACTICE", "object", catalog => ({
+  board: "ISC", subject: "Artificial Intelligence", courseCode: "883",
+  counts: Object.fromEntries(Object.entries(catalog).map(([classKey, rows]) => [
+    classKey, Array.isArray(rows) ? summarizeQuestionRows(rows) : { records: 0, error: "unexpected-array-type" },
+  ])),
+}));
+
+// ICSE Robotics & AI: class IX/X unit structures and supplemental bank.
+collectAdapter("ICSE_ROBOTICS_AI", "src/app/data/icseRoboticsAI.js", "ICSE_ROBOTICS_AI", "object", catalog => {
+  const summarizeClass = classData => {
+    const units = Array.isArray(classData?.units) ? classData.units : [];
+    const questions = units.flatMap(unit => Array.isArray(unit.examQuestions) ? unit.examQuestions : []);
+    return {
+      units: units.length,
+      topicOutlines: units.reduce((n, unit) => n + (Array.isArray(unit.topics) ? unit.topics.length : 0), 0),
+      questionRecords: summarizeQuestionRows(questions),
+      projectIdeas: Array.isArray(classData?.starterProjectIdeas) ? classData.starterProjectIdeas.length : 0,
+    };
+  };
+  return {
+    board: "ICSE", subject: "Robotics & Artificial Intelligence",
+    counts: { classIX: summarizeClass(catalog.classIX), classX: summarizeClass(catalog.classX), projectFramework: Array.isArray(catalog.projectFramework) ? catalog.projectFramework.length : 0 },
+  };
+});
+
+collectAdapter("ICSE_ROBOTICS_AI_CLASS_X", "src/app/data/icseRoboticsAIClassX.js", "ICSE_ROBOTICS_AI_CLASS_X", "object", catalog => {
+  const units = Array.isArray(catalog.units) ? catalog.units : [];
+  return { board: "ICSE", class: "X", subject: "Robotics & Artificial Intelligence",
+    counts: { units: units.length, questionRecords: summarizeQuestionRows(units.flatMap(u => Array.isArray(u.examQuestions) ? u.examQuestions : [])) } };
+});
+
+collectAdapter("ICSE_ROBOTICS_AI_QUESTION_BANK", "src/app/data/icseRoboticsAIQuestionBank.js", "ICSE_ROBOTICS_AI_SUPPLEMENTAL", "array", rows => ({
+  board: "ICSE", subject: "Robotics & Artificial Intelligence",
+  counts: { supplementalQuestions: summarizeQuestionRows(rows) },
+}));
+
+// ICSE practical metadata has deliberately null academic fields; do not mark it complete.
+const practicalSourcePath = "src/app/data/practicals.js";
+const practicalSource = fs.existsSync(path.join(ROOT, practicalSourcePath))
+  ? fs.readFileSync(path.join(ROOT, practicalSourcePath), "utf8")
+  : "";
+const practicalSection = practicalSource.match(/const labAssignments\\s*=\\s*(\\[[\\s\\S]*?\\n\\];)/);
+let practicalSummary = null;
+if (practicalSection) {
+  const literal = practicalSection[1].replace(/([{,]\\s*)([A-Za-z_$][\\w$]*)\\s*:/g, '$1"$2"').replace(/,\\s*([}\\]])/g, "$1").replace(/'/g, '"');
+  try {
+    const rows = JSON.parse(literal);
+    const labs = rows.filter(row => row.assignmentType === "lab");
+    const projects = rows.filter(row => row.assignmentType === "project");
+    const completeness = practicalFieldStats(rows, ["programStatement", "solution", "expectedOutput"]);
+    const syllabusProjects = readExportLiteral("src/lib/icseSyllabus.js", "ICSE_PROJECTS", "array");
+    const projectCount = syllabusProjects.value?.length || 0;
+    practicalSummary = {
+      source: relative(path.join(ROOT, practicalSourcePath)),
+      labAssignments: {
+        total: labs.length,
+        byClass: Object.fromEntries(["ICSE IX", "ICSE X"].map(name => [name, labs.filter(row => row.class === name).length])),
+        authoredAcademicFields: practicalFieldStats(labs, ["programStatement", "solution", "expectedOutput"]),
+      },
+      registryProjectRows: projects.length,
+      syllabusProjectRecords: projectCount,
+      projectDetails: completeness,
+      interpretation: "Registry metadata only: programStatement, solution and expectedOutput are assessed as authored only when non-placeholder; null fields remain incomplete.",
+    };
+  } catch (error) {
+    adapterErrors.push({ id: "ICSE_PRACTICAL_REGISTRY", source: practicalSourcePath, error: `literal-parse-failed:${error.message}` });
+  }
+} else {
+  adapterErrors.push({ id: "ICSE_PRACTICAL_REGISTRY", source: practicalSourcePath, error: "labAssignments-literal-not-found" });
+}
+
+// CBSE AI 843 includes theory and project records; keep separate from ISC 883.
+collectAdapter("CBSE_AI_843", "src/app/data/cbse/cbse843-ai-2026-27.js", "CBSE_843_AI_2026_27", "object", catalog => ({
+  board: "CBSE", subject: "Artificial Intelligence", courseCode: "843",
+  counts: {
+    classXITheoryUnits: Array.isArray(catalog.classXI?.theory) ? catalog.classXI.theory.length : Array.isArray(catalog.xiTheory) ? catalog.xiTheory.length : null,
+    classXIITheoryUnits: Array.isArray(catalog.classXII?.theory) ? catalog.classXII.theory.length : Array.isArray(catalog.xiiTheory) ? catalog.xiiTheory.length : null,
+    classXIProjects: Array.isArray(catalog.classXI?.projects) ? catalog.classXI.projects.length : null,
+    classXIIProjects: Array.isArray(catalog.classXII?.projects) ? catalog.classXII.projects.length : null,
+    availableTopLevelKeys: Object.keys(catalog),
+  },
+}));
+
+const legacyAdapterTotals = {
+  adaptersCompleted: legacyAdapters.length,
+  adapterErrors: adapterErrors.length,
+  boardFamilies: [...new Set(legacyAdapters.map(row => row.board))].sort(),
+};
+
 const totals = {
   subjectRegistries: subjects.length,
   populatedSubjects: subjects.filter(s => s.registryState === "populated").length,
@@ -287,6 +525,8 @@ const totals = {
   declaredPublishedRefsMissing: missingFiles.filter(f => f.kind === "chapter-reference" && f.severity === "high").length,
   questionRecords: subjects.reduce((sum, s) => sum + s.chapters.reduce((q, c) => q + c.questions.total, 0), 0),
   legacySourceFilesListed: legacyEvidence.length,
+  legacyAdaptersCompleted: legacyAdapterTotals.adaptersCompleted,
+  legacyAdapterErrors: legacyAdapterTotals.adapterErrors,
 };
 
 const report = {
@@ -302,6 +542,9 @@ const report = {
   ],
   boardPrep: { subjects, totals },
   legacySources: legacyEvidence,
+  legacyAdapters,
+  legacyAdapterErrors: adapterErrors,
+  practicalRegistry: practicalSummary,
   missingFiles,
   unverified,
 };
@@ -328,6 +571,18 @@ const markdown = [
   "## Totals",
   "",
   ...Object.entries(totals).map(([key, value]) => `- ${key}: ${value}`),
+  "",
+  "## Legacy schema-adapter observations",
+  "",
+  ...legacyAdapters.map(row => `- ${row.id} (${row.board || "board unclassified"} ${row.class || ""} ${row.subject || ""}): ${JSON.stringify(row.counts)}`),
+  "",
+  "## Practical registry completeness",
+  "",
+  ...(practicalSummary ? [JSON.stringify(practicalSummary, null, 2)] : ["- Practical registry adapter not available."]),
+  "",
+  "## Adapter parse errors",
+  "",
+  ...(adapterErrors.length ? adapterErrors.map(e => `- ${e.id}: ${e.error}`) : ["- None."]),
   "",
   "## Declared file issues",
   "",

@@ -20,7 +20,10 @@
     "validate:cisce-ai": "node scripts/validate-cisce-ai.mjs",
     "validate:projects": "node scripts/validate-projects.mjs",
     "audit:chapters": "node src/utils/auditChapters.js",
-    "audit:links": "node scripts/audit-links.mjs"
+    "audit:links": "node scripts/audit-links.mjs",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android",
+    "android:build": "npm run build && cap sync android"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

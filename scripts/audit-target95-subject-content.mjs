@@ -1,222 +1,350 @@
 #!/usr/bin/env node
 /**
- * Read-only source inventory for Target95 academic content.
- * It reports observed structures and evidence gaps; it does not certify syllabus
- * completeness or mutate/publish content.
+ * Read-only inventory of Target95's structured academic sources.
+ * Observed source records are not a certification of official syllabus completeness.
  */
 import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = process.cwd();
 const BOARDPREP_ROOT = path.join(ROOT, "src/app/data/boardprep/content");
+const DATA_ROOT = path.join(ROOT, "src/app/data");
 const OUT_JSON = path.join(ROOT, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json");
 const OUT_MD = path.join(ROOT, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.md");
 const PLACEHOLDER = /^(?:tbd|tbc|todo|to do|n\/a|na|none|xxx+|placeholder|lorem ipsum|\.\.\.|-)$/i;
+const SOURCE_EXTENSIONS = new Set([".js", ".mjs", ".cjs", ".ts", ".tsx", ".json"]);
 
-const exists = (file) => fs.existsSync(file);
-const readJson = (file) => {
-  try { return { value: JSON.parse(fs.readFileSync(file, "utf8")), error: null }; }
-  catch (error) { return { value: null, error: error.message }; }
-};
+const relative = (file) => path.relative(ROOT, file).split(path.sep).join("/");
 const clean = (value) => typeof value === "string" ? value.trim() : "";
 const isPlaceholder = (value) => typeof value !== "string" || !clean(value) || PLACEHOLDER.test(clean(value));
-const walk = (dir) => {
-  if (!exists(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+
+function walk(dir, output = []) {
+  if (!fs.existsSync(dir)) return output;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
-    return entry.isDirectory() ? walk(full) : [full];
-  });
-};
-const relative = (file) => path.relative(ROOT, file).split(path.sep).join("/");
-const countBlocks = (chapter) => (chapter?.learn || []).reduce((sum, section) => sum + (Array.isArray(section.blocks) ? section.blocks.length : 0), 0);
-const questionSummary = (questions = []) => {
+    // Do not follow symlinks: directory links can escape the repository or loop.
+    if (entry.isSymbolicLink()) continue;
+    if (entry.isDirectory()) walk(full, output);
+    else if (entry.isFile()) output.push(full);
+  }
+  return output;
+}
+
+function readJson(file) {
+  try {
+    const value = JSON.parse(fs.readFileSync(file, "utf8"));
+    return { value, error: null };
+  } catch (error) {
+    return { value: null, error: error.message };
+  }
+}
+
+function safeResolve(baseDir, declaredPath) {
+  if (typeof declaredPath !== "string" || !declaredPath.trim()) return { file: null, safe: false };
+  // Reject absolute paths and platform-independent traversal before resolution.
+  if (path.isAbsolute(declaredPath) || declaredPath.includes("\\") || declaredPath.split("/").some(part => part === ".." || part === "." || !part)) {
+    return { file: null, safe: false };
+  }
+  const base = path.resolve(baseDir);
+  const file = path.resolve(base, declaredPath);
+  return { file, safe: file.startsWith(base + path.sep) };
+}
+
+function questionSummary(questions) {
+  const rows = Array.isArray(questions) ? questions : [];
   const byType = {};
-  let missingAnswers = 0, missingExplanations = 0, missingOptions = 0, invalidMcq = 0;
   const ids = new Map();
-  for (const question of questions) {
-    const type = clean(question?.type) || "unclassified";
+  let missingAnswers = 0;
+  let missingExplanations = 0;
+  let missingOptions = 0;
+  let invalidMcq = 0;
+  for (const question of rows) {
+    const type = clean(question?.type || question?.questionType) || "unclassified";
     byType[type] = (byType[type] || 0) + 1;
     if (isPlaceholder(question?.answer) && isPlaceholder(question?.correctAnswer) && isPlaceholder(question?.solution)) missingAnswers++;
     if (isPlaceholder(question?.explanation)) missingExplanations++;
     if (type.toLowerCase() === "mcq") {
-      if (!Array.isArray(question?.options) || question.options.length < 2) missingOptions++;
-      const idx = question?.answerIndex;
-      const hasIndex = Number.isInteger(idx) && idx >= 0 && idx < (question?.options?.length || 0);
-      const hasKey = Number.isInteger(question?.correctOptionIndex) && question.correctOptionIndex >= 0 && question.correctOptionIndex < (question?.options?.length || 0);
-      if (!hasIndex && !hasKey && isPlaceholder(question?.answer)) invalidMcq++;
+      const options = question?.options;
+      if (!Array.isArray(options) || options.length < 2) missingOptions++;
+      const validIndex = (idx) => Number.isInteger(idx) && Array.isArray(options) && idx >= 0 && idx < options.length;
+      if (!validIndex(question?.answerIndex) && !validIndex(question?.correctOptionIndex) && isPlaceholder(question?.answer) && isPlaceholder(question?.correctAnswer)) invalidMcq++;
     }
-    const id = clean(question?.id);
+    const id = clean(question?.id || question?.questionId);
     if (id) ids.set(id, (ids.get(id) || 0) + 1);
   }
-  return { total: questions.length, byType, missingAnswers, missingExplanations, missingOptions, invalidMcq, duplicateIds: [...ids].filter(([, n]) => n > 1).map(([id, count]) => ({ id, count })) };
-};
+  return {
+    total: rows.length, byType, missingAnswers, missingExplanations, missingOptions, invalidMcq,
+    duplicateIds: [...ids].filter(([, count]) => count > 1).map(([id, count]) => ({ id, count })),
+  };
+}
 
-const boardPrep = [];
+const subjects = [];
 const missingFiles = [];
 const unverified = [];
-for (const boardDir of walk(BOARDPREP_ROOT).filter((file) => path.basename(file) === "board.json")) {
-  const { value: board, error } = readJson(boardDir);
-  if (error || !board) { unverified.push({ path: relative(boardDir), reason: error || "Invalid board registry" }); continue; }
-  const boardSlug = clean(board.slug) || path.basename(path.dirname(boardDir));
-  for (const classInfo of board.classes || []) {
-    const classSlug = clean(classInfo.slug);
-    if (!classSlug) { unverified.push({ path: relative(boardDir), reason: "Class entry has no slug" }); continue; }
-    const classDir = path.join(path.dirname(boardDir), classSlug);
+const boardFiles = walk(BOARDPREP_ROOT).filter(file => path.basename(file) === "board.json");
+
+for (const boardFile of boardFiles) {
+  const boardRead = readJson(boardFile);
+  if (!boardRead.value || boardRead.error) {
+    unverified.push({ path: relative(boardFile), reason: boardRead.error || "Invalid board registry" });
+    continue;
+  }
+  const board = boardRead.value;
+  const boardDir = path.dirname(boardFile);
+  const boardSlug = clean(board.slug || board.id) || path.basename(boardDir);
+  if (!Array.isArray(board.classes)) {
+    unverified.push({ path: relative(boardFile), reason: "Board classes must be an array" });
+    continue;
+  }
+
+  for (const classInfo of board.classes) {
+    const classSlug = clean(classInfo?.slug);
+    if (!classSlug || classSlug.includes("/") || classSlug.includes("\\") || classSlug === "." || classSlug === "..") {
+      unverified.push({ path: relative(boardFile), reason: "Class entry has invalid/missing slug" });
+      continue;
+    }
+    const classDir = path.join(boardDir, classSlug);
     const classFile = path.join(classDir, "class.json");
     const classRead = readJson(classFile);
-    if (classRead.error || !classRead.value) {
+    if (!classRead.value || classRead.error) {
       unverified.push({ path: relative(classFile), reason: classRead.error || "Class manifest absent" });
       continue;
     }
-    for (const subjectMeta of classRead.value.subjects || []) {
-      const subjectSlug = clean(subjectMeta.slug);
-      if (!subjectSlug) continue;
-      const subjectFile = path.join(classDir, subjectSlug, "subject.json");
-      const subjectRead = readJson(subjectFile);
-      if (subjectRead.error || !subjectRead.value) {
-        missingFiles.push({ board: boardSlug, classSlug, subject: subjectSlug, path: relative(subjectFile), severity: "high" });
+    if (!Array.isArray(classRead.value.subjects)) {
+      unverified.push({ path: relative(classFile), reason: "Class subjects must be an array" });
+      continue;
+    }
+
+    for (const subjectMeta of classRead.value.subjects) {
+      const subjectSlug = clean(subjectMeta?.slug);
+      if (!subjectSlug || subjectSlug.includes("/") || subjectSlug.includes("\\") || subjectSlug === "." || subjectSlug === "..") {
+        unverified.push({ path: relative(classFile), reason: "Subject entry has invalid/missing slug" });
         continue;
       }
+      const subjectDir = path.join(classDir, subjectSlug);
+      const subjectFile = path.join(subjectDir, "subject.json");
+      const subjectRead = readJson(subjectFile);
+      if (!subjectRead.value || subjectRead.error) {
+        missingFiles.push({
+          board: boardSlug, classSlug, subject: subjectSlug, path: relative(subjectFile),
+          kind: "subject-registry", severity: "high",
+        });
+        continue;
+      }
+
       const subject = subjectRead.value;
-      const chapters = (subject.sections || []).flatMap(section => section.groups || []).flatMap(group => group.chapters || []);
-      const seen = new Set();
+      if (!Array.isArray(subject.sections)) {
+        unverified.push({ path: relative(subjectFile), reason: "Subject sections must be an array" });
+        continue;
+      }
+
+      const chapters = [];
+      let malformedChapterRefs = 0;
+      for (const section of subject.sections) {
+        if (!Array.isArray(section?.groups)) {
+          if (section?.groups != null) unverified.push({ path: relative(subjectFile), reason: "Section groups must be an array" });
+          continue;
+        }
+        for (const group of section.groups) {
+          if (!Array.isArray(group?.chapters)) {
+            if (group?.chapters != null) unverified.push({ path: relative(subjectFile), reason: "Group chapters must be an array" });
+            continue;
+          }
+          chapters.push(...group.chapters);
+        }
+      }
+
+      const seenKeys = new Set();
+      const duplicateRegistryEntries = [];
       const chapterRows = [];
       for (const meta of chapters) {
-        const key = meta.id || meta.slug || meta.file;
-        if (key && seen.has(key)) continue;
-        if (key) seen.add(key);
-        const file = meta.file ? path.resolve(classDir, subjectSlug, ...meta.file.split("/")) : null;
-        const safe = file && file.startsWith(path.resolve(classDir, subjectSlug) + path.sep);
-        let content = null, resolution = null;
-        if (safe && exists(file)) {
-          const loaded = readJson(file);
-          content = loaded.value;
-          resolution = relative(file);
-          if (loaded.error) unverified.push({ path: relative(file), reason: loaded.error });
-        } else if (meta.file) {
-          const fallback = path.join(classDir, subjectSlug, "chapters", path.basename(meta.file));
-          if (exists(fallback)) {
-            const loaded = readJson(fallback);
-            content = loaded.value;
-            resolution = relative(fallback);
-          } else missingFiles.push({ board: boardSlug, classSlug, subject: subjectSlug, chapter: meta.slug || meta.id, path: relative(file || fallback), severity: meta.status === "published" ? "high" : "medium" });
-        } else {
-          missingFiles.push({ board: boardSlug, classSlug, subject: subjectSlug, chapter: meta.slug || meta.id, path: relative(subjectFile), reason: "No backing file declared", severity: meta.status === "published" ? "high" : "medium" });
+        const key = clean(meta?.id || meta?.slug || meta?.file);
+        if (key && seenKeys.has(key)) {
+          duplicateRegistryEntries.push(key);
+          continue;
         }
-        const questions = Array.isArray(content?.questions) ? content.questions : [];
-        const learningSections = Array.isArray(content?.learn) ? content.learn : [];
-        const status = clean(meta.status) || "unclassified";
+        if (key) seenKeys.add(key);
+
+        let content = null;
+        let resolution = null;
+        let resolutionStatus = "no-file-declared";
+        let declared = clean(meta?.file);
+        if (declared) {
+          const primary = safeResolve(subjectDir, declared);
+          if (!primary.safe) {
+            resolutionStatus = "unsafe-path";
+            malformedChapterRefs++;
+            unverified.push({ path: relative(subjectFile), reason: `Unsafe chapter path: ${declared}` });
+          } else if (fs.existsSync(primary.file) && fs.lstatSync(primary.file).isFile()) {
+            const loaded = readJson(primary.file);
+            if (loaded.error) {
+              resolutionStatus = "invalid-json";
+              unverified.push({ path: relative(primary.file), reason: loaded.error });
+            } else {
+              content = loaded.value;
+              resolution = relative(primary.file);
+              resolutionStatus = "resolved";
+            }
+          } else {
+            // Match existing sibling chapters/ convention only for plain filenames.
+            const fallback = safeResolve(path.join(subjectDir, "chapters"), path.basename(declared));
+            if (fallback.safe && fs.existsSync(fallback.file) && fs.lstatSync(fallback.file).isFile()) {
+              const loaded = readJson(fallback.file);
+              if (loaded.error) {
+                resolutionStatus = "invalid-json";
+                unverified.push({ path: relative(fallback.file), reason: loaded.error });
+              } else {
+                content = loaded.value;
+                resolution = relative(fallback.file);
+                resolutionStatus = "resolved-fallback";
+              }
+            } else {
+              resolutionStatus = "missing-declared-file";
+              missingFiles.push({
+                board: boardSlug, classSlug, subject: subjectSlug,
+                chapter: meta?.slug || meta?.id || declared,
+                path: relative(primary.file),
+                kind: "chapter-reference",
+                severity: meta?.status === "published" ? "high" : "medium",
+              });
+            }
+          }
+        }
+
+        const questions = questionSummary(content?.questions);
+        const learn = Array.isArray(content?.learn) ? content.learn : [];
         chapterRows.push({
-          id: meta.id || content?.id || null,
-          slug: meta.slug || null,
-          title: meta.title || content?.title || null,
-          status,
-          syllabusStatus: meta.syllabusStatus || null,
-          declaredFile: meta.file || null,
+          id: meta?.id || content?.id || null,
+          slug: meta?.slug || null,
+          title: meta?.title || content?.title || null,
+          status: clean(meta?.status) || "unclassified",
+          syllabusStatus: clean(meta?.syllabusStatus) || null,
+          declaredFile: declared || null,
           resolvedFile: resolution,
+          resolutionStatus,
           filePresent: Boolean(content),
-          lessonSections: learningSections.length,
-          lessonBlocks: countBlocks(content),
-          questions: questionSummary(questions),
+          lessonSections: learn.length,
+          lessonBlocks: learn.reduce((sum, section) => sum + (Array.isArray(section?.blocks) ? section.blocks.length : 0), 0),
+          questions,
           practicals: Array.isArray(content?.practicals) ? content.practicals.length : 0,
           projects: Array.isArray(content?.projects) ? content.projects.length : 0,
         });
       }
-      boardPrep.push({
-        board: boardSlug, classSlug, classLabel: classInfo.label || classSlug,
-        subject: subjectSlug, subjectTitle: subject.title || subjectSlug,
+
+      const baselineStatuses = (Array.isArray(subject.syllabusBaselines) ? subject.syllabusBaselines : []).map(b => clean(b?.status) || "unclassified");
+      const baselinePending = baselineStatuses.length === 0 || baselineStatuses.some(status => /pending|unverified|not-started/i.test(status));
+      const count = chapterRows.length;
+      const registryState = count > 0 ? "populated" : (baselinePending ? "empty-baseline-pending" : "empty-registry");
+      subjects.push({
+        board: boardSlug,
+        classSlug,
+        classLabel: classInfo.label || classRead.value.label || classSlug,
+        subject: subjectSlug,
+        subjectTitle: subject.title || subjectMeta.title || subjectSlug,
         registryPath: relative(subjectFile),
-        syllabusBaselines: (subject.syllabusBaselines || []).map(b => ({ examYear: b.examYear || null, status: b.status || "unclassified", source: b.source || null })),
+        registryState,
+        baselineStatuses,
         chapterCounts: {
-          registered: chapterRows.length,
+          registered: count,
           published: chapterRows.filter(c => c.status === "published").length,
           draft: chapterRows.filter(c => c.status === "draft").length,
           planned: chapterRows.filter(c => c.status === "planned").length,
           withFiles: chapterRows.filter(c => c.filePresent).length,
           withoutFiles: chapterRows.filter(c => !c.filePresent).length,
         },
+        duplicateRegistryEntries,
+        malformedChapterRefs,
         chapters: chapterRows,
       });
     }
   }
 }
 
-const sourceFiles = walk(path.join(ROOT, "src/app/data"));
-const legacyCandidates = sourceFiles.filter(file => /(?:javaChapters|javaCurriculum|icseSyllabus|iscSyllabus|iscClassXIContent|iscXIIJavaPythonContent|iscXIIJavaQuestionPack|iscXIPracticalPack|iscArtificialIntelligence|icseRoboticsAI|cbse.*(?:curriculum|subject|question|practice|mock|project)|practicals|projects)/i.test(path.basename(file)));
-const legacyEvidence = [];
-for (const file of legacyCandidates) {
-  const ext = path.extname(file).toLowerCase();
-  if (![".js", ".mjs", ".json", ".ts"].includes(ext)) continue;
-  const stat = fs.statSync(file);
-  legacyEvidence.push({ path: relative(file), bytes: stat.size, kind: ext.slice(1), extraction: ext === ".json" ? "json-file-detected" : "source-module-detected", counts: null, note: "Module requires domain-specific safe adapter; not executed by this inventory pass." });
-}
+const sourceFiles = walk(DATA_ROOT).filter(file => SOURCE_EXTENSIONS.has(path.extname(file).toLowerCase()));
+const legacyMatchers = [
+  /java|isc|icse|cbse|computer|artificial|robotics|practical|project|syllabus|curriculum|question|chapter|content|learning|mock|subject|boardprep|physics|chemistry|biology|mathematics|english|geography|history|economics|accountancy|business/i,
+];
+const legacyEvidence = sourceFiles
+  .filter(file => !file.startsWith(BOARDPREP_ROOT + path.sep))
+  .filter(file => legacyMatchers.some(pattern => pattern.test(relative(file))))
+  .map(file => ({
+    path: relative(file),
+    bytes: fs.statSync(file).size,
+    kind: path.extname(file).slice(1).toLowerCase(),
+    extraction: path.extname(file).toLowerCase() === ".json" ? "json-file-detected" : "safe-source-file-listed-not-executed",
+    counts: null,
+  }));
+
+const totals = {
+  subjectRegistries: subjects.length,
+  populatedSubjects: subjects.filter(s => s.registryState === "populated").length,
+  emptyBaselinePendingSubjects: subjects.filter(s => s.registryState === "empty-baseline-pending").length,
+  emptyRegistrySubjects: subjects.filter(s => s.registryState === "empty-registry").length,
+  registeredChapters: subjects.reduce((sum, s) => sum + s.chapterCounts.registered, 0),
+  publishedChapters: subjects.reduce((sum, s) => sum + s.chapterCounts.published, 0),
+  chaptersWithFiles: subjects.reduce((sum, s) => sum + s.chapterCounts.withFiles, 0),
+  chaptersWithoutFiles: subjects.reduce((sum, s) => sum + s.chapterCounts.withoutFiles, 0),
+  declaredPublishedRefsMissing: missingFiles.filter(f => f.kind === "chapter-reference" && f.severity === "high").length,
+  questionRecords: subjects.reduce((sum, s) => sum + s.chapters.reduce((q, c) => q + c.questions.total, 0), 0),
+  legacySourceFilesListed: legacyEvidence.length,
+};
+
 const report = {
   generatedAt: new Date().toISOString(),
   mode: "read-only",
-  methodology: "Filesystem traversal + BoardPrep board/class/subject registries + referenced chapter JSON; legacy JS sources are inventoried by path/size but not dynamically executed.",
+  methodology: "BoardPrep board/class/subject registries and referenced chapter JSON; symlinks are not followed. Legacy source files are inventoried by path/size and are not executed.",
   evidenceLimitations: [
-    "Syllabus expected/mapped/partial/missing topic counts are not inferred without a retained structured official syllabus baseline.",
-    "Non-BoardPrep Java/ISC/AI/CBSE legacy JS modules are inventoried but not evaluated because they may contain executable imports or application side effects.",
-    "Practical/project registries are identified as source files; full completeness requires dedicated schema adapters and manual academic review.",
-    "Published status is taken from registry metadata and kept distinct from file presence and authored content."
+    "An empty subject registry is distinct from a missing file and does not prove the subject is absent from the wider application.",
+    "Syllabus topic completeness is not inferred from chapter counts; retained official syllabus baselines and human academic sign-off are required.",
+    "Legacy JS/TS modules are listed but not executed or parsed into counts because imports may have side effects and exports use different schemas.",
+    "Published status is registry metadata; it is not a guarantee of answer-key accuracy, rendering quality, or student-facing availability.",
+    "Question quality metrics use common field conventions and may not cover every subject-specific answer schema."
   ],
-  boardPrep: {
-    subjects: boardPrep,
-    totals: {
-      subjects: boardPrep.length,
-      registeredChapters: boardPrep.reduce((s,x)=>s+x.chapterCounts.registered,0),
-      publishedChapters: boardPrep.reduce((s,x)=>s+x.chapterCounts.published,0),
-      chaptersWithFiles: boardPrep.reduce((s,x)=>s+x.chapterCounts.withFiles,0),
-      chaptersWithoutFiles: boardPrep.reduce((s,x)=>s+x.chapterCounts.withoutFiles,0),
-      questions: boardPrep.reduce((s,x)=>s+x.chapters.reduce((q,c)=>q+c.questions.total,0),0)
-    }
-  },
+  boardPrep: { subjects, totals },
   legacySources: legacyEvidence,
   missingFiles,
-  unverified
+  unverified,
 };
+
 fs.mkdirSync(path.dirname(OUT_JSON), { recursive: true });
 fs.writeFileSync(OUT_JSON, JSON.stringify(report, null, 2) + "\n");
-const rows = boardPrep.map(x => `| ${x.board} | ${x.classLabel} | ${x.subjectTitle} | ${x.chapterCounts.registered} | ${x.chapterCounts.published} | ${x.chapterCounts.withFiles} | ${x.chapterCounts.withoutFiles} |`);
+
+const rows = subjects.map(s => `| ${s.board} | ${s.classLabel} | ${s.subjectTitle} | ${s.registryState} | ${s.chapterCounts.registered} | ${s.chapterCounts.published} | ${s.chapterCounts.withFiles} | ${s.chapterCounts.withoutFiles} |`);
 const markdown = [
-"# Target95 Subject Content Inventory",
-"",
-`Generated: ${report.generatedAt}`,
-"",
-"## Scope and methodology",
-"",
-"Read-only scan of BoardPrep board/class/subject registries and every referenced chapter JSON. Question, lesson-block and file-resolution observations are calculated from checked-in records. Legacy JS modules are inventoried by source path and size only; they are not executed in this pass.",
-"",
-"## BoardPrep observed inventory",
-"",
-"| Board | Class | Subject | Registered | Published | Files present | Files missing |",
-"|---|---|---|---:|---:|---:|---:|",
-...rows,
-"",
-"## Totals",
-"",
-`- Subjects scanned: ${report.boardPrep.totals.subjects}`,
-`- Registered chapters: ${report.boardPrep.totals.registeredChapters}`,
-`- Published chapters: ${report.boardPrep.totals.publishedChapters}`,
-`- Chapter files present: ${report.boardPrep.totals.chaptersWithFiles}`,
-`- Chapter files missing: ${report.boardPrep.totals.chaptersWithoutFiles}`,
-`- Question records in resolved chapter files: ${report.boardPrep.totals.questions}`,
-"",
-"## Missing files",
-"",
-...(missingFiles.length ? missingFiles.map(x=>`- ${x.board}/${x.classSlug}/${x.subject}${x.chapter ? `/${x.chapter}` : ""}: ${x.path} (${x.severity})`) : ["- None detected in resolved BoardPrep registry references."]),
-"",
-"## Legacy source inventory (not dynamically evaluated)",
-"",
-...legacyEvidence.map(x=>`- ${x.path} (${x.bytes} bytes; ${x.extraction})`),
-"",
-"## Evidence limitations and manual gates",
-"",
-...report.evidenceLimitations.map(x=>`- ${x}`),
-"",
-`Unverified parse/registry records: ${unverified.length}`,
-"",
-"Machine-readable source: `docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json`.",
-""].join("\n");
+  "# Target95 Subject Content Inventory",
+  "",
+  `Generated: ${report.generatedAt}`,
+  "",
+  "## Methodology",
+  "",
+  report.methodology,
+  "",
+  "## BoardPrep registry observations",
+  "",
+  "| Board | Class | Subject | Registry state | Registered | Published | Files present | Files absent |",
+  "|---|---|---|---|---:|---:|---:|---:|",
+  ...rows,
+  "",
+  "## Totals",
+  "",
+  ...Object.entries(totals).map(([key, value]) => `- ${key}: ${value}`),
+  "",
+  "## Declared file issues",
+  "",
+  ...(missingFiles.length ? missingFiles.map(f => `- ${f.board}/${f.classSlug}/${f.subject}${f.chapter ? `/${f.chapter}` : ""}: ${f.path} (${f.kind}; ${f.severity})`) : ["- No declared file issues found."]),
+  "",
+  "## Legacy source files listed (not executed)",
+  "",
+  ...legacyEvidence.map(f => `- ${f.path} (${f.bytes} bytes; ${f.kind})`),
+  "",
+  "## Evidence limitations",
+  "",
+  ...report.evidenceLimitations.map(x => `- ${x}`),
+  "",
+  `Unverified records: ${unverified.length}`,
+  "",
+  "Machine-readable report: `docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json`.",
+  "",
+].join("\n");
 fs.writeFileSync(OUT_MD, markdown);
-console.log(JSON.stringify({ totals: report.boardPrep.totals, missingFiles: missingFiles.length, unverified: unverified.length, legacySources: legacyEvidence.length, outputs: [relative(OUT_MD), relative(OUT_JSON)] }, null, 2));
+console.log(JSON.stringify({ totals, missingFiles: missingFiles.length, unverified: unverified.length, outputs: [relative(OUT_MD), relative(OUT_JSON)] }, null, 2));

@@ -1,59 +1,91 @@
-const asRecordValue = (value) => {
-  if (typeof value === "string") return value;
-  if (value && typeof value === "object") return value.name || value.label || value.id || "";
-  return "";
-};
-
-const CLASS_ALIASES = Object.freeze({
-  "9": "IX",
-  "10": "X",
-  "11": "XI",
-  "12": "XII",
-  IX: "IX",
-  X: "X",
-  XI: "XI",
-  XII: "XII",
+const BOARD_ALIASES = Object.freeze({
+  cisce: ["ICSE", "ISC"],
+  icse: ["ICSE"],
+  isc: ["ISC"],
+  cbse: ["CBSE"],
 });
 
-export function normalizeSearchBoard(value) {
-  const board = String(asRecordValue(value)).trim().toUpperCase();
-  if (board === "CISCE") return "ICSE";
-  return board || null;
+const CLASS_LABELS = Object.freeze({
+  "icse-class-9": "ICSE IX",
+  "icse-class-10": "ICSE X",
+  "isc-class-11": "ISC XI",
+  "isc-class-12": "ISC XII",
+});
+
+const JAVA_SUBJECTS_BY_CLASS = Object.freeze({
+  "icse-class-9": ["Computer Applications"],
+  "icse-class-10": ["Computer Applications"],
+  "isc-class-11": ["Computer Science"],
+  "isc-class-12": ["Computer Science"],
+});
+
+const SUBJECT_LABELS = Object.freeze({
+  ai: ["Artificial Intelligence", "ISC AI 883", "Robotics & AI"],
+});
+
+const text = (value) => String(value ?? "").trim();
+const normalized = (value) => text(value).toLowerCase();
+
+function getClassId(value) {
+  return value && typeof value === "object" ? normalized(value.id) : normalized(value);
 }
 
-export function normalizeSearchClass(value, board = null) {
-  const raw = String(asRecordValue(value)).trim().toUpperCase();
-  if (!raw) return null;
-  const match = raw.match(/(?:CLASS\s*)?(IX|XII|XI|X|9|10|11|12)$/);
-  const token = match?.[1] || raw;
-  const roman = CLASS_ALIASES[token] || token;
-  return board ? `${board} ${roman}` : roman;
-}
-
-export function normalizeSearchSubject(value) {
-  const subject = String(asRecordValue(value)).trim().toLowerCase();
-  if (!subject) return null;
-  if (["java", "computer applications", "computer application", "computer science (java)"].includes(subject)) {
-    return "computer";
+function getClassValue(value) {
+  if (value && typeof value === "object") {
+    return CLASS_LABELS[getClassId(value)] || text(value.title) || text(value.name) || text(value.label);
   }
-  return subject;
+  const raw = text(value);
+  return CLASS_LABELS[normalized(raw)] || raw;
 }
 
+function getSubjectValues(value, { boardKey, classId } = {}) {
+  const raw = value && typeof value === "object"
+    ? value.id || value.name || value.label
+    : value;
+  const key = normalized(raw);
+  if (key === "java") {
+    const classSubjects = JAVA_SUBJECTS_BY_CLASS[classId];
+    if (classSubjects) return classSubjects;
+    if (boardKey === "isc") return ["Computer Science"];
+    if (boardKey === "icse") return ["Computer Applications"];
+    if (boardKey === "cisce") return ["Computer Applications", "Computer Science"];
+  }
+  return SUBJECT_LABELS[key] || (text(raw) ? [text(raw)] : []);
+}
+
+/**
+ * Convert stored curriculum IDs into canonical catalog metadata.
+ * CISCE spans ICSE and ISC; the selected class decides the Java subject label.
+ */
 export function normalizeCisceSearchFilters({ board, className, subject } = {}) {
-  const normalizedBoard = normalizeSearchBoard(board);
+  const boardKey = normalized(board);
+  const classId = getClassId(className);
+  const classValue = getClassValue(className);
   return {
-    board: normalizedBoard,
-    className: normalizeSearchClass(className, normalizedBoard),
-    subject: normalizeSearchSubject(subject),
+    boards: BOARD_ALIASES[boardKey] || (text(board) ? [text(board).toUpperCase()] : []),
+    classNames: text(classValue) ? [classValue] : [],
+    subjects: getSubjectValues(subject, { boardKey, classId }),
   };
 }
 
+function includesNormalized(values, candidate) {
+  if (!values?.length) return true;
+  const actual = normalized(candidate);
+  return Boolean(actual) && values.some((value) => normalized(value) === actual);
+}
+
 export function matchesNormalizedQuestionFilters(question, filters = {}) {
-  const board = normalizeSearchBoard(question?.board);
-  const className = normalizeSearchClass(question?.class, board);
-  const subject = normalizeSearchSubject(question?.subject);
-  if (filters.board && board !== filters.board) return false;
-  if (filters.className && className !== filters.className) return false;
-  if (filters.subject && (!subject || !subject.includes(filters.subject))) return false;
-  return true;
+  return (
+    includesNormalized(filters.boards, question?.board) &&
+    includesNormalized(filters.classNames, question?.class) &&
+    includesNormalized(filters.subjects, question?.subject)
+  );
+}
+
+export function matchesNormalizedChapterFilters(chapter, filters = {}) {
+  return (
+    includesNormalized(filters.boards, chapter?.board || chapter?.canonicalMetadata?.board) &&
+    includesNormalized(filters.classNames, chapter?.class || chapter?.canonicalMetadata?.class) &&
+    includesNormalized(filters.subjects, chapter?.subject || chapter?.canonicalMetadata?.subject)
+  );
 }

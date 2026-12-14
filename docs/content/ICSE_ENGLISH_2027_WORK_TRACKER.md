@@ -1,12 +1,13 @@
 # ICSE English — Work Tracking (CISCE Examination Year 2027)
 
-## Status summary (12 December 2026)
+## Status summary (14 December 2026)
 
-- Registry: 40 chapters, 2 classes, 100% file-backed (22 Literature, 18 Language).
-- Content: 417 practice questions, all with answers and explanations.
-- Learning outcomes: present in all 40 chapters.
-- Publication: 39 of 40 chapters remain `draft`. No external subject-teacher review has been recorded, so the content is not published and its student route is not public.
-- Automated checks: `validate:icse-english` and `validate:boardprep` pass.
+- Registry: 40 chapter entries across ICSE Classes IX and X; all 22 prescribed Literature units are represented by lesson files.
+- Language: Class IX has 11 registered modules; Class X has 7 registered modules. Integrated Paper 1 mocks are original practice, not official specimen papers.
+- Automated content counts and checks must be refreshed against the final head; historical totals below are not a substitute for the final validator output.
+- Publication: keep every chapter marked `draft` until a qualified ICSE English teacher has signed off. The Class IX Julius Caesar registry status has been corrected to draft to match its lesson file.
+- CI: last recorded PR validation on the previous head passed, but fresh validation is required after today's commits.
+- Preview: a READY Preview is recorded for an earlier SHA only. The deployment integration reported the Vercel daily deployment quota; no latest-head Preview is claimed.
 
 ## Class IX — Literature in English
 - [x] Julius Caesar — Acts I–II (existing entry; the only published English chapter)

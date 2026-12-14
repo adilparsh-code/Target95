@@ -15,20 +15,28 @@ test("subject inventory is read-only and writes both report formats", () => {
 });
 
 test("published, draft and planned chapters remain distinct", () => {
-  assert.ok(source.includes('status === "published"'));
-  assert.ok(source.includes('status === "draft"'));
-  assert.ok(source.includes('status === "planned"'));
-  assert.ok(source.includes("Published status is taken from registry metadata"));
+  for (const status of ['published', 'draft', 'planned']) {
+    assert.ok(source.includes(`status === "${status}"`) || source.includes(`status === "${status}"`));
+  }
+  assert.ok(source.includes('meta?.status === "published"'));
+  assert.ok(source.includes("registry metadata"));
 });
 
-test("nested relative chapter paths and fallback resolution are inspected", () => {
-  assert.ok(source.includes('meta.file.split("/")'));
-  assert.ok(source.includes("path.basename(meta.file)"));
-  assert.ok(source.includes("path.resolve(classDir, subjectSlug"));
+test("nested chapter paths are constrained and symlinks are not followed", () => {
+  assert.ok(source.includes("function safeResolve"));
+  assert.ok(source.includes("part === \"..\""));
+  assert.ok(source.includes("entry.isSymbolicLink()"));
+  assert.ok(source.includes("resolved-fallback"));
 });
 
 test("question quality checks cover duplicates, missing answers, explanations and MCQ options", () => {
   for (const field of ["duplicateIds", "missingAnswers", "missingExplanations", "missingOptions", "invalidMcq"]) {
     assert.ok(source.includes(field), `Missing inventory metric: ${field}`);
   }
+});
+
+test("empty subjects are classified separately from populated registries", () => {
+  assert.ok(source.includes("empty-baseline-pending"));
+  assert.ok(source.includes("populated"));
+  assert.ok(source.includes("emptyRegistrySubjects"));
 });

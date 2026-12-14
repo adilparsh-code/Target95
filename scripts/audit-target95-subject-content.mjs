@@ -420,7 +420,8 @@ addStaticAdapter('ICSE_ROBOTICS_AI_QUESTION_BANK', 'src/app/data/icseRoboticsAIQ
 
 addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source => {
   const labs = extractStaticArray(source, 'labAssignments');
-  const syllabusSource = sourceFile('src/lib/icseSyllabus.js') || '';
+  const syllabusPath = path.join(ROOT, 'src/lib/icseSyllabus.js');
+  const syllabusSource = fs.existsSync(syllabusPath) ? fs.readFileSync(syllabusPath, 'utf8') : '';
   const canonicalProjects = extractStaticArray(syllabusSource, 'ICSE_PROJECTS');
   const classIXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE IX["]/g);
   const classXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE X["]/g);

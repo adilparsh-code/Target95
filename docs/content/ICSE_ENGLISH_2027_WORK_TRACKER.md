@@ -118,3 +118,10 @@ This section records a separate content-quality pass. Registry coverage and stru
 - [x] Added validator coverage gates for Literature question-bank minimums and the integrated-mock unseen-passage word-count band (450–550 words).
 - [ ] Run fresh full CI on the latest head and inspect the result.
 - [ ] Ensure the latest-head READY Preview exists and verify both routes and mobile/desktop interactions.
+
+
+## Student-facing QA access checkpoint — 14 December 2026
+- The exact-head Vercel Preview deployment has a successful status for `cc9ae9f8f72f85abcc8adb101845673360c69baa`.
+- The Preview is protected by Vercel SSO. The anonymous/read-only browser attempt stopped at the login gateway; no application content or student interactions could be inspected.
+- Authorized Vercel sign-in is required before read-only QA can continue for Class IX/X Language and Literature pages, chapter navigation, lesson/question rendering, console/network errors, and mobile/desktop layouts.
+- Keep Deployment Protection enabled; do not publish or merge draft content as part of this QA pass.

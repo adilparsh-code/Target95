@@ -38,6 +38,8 @@ const PRESCRIBED_LITERATURE = {
   },
 };
 const REQUIRED_LANGUAGE_SLUGS = ['integrated-paper-1-mock', 'notice-and-email-writing', 'vocabulary-and-summary-writing'];
+const MIN_QUESTION_COUNTS = { 'class-9': { literature: 7 }, 'class-10': { literature: 7 } };
+const FULL_PASSAGE_WORD_BAND = { min: 450, max: 550 };
 const QUESTION_TYPES = new Set(SHARED_QUESTION_TYPES);
 const seenChapterIds = new Map();
 const seenQuestionIds = new Map();
@@ -144,6 +146,24 @@ for (const classSlug of CLASSES) {
     const questions = Array.isArray(lesson.questions) ? lesson.questions : [];
     totals.questions += questions.length;
     if (questions.length < 1) fail(`${relative}: lesson has no practice questions`);
+    if (section === 'literature' && questions.length < MIN_QUESTION_COUNTS[classSlug].literature) {
+      fail(`${relative}: literature question bank has ${questions.length}; minimum is ${MIN_QUESTION_COUNTS[classSlug].literature} pending fuller extract/context practice`);
+    }
+    if (chapter.slug === 'integrated-paper-1-mock') {
+      const passageText = (lesson.learn || []).flatMap((part) => part.blocks || [])
+        .filter((block) => block.type === 'paragraph')
+        .map((block) => block.text)
+        .find((text) => typeof text === 'string' && text.startsWith('Original unseen prose passage'));
+      if (passageText) {
+        const passageBody = passageText.split(/\\n\\n/).slice(1).join(' ');
+        const wordCount = passageBody.trim().split(/\\s+/).filter(Boolean).length;
+        if (wordCount < FULL_PASSAGE_WORD_BAND.min || wordCount > FULL_PASSAGE_WORD_BAND.max) {
+          fail(`${relative}: unseen mock passage has ${wordCount} words; expected ${FULL_PASSAGE_WORD_BAND.min}-${FULL_PASSAGE_WORD_BAND.max}`);
+        }
+      }
+      const timeLabel = (lesson.overview?.facts || []).find((fact) => fact.label === 'Suggested time')?.value || '';
+      if (!/2 hours/i.test(timeLabel)) fail(`${relative}: full Paper 1 mock must state a two-hour practice sitting`);
+    }
     const questionIds = new Set();
     for (const question of questions) {
       if (!question.id) { fail(`${relative}: question without an id`); continue; }

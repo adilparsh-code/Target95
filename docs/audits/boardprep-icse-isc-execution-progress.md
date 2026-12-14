@@ -1,6 +1,6 @@
 # BoardPrep ICSE + ISC Execution Progress
 
-**Last updated:** 11 December 2026
+**Last updated:** 14 December 2026
 **Branch:** `feat/boardprep-icse-isc-completion`
 **Base:** `e5ca556d` (`main` after PR #136)
 
@@ -82,20 +82,25 @@ There is no official CISCE topic count in the repository, so topic percentages a
 Work stays on the feature branch. It is not merged and not deployed.
 
 
-## ISC XI Chemistry — current reconciliation (13 December 2026)
+## ISC XI Chemistry — current reconciliation (14 December 2026)
 
-The live Chemistry registry contains **15 chapter entries**, not 14. Four entries are published with backing files (Mole Concept and Stoichiometry; Structure of Atom; Periodic Table and Periodicity; Chemical Bonding). **Eleven entries remain planned with no chapter files**:
+The live Chemistry registry contains **15 chapter entries**, not 14. Four entries are published with backing files (Mole Concept and Stoichiometry; Structure of Atom; Periodic Table and Periodicity; Chemical Bonding). Five additional entries are now file-backed draft chapters (Chemical Thermodynamics; Equilibrium; Redox Reactions; Organic Chemistry: Some Basic Principles and Techniques; Hydrocarbons). **Six entries remain planned with no chapter files**:
 
 - States of Matter
-- Chemical Thermodynamics
-- Chemical Equilibrium
 - Hydrogen
 - s-Block Elements
 - p-Block Elements: Groups 13 and 14
 - Transition Elements
-- Organic Chemistry: Fundamental Concepts
-- Hydrocarbons
 - Alcohols, Phenols and Ethers
 - Aldehydes, Ketones and Carboxylic Acids
 
-The previous table's “14 remaining” statement is superseded by this registry-derived count. The next content batch must add all eleven files with original lessons, worked examples, figures, learning outcomes and 22-question banks, preserve all four existing lessons, and leave new material in draft pending a Chemistry teacher's sign-off. Do not promote the new files to published based solely on automated checks.
+The earlier “14 remaining” statement is superseded by this registry-derived count. Five new files now provide 110 draft practice questions. The latest strict chemistry audit passes, but the new content remains in draft pending a Chemistry teacher's sign-off. Do not promote the new files to published based solely on automated checks.
+
+
+## Latest five-chapter batch and verification (14 December 2026)
+
+Five new ISC XI Chemistry chapters are registered, file-backed and left in `draft`. Each contains 22 questions (110 total). Question IDs and prompts are distinct within each file; required answer/explanation fields and MCQ answer-key consistency pass remote file inspection. Targeted editorial fixes clarified three applied-answer prompts and removed stale MCQ-only fields from two short-answer records.
+
+The strict audit initially caught those stale fields; after correction, latest-head GitHub Actions run `49150522292` completed successfully. Both jobs passed. The validate job included dependency installation, academic data validation, the strict ISC XI Chemistry draft audit, BoardPrep migration validation, chapter-content audit, internal-link audit, lint, typecheck, production build and unit tests. The Firestore rules emulator job also passed.
+
+Vercel preview deployment is blocked by the deployment-per-day quota. Real mobile/desktop browser QA and independent Chemistry-teacher academic approval are outstanding. This report does not declare the five chapters published or release-ready.

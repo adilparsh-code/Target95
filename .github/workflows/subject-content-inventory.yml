@@ -32,4 +32,4 @@ jobs:
       - name: Run subject content inventory
         run: npm run audit:subject-content
       - name: Validate generated report JSON
-        run: node -e "const r=require('./docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json'); if (!r.boardPrep || !Array.isArray(r.boardPrep.subjects)) process.exit(1); console.log(JSON.stringify(r.boardPrep.totals));"
+        run: node -e "const fs=require('node:fs'); const p='docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json'; const r=JSON.parse(fs.readFileSync(p,'utf8')); if (!r.boardPrep || !Array.isArray(r.boardPrep.subjects) || !r.boardPrep.totals) process.exit(1); console.log(JSON.stringify(r.boardPrep.totals));"

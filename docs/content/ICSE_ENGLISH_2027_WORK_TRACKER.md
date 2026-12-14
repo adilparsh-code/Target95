@@ -117,11 +117,20 @@ This section records a separate content-quality pass. Registry coverage and stru
 - [x] Updated Class IX and X integrated mock instructions to use a two-hour full-paper practice sitting.
 - [x] Added validator coverage gates for Literature question-bank minimums and the integrated-mock unseen-passage word-count band (450–550 words).
 - [ ] Run fresh full CI on the latest head and inspect the result.
-- [ ] Ensure the latest-head READY Preview exists and verify both routes and mobile/desktop interactions.
+- [x] Exact-head READY Preview exists and desktop subject routes were inspected; mobile viewport and student chapter/lesson interactions remain pending because chapters are still draft.
 
 
-## Student-facing QA access checkpoint — 14 December 2026
-- The exact-head Vercel Preview deployment has a successful status for `cc9ae9f8f72f85abcc8adb101845673360c69baa`.
-- The Preview is protected by Vercel SSO. The anonymous/read-only browser attempt stopped at the login gateway; no application content or student interactions could be inspected.
-- Authorized Vercel sign-in is required before read-only QA can continue for Class IX/X Language and Literature pages, chapter navigation, lesson/question rendering, console/network errors, and mobile/desktop layouts.
-- Keep Deployment Protection enabled; do not publish or merge draft content as part of this QA pass.
+## Student-facing QA results — 14 December 2026
+
+- Exact Preview deployment: https://target95-j1piekkyh-my-self18.vercel.app
+- Exact deployed commit: `302746f63cfd1a043d2b937a6bf9a3244e434b79` (deployment READY).
+- Vercel Deployment Protection was passed using the owner's connected session. No additional application sign-in was required for the public student-facing routes.
+- UI navigation verified: `/learn` → `/learn/icse` → `/learn/icse/class-9` and `/learn/icse/class-10`.
+- Class IX and X subject grids display English as **Coming soon** / **No published chapters yet**. Because each subject has zero published chapters, the cards are intentionally non-clickable under the existing `getPublishedChapters` gating.
+- Direct Class IX English route `/learn/icse/class-9/english` loads and renders its registered-subject placeholder.
+- The browser automation encountered `ERR_TUNNEL_CONNECTION_FAILED` for the direct Class X English route. A separate fetch against the same exact immutable deployment URL returned **HTTP 200** and the expected English subject placeholder HTML for `/learn/icse/class-10/english`; this is not a confirmed application route failure.
+- Source registries for both classes contain the English Language and Literature chapter entries, but the entries remain `draft`. Therefore no chapters are exposed to the student route today.
+- Chapter navigation, lesson/question rendering and student interaction could not be tested because there are no published English chapters. Desktop shell/subject views were inspected; mobile viewport QA was **not performed** in this run.
+- No confirmed application-level rendering error was observed on the Class IX route or in the Class X HTTP 200 response. The Class X browser tunnel timeout is recorded as an automation/network limitation, not an application defect.
+- Next: complete mobile viewport QA and repeat chapter/lesson/question interactions after qualified teacher sign-off and an explicitly approved controlled publication. Do not change draft status as part of QA.
+- Keep Vercel Deployment Protection enabled. Do not merge or publish draft content as part of this QA pass.

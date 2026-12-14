@@ -371,15 +371,25 @@ addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonConte
   evidenceLimit: 'This adapter currently emits only source property-name observations. It does not parse ISC XII Java/Python question records or completeness.',
 }));
 addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.js', source => ({
-  board: 'ISC', subject: 'Artificial Intelligence', courseCode: '883', counts: {
+  board: 'ISC', subject: 'Artificial Intelligence', courseCode: '883',
+  counts: {
     xiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XI_PRACTICE')),
     xiiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XII_PRACTICE')),
-    unitIdFields: staticCount(source, /\bunitId\s*:/g),
-    answerFields: staticCount(source, /\banswer\s*:/g),
-    explanationFields: staticCount(source, /\bexplanation\s*:/g),
-  }, evidenceLimit: 'Array lengths are direct record counts; field completeness is a separate review.'
+    questionFactoryCalls: staticCount(source, /\\bq\\s*\\(/g),
+    unitIdFields: null,
+    answerFields: null,
+    explanationFields: null,
+  },
+  measurement: {
+    xiArrayEntries: 'direct array entries from allowlisted literal; verify question schema before calling them validated questions',
+    xiiArrayEntries: 'direct array entries from allowlisted literal; verify question schema before calling them validated questions',
+    questionFactoryCalls: 'includes helper declaration; diagnostic source count only',
+    unitIdFields: 'not measured by this adapter; unitId is passed as a q() argument, not an object property',
+    answerFields: 'not measured; answer is a positional helper argument',
+    explanationFields: 'not measured; explanation is a positional helper argument',
+  },
+  evidenceLimit: 'Question records are created through q() helper calls; current array-boundary parser counts entries but does not parse argument values or assess answer/explanation quality.',
 }));
-
 addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source => ({
   board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: {
     classIXUnitIdFields: staticCount(source.slice(source.indexOf('classIX:'), source.indexOf('classX:')), /\bid\s*:/g),

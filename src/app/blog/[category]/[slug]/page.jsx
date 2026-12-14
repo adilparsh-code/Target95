@@ -83,11 +83,16 @@ export async function generateMetadata({ params }) {
 // Tailwind's preflight strips default element styles and the typography plugin
 // is not installed, so every element is styled explicitly here.
 function renderInline(text, keyPrefix) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") && part.length > 4
-      ? <strong key={`${keyPrefix}-${i}`} className="font-bold text-slate-900 dark:text-white">{part.slice(2, -2)}</strong>
-      : part
-  );
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+    const key = `${keyPrefix}-${i}`;
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return <strong key={key} className="font-bold text-slate-900 dark:text-white">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return <code key={key} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-800 dark:bg-slate-800 dark:text-slate-100">{part.slice(1, -1)}</code>;
+    }
+    return part;
+  });
 }
 
 const bodyText = "text-base leading-8 text-slate-700 sm:text-lg sm:leading-9 dark:text-slate-300";

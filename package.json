@@ -25,7 +25,8 @@
     "android:open": "cap open android",
     "android:build": "npm run build && cap sync android",
     "android:generate": "cap add android",
-    "android:check": "cap doctor"
+    "android:check": "cap doctor",
+    "android:build:debug": "npm run build && cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

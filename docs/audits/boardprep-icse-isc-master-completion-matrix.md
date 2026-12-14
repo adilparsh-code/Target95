@@ -13,7 +13,7 @@
 | CONTENT_IN_PROGRESS | Some chapters are published and some registered chapters still have no content file. |
 | CONTENT_COMPLETE | Every registered chapter has a file and passes the schema. |
 | PUBLISHED | Every registered chapter has a file, passes the schema and is visible to students. It does **not** mean the syllabus was checked against a primary CISCE PDF, or that an external subject expert approved it. |
-| ACADEMIC_REVIEW_PENDING | Content exists but no review note is recorded. |
+| ACADEMIC_REVIEW_PENDING | Content exists, but subject-teacher academic review and sign-off are outstanding. |
 | BLOCKED | A required source or decision is outside this environment. |
 
 ## Totals (ICSE + ISC only)
@@ -99,7 +99,7 @@ The subject table separates published, draft and planned records. Question/MCQ t
 | ICSE | X | 9 | 57 | 57 | 0 | 0 | 1,035 | 384 |
 | ISC | XI | 14 | 56 | 21 | 5 | 30 | 450 | 182 |
 | ISC | XII | 15 | 27 | 27 | 0 | 0 | 594 | 216 |
-| **Total** | **47** | **230** | **191** | **5** | **34** | **3,413** | **1,166** |
+| **Total** | | **47** | **230** | **191** | **5** | **34** | **3,413** | **1,166** |
 
 The live inventory contains 230 registered chapters: 191 published, five draft and 34 planned. The 197 file-backed chapters comprise 191 published, five draft and one planned ISC XI Mathematics induction chapter; 33 planned entries have no file. The published bank contains 3,289 questions and 1,122 MCQs. File-backed chapters across all statuses contain 3,413 questions and 1,166 MCQs. The five ISC XI Chemistry drafts account for 110 questions and 38 MCQs; the planned Mathematics induction file contributes 14 questions and six MCQs.
 

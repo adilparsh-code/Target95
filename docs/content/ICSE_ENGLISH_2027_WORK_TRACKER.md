@@ -134,3 +134,12 @@ This section records a separate content-quality pass. Registry coverage and stru
 - No confirmed application-level rendering error was observed on the Class IX route or in the Class X HTTP 200 response. The Class X browser tunnel timeout is recorded as an automation/network limitation, not an application defect.
 - Next: complete mobile viewport QA and repeat chapter/lesson/question interactions after qualified teacher sign-off and an explicitly approved controlled publication. Do not change draft status as part of QA.
 - Keep Vercel Deployment Protection enabled. Do not merge or publish draft content as part of this QA pass.
+
+## Validator correction and release checkpoint — 14 December 2026
+
+- The integrated Paper 1 mock passages are stored as real newline-separated paragraphs inside lesson JSON. Their extracted body lengths are Class IX **532 words** and Class X **477 words**, both inside the repository gate of 450–550 words.
+- The validator's original escaped-newline split incorrectly counted zero words. A first correction changed the split expression, but the first CI rerun checked an older synthetic PR merge ref and still reported one word. The current PR branch validator contains the corrected newline expression; a fresh PR event must validate the latest synthetic merge tree before the fix is considered proven.
+- Latest known Actions run #49326250775: academic data validation and chapter audit passed; English validation failed in the older synthetic merge checkout; Firestore rules passed. Link audit, app build and unit tests did not run because the job stopped at the English validator.
+- The Vercel integration reported a build-rate-limit failure and has not created an exact-head Preview for the current branch head. Older Preview QA is not exact-head evidence.
+- Browser checks on the earlier Preview covered six desktop student-shell routes, but the browser could not resize to a 390px or 360px viewport. Actual mobile QA remains incomplete.
+- Student lesson/question interactions remain gated because English chapters are still draft. Do not publish solely to make the routes testable; record qualified teacher sign-off first.

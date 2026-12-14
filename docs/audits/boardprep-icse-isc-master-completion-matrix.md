@@ -60,7 +60,7 @@ The first table below counts every registered chapter, including placeholders th
 | ISC | Class XI | English | 2027 | official-verified | 5 | 0 | 5 | 0 | 0 | NOT_STARTED |
 | ISC | Class XI | Mathematics | 2027 | official-verified | 18 | 17 | 1 | 252 | 110 | CONTENT_IN_PROGRESS |
 | ISC | Class XI | Physics | 2027 | official-verified | 10 | 0 | 10 | 0 | 0 | NOT_STARTED |
-| ISC | Class XI | Chemistry | 2027 | official-verified | 15 | 4 | 5 | 110 | 38 | CONTENT_IN_PROGRESS |
+| ISC | Class XI | Chemistry | 2027 | official-verified | 9 | 4 | 5 | 110 | 38 | CONTENT_IN_PROGRESS |
 | ISC | Class XI | Biology | 2027 | official-verified | 14 | 0 | 14 | 0 | 0 | NOT_STARTED |
 | ISC | Class XI | Geography | 2027 | pending | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
 | ISC | Class XI | Hindi | 2027 | pending | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
@@ -95,9 +95,9 @@ The first table below counts every registered chapter, including placeholders th
 | ICSE | X | 9 | 5 | 57 | 57 | 1,014 |
 | ISC | XI | 14 | 3 | 62 | 21 | 384 |
 | ISC | XII | 15 | 4 | 27 | 27 | 594 |
-| **Total** | | **47** | **20** | **236** | **191** | **3,326** |
+| **Total** | | **47** | **20** | **236** | **191** | **3,216** |
 
-The 236 registered chapters include all ISC XI registry entries, including the five official Chemistry units added as file-backed drafts. The 196 chapters with files comprise 191 published chapters and five draft chapters; the remaining 40 registered entries have no chapter file. The planned ISC XI Mathematics induction chapter has a file and 14 questions but is not published; its questions are excluded from the validator's 3,202 published-question count. The five ISC XI Chemistry drafts add 110 questions. Therefore there are 196 chapter files: 191 published chapters (3,202 published questions) and five drafts (110 draft questions).
+The 236 registered chapters include all ISC XI registry entries, including the five official Chemistry units added as file-backed drafts. The 196 chapters with files comprise 191 published chapters and five draft chapters; the remaining 40 registered entries have no chapter file. The planned ISC XI Mathematics induction chapter has a file and 14 questions but is not published; its questions are excluded from the validator's 3,202 published-question count. The five ISC XI Chemistry drafts add 110 questions, making 3,312 questions across all file-backed chapters (excluding the 14-question planned Mathematics file from this published/draft subtotal).
 
 ## Chapter-level detail for the published banks
 

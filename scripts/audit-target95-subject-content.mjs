@@ -353,15 +353,23 @@ addStaticAdapter('ISC_XI_COMPUTER_SCIENCE', 'src/app/data/iscClassXIContent.js',
 });
 
 addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonContent.js', source => ({
-  board: 'ISC', class: 'XII', subject: 'Computer Science', counts: {
-    chapterKeyDeclarations: staticCount(source, /^\s{2,}[\"'][^\"']+[\"']\s*:/gm),
-    learnFields: staticCount(source, /\blearn\s*:/g),
-    questionCollectionFields: staticCount(source, /\b(?:mcqs|questions|practice|exercises)\s*:/g),
-    answerFields: staticCount(source, /\banswer\s*:/g),
-    explanationFields: staticCount(source, /\bexplanation\s*:/g),
-  }, evidenceLimit: 'Static field occurrence counts only; full question-row parsing is pending.'
+  board: 'ISC', class: 'XII', subject: 'Computer Science',
+  counts: {
+    chapterKeyDeclarations: staticCount(source, /^\\s{2,}[\"'][^\"']+[\"']\\s*:/gm),
+    learnFields: null,
+    questionCollectionFields: staticCount(source, /\\b(?:mcqs|questions|practice|exercises)\\s*:/g),
+    answerFields: null,
+    explanationFields: null,
+  },
+  measurement: {
+    chapterKeyDeclarations: 'static object-key occurrence count; verify against export shape before treating as chapter total',
+    questionCollectionFields: 'static property-name occurrence count; not question record total',
+    learnFields: 'not measured by this adapter',
+    answerFields: 'not measured by this adapter',
+    explanationFields: 'not measured by this adapter',
+  },
+  evidenceLimit: 'This adapter currently emits only source property-name observations. It does not parse ISC XII Java/Python question records or completeness.',
 }));
-
 addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.js', source => ({
   board: 'ISC', subject: 'Artificial Intelligence', courseCode: '883', counts: {
     xiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XI_PRACTICE')),

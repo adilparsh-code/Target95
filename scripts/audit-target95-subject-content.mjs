@@ -281,25 +281,30 @@ const legacyEvidence = sourceFiles
 function staticCount(source, regex) { return [...source.matchAll(regex)].length; }
 
 function extractStaticArray(source, declaration) {
-  const pattern = new RegExp('(?:export\s+)?const\s+' + declaration + '\s*=\s*\[', 'm');
+  const pattern = new RegExp('(?:export\\s+)?const\\s+' + declaration + '\\s*=\\s*\\[', 'm');
   const match = pattern.exec(source);
   if (!match) return null;
   const start = match.index + match[0].length - 1;
   let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false;
   for (let i = start; i < source.length; i += 1) {
     const c = source[i], n = source[i + 1];
-    if (lineComment) { if (c === '\n') lineComment = false; continue; }
+    if (lineComment) { if (c === String.fromCharCode(10)) lineComment = false; continue; }
     if (blockComment) { if (c === '*' && n === '/') { blockComment = false; i += 1; } continue; }
-    if (quote) { if (escaped) { escaped = false; continue; } if (c === '\\') { escaped = true; continue; } if (c === quote) quote = null; continue; }
+    if (quote !== null) {
+      if (escaped) { escaped = false; continue; }
+      if (c.charCodeAt(0) === 92) { escaped = true; continue; }
+      if (c === quote) quote = null;
+      continue;
+    }
     if (c === '/' && n === '/') { lineComment = true; i += 1; continue; }
     if (c === '/' && n === '*') { blockComment = true; i += 1; continue; }
-    if (c === '\'' || c === '\"' || c === '`') { quote = c; continue; }
+    const code = c.charCodeAt(0);
+    if (code === 39 || code === 34 || code === 96) { quote = c; continue; }
     if (c === '[') depth += 1;
-    if (c === ']' && --depth === 0) return source.slice(start, i + 1);
+    if (c === ']') { depth -= 1; if (depth === 0) return source.slice(start, i + 1); }
   }
   return null;
 }
-
 function staticArrayLength(literal) {
   if (!literal || literal[0] !== '[') return null;
   let count = 0, depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, token = false;

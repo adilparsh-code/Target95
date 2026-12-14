@@ -18,6 +18,10 @@ native operation.
   - `npm run android:sync`
   - `npm run android:open`
   - `npm run android:build`
+  - `npm run android:generate`
+  - `npm run android:check`
+  - `npm run android:build:debug`
+  - `npm run android:check:all`
 
 ## Architecture and constraints
 
@@ -43,7 +47,7 @@ release, decide and implement the production packaging model:
 The Android Gradle project is not generated yet. After a reproducible install:
 
 1. Run `npx cap add android` and commit the generated native Android project.
-2. Run `npx cap sync android`, Gradle unit checks, and debug APK build.
+2. Run `npx cap sync android`, `npm run android:check`, `npm run android:check:all`, and debug APK build.
 3. Validate login, registration, email verification, Google OAuth, session
    persistence, deep links, downloads, external links, and Android back behavior
    on emulator and a physical Android device.

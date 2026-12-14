@@ -42,7 +42,7 @@ function readJson(file) {
 function safeResolve(baseDir, declaredPath) {
   if (typeof declaredPath !== "string" || !declaredPath.trim()) return { file: null, safe: false };
   // Reject absolute paths and platform-independent traversal before resolution.
-  if (path.isAbsolute(declaredPath) || declaredPath.includes("\\") || declaredPath.split("/").some(part => part === ".." || part === "." || !part)) {
+  if (path.isAbsolute(declaredPath) || declaredPath.includes("\") || declaredPath.split("/").some(part => part === ".." || part === "." || !part)) {
     return { file: null, safe: false };
   }
   const base = path.resolve(baseDir);
@@ -99,7 +99,7 @@ for (const boardFile of boardFiles) {
 
   for (const classInfo of board.classes) {
     const classSlug = clean(classInfo?.slug);
-    if (!classSlug || classSlug.includes("/") || classSlug.includes("\\") || classSlug === "." || classSlug === "..") {
+    if (!classSlug || classSlug.includes("/") || classSlug.includes("\") || classSlug === "." || classSlug === "..") {
       unverified.push({ path: relative(boardFile), reason: "Class entry has invalid/missing slug" });
       continue;
     }
@@ -117,7 +117,7 @@ for (const boardFile of boardFiles) {
 
     for (const subjectMeta of classRead.value.subjects) {
       const subjectSlug = clean(subjectMeta?.slug);
-      if (!subjectSlug || subjectSlug.includes("/") || subjectSlug.includes("\\") || subjectSlug === "." || subjectSlug === "..") {
+      if (!subjectSlug || subjectSlug.includes("/") || subjectSlug.includes("\") || subjectSlug === "." || subjectSlug === "..") {
         unverified.push({ path: relative(classFile), reason: "Subject entry has invalid/missing slug" });
         continue;
       }
@@ -281,7 +281,7 @@ const legacyEvidence = sourceFiles
 function staticCount(source, regex) { return [...source.matchAll(regex)].length; }
 
 function extractStaticArray(source, declaration) {
-  const pattern = new RegExp('(?:export\\s+)?const\\s+' + declaration + '\\s*=\\s*\\[', 'm');
+  const pattern = new RegExp('(?:export\s+)?const\s+' + declaration + '\s*=\s*\[', 'm');
   const match = pattern.exec(source);
   if (!match) return null;
   const start = match.index + match[0].length - 1;
@@ -290,10 +290,10 @@ function extractStaticArray(source, declaration) {
     const c = source[i], n = source[i + 1];
     if (lineComment) { if (c === '\n') lineComment = false; continue; }
     if (blockComment) { if (c === '*' && n === '/') { blockComment = false; i += 1; } continue; }
-    if (quote) { if (escaped) { escaped = false; continue; } if (c === '\\\\') { escaped = true; continue; } if (c === quote) quote = null; continue; }
+    if (quote) { if (escaped) { escaped = false; continue; } if (c === '\\') { escaped = true; continue; } if (c === quote) quote = null; continue; }
     if (c === '/' && n === '/') { lineComment = true; i += 1; continue; }
     if (c === '/' && n === '*') { blockComment = true; i += 1; continue; }
-    if (c === '\\'' || c === '\"' || c === '`') { quote = c; continue; }
+    if (c === '\'' || c === '\"' || c === '`') { quote = c; continue; }
     if (c === '[') depth += 1;
     if (c === ']' && --depth === 0) return source.slice(start, i + 1);
   }
@@ -307,14 +307,14 @@ function staticArrayLength(literal) {
     const c = literal[i], n = literal[i + 1];
     if (lineComment) { if (c === '\n') lineComment = false; continue; }
     if (blockComment) { if (c === '*' && n === '/') { blockComment = false; i += 1; } continue; }
-    if (quote) { token = true; if (escaped) { escaped = false; continue; } if (c === '\\\\') { escaped = true; continue; } if (c === quote) quote = null; continue; }
+    if (quote) { token = true; if (escaped) { escaped = false; continue; } if (c === '\\') { escaped = true; continue; } if (c === quote) quote = null; continue; }
     if (c === '/' && n === '/') { lineComment = true; i += 1; continue; }
     if (c === '/' && n === '*') { blockComment = true; i += 1; continue; }
-    if (c === '\\'' || c === '\"' || c === '`') { quote = c; token = true; continue; }
+    if (c === '\'' || c === '\"' || c === '`') { quote = c; token = true; continue; }
     if (c === '[' || c === '{' || c === '(') { depth += 1; token = true; continue; }
     if (c === ']' || c === '}' || c === ')') { depth -= 1; continue; }
     if (c === ',' && depth === 0) { if (token) count += 1; token = false; continue; }
-    if (!/\\s/.test(c)) token = true;
+    if (!/\s/.test(c)) token = true;
   }
   if (token) count += 1;
   return count;
@@ -322,7 +322,7 @@ function staticArrayLength(literal) {
 
 function addStaticAdapter(id, relativePath, build) {
   const absolute = path.join(ROOT, relativePath);
-  if (!exists(absolute)) { adapterErrors.push({ id, source: relativePath, error: 'source-file-missing' }); return; }
+  if (!fs.existsSync(absolute)) { adapterErrors.push({ id, source: relativePath, error: 'source-file-missing' }); return; }
   const source = fs.readFileSync(absolute, 'utf8');
   legacyAdapters.push({ id, source: relative(relativePath), bytes: Buffer.byteLength(source), extraction: 'allowlisted-static-source-scan', ...build(source) });
 }
@@ -334,20 +334,20 @@ addStaticAdapter('ISC_XI_COMPUTER_SCIENCE', 'src/app/data/iscClassXIContent.js',
   const literal = extractStaticArray(source, 'ISC_XI_CONTENT') || '';
   return { board: 'ISC', class: 'XI', subject: 'Computer Science', counts: {
     topicRecords: staticArrayLength(literal),
-    mcqFactoryCalls: staticCount(literal, /\\bmcq\\s*\\(/g),
-    practiceFactoryCalls: staticCount(literal, /\\bpractice\\s*\\(/g),
-    learningObjectiveFields: staticCount(literal, /learningObjectives\\s*:/g),
-    keyConceptFields: staticCount(literal, /keyConcepts\\s*:/g),
+    mcqFactoryCalls: staticCount(literal, /\bmcq\s*\(/g),
+    practiceFactoryCalls: staticCount(literal, /\bpractice\s*\(/g),
+    learningObjectiveFields: staticCount(literal, /learningObjectives\s*:/g),
+    keyConceptFields: staticCount(literal, /keyConcepts\s*:/g),
   }, evidenceLimit: 'Factory-call counts are source observations, not normalized question-bank counts.' };
 });
 
 addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonContent.js', source => ({
   board: 'ISC', class: 'XII', subject: 'Computer Science', counts: {
-    chapterKeyDeclarations: staticCount(source, /^\\s{2,}[\"'][^\"']+[\"']\\s*:/gm),
-    learnFields: staticCount(source, /\\blearn\\s*:/g),
-    questionCollectionFields: staticCount(source, /\\b(?:mcqs|questions|practice|exercises)\\s*:/g),
-    answerFields: staticCount(source, /\\banswer\\s*:/g),
-    explanationFields: staticCount(source, /\\bexplanation\\s*:/g),
+    chapterKeyDeclarations: staticCount(source, /^\s{2,}[\"'][^\"']+[\"']\s*:/gm),
+    learnFields: staticCount(source, /\blearn\s*:/g),
+    questionCollectionFields: staticCount(source, /\b(?:mcqs|questions|practice|exercises)\s*:/g),
+    answerFields: staticCount(source, /\banswer\s*:/g),
+    explanationFields: staticCount(source, /\bexplanation\s*:/g),
   }, evidenceLimit: 'Static field occurrence counts only; full question-row parsing is pending.'
 }));
 
@@ -355,37 +355,37 @@ addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.j
   board: 'ISC', subject: 'Artificial Intelligence', courseCode: '883', counts: {
     xiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XI_PRACTICE')),
     xiiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XII_PRACTICE')),
-    unitIdFields: staticCount(source, /\\bunitId\\s*:/g),
-    answerFields: staticCount(source, /\\banswer\\s*:/g),
-    explanationFields: staticCount(source, /\\bexplanation\\s*:/g),
+    unitIdFields: staticCount(source, /\bunitId\s*:/g),
+    answerFields: staticCount(source, /\banswer\s*:/g),
+    explanationFields: staticCount(source, /\bexplanation\s*:/g),
   }, evidenceLimit: 'Array lengths are direct record counts; field completeness is a separate review.'
 }));
 
 addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source => ({
   board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: {
-    classIXUnitIdFields: staticCount(source.slice(source.indexOf('classIX:'), source.indexOf('classX:')), /\\bid\\s*:/g),
-    classXUnitIdFields: staticCount(source.slice(source.indexOf('classX:'), source.indexOf('projectFramework:')), /\\bid\\s*:/g),
-    questionFields: staticCount(source, /\\bquestion\\s*:/g),
-    answerFields: staticCount(source, /\\banswer\\s*:/g),
-    explanationFields: staticCount(source, /\\bexplanation\\s*:/g),
+    classIXUnitIdFields: staticCount(source.slice(source.indexOf('classIX:'), source.indexOf('classX:')), /\bid\s*:/g),
+    classXUnitIdFields: staticCount(source.slice(source.indexOf('classX:'), source.indexOf('projectFramework:')), /\bid\s*:/g),
+    questionFields: staticCount(source, /\bquestion\s*:/g),
+    answerFields: staticCount(source, /\banswer\s*:/g),
+    explanationFields: staticCount(source, /\bexplanation\s*:/g),
   }, evidenceLimit: 'Field occurrences do not establish unique question totals.'
 }));
 
 addStaticAdapter('ICSE_ROBOTICS_AI_CLASS_X', 'src/app/data/icseRoboticsAIClassX.js', source => ({
   board: 'ICSE', class: 'X', subject: 'Robotics & Artificial Intelligence', counts: {
-    unitIdFields: staticCount(source, /\\bid\\s*:/g),
-    questionFields: staticCount(source, /\\bquestion\\s*:/g),
-    answerFields: staticCount(source, /\\banswer\\s*:/g),
-    explanationFields: staticCount(source, /\\bexplanation\\s*:/g),
+    unitIdFields: staticCount(source, /\bid\s*:/g),
+    questionFields: staticCount(source, /\bquestion\s*:/g),
+    answerFields: staticCount(source, /\banswer\s*:/g),
+    explanationFields: staticCount(source, /\bexplanation\s*:/g),
   }, evidenceLimit: 'Field occurrence counts only.'
 }));
 
 addStaticAdapter('ICSE_ROBOTICS_AI_QUESTION_BANK', 'src/app/data/icseRoboticsAIQuestionBank.js', source => ({
   board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: {
-    questionIdFields: staticCount(source, /\\bid\\s*:/g),
-    questionFields: staticCount(source, /\\bquestion\\s*:/g),
-    answerFields: staticCount(source, /\\banswer\\s*:/g),
-    explanationFields: staticCount(source, /\\bexplanation\\s*:/g),
+    questionIdFields: staticCount(source, /\bid\s*:/g),
+    questionFields: staticCount(source, /\bquestion\s*:/g),
+    answerFields: staticCount(source, /\banswer\s*:/g),
+    explanationFields: staticCount(source, /\bexplanation\s*:/g),
   }, evidenceLimit: 'Field occurrence counts only; duplicate reconciliation is pending.'
 }));
 
@@ -393,18 +393,18 @@ addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source
   const labs = extractStaticArray(source, 'labAssignments');
   const projects = extractStaticArray(source, 'projects');
   const combined = (labs || '') + (projects || '');
-  const placeholders = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [field, staticCount(combined, new RegExp(field + '\\\\s*:\\\\s*null', 'g'))]));
-  return { board: 'ICSE', counts: { labRows: staticArrayLength(labs), projectRows: staticArrayLength(projects), classIXLabRows: staticCount(labs || '', /class\\s*:\\s*\"ICSE IX\"/g), classXLabRows: staticCount(labs || '', /class\\s*:\\s*\"ICSE X\"/g), placeholderFields: placeholders }, evidenceLimit: 'Metadata only; null programStatement, solution and expectedOutput fields are not complete practical content.' };
+  const placeholders = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [field, staticCount(combined, new RegExp(field + '\\s*:\\s*null', 'g'))]));
+  return { board: 'ICSE', counts: { labRows: staticArrayLength(labs), projectRows: staticArrayLength(projects), classIXLabRows: staticCount(labs || '', /class\s*:\s*\"ICSE IX\"/g), classXLabRows: staticCount(labs || '', /class\s*:\s*\"ICSE X\"/g), placeholderFields: placeholders }, evidenceLimit: 'Metadata only; null programStatement, solution and expectedOutput fields are not complete practical content.' };
 });
 
 addStaticAdapter('CBSE_AI_843', 'src/app/data/cbse/cbse843-ai-2026-27.js', source => ({
   board: 'CBSE', subject: 'Artificial Intelligence', courseCode: '843', counts: {
-    classXITheoryExportPresent: /export\\s+const\\s+CBSE_843_XI_THEORY\\s*=/.test(source),
-    classXIITheoryExportPresent: /export\\s+const\\s+CBSE_843_XII_THEORY\\s*=/.test(source),
-    classXIProjectsExportPresent: /export\\s+const\\s+CBSE_843_XI_PROJECTS\\s*=/.test(source),
-    classXIIProjectsExportPresent: /export\\s+const\\s+CBSE_843_XII_PROJECTS\\s*=/.test(source),
-    unitTitleFields: staticCount(source, /\\bunitTitle\\s*:/g),
-    outcomeFields: staticCount(source, /\\boutcome\\s*:/g),
+    classXITheoryExportPresent: /export\s+const\s+CBSE_843_XI_THEORY\s*=/.test(source),
+    classXIITheoryExportPresent: /export\s+const\s+CBSE_843_XII_THEORY\s*=/.test(source),
+    classXIProjectsExportPresent: /export\s+const\s+CBSE_843_XI_PROJECTS\s*=/.test(source),
+    classXIIProjectsExportPresent: /export\s+const\s+CBSE_843_XII_PROJECTS\s*=/.test(source),
+    unitTitleFields: staticCount(source, /\bunitTitle\s*:/g),
+    outcomeFields: staticCount(source, /\boutcome\s*:/g),
   }, evidenceLimit: 'Export presence and field counts only; a per-export record parser remains pending.'
 }));
 

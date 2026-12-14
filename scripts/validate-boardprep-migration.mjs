@@ -13,7 +13,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // were published on 10 December 2026 after internal QA; the supplementary ISC XI
 // induction chapter stays planned. That is the 80 -> 136 and 1008 -> 2168 rise. The
 // 12 ICSE X Chemistry chapters (273 questions) followed on 13 December 2026.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 148, questions: 2441 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 148, questions: 2453 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

@@ -1,6 +1,6 @@
 # BoardPrep ICSE + ISC Master Completion Matrix
 
-**Date:** 11 December 2026
+**Date:** 14 December 2026
 **Branch:** `feat/boardprep-icse-isc-completion`
 **Base:** `e5ca556d` (merge commit of PR #136 on `main`)
 **Data source:** `scripts/audit-boardprep-inventory.mjs`, which reads the live content tree and runs `validateChapterRecord` on every registered file. A machine-readable copy is written to `artifacts/boardprep-inventory.json` (not committed).
@@ -25,7 +25,7 @@
 | Registered subjects | 47 |
 | Subjects with at least one content file | 21 |
 | Registered chapters (including placeholders) | 241 |
-| Chapters with a content file | 194 |
+| Chapters with a content file | 199 |
 | Published chapters | 188 |
 | Planned chapters without a content file | 47 |
 | Published questions | 3,202 |
@@ -60,7 +60,7 @@ The first table below counts every registered chapter, including placeholders th
 | ISC | Class XI | English | 2027 | official-verified | 5 | 0 | 5 | 0 | 0 | NOT_STARTED |
 | ISC | Class XI | Mathematics | 2027 | official-verified | 18 | 17 | 1 | 252 | 110 | CONTENT_IN_PROGRESS |
 | ISC | Class XI | Physics | 2027 | official-verified | 10 | 0 | 10 | 0 | 0 | NOT_STARTED |
-| ISC | Class XI | Chemistry | 2027 | official-verified | 15 | 1 | 14 | 22 | 8 | CONTENT_IN_PROGRESS |
+| ISC | Class XI | Chemistry | 2027 | official-verified | 15 | 4 | 5 | 110 | 38 | CONTENT_IN_PROGRESS |
 | ISC | Class XI | Biology | 2027 | official-verified | 14 | 0 | 14 | 0 | 0 | NOT_STARTED |
 | ISC | Class XI | Geography | 2027 | pending | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
 | ISC | Class XI | Hindi | 2027 | pending | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
@@ -93,11 +93,11 @@ The first table below counts every registered chapter, including placeholders th
 |---|---|---:|---:|---:|---:|---:|
 | ICSE | IX | 9 | 8 | 90 | 86 | 1,334 |
 | ICSE | X | 9 | 5 | 57 | 57 | 1,014 |
-| ISC | XI | 14 | 3 | 62 | 18 | 274 |
+| ISC | XI | 14 | 3 | 62 | 21 | 384 |
 | ISC | XII | 15 | 4 | 27 | 27 | 594 |
-| **Total** | | **47** | **20** | **241** | **188** | **3,216** |
+| **Total** | | **47** | **20** | **241** | **191** | **3,326** |
 
-The 241 registered chapters include all ISC XI registry entries, including the five additional subject chapters previously omitted from the roll-up. The planned ISC XI Mathematics induction chapter has a file and 14 questions but is not published; its questions are excluded from the validator's 3,202 published-question count.
+The 241 registered chapters include all ISC XI registry entries, including the five additional subject chapters previously omitted from the roll-up. The planned ISC XI Mathematics induction chapter has a file and 14 questions but is not published; its questions are excluded from the validator's 3,202 published-question count. ISC XI Chemistry now adds five file-backed draft chapters (110 questions) across the nine official theory units. Those drafts are included in file-backed content but not in published chapter/question totals.
 
 ## Chapter-level detail for the published banks
 
@@ -119,7 +119,7 @@ Every published chapter passes `validateChapterRecord` and has a backing file. T
 | ICSE | X | Biology | 14 | 14 | Legacy 9-12 question structure. |
 | ICSE | X | Hindi | 5 | 5 | Legacy 5-8 question structure. |
 | ISC | XI | Mathematics | 17 published + 1 planned | 18 | 252 questions. |
-| ISC | XI | Chemistry | 1 published + 14 planned | 1 | Structure of Atom written and published on 11 December 2026. |
+| ISC | XI | Chemistry | 4 published + 5 draft + 6 planned | 9 | Four chapters published; five new official units are file-backed draft chapters, each with 22 practice questions. Academic approval remains pending. |
 | ISC | XII | Mathematics | 7 | 7 | 154 questions. |
 | ISC | XII | Physics | 10 | 10 | Published on 11 December 2026; strict 22-question mix. |
 | ISC | XII | Chemistry | 10 | 10 | Published on 11 December 2026; strict 22-question mix. |
@@ -134,3 +134,10 @@ Every published chapter passes `validateChapterRecord` and has a backing file. T
 ## Next chapter-level work
 
 The largest remaining blocks are the ISC XI sciences (Physics 10, Chemistry 14, Biology 14 chapters with no content) and the ICSE Computer Applications / ICSE X English, History and Geography subjects, which have no registered chapters at all. See `docs/audits/boardprep-icse-isc-execution-progress.md` for the next batch.
+
+
+## Latest five-chapter ISC XI Chemistry batch (14 December 2026)
+
+The five new file-backed Chemistry chapters remain in `draft` status and are not student-visible. Together they contribute 110 draft questions. The latest-head GitHub Actions run `49150522292` passed both jobs: academic data validation, strict ISC XI Chemistry audit, BoardPrep migration validation, chapter audit, internal-link audit, ESLint, typecheck, production build, unit tests, and Firestore emulator rules tests. This CI pass validates repository structure and build/test health; it is not a substitute for a Chemistry teacher's subject-matter sign-off or real-device browser QA.
+
+Vercel deployment check is currently blocked by the project's deployment-per-day resource limit. No successful preview deployment or mobile/desktop browser QA is claimed for this head. Keep the five draft chapters unpublished until those external checks and independent academic review are complete.

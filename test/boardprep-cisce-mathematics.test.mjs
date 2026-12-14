@@ -118,6 +118,20 @@ test("conic and 3-D chapter mathematics reproduce the stated standard results", 
   assert.match(byId.get("isc-11-math-q-3d-11").answer, /18 \+ 18 = 36/);
 });
 
+test("negative-index explanation does not claim every result is below one", () => {
+  const indices = readJson("icse/class-9/mathematics/chapters/indices.json");
+  const negative = indices.learn
+    .flatMap((lesson) => lesson.blocks)
+    .filter((block) => typeof block.text === "string")
+    .map((block) => block.text)
+    .find((text) => text.includes("With a negative index"));
+  assert.ok(negative, "negative-index explanation must exist");
+  assert.match(negative, /base greater than 1/);
+  assert.match(negative, /between 0 and 1/);
+  assert.match(negative, /between 0 and 1 it is greater than 1/);
+  assert.doesNotMatch(negative, /always a fraction, so the answer must be less than 1/);
+});
+
 test("the December 2026 content audit defects stay fixed", () => {
   const indices = readJson("icse/class-9/mathematics/chapters/indices.json");
   const indicesById = new Map(indices.questions.map((question) => [question.id, question]));

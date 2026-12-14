@@ -557,7 +557,7 @@ const chapter1 = {
       topic: "Basic Program",
       problemStatement: "Write a Java program to print your name and age on separate lines using appropriate print statements.",
       input: "No input required.",
-      output: "Name: Rahul Sharma\nAge: 15",
+      output: "Name: [Your Name]\nAge: [Your Age]",
       constraints: "Use System.out.println() for each line.",
       logic: "Use two println() statements — one for name and one for age. Each println() automatically adds a newline.",
       solution: `public class PersonalInfo {

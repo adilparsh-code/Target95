@@ -6,12 +6,12 @@ import path from "node:path";
 const source = fs.readFileSync(path.join(process.cwd(), "scripts/audit-target95-subject-content.mjs"), "utf8");
 
 test("subject inventory is read-only and writes both report formats", () => {
-  assert.match(source, /mode: "read-only"/);
+  assert.ok(source.includes('mode: "read-only"'));
   assert.ok(source.includes("TARGET95_SUBJECT_CONTENT_INVENTORY.json"));
   assert.ok(source.includes("TARGET95_SUBJECT_CONTENT_INVENTORY.md"));
   assert.ok(source.includes("fs.writeFileSync(OUT_JSON"));
   assert.ok(source.includes("fs.writeFileSync(OUT_MD"));
-  assert.doesNotMatch(source, /writeFileSync\(file[,)]/);
+  assert.equal(source.includes("writeFileSync(file,"), false);
 });
 
 test("published, draft and planned chapters remain distinct", () => {

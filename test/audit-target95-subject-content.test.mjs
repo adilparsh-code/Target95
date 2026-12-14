@@ -60,4 +60,15 @@ test("inventory script parses and generates reports successfully", () => {
   assert.ok(Array.isArray(report.boardPrep?.subjects));
   assert.ok(report.boardPrep?.totals);
   assert.ok(Array.isArray(report.legacyAdapters));
+
+  const practical = report.legacyAdapters.find(adapter => adapter.id === "ICSE_PRACTICAL_REGISTRY");
+  assert.ok(practical, "ICSE practical registry adapter should be present");
+  assert.equal(practical.counts.classIXLabRows, 15);
+  assert.equal(practical.counts.classXLabRows, 15);
+  assert.equal(practical.counts.labRows, 30);
+  assert.equal(practical.counts.fullyAuthoredPracticalRows, 0);
+  assert.equal(practical.counts.placeholderFields.programStatement, 30);
+  assert.equal(practical.counts.placeholderFields.solution, 30);
+  assert.equal(practical.counts.placeholderFields.expectedOutput, 30);
+  assert.equal(practical.counts.canonicalSyllabusProjectRecords, 2);
 });

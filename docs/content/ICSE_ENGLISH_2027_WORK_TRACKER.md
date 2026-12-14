@@ -10,7 +10,7 @@
 - Preview: a READY Preview is recorded for an earlier SHA only. The deployment integration reported the Vercel daily deployment quota; no latest-head Preview is claimed.
 
 ## Class IX — Literature in English
-- [x] Julius Caesar — Acts I–II (existing entry; the only published English chapter)
+- [x] Julius Caesar — Acts I–II (registry and lesson both draft; teacher review pending)
 - [x] Bonku Babu's Friend — Satyajit Ray (draft; teacher review pending)
 - [x] Oliver Asks for More — Charles Dickens (draft; teacher review pending)
 - [x] The Model Millionaire — Oscar Wilde (draft; teacher review pending)
@@ -63,7 +63,7 @@
 - [x] Verified 2027 author attribution for all 22 prescribed Literature entries.
 - [x] Learning outcomes, learning sections and vocabulary in every Language lesson.
 - [ ] Subject-specialist teacher review of every Literature lesson.
-- [ ] Manual desktop, tablet and mobile visual QA of published English chapters (only Class IX Julius Caesar is published).
+- [ ] Manual desktop, tablet and mobile visual QA against a Preview built from the final exact head.
 
 ## Publication safety
 Nothing on this branch is merged or deployed. Unreviewed chapters stay draft, so they do not appear on student routes. Publication needs a recorded teacher review; internal validation alone is not treated as academic sign-off.
@@ -107,3 +107,14 @@ This section records a separate content-quality pass. Registry coverage and stru
 2. Expand Class IX unseen prose practice to the prescribed approximate length and update both mock timing statements to two hours for full-paper practice.
 3. Add regression checks for question mix, question-bank minimums, passage word-count bands and consistent draft status across registry and chapter file.
 4. Run the full workflow on the exact final SHA and separately record whether a READY Preview exists for that same SHA.
+
+
+### Remediation applied — 14 December 2026
+- [x] Corrected Class IX Julius Caesar registry status to `draft`, matching `reviewStatus` in the lesson file.
+- [x] Hardened `validate:icse-english` to require registry status and lesson `reviewStatus` parity and to reject any unreviewed non-draft entry.
+- [x] Expanded Class IX Oliver Asks for More and The Night Mail original question banks from 4 to 7 questions each.
+- [x] Expanded the Class IX integrated mock's original unseen passage to approximately 540 words.
+- [x] Updated Class IX and X integrated mock instructions to use a two-hour full-paper practice sitting.
+- [x] Added validator coverage gates for Literature question-bank minimums and the integrated-mock unseen-passage word-count band (450–550 words).
+- [ ] Run fresh full CI on the latest head and inspect the result.
+- [ ] Ensure the latest-head READY Preview exists and verify both routes and mobile/desktop interactions.

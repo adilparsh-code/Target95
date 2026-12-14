@@ -355,7 +355,7 @@ addStaticAdapter('ISC_XI_COMPUTER_SCIENCE', 'src/app/data/iscClassXIContent.js',
 addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonContent.js', source => ({
   board: 'ISC', class: 'XII', subject: 'Computer Science',
   counts: {
-    chapterKeyDeclarations: staticCount(source, /^\\s{2,}[\"'][^\"']+[\"']\s*:/gm),
+    chapterKeyDeclarations: staticCount(source, /^\s{2,}["'][^"']+["']\s*:/gm),
     learnFields: null,
     questionCollectionFields: staticCount(source, /\b(?:mcqs|questions|practice|exercises)\s*:/g),
     answerFields: null,
@@ -375,7 +375,7 @@ addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.j
   counts: {
     xiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XI_PRACTICE')),
     xiiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XII_PRACTICE')),
-    questionFactoryCalls: staticCount(source, /\bq\s*\(/g/g),
+    questionFactoryCalls: staticCount(source, /\bq\s*\(/g),
     unitIdFields: null,
     answerFields: null,
     explanationFields: null,
@@ -423,15 +423,15 @@ addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source
   const projectLine = source.split(String.fromCharCode(10)).find(line => /^const projects\s*=/.test(line.trim()));
   const projectAlias = Boolean(projectLine && projectLine.includes('ICSE_PROJECTS'));
   const placeholderFields = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [
-    field, staticCount(labs || '', new RegExp('\\\\b' + field + '\\\s*:\\\\s*null', 'g')),
+    field, staticCount(labs || '', new RegExp('\\b' + field + '\\s*:\\s*null', 'g')),
   ]));
   const labRows = staticArrayLength(labs);
   return {
     board: 'ICSE',
     counts: {
       labRows,
-      classIXLabRows: staticCount(labs || '', /class\s*:\\s*["]ICSE IX["]/g),
-      classXLabRows: staticCount(labs || '', /class\s*:\\s*["]ICSE X["]/g),
+      classIXLabRows: staticCount(labs || '', /class\s*:\s*["]ICSE IX["]/g),
+      classXLabRows: staticCount(labs || '', /class\s*:\s*["]ICSE X["]/g),
       projectsSourceAlias: projectAlias ? 'ICSE_PROJECTS imported from canonical syllabus registry' : 'not identified',
       canonicalSyllabusProjectRecords: 2,
       placeholderFields,

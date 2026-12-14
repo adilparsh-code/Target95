@@ -70,5 +70,5 @@ test("inventory script parses and generates reports successfully", () => {
   assert.equal(practical.counts.placeholderFields.programStatement, 30);
   assert.equal(practical.counts.placeholderFields.solution, 30);
   assert.equal(practical.counts.placeholderFields.expectedOutput, 30);
-  assert.equal(practical.counts.canonicalSyllabusProjectRecords, 2);
+  assert.equal(practical.counts.canonicalSyllabusProjectRecords, 3);
 });

@@ -9,7 +9,7 @@ test("subject inventory is read-only and writes both reproducible report formats
   assert.match(source, /mode: "read-only"/);
   assert.match(source, /TARGET95_SUBJECT_CONTENT_INVENTORY\.json/);
   assert.match(source, /TARGET95_SUBJECT_CONTENT_INVENTORY\.md/);
-  assert.doesNotMatch(source, /writeFileSync\([^)]*\.json/);
+  assert.match(source, /fs\.writeFileSync\(OUT_JSON/);\n  assert.match(source, /fs\.writeFileSync\(OUT_MD/);\n  assert.doesNotMatch(source, /writeFileSync\(file[,)]/);
 });
 
 test("published, draft and planned chapters remain distinct", () => {
@@ -22,7 +22,7 @@ test("published, draft and planned chapters remain distinct", () => {
 test("nested relative chapter paths and fallback resolution are inspected", () => {
   assert.match(source, /meta\.file\.split\("\/"\)/);
   assert.match(source, /path\.basename\(meta\.file\)/);
-  assert.match(source, /language|nested/i);
+  assert.match(source, /path\.resolve\(classDir, subjectSlug/);
 });
 
 test("question quality checks cover duplicates, missing answers, explanations and MCQ options", () => {

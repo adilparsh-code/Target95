@@ -1,9 +1,8 @@
 /**
- * Capacitor configuration for the Target95 Android application.
+ * Capacitor configuration for the Target95 Android shell.
  *
- * The app runs the dedicated same-origin Android entry route. This keeps
- * the Android experience separate at navigation level while reusing the
- * existing authenticated Target95 web platform and backend.
+ * This is currently a remote-origin wrapper foundation. The native Android
+ * project is not generated yet. Do not describe this as offline capable.
  */
 const config = {
   appId: "com.target95.app",
@@ -13,9 +12,7 @@ const config = {
     url: "https://target95.vercel.app",
     cleartext: false,
     androidScheme: "https",
-    allowNavigation: [
-      "target95.vercel.app",
-    ],
+    allowNavigation: ["target95.vercel.app"],
   },
   android: {
     allowMixedContent: false,

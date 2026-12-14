@@ -5,13 +5,6 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 
-function isAndroidShell() {
-  if (typeof window === "undefined") return false;
-  const ua = window.navigator.userAgent || "";
-  return /;\s*wv\)|Target95Android/i.test(ua) ||
-    Boolean(window.Capacitor?.isNativePlatform?.());
-}
-
 export default function ProtectedRoute({ children, allowedRoles = [] }) {
   const { user, loading } = useAuth();
   const router = useRouter();
@@ -20,7 +13,7 @@ export default function ProtectedRoute({ children, allowedRoles = [] }) {
     if (loading) return;
 
     if (!user) {
-      router.replace(isAndroidShell() ? "/android" : "/login");
+      router.replace("/login");
       return;
     }
 

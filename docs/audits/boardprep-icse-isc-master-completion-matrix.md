@@ -43,53 +43,53 @@ The subject table separates published, draft and planned records. Question/MCQ t
 
 | Board | Class | Subject | Exam year | Syllabus baseline | Registered | Published | Draft | Planned | Questions in files | MCQs in files | Status |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---|
-| ICSE | Class IX | English | 2027 | repository-baseline | 19 | 15 | 0 | 4 | 173 | 49 |
-| ICSE | Class IX | History & Civics | 2027 | official-verified | 14 | 14 | 0 | 0 | 168 | 44 |
-| ICSE | Class IX | Mathematics | 2027 | official-verified | 14 | 14 | 0 | 0 | 372 | 69 |
-| ICSE | Class IX | Physics | 2027 | official-verified | 9 | 9 | 0 | 0 | 234 | 48 |
-| ICSE | Class IX | Chemistry | 2027 | official-verified | 6 | 6 | 0 | 0 | 84 | 36 |
-| ICSE | Class IX | Biology | 2027 | official-verified | 11 | 11 | 0 | 0 | 132 | 66 |
-| ICSE | Class IX | Geography | 2027 | official-verified | 11 | 11 | 0 | 0 | 131 | 48 |
-| ICSE | Class IX | Hindi | 2027 | pending | 6 | 6 | 0 | 0 | 40 | 24 |
-| ICSE | Class IX | Computer Applications | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ICSE | Class X | English | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ICSE | Class X | History & Civics | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ICSE | Class X | Mathematics | 2027 | official-reported | 18 | 18 | 0 | 0 | 396 | 144 |
-| ICSE | Class X | Physics | 2027 | official-reported | 8 | 8 | 0 | 0 | 176 | 64 |
-| ICSE | Class X | Chemistry | 2027 | official-reported | 12 | 12 | 0 | 0 | 285 | 96 |
-| ICSE | Class X | Biology | 2027 | official-reported | 14 | 14 | 0 | 0 | 145 | 60 |
-| ICSE | Class X | Geography | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ICSE | Class X | Hindi | 2027 | pending | 5 | 5 | 0 | 0 | 33 | 20 |
-| ICSE | Class X | Computer Applications | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | English | 2027 | official-verified | 5 | 0 | 0 | 5 | 0 | 0 |
-| ISC | Class XI | Mathematics | 2027 | official-verified | 18 | 17 | 0 | 1 | 252 | 110 |
-| ISC | Class XI | Physics | 2027 | official-verified | 10 | 0 | 0 | 10 | 0 | 0 |
-| ISC | Class XI | Chemistry | 2027 | official-verified | 9 | 4 | 5 | 0 | 198 | 72 |
-| ISC | Class XI | Biology | 2027 | official-verified | 14 | 0 | 0 | 14 | 0 | 0 |
-| ISC | Class XI | Geography | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | Hindi | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | Computer Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | History | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | Political Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | Economics | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | Accountancy | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | Business Studies | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XI | Commerce | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | English | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Mathematics | 2027 | official-reported | 7 | 7 | 0 | 0 | 154 | 56 |
-| ISC | Class XII | Physics | 2027 | official-reported | 10 | 10 | 0 | 0 | 220 | 80 |
-| ISC | Class XII | Chemistry | 2027 | official-reported | 10 | 10 | 0 | 0 | 220 | 80 |
-| ISC | Class XII | Biology | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Hindi | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Commerce | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Economics | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Accountancy | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Business Studies | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Computer Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | History | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Political Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Psychology | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
-| ISC | Class XII | Sociology | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 |
+| ICSE | Class IX | English | 2027 | repository-baseline | 19 | 15 | 0 | 4 | 173 | 49 | CONTENT_IN_PROGRESS |
+| ICSE | Class IX | History & Civics | 2027 | official-verified | 14 | 14 | 0 | 0 | 168 | 44 | PUBLISHED |
+| ICSE | Class IX | Mathematics | 2027 | official-verified | 14 | 14 | 0 | 0 | 372 | 69 | PUBLISHED |
+| ICSE | Class IX | Physics | 2027 | official-verified | 9 | 9 | 0 | 0 | 234 | 48 | PUBLISHED |
+| ICSE | Class IX | Chemistry | 2027 | official-verified | 6 | 6 | 0 | 0 | 84 | 36 | PUBLISHED |
+| ICSE | Class IX | Biology | 2027 | official-verified | 11 | 11 | 0 | 0 | 132 | 66 | PUBLISHED |
+| ICSE | Class IX | Geography | 2027 | official-verified | 11 | 11 | 0 | 0 | 131 | 48 | PUBLISHED |
+| ICSE | Class IX | Hindi | 2027 | pending | 6 | 6 | 0 | 0 | 40 | 24 | PUBLISHED |
+| ICSE | Class IX | Computer Applications | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ICSE | Class X | English | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ICSE | Class X | History & Civics | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ICSE | Class X | Mathematics | 2027 | official-reported | 18 | 18 | 0 | 0 | 396 | 144 | PUBLISHED |
+| ICSE | Class X | Physics | 2027 | official-reported | 8 | 8 | 0 | 0 | 176 | 64 | PUBLISHED |
+| ICSE | Class X | Chemistry | 2027 | official-reported | 12 | 12 | 0 | 0 | 285 | 96 | PUBLISHED |
+| ICSE | Class X | Biology | 2027 | official-reported | 14 | 14 | 0 | 0 | 145 | 60 | PUBLISHED |
+| ICSE | Class X | Geography | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ICSE | Class X | Hindi | 2027 | pending | 5 | 5 | 0 | 0 | 33 | 20 | PUBLISHED |
+| ICSE | Class X | Computer Applications | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | English | 2027 | official-verified | 5 | 0 | 0 | 5 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Mathematics | 2027 | official-verified | 18 | 17 | 0 | 1 | 252 | 110 | CONTENT_IN_PROGRESS |
+| ISC | Class XI | Physics | 2027 | official-verified | 10 | 0 | 0 | 10 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Chemistry | 2027 | official-verified | 9 | 4 | 5 | 0 | 198 | 72 | ACADEMIC_REVIEW_PENDING |
+| ISC | Class XI | Biology | 2027 | official-verified | 14 | 0 | 0 | 14 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Geography | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Hindi | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Computer Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | History | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Political Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Economics | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Accountancy | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Business Studies | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XI | Commerce | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | English | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Mathematics | 2027 | official-reported | 7 | 7 | 0 | 0 | 154 | 56 | PUBLISHED |
+| ISC | Class XII | Physics | 2027 | official-reported | 10 | 10 | 0 | 0 | 220 | 80 | PUBLISHED |
+| ISC | Class XII | Chemistry | 2027 | official-reported | 10 | 10 | 0 | 0 | 220 | 80 | PUBLISHED |
+| ISC | Class XII | Biology | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Hindi | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Commerce | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Economics | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Accountancy | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Business Studies | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Computer Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | History | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Political Science | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Psychology | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
+| ISC | Class XII | Sociology | 2027 | pending | 0 | 0 | 0 | 0 | 0 | 0 | NOT_STARTED |
 
 ## Per-class roll-up
 

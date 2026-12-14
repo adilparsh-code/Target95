@@ -38,7 +38,10 @@ const PRESCRIBED_LITERATURE = {
   },
 };
 const REQUIRED_LANGUAGE_SLUGS = ['integrated-paper-1-mock', 'notice-and-email-writing', 'vocabulary-and-summary-writing'];
-const MIN_QUESTION_COUNTS = { 'class-9': { literature: 7 }, 'class-10': { literature: 7 } };
+const MIN_QUESTION_COUNTS = {
+  'class-9': { literature: 7, 'julius-caesar-acts-1-2': 20, 'bonku-babus-friend': 10 },
+  'class-10': { literature: 7, 'julius-caesar-acts-3-5': 20 },
+};
 const FULL_PASSAGE_WORD_BAND = { min: 450, max: 550 };
 const QUESTION_TYPES = new Set(SHARED_QUESTION_TYPES);
 const seenChapterIds = new Map();
@@ -146,8 +149,17 @@ for (const classSlug of CLASSES) {
     const questions = Array.isArray(lesson.questions) ? lesson.questions : [];
     totals.questions += questions.length;
     if (questions.length < 1) fail(`${relative}: lesson has no practice questions`);
-    if (section === 'literature' && questions.length < MIN_QUESTION_COUNTS[classSlug].literature) {
-      fail(`${relative}: literature question bank has ${questions.length}; minimum is ${MIN_QUESTION_COUNTS[classSlug].literature} pending fuller extract/context practice`);
+    if (section === 'literature') {
+      const minimum = Math.max(
+        MIN_QUESTION_COUNTS[classSlug].literature,
+        MIN_QUESTION_COUNTS[classSlug][chapter.slug] || 0,
+      );
+      if (questions.length < minimum) {
+        fail(`${relative}: literature question bank has ${questions.length}; minimum is ${minimum} for this chapter`);
+      }
+      if (!Array.isArray(lesson.examFocus) || lesson.examFocus.length < 3) {
+        fail(`${relative}: literature lesson needs at least three exam-focus prompts`);
+      }
     }
     if (chapter.slug === 'integrated-paper-1-mock') {
       const passageText = (lesson.learn || []).flatMap((part) => part.blocks || [])

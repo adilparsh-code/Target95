@@ -137,16 +137,15 @@ function withTimeout(promise, ms = FIRESTORE_TIMEOUT_MS) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
-// These two original editorial articles are approved for the public Blog section.
-// They remain code-backed fallbacks until the authenticated CMS records are created.
-const STATIC_PUBLISHED_ARTICLES = BLOG_REVIEW_DRAFTS.map((article) => ({
-  ...article,
-  id: article.slug,
-  status: "published",
-  publishedAt: new Date("2026-12-13T00:00:00.000Z"),
-  needsHumanReview: false,
-  needsVerification: false,
-}));
+// Only explicitly approved source entries may be exposed as static published fallbacks.
+// Review drafts stay private until a human editor changes their publication state.
+const STATIC_PUBLISHED_ARTICLES = BLOG_REVIEW_DRAFTS
+  .filter((article) => article.status === "published" && !article.needsHumanReview && !article.needsVerification)
+  .map((article) => ({
+    ...article,
+    id: article.slug,
+    status: "published",
+  }));
 
 function publishedAtMillis(article) {
   const value = article?.publishedAt;

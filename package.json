@@ -23,7 +23,9 @@
     "audit:links": "node scripts/audit-links.mjs",
     "android:sync": "cap sync android",
     "android:open": "cap open android",
-    "android:build": "npm run build && cap sync android"
+    "android:build": "npm run build && cap sync android",
+    "android:generate": "cap add android",
+    "android:check": "cap doctor"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

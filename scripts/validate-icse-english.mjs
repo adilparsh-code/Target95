@@ -167,7 +167,7 @@ for (const classSlug of CLASSES) {
         .map((block) => block.text)
         .find((text) => typeof text === 'string' && text.startsWith('Original unseen prose passage'));
       if (passageText) {
-        const passageBody = passageText.split(/\n\s*\n/).slice(1).join(' ');
+        const passageBody = passageText.replace(/^[^\r\n]*(?:\r?\n)+/, '');
         const wordCount = passageBody.trim().split(/\\s+/).filter(Boolean).length;
         if (wordCount < FULL_PASSAGE_WORD_BAND.min || wordCount > FULL_PASSAGE_WORD_BAND.max) {
           fail(`${relative}: unseen mock passage has ${wordCount} words; expected ${FULL_PASSAGE_WORD_BAND.min}-${FULL_PASSAGE_WORD_BAND.max}`);

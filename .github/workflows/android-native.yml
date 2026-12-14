@@ -1,0 +1,95 @@
+name: Target95 Android Native Validation
+
+on:
+  push:
+    branches: [feat/target95-android-app-foundation]
+    paths:
+      - ".github/workflows/android-native.yml"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "android/**"
+  pull_request:
+    branches: [main, development]
+    paths:
+      - ".github/workflows/android-native.yml"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "android/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: target95-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-native:
+    name: Generate and validate Android project
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java for Capacitor 8 / Android Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Generate Android project when absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f android/gradlew ]; then
+            npm run android:generate
+          fi
+          test -f android/gradlew
+          test -f android/app/build.gradle || test -f android/app/build.gradle.kts
+
+      - name: Synchronize Capacitor plugins and configuration
+        run: npm run android:sync
+
+      - name: Check Capacitor configuration
+        run: npm run android:check
+
+      - name: Run Android lint, unit tests and debug APK build
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon lintDebug testDebugUnitTest assembleDebug
+
+      - name: Verify debug APK exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s android/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: target95-android-debug-${{ github.sha }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7

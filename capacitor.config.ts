@@ -10,7 +10,7 @@ const config = {
   appName: "Target95",
   webDir: "public",
   server: {
-    url: "https://target95.vercel.app/android",
+    url: "https://target95.vercel.app",
     cleartext: false,
     androidScheme: "https",
     allowNavigation: [

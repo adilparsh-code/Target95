@@ -99,7 +99,7 @@ for (const boardFile of boardFiles) {
 
   for (const classInfo of board.classes) {
     const classSlug = clean(classInfo?.slug);
-    if (!classSlug || classSlug.includes("/") || classSlug.includes("\") || classSlug === "." || classSlug === "..") {
+    if (!classSlug || classSlug.includes("/") || classSlug.split(String.fromCharCode(92)).length > 1 || classSlug === "." || classSlug === "..") {
       unverified.push({ path: relative(boardFile), reason: "Class entry has invalid/missing slug" });
       continue;
     }
@@ -117,7 +117,7 @@ for (const boardFile of boardFiles) {
 
     for (const subjectMeta of classRead.value.subjects) {
       const subjectSlug = clean(subjectMeta?.slug);
-      if (!subjectSlug || subjectSlug.includes("/") || subjectSlug.includes("\") || subjectSlug === "." || subjectSlug === "..") {
+      if (!subjectSlug || subjectSlug.includes("/") || subjectSlug.split(String.fromCharCode(92)).length > 1 || subjectSlug === "." || subjectSlug === "..") {
         unverified.push({ path: relative(classFile), reason: "Subject entry has invalid/missing slug" });
         continue;
       }

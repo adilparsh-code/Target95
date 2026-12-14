@@ -142,19 +142,16 @@ export default async function sitemap() {
     })),
     ...[...collectChapterSlugs()].map((slug) => ({
       url: `${siteUrl}/Java/${slug}`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     })),
     ...legacyStudyChapters.map((slug) => ({
       url: `${siteUrl}/study/${slug}`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     })),
     ...collectBoardPrepRoutes().map((route) => ({
       url: `${siteUrl}${route}`,
-      lastModified,
       changeFrequency: "monthly",
       priority: route.split("/").length > 4 ? 0.6 : 0.7,
     })),

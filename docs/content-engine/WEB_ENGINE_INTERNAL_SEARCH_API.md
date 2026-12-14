@@ -44,7 +44,7 @@ Only `query` and optional `filters` are accepted at the top level. Only `board`,
 - Search receives only the validated query and canonical filters. Identity and role are not passed to the adapter.
 - The adapter uses the answer-free CISCE question projection and allow-listed display fields from the CBSE source. The API normalises results again through the Phase 1 contract.
 - Response DTO fields are limited to id, source, type, title, snippet, href, score, board, class, chapterId and retrievedAt.
-- The endpoint returns an empty `webResults` lane. External web search is not implemented by this phase.
+- Phase 2 returned an empty `webResults` lane. Phase 3 adds a separate external lane when a provider is configured; otherwise `webResults` stays empty and `webStatus` is `provider_unconfigured`.
 - Answer keys, correct answers, model answers, explanations, private student records, identifiers and secrets are not response fields.
 - Search terms are not written to the rate-limit document or logged by the route.
 
@@ -60,7 +60,7 @@ Only `query` and optional `filters` are accepted at the top level. Only `board`,
 
 | HTTP | Status | Meaning |
 |---|---|---|
-| 200 | `internal_only` | Safe first-party results; external lane empty |
+| 200 | `ok` | Safe first-party results plus a separate web lane; `webStatus` reports provider state |
 | 400 | `invalid_request`, `invalid_query` or `invalid_filters` | Body or filters are invalid |
 | 401 | `unauthenticated` | No verified active session |
 | 403 | `forbidden` | Session role is not allowed |
@@ -71,4 +71,28 @@ Only `query` and optional `filters` are accepted at the top level. Only `board`,
 
 ## Verification
 
-Run `npm run test:web-engine` for the pure contract, internal adapter, API validation/auth/privacy and Firestore limiter tests. The Phase 2 push run [45298520832](https://github.com/adilparsh-code/Target95/actions/runs/45298520832) and pull-request run [45298524411](https://github.com/adilparsh-code/Target95/actions/runs/45298524411) both passed the focused and repository regression suites, ESLint, repository typecheck and production Next.js build on 2026-11-24.
+Run `npm run test:web-engine` for the pure contract, internal adapter, API validation/auth/privacy, Firestore limiter and external provider adapter tests. The Phase 2 push run [45298520832](https://github.com/adilparsh-code/Target95/actions/runs/45298520832) and pull-request run [45298524411](https://github.com/adilparsh-code/Target95/actions/runs/45298524411) both passed the focused and repository regression suites, ESLint, repository typecheck and production Next.js build on 2026-11-24.
+
+
+## Phase 3 — external search provider adapter
+
+The provider-neutral adapter accepts a configured HTTPS endpoint through `WEB_SEARCH_ENDPOINT`, an API key through `WEB_SEARCH_API_KEY`, and a display provider id through `WEB_SEARCH_PROVIDER`. It sends only the normalized search query and a result limit; it does not send user identity, profile, role or learning history.
+
+Expected upstream JSON shape:
+
+```json
+{
+  "results": [
+    {
+      "title": "Page title",
+      "url": "https://source.example/page",
+      "snippet": "Short source summary",
+      "score": 0.8
+    }
+  ]
+}
+```
+
+Each result is normalised through the shared external-result contract. Only credential-free HTTPS endpoint URLs are accepted, redirect following is disabled, response JSON is streamed with a 256 KiB cap, result count is limited to eight, and requests time out after five seconds. Invalid URLs and malformed rows are dropped. Citation metadata is generated from the canonical URL and includes its validated domain and retrieval time.
+
+The default placeholder endpoint is deliberately non-functional. Without `WEB_SEARCH_API_KEY`, the adapter returns `provider_unconfigured` and does not perform network I/O. A real provider must be selected and its response shape verified before setting production environment variables.

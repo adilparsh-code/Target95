@@ -310,21 +310,27 @@ function staticArrayLength(literal) {
   let count = 0, depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, token = false;
   for (let i = 1; i < literal.length - 1; i += 1) {
     const c = literal[i], n = literal[i + 1];
-    if (lineComment) { if (c === '\n') lineComment = false; continue; }
+    if (lineComment) { if (c === String.fromCharCode(10)) lineComment = false; continue; }
     if (blockComment) { if (c === '*' && n === '/') { blockComment = false; i += 1; } continue; }
-    if (quote) { token = true; if (escaped) { escaped = false; continue; } if (c === '\\') { escaped = true; continue; } if (c === quote) quote = null; continue; }
+    if (quote !== null) {
+      token = true;
+      if (escaped) { escaped = false; continue; }
+      if (c.charCodeAt(0) === 92) { escaped = true; continue; }
+      if (c === quote) quote = null;
+      continue;
+    }
     if (c === '/' && n === '/') { lineComment = true; i += 1; continue; }
     if (c === '/' && n === '*') { blockComment = true; i += 1; continue; }
-    if (c === '\'' || c === '\"' || c === '`') { quote = c; token = true; continue; }
+    const code = c.charCodeAt(0);
+    if (code === 39 || code === 34 || code === 96) { quote = c; token = true; continue; }
     if (c === '[' || c === '{' || c === '(') { depth += 1; token = true; continue; }
     if (c === ']' || c === '}' || c === ')') { depth -= 1; continue; }
     if (c === ',' && depth === 0) { if (token) count += 1; token = false; continue; }
-    if (!/\s/.test(c)) token = true;
+    if (!/\\s/.test(c)) token = true;
   }
   if (token) count += 1;
   return count;
 }
-
 function addStaticAdapter(id, relativePath, build) {
   const absolute = path.join(ROOT, relativePath);
   if (!fs.existsSync(absolute)) { adapterErrors.push({ id, source: relativePath, error: 'source-file-missing' }); return; }

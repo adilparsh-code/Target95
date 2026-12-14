@@ -39,6 +39,10 @@ jobs:
         shell: bash
         run: node scripts/audit-boardprep-strict.mjs isc/class-11/chemistry
 
+      - name: Inventory ICSE and ISC BoardPrep content
+        shell: bash
+        run: node scripts/audit-boardprep-inventory.mjs
+
       - name: Validate BoardPrep migration
         shell: bash
         run: npm run validate:boardprep

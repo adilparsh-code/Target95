@@ -422,10 +422,10 @@ addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source
   const labs = extractStaticArray(source, 'labAssignments');
   const syllabusSource = sourceFile('src/lib/icseSyllabus.js') || '';
   const canonicalProjects = extractStaticArray(syllabusSource, 'ICSE_PROJECTS');
-  const classIXLabRows = staticCount(labs || '', /class\\s*:\\s*[\"]ICSE IX[\"]/g);
-  const classXLabRows = staticCount(labs || '', /class\\s*:\\s*[\"]ICSE X[\"]/g);
+  const classIXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE IX["]/g);
+  const classXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE X["]/g);
   const placeholderFields = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [
-    field, staticCount(labs || '', new RegExp('\\\\b' + field + '\\\\s*:\\\\s*null', 'g')),
+    field, staticCount(labs || '', new RegExp('\\b' + field + '\\s*:\\s*null', 'g')),
   ]));
   return {
     board: 'ICSE',

@@ -33,3 +33,13 @@ jobs:
         run: npm run audit:subject-content
       - name: Validate generated report JSON
         run: node -e "const fs=require('node:fs'); const p='docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json'; const r=JSON.parse(fs.readFileSync(p,'utf8')); if (!r.boardPrep || !Array.isArray(r.boardPrep.subjects) || !r.boardPrep.totals) process.exit(1); console.log(JSON.stringify(r.boardPrep.totals));"
+
+      - name: Upload subject content inventory reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: target95-subject-content-inventory
+          path: |
+            docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.md
+            docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json
+          if-no-files-found: error
+          retention-days: 14

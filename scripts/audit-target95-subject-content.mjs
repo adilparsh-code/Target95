@@ -42,7 +42,7 @@ function readJson(file) {
 function safeResolve(baseDir, declaredPath) {
   if (typeof declaredPath !== "string" || !declaredPath.trim()) return { file: null, safe: false };
   // Reject absolute paths and platform-independent traversal before resolution.
-  if (path.isAbsolute(declaredPath) || declaredPath.includes("\") || declaredPath.split("/").some(part => part === ".." || part === "." || !part)) {
+  if (path.isAbsolute(declaredPath) || declaredPath.split("/").some(part => part === ".." || part === "." || !part) || declaredPath.split(String.fromCharCode(92)).length > 1) {
     return { file: null, safe: false };
   }
   const base = path.resolve(baseDir);

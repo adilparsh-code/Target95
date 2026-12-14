@@ -1,0 +1,35 @@
+name: Subject Content Inventory Validation
+
+on:
+  pull_request:
+    branches:
+      - work/priority-parallel-integration
+    paths:
+      - "scripts/audit-target95-subject-content.mjs"
+      - "test/audit-target95-subject-content.test.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/subject-content-inventory.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Run inventory contract tests
+        run: node --test test/audit-target95-subject-content.test.mjs
+      - name: Run subject content inventory
+        run: npm run audit:subject-content
+      - name: Validate generated report JSON
+        run: node -e "const r=require('./docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json'); if (!r.boardPrep || !Array.isArray(r.boardPrep.subjects)) process.exit(1); console.log(JSON.stringify(r.boardPrep.totals));"

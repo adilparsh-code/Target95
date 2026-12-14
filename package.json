@@ -26,7 +26,8 @@
     "android:build": "npm run build && cap sync android",
     "android:generate": "cap add android",
     "android:check": "cap doctor",
-    "android:build:debug": "npm run build && cap sync android && cd android && ./gradlew assembleDebug"
+    "android:build:debug": "npm run build && cap sync android && cd android && ./gradlew assembleDebug",
+    "android:check:all": "npm run android:sync && cd android && ./gradlew testDebugUnitTest lintDebug assembleDebug"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

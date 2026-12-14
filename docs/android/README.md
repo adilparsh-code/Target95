@@ -1,9 +1,9 @@
 # Target95 Android shell
 
-This repository keeps the Next.js website as the single learning platform and
-uses Capacitor as the native Android container. The Android shell points to the
-deployed Target95 web origin so existing student accounts, curriculum, quizzes,
-and server-side authorization remain centralized.
+Target95 uses Next.js as its learning platform and Capacitor as the Android
+container. The Android application currently opens the deployed Target95 web
+origin; it does not yet bundle the Next.js application or support offline-first
+native operation.
 
 ## Current foundation
 
@@ -11,29 +11,60 @@ and server-side authorization remain centralized.
 - Android application ID: `com.target95.app`
 - Display name: `Target95`
 - Remote origin: `https://target95.vercel.app`
-- Android-specific scripts:
+- Capacitor packages: `@capacitor/core`, `@capacitor/android`, and
+  `@capacitor/cli`, all pinned to `8.7.1`
+- Node.js minimum: `22`
+- Commands:
   - `npm run android:sync`
   - `npm run android:open`
   - `npm run android:build`
 
-## Important implementation notes
+## Architecture and constraints
 
-1. The Android wrapper is not yet a release-ready native application.
-2. Before creating a Play Store release, install the approved Capacitor packages,
-   generate the native Android project, and verify the exact Capacitor version.
-3. Confirm that the production domain, Firebase Auth authorized domains, OAuth
-   redirect behavior, cookies/session endpoints, deep links, file downloads,
-   external links, and back navigation work in a physical Android device.
-4. Do not put Firebase Admin credentials, service-account JSON, private API
-   keys, or other server secrets in the Android bundle.
-5. Do not add ad SDKs until consent, age/audience classification, privacy
-   disclosures, and Google Play Families policy applicability are reviewed.
-6. Keep this work on `feat/target95-android-app-foundation`. Do not merge to
-   `main` or deploy production as part of the foundation work.
+The app shares the existing Target95 website, Firebase authentication, content,
+and backend. It does not establish a separate authentication boundary.
+Unauthenticated users are routed to the existing `/login` flow; email
+verification and existing server authorization remain authoritative.
+
+The Capacitor `server.url` configuration is a remote development/foundation
+approach, not an offline-capable packaged web application. Before a Play Store
+release, decide and implement the production packaging model:
+
+1. Keep a remote origin only if the Play policy review and app functionality
+   qualify for an acceptable web-wrapper app.
+2. Otherwise, implement an approved local web asset build/export strategy for
+   Next.js routes. Do not point Capacitor at `public/` and assume that this
+   directory contains a complete built application.
+3. If remote content remains necessary, define an explicit trusted-origin,
+   network-failure, versioning, and fallback strategy.
+
+## Required native generation and QA
+
+The Android Gradle project is not generated yet. After a reproducible install:
+
+1. Run `npx cap add android` and commit the generated native Android project.
+2. Run `npx cap sync android`, Gradle unit checks, and debug APK build.
+3. Validate login, registration, email verification, Google OAuth, session
+   persistence, deep links, downloads, external links, and Android back behavior
+   on emulator and a physical Android device.
+4. Validate offline/network failure behavior. The current remote-origin mode
+   cannot be described as offline-first.
+5. Review app identity, icon, splash screen, privacy policy, Data Safety,
+   audience/age classification, consent, and applicable Google Play policies.
+
+## Security
+
+- Do not put Firebase Admin credentials, service-account JSON, private API keys,
+  or other server secrets in the Android bundle.
+- Keep cleartext traffic and mixed content disabled.
+- Restrict navigation to explicitly trusted origins.
+- Do not enable WebView debugging in release builds.
+- Do not add ad SDKs until consent, audience classification, privacy disclosures,
+  and applicable Google Play Families policy requirements have been reviewed.
 
 ## Release gate
 
-A signed Android App Bundle (`.aab`) can be considered only after native
-project generation, authenticated user-flow QA, content navigation QA,
-offline behavior decisions, privacy/data-safety review, and Play Console
-requirements are verified.
+Keep the PR in Draft. Do not merge, create a signed AAB, or deploy production
+until the native project is generated, current CI and native Gradle build pass,
+authentication and navigation are verified on Android devices, and security,
+privacy, Play Console and independent review gates are complete.

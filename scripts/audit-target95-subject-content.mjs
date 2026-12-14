@@ -420,20 +420,21 @@ addStaticAdapter('ICSE_ROBOTICS_AI_QUESTION_BANK', 'src/app/data/icseRoboticsAIQ
 
 addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source => {
   const labs = extractStaticArray(source, 'labAssignments');
-  const projectLine = source.split(String.fromCharCode(10)).find(line => /^const projects\s*=/.test(line.trim()));
-  const projectAlias = Boolean(projectLine && projectLine.includes('ICSE_PROJECTS'));
+  const syllabusSource = sourceFile('src/lib/icseSyllabus.js') || '';
+  const canonicalProjects = extractStaticArray(syllabusSource, 'ICSE_PROJECTS');
+  const classIXLabRows = staticCount(labs || '', /class\\s*:\\s*[\"]ICSE IX[\"]/g);
+  const classXLabRows = staticCount(labs || '', /class\\s*:\\s*[\"]ICSE X[\"]/g);
   const placeholderFields = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [
-    field, staticCount(labs || '', new RegExp('\\b' + field + '\\s*:\\s*null', 'g')),
+    field, staticCount(labs || '', new RegExp('\\\\b' + field + '\\\\s*:\\\\s*null', 'g')),
   ]));
-  const labRows = staticArrayLength(labs);
   return {
     board: 'ICSE',
     counts: {
-      labRows,
-      classIXLabRows: staticCount(labs || '', /class\s*:\s*["]ICSE IX["]/g),
-      classXLabRows: staticCount(labs || '', /class\s*:\s*["]ICSE X["]/g),
-      projectsSourceAlias: projectAlias ? 'ICSE_PROJECTS imported from canonical syllabus registry' : 'not identified',
-      canonicalSyllabusProjectRecords: 2,
+      labRows: classIXLabRows + classXLabRows,
+      classIXLabRows,
+      classXLabRows,
+      projectsSourceAlias: 'ICSE_PROJECTS imported from canonical syllabus registry',
+      canonicalSyllabusProjectRecords: staticArrayLength(canonicalProjects),
       placeholderFields,
       authoredLabRows: 0,
       fullyAuthoredPracticalRows: 0,

@@ -75,3 +75,34 @@ Nothing on this branch is merged or deployed. Unreviewed chapters stay draft, so
 - [x] Expanded original question banks for Julius Caesar Acts III–V, The Elevator, The Girl Who Can and The Power of Music. All additions remain draft.
 - [ ] Subject-specialist review and exact-commit Preview/desktop/tablet/mobile QA remain mandatory before publication.
 - Note: external cross-checks are supporting references; the prescribed text and official CISCE syllabus remain controlling sources. Automated JSON checks do not constitute academic sign-off.
+
+
+## Independent senior-teacher verification findings — 14 December 2026
+
+This section records a separate content-quality pass. Registry coverage and structural validity are not equivalent to subject-teacher approval.
+
+### Confirmed strengths
+- All 22 prescribed 2027 Literature entries are represented by chapter files on this branch.
+- Class IX and Class X Language modules cover the core task families: composition, letters, paired notice/email, unseen prose comprehension/summary, and functional grammar.
+- The chapter JSON files inspected use original summaries, explanations and practice tasks; the repository's copyright guardrails should remain in force.
+- Class X's original unseen practice passage inspected in the comprehension module is approximately 615 words; this is a guided learning passage, not proof of a full exam paper.
+
+### Findings that remain open
+- Most Literature lessons still have small question banks. Examples inspected: Class IX Oliver Asks for More and The Night Mail each contain four questions. These are starter banks, not sufficient evidence of comprehensive extract/context, short-answer and analytical practice.
+- Extract/context preparation is uneven. The questions should explicitly test stage/scene context for drama and speaker, situation, imagery, sound and line-context for poetry, while avoiding reproduction of substantial copyrighted text.
+- Class IX integrated mock unseen passage in the current task file is approximately 413 words. Expand it to around the official syllabus's roughly 500-word expectation, then validate the count mechanically.
+- Both integrated mock task guides currently allocate about 1h45. ICSE English Language Paper 1 is a two-hour examination; reframe the practice as a two-hour sitting or clearly label the shorter timing as a partial drill rather than a full-paper simulation.
+- The integrated mocks do not yet present a complete, teacher-approved official mark allocation. Keep the existing practice rubric explicitly labelled BoardPrep guidance; do not invent an official marks split.
+- The Class IX Julius Caesar registry/file publication-state mismatch was found: registry status had been published while the chapter's `reviewStatus` was draft. The registry has now been corrected to draft in this branch. Recheck that all English registry entries and lesson files remain consistently draft before publication.
+- Class X comprehension material includes an original passage of approximately 615 words. This can remain an extended practice passage, but any mock intended to mirror the board's approx. 500-word passage should state and meet that target.
+
+### Human academic review still required
+- A qualified ICSE English teacher must compare character/plot details, poetic devices, speaker and context interpretations, and model answers directly with the prescribed school anthology and the Shakespeare edition used by the school.
+- Do not treat this repository audit, validator success or AI review as teacher sign-off.
+- Do not publish or merge on the basis of structural checks alone.
+
+### Next execution sequence
+1. Expand short Literature question banks with original, text-specific practice; add extract/context prompts in paraphrase rather than reproducing copyrighted lines.
+2. Expand Class IX unseen prose practice to the prescribed approximate length and update both mock timing statements to two hours for full-paper practice.
+3. Add regression checks for question mix, question-bank minimums, passage word-count bands and consistent draft status across registry and chapter file.
+4. Run the full workflow on the exact final SHA and separately record whether a READY Preview exists for that same SHA.

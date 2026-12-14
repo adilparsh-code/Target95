@@ -24,10 +24,10 @@
 | Classes | 4 |
 | Registered subjects | 47 |
 | Subjects with at least one content file | 21 |
-| Registered chapters (including placeholders) | 241 |
-| Chapters with a content file | 199 |
-| Published chapters | 188 |
-| Planned chapters without a content file | 47 |
+| Registered chapters (including placeholders) | 236 |
+| Chapters with a content file | 196 |
+| Published chapters | 191 |
+| Draft chapters with files | 5 |
 | Published questions | 3,202 |
 | Published MCQs | 1,096 |
 | Chapter files with schema errors | 0 |
@@ -95,13 +95,13 @@ The first table below counts every registered chapter, including placeholders th
 | ICSE | X | 9 | 5 | 57 | 57 | 1,014 |
 | ISC | XI | 14 | 3 | 62 | 21 | 384 |
 | ISC | XII | 15 | 4 | 27 | 27 | 594 |
-| **Total** | | **47** | **20** | **241** | **191** | **3,326** |
+| **Total** | | **47** | **20** | **236** | **191** | **3,326** |
 
-The 241 registered chapters include all ISC XI registry entries, including the five additional subject chapters previously omitted from the roll-up. The planned ISC XI Mathematics induction chapter has a file and 14 questions but is not published; its questions are excluded from the validator's 3,202 published-question count. ISC XI Chemistry now adds five file-backed draft chapters (110 questions) across the nine official theory units. Those drafts are included in file-backed content but not in published chapter/question totals.
+The 236 registered chapters include all ISC XI registry entries, including the five official Chemistry units added as file-backed drafts. The 196 chapters with files comprise 191 published chapters and five draft chapters; the remaining 40 registered entries have no chapter file. The planned ISC XI Mathematics induction chapter has a file and 14 questions but is not published; its questions are excluded from the validator's 3,202 published-question count. The five ISC XI Chemistry drafts add 110 questions. Therefore there are 196 chapter files: 191 published chapters (3,202 published questions) and five drafts (110 draft questions).
 
 ## Chapter-level detail for the published banks
 
-Every published chapter passes `validateChapterRecord` and has a backing file. The chapter counts below are from the registry.
+Every published chapter passes `validateChapterRecord` and has a backing file. Five additional file-backed ISC XI Chemistry chapters pass strict structural validation but remain drafts. Chapter counts below are from the registry.
 
 | Board | Class | Subject | Chapters | Files | Notes |
 |---|---|---|---:|---:|---|

@@ -1,106 +1,111 @@
 # BoardPrep ICSE + ISC Execution Progress
 
-**Last updated:** 14 December 2026
-**Branch:** `feat/boardprep-icse-isc-completion`
-**Base:** `e5ca556d` (`main` after PR #136)
+**Last updated:** 14 December 2026  
+**Branch:** `feat/boardprep-icse-isc-completion`  
+**Integrated base:** `main` at `316f7f99`; current feature head is `dfadce5d`.
 
-## Batch 1-2 summary
+## Completed batches
 
-| Batch | Work | Result |
+| Work | Result |
+|---|---|
+| ICSE IX Biology | Registered and published 11 file-backed chapters (+132 questions). |
+| ISC XII Chemistry | Created the 10-chapter registry and published the 10-chapter bank (+220 questions). |
+| ICSE X Physics and Chemistry | Published 8 Physics and 12 Chemistry chapters after strict structural checks. |
+| ISC XII Physics | Published 10 chapters after strict checks and numerical spot-checks. |
+| ISC XI Chemistry | Four chapters remain published; five additional official registry entries now have complete file-backed draft chapters (22 questions each, 110 total). |
+| Quality tooling | Added inventory, strict Chemistry audit and migration validation; CI now runs the live inventory audit. |
+| Main integration | Current `main` was integrated into this feature branch; current main is an ancestor and PR mergeability has recovered. |
+
+## Live content inventory
+
+Source: `node scripts/audit-boardprep-inventory.mjs` in GitHub Actions run [#1257](https://github.com/adilparsh-code/Target95/actions/runs/49306999623).
+
+| Metric | Current value |
+|---|---:|
+| ICSE/ISC registered subjects | 47 |
+| Subject registry files present | 21 |
+| Registered chapters | 230 |
+| Published chapters | 191 |
+| Draft chapters | 5 |
+| Planned chapters | 34 |
+| Chapters with files | 197 |
+| Questions across all file-backed chapters | 3,413 |
+| MCQs across all file-backed chapters | 1,166 |
+| Published questions | 3,289 |
+| Published MCQs | 1,122 |
+| Missing chapter files | 0 |
+| Schema-failing chapter files | 0 |
+| Orphan chapter files | 0 |
+
+The 197 file-backed chapters comprise 191 published, five draft and one planned Mathematics induction chapter. Of the 34 planned registry entries, 33 do not yet have chapter files. Inventory question totals include published, draft and planned file-backed content. Published-only totals are shown separately.
+
+## Class-wise roll-up
+
+| Board | Class | Registered chapters | Published | Draft | Planned | File-backed questions | MCQs |
+|---|---|---:|---:|---:|---:|---:|---:|
+| ICSE | IX | 90 | 86 | 0 | 4 | 1,334 | 384 |
+| ICSE | X | 57 | 57 | 0 | 0 | 1,035 | 384 |
+| ISC | XI | 56 | 21 | 5 | 30 | 450 | 182 |
+| ISC | XII | 27 | 27 | 0 | 0 | 594 | 216 |
+| **Total** | | **230** | **191** | **5** | **34** | **3,413** | **1,166** |
+
+## ISC XI Chemistry status
+
+The live Chemistry registry has **nine** entries: four published and five file-backed drafts. There are no remaining planned entries in this subject registry.
+
+Published chapters:
+- Mole Concept and Stoichiometry
+- Structure of Atom
+- Periodic Table and Periodicity
+- Chemical Bonding
+
+Draft chapters (22 questions each; 110 questions total):
+- Chemical Thermodynamics
+- Equilibrium
+- Redox Reactions
+- Organic Chemistry: Some Basic Principles and Techniques
+- Hydrocarbons
+
+The strict audit passes for all nine files. The five new chapters remain `draft`: question structure, answer fields, prompt uniqueness and MCQ key consistency are not the same as a teacher's academic sign-off. Chemistry equations, numerical solutions, syllabus mapping, question quality and figures still require subject-teacher review.
+
+## Latest automated validation
+
+GitHub Actions run [#1257](https://github.com/adilparsh-code/Target95/actions/runs/49306999623) passed on `dfadce5db5426742f9ac6a9fc5b4811637c2fb7f`.
+
+| Check | Result |
+|---|---|
+| Academic data validation | PASS |
+| Strict ISC XI Chemistry draft audit | PASS |
+| Live BoardPrep inventory | PASS |
+| BoardPrep migration validation | PASS |
+| Chapter content audit | PASS |
+| Internal-link audit | PASS |
+| ESLint | PASS |
+| TypeScript typecheck | PASS |
+| Production build | PASS |
+| Unit tests | PASS — 272 passed, 0 failed |
+| Firestore emulator rules tests | PASS |
+
+CI success establishes automated structural, test and build health; it is not a full academic review or a substitute for real-device QA.
+
+## Preview and browser QA
+
+- Latest Vercel Preview for commit `dfadce5` is Ready: https://target95-r55lnlua5-my-self18.vercel.app.
+- On earlier head `f888066`, desktop interactive browser checks covered the home page, ISC XI Chemistry subject page and four published Chemistry chapter routes. Wrong-answer, retry and correct-answer flows passed on two chapter routes; no console errors, failed requests or desktop horizontal overflow were observed.
+- On the latest preview, the home page and Chemistry subject page returned HTTP 200.
+- The five new draft chapters are intentionally absent from the student-facing list; their direct routes remain unavailable while their registry status is `draft`.
+- Mobile viewport, touch and mobile overflow QA remain **unverified**. The browser session used for the interactive pass could not resize its viewport.
+- The latest interactive desktop pass was not rerun after the last workflow-only commit; the static latest-preview HTTP check passed.
+
+## Remaining release gates
+
+| Priority | Work | Current state |
 |---|---|---|
-| Baseline | Read repository, registries, validators, audit reports and content tree | 47 ICSE/ISC subjects, 236 registered chapters, 136 published at the start |
-| Batch 1 | Registered the 11 ICSE IX Biology chapter files that the registry listed without a `file` path, and published them after schema and duplicate checks | +11 chapters, +132 questions |
-| Batch 1 | Built the missing ISC XII Chemistry registry (10 chapters), published the bank and corrected the syllabus baseline from `pending` to `official-reported` with the 403 limitation | +10 chapters, +220 questions |
-| Batch 1 | Published the ICSE X Physics and ICSE X Chemistry banks, which already passed the strict 22-question check but were marked planned | +20 chapters, +440 questions |
-| Batch 2 | Published the ISC XII Physics bank after strict checks and a numerical spot-check | +10 chapters, +220 questions |
-| Batch 2 | Wrote and published a new ISC XI Chemistry chapter, Structure of Atom (22 questions, 4 lessons, 3 figures, 7 learning outcomes) | +1 chapter, +22 questions |
-| Fix | Removed a duplicate prompt across the haloalkanes and alcohols chapters | 1 defect fixed |
-| Docs | Completion matrix, syllabus coverage, originality review, question-bank report and this progress file | 5 documents |
+| P1 | Chemistry teacher review of five draft chapters | Pending; no teacher sign-off recorded |
+| P1 | Mobile viewport and touch QA | Pending |
+| P2 | Latest-head desktop interactive regression after the workflow-only update | Pending |
+| P2 | Official CISCE primary-source syllabus cross-check | Limited: CISCE PDF retrieval returned HTTP 403 in this environment |
+| P2 | Broader academic and originality/legal review | Human review required |
+| P3 | Author ISC XI Physics and Biology content | 10 Physics and 14 Biology registry chapters currently have no content files |
 
-Published chapters rose from **136 to 188**. Published questions rose from **2,168 to 3,202**.
-
-## Progress metrics
-
-There is no official CISCE topic count in the repository, so topic percentages are not reported. A made-up denominator would be misleading.
-
-| Metric | Required | Completed | Pending | Progress |
-|---|---:|---:|---:|---:|
-| Subjects inventoried | 47 | 47 | 0 | 100% |
-| Subjects with at least one published chapter | 47 | 20 | 27 | 43% |
-| Registered chapters with a content file | 236 | 189 | 47 | 80% |
-| Registered chapters published | 236 | 188 | 48 | 80% |
-| Published chapters with a recorded review note | 188 | 108 | 80 | 57% |
-| Published questions | No official target | 3,202 | n/a | n/a |
-| Syllabus topics mapped to a section | Not extracted (source blocked) | 0 | All | 0% verified |
-| Originality review | 188 published chapters | Sampling only | Legal review | See originality report |
-| Student-facing QA | Representative routes | 8 routes HTTP-checked, 1 chapter fully interacted with | Remaining subjects | Partial |
-
-## Board-wise status
-
-| Board | Class | Subjects | Published chapters | Questions | Status |
-|---|---|---:|---:|---:|---|
-| ICSE | IX | 9 | 86 | 1,334 | Strong science and maths coverage; Computer Applications not started |
-| ICSE | X | 9 | 57 | 1,014 | Science, maths and biology published; English, History, Geography and Computer Applications not started |
-| ISC | XI | 14 | 18 | 274 | Mathematics mostly done; Chemistry started; Physics and Biology registry only |
-| ISC | XII | 15 | 27 | 594 | Mathematics, Physics and Chemistry published; other subjects not started |
-
-## Validation
-
-| Check | Result | Evidence |
-|---|---|---|
-| `npm run validate:boardprep` | PASS | `{"boards":3,"classes":6,"subjects":75,"chapters":188,"questions":3202}`; 188 published + 1 planned file-backed chapter; 0 unregistered files |
-| `npm run validate:data` | PASS | exit 0 |
-| `npm run audit:math` | PASS | "publication, review limits, notation and MCQ keys are consistent" |
-| `npm test` | PASS | 271 tests, 268 pass, 3 skipped, 0 fail |
-| `npm run lint` | PASS | exit 0 |
-| `npm run typecheck` | PASS | exit 0 |
-| `npm run build` | PASS | exit 0, production build |
-| Browser QA | PARTIAL | Production build served on the chat preview port. `/learn/isc/class-11/chemistry/structure-of-atom` rendered with learning outcomes, 4 lessons, 3 figure descriptions, 22 practice questions and superscript powers. MCQ correct, incorrect and Try again states worked at 390 px with no console errors and no horizontal overflow. Subject page listed the chapter. Eight other routes returned HTTP 200. |
-| Browser QA on every published subject | NOT DONE | Not claimed. |
-
-## Remaining work, by priority
-
-| Priority | Work | Blocker |
-|---|---|---|
-| P1 | Author the 14 remaining ISC XI Chemistry chapters | Content volume; each needs 22 questions and a review note |
-| P1 | Author the 10 ISC XI Physics chapters and 14 ISC XI Biology chapters | No content files exist |
-| P1 | Add ICSE IX and X Computer Applications banks | No registry chapters or baseline units recorded |
-| P1 | Add ICSE X English, History & Civics and Geography | No registry chapters or baseline units recorded |
-| P2 | Map official CISCE topics to chapter sections | CISCE PDFs return HTTP 403 from this network |
-| P2 | Independent academic review of the 80 published chapters without a review note | Needs a subject expert |
-| P2 | Originality/legal review | Needs a human or legal reviewer |
-| P2 | Browser QA across all four classes | Time; the harness works |
-| P3 | ISC XII Biology and the ISC commerce/humanities subjects | No content files |
-
-## Next execution batch
-
-1. ISC XI Chemistry: write **Mole Concept and Stoichiometry** and **Periodic Table and Periodicity**, register and publish each with 22 questions.
-2. ISC XI Physics: write **Physical World and Measurement** and **Kinematics**.
-3. Add registry baseline records for ICSE IX/X Computer Applications so chapter work can start without inventing units.
-4. Re-run the full check set and extend the browser QA to one chapter in each newly published subject.
-
-Work stays on the feature branch. It is not merged and not deployed.
-
-
-## ISC XI Chemistry — current reconciliation (14 December 2026)
-
-The live Chemistry registry contains **15 chapter entries**, not 14. Four entries are published with backing files (Mole Concept and Stoichiometry; Structure of Atom; Periodic Table and Periodicity; Chemical Bonding). Five additional entries are now file-backed draft chapters (Chemical Thermodynamics; Equilibrium; Redox Reactions; Organic Chemistry: Some Basic Principles and Techniques; Hydrocarbons). **Six entries remain planned with no chapter files**:
-
-- States of Matter
-- Hydrogen
-- s-Block Elements
-- p-Block Elements: Groups 13 and 14
-- Transition Elements
-- Alcohols, Phenols and Ethers
-- Aldehydes, Ketones and Carboxylic Acids
-
-The earlier “14 remaining” statement is superseded by this registry-derived count. Five new files now provide 110 draft practice questions. The latest strict chemistry audit passes, but the new content remains in draft pending a Chemistry teacher's sign-off. Do not promote the new files to published based solely on automated checks.
-
-
-## Latest five-chapter batch and verification (14 December 2026)
-
-Five new ISC XI Chemistry chapters are registered, file-backed and left in `draft`. Each contains 22 questions (110 total). Question IDs and prompts are distinct within each file; required answer/explanation fields and MCQ answer-key consistency pass remote file inspection. Targeted editorial fixes clarified three applied-answer prompts and removed stale MCQ-only fields from two short-answer records.
-
-The strict audit initially caught those stale fields; after correction, latest-head GitHub Actions run `49150522292` completed successfully. Both jobs passed. The validate job included dependency installation, academic data validation, the strict ISC XI Chemistry draft audit, BoardPrep migration validation, chapter-content audit, internal-link audit, lint, typecheck, production build and unit tests. The Firestore rules emulator job also passed.
-
-Vercel preview deployment is blocked by the deployment-per-day quota. Real mobile/desktop browser QA and independent Chemistry-teacher academic approval are outstanding. This report does not declare the five chapters published or release-ready.
+The five ISC XI Chemistry draft chapters must not be published or promoted based only on automated checks. PR #139 remains open; no PR merge, production deployment or chapter publication was performed.

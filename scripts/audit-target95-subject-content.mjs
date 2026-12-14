@@ -433,8 +433,6 @@ const totals = {
   declaredPublishedRefsMissing: missingFiles.filter(f => f.kind === "chapter-reference" && f.severity === "high").length,
   questionRecords: subjects.reduce((sum, s) => sum + s.chapters.reduce((q, c) => q + c.questions.total, 0), 0),
   legacySourceFilesListed: legacyEvidence.length,
-      legacyAdaptersCompleted: adapterTotals.adaptersCompleted,
-      legacyAdapterErrors: adapterTotals.adapterErrors,
   legacyAdaptersCompleted: adapterTotals.adaptersCompleted,
   legacyAdapterErrors: adapterTotals.adapterErrors,
 };
@@ -442,11 +440,11 @@ const totals = {
 const report = {
   generatedAt: new Date().toISOString(),
   mode: "read-only",
-  methodology: "BoardPrep board/class/subject registries and referenced chapter JSON; symlinks are not followed. Legacy source files are inventoried by path/size and are not executed.",
+  methodology: "BoardPrep board/class/subject registries and referenced chapter JSON; symlinks are not followed. Allowlisted legacy JavaScript data modules are inspected as source text only and never executed.",
   evidenceLimitations: [
     "An empty subject registry is distinct from a missing file and does not prove the subject is absent from the wider application.",
     "Syllabus topic completeness is not inferred from chapter counts; retained official syllabus baselines and human academic sign-off are required.",
-    "Legacy JS/TS modules are listed but not executed or parsed into counts because imports may have side effects and exports use different schemas.",
+    "Allowlisted legacy JS/TS modules are scanned as source text only; factory-call and field-occurrence metrics are explicitly marked as source observations and are not certified question totals.",
     "Published status is registry metadata; it is not a guarantee of answer-key accuracy, rendering quality, or student-facing availability.",
     "Question quality metrics use common field conventions and may not cover every subject-specific answer schema."
   ],

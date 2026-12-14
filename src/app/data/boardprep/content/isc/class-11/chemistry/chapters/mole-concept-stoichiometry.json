@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-chem-mole-concept",
+  "title": "Mole Concept and Stoichiometry",
+  "kind": "chemistry",
+  "tagline": "Counting particles by weighing them: the mole, the gas laws, empirical formulae and limiting-reagent calculations.",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Written and checked on 12 December 2026 against the ISC Class XI chemistry unit on the mole concept and stoichiometry. Every numerical answer was recalculated from the stated data. External subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Chemistry syllabus (Mole Concept and Stoichiometry; examination year 2027). No textbook passage or board paper was reproduced; every explanation, worked example and question is original practice."
+  },
+  "overview": {
+    "intro": "Chemistry counts particles that are far too small to see. The mole connects the mass of a sample to the number of particles in it, because one mole of any substance contains 6.022 x 10^23 particles. Once masses and volumes can be converted into moles, a balanced equation becomes a ratio recipe: it says how many moles of each substance react and how many are formed. This chapter builds that toolkit. It covers the laws that fixed the idea of fixed composition, the mole and molar quantities, the gas laws of Gay-Lussac and Avogadro, percentage composition, empirical and molecular formulae, mass-mass and mass-volume stoichiometry, the limiting reagent, percentage yield and the common ways of expressing concentration.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Physical Chemistry - Mole Concept and Stoichiometry"
+      },
+      {
+        "label": "Avogadro constant",
+        "value": "N_A = 6.022 x 10^23 mol^-1"
+      },
+      {
+        "label": "Molar volume",
+        "value": "22.4 L at STP (273 K, 1 bar is often quoted as 22.7 L; use the value the question states)"
+      },
+      {
+        "label": "Moles from mass",
+        "value": "n = mass / molar mass"
+      },
+      {
+        "label": "Molarity",
+        "value": "M = moles of solute / volume of solution in litres"
+      },
+      {
+        "label": "Molality",
+        "value": "m = moles of solute / mass of solvent in kilograms"
+      },
+      {
+        "label": "Percentage yield",
+        "value": "actual yield / theoretical yield x 100"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "State the laws of chemical combination and explain what each one fixes about a compound.",
+    "Define the mole and convert between mass, moles, number of particles and gas volume at STP.",
+    "Calculate percentage composition and derive empirical and molecular formulae from experimental data.",
+    "Use a balanced equation to solve mass-mass and mass-volume stoichiometry problems.",
+    "Identify the limiting reagent and calculate the amount of product and the excess left over.",
+    "Calculate percentage yield and express concentration as molarity and molality."
+  ],
+  "learn": [
+    {
+      "id": "laws-of-chemical-combination",
+      "title": "The laws that made the mole necessary",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before atoms could be counted, chemists noticed that substances combine in fixed ways. The law of conservation of mass says that mass is neither created nor destroyed in a chemical reaction, so the total mass of the products equals the total mass of the reactants. The law of definite proportions says that a given compound always contains the same elements in the same proportion by mass, whatever its source: pure water is 11.2% hydrogen and 88.8% oxygen whether it comes from a tap or from a comet. The law of multiple proportions says that when two elements form more than one compound, the masses of one element that combine with a fixed mass of the other are in a small whole-number ratio, as in CO and CO2."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gases gave two more laws. Gay-Lussac's law of gaseous volumes states that gases react in simple whole-number ratios by volume at the same temperature and pressure, so two volumes of hydrogen combine with one volume of oxygen to give two volumes of water vapour. Avogadro's law explains why: equal volumes of all gases under the same conditions contain equal numbers of molecules. A volume ratio is therefore a mole ratio. These laws together mean that a balanced equation is a statement about countable particles, and the mole is the counting unit that makes it usable in the laboratory."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Law of conservation of mass",
+              "meaning": "The total mass of the reactants equals the total mass of the products."
+            },
+            {
+              "term": "Law of definite proportions",
+              "meaning": "A compound always has the same elements in the same mass ratio."
+            },
+            {
+              "term": "Law of multiple proportions",
+              "meaning": "Masses of one element combining with a fixed mass of another form a small whole-number ratio."
+            },
+            {
+              "term": "Gay-Lussac's law of gaseous volumes",
+              "meaning": "Reacting gases combine in simple whole-number volume ratios at the same temperature and pressure."
+            },
+            {
+              "term": "Avogadro's law",
+              "meaning": "Equal volumes of gases at the same temperature and pressure contain equal numbers of molecules."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-mole-and-its-quantities",
+      "title": "The mole and its quantities",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One mole of a substance is the amount that contains as many elementary entities as there are atoms in exactly 12 g of carbon-12. That number is the Avogadro constant, 6.022 x 10^23 mol^-1. The molar mass of a substance in grams per mole is numerically equal to its relative molecular mass, so one mole of water has a mass of 18.0 g and contains 6.022 x 10^23 water molecules. These two equalities give the two most used conversions in chemistry: n = mass / molar mass and number of particles = n x N_A."
+        },
+        {
+          "type": "paragraph",
+          "text": "For gases a third conversion is available. One mole of any gas occupies 22.4 L at STP (273 K and 1 atm), which is 22,400 mL. At 273 K and 1 bar the molar volume is 22.7 L, so a question must state which convention it uses. The molar volume lets a volume of gas be turned into moles, and a mole ratio from the equation then turns those moles into the moles of another gas. For solutions, molarity connects moles to volume of solution, and molality connects moles to the mass of the solvent rather than the solution."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the number of moles in 9.8 g of H2SO4 (molar mass 98 g mol^-1).",
+              "note": "n = 9.8 / 98 = 0.10 mol. The same sample contains 0.10 x 6.022 x 10^23 = 6.022 x 10^22 molecules of H2SO4."
+            },
+            {
+              "text": "Find the volume occupied by 8.8 g of CO2 at STP (molar mass 44 g mol^-1).",
+              "note": "n = 8.8 / 44 = 0.20 mol, so volume = 0.20 x 22.4 L = 4.48 L."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formulae-from-composition",
+      "title": "Percentage composition and formulae",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The percentage by mass of an element in a compound is the mass of that element in one mole of the compound divided by the molar mass, multiplied by 100. The calculation runs in the other direction when an analysis gives the masses of the elements. Divide each mass by the atomic mass to obtain moles, divide every result by the smallest, and multiply to clear fractions. The result is the empirical formula, the simplest whole-number ratio of atoms. The molecular formula is a whole-number multiple of it, and the multiplier is the molar mass divided by the empirical formula mass."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A compound contains 40.0% carbon, 6.7% hydrogen and 53.3% oxygen by mass. Find its empirical formula.",
+              "note": "In 100 g: C 40.0/12 = 3.33 mol, H 6.7/1 = 6.7 mol, O 53.3/16 = 3.33 mol. Divide by 3.33: C 1, H 2, O 1. Empirical formula CH2O, empirical formula mass 30."
+            },
+            {
+              "text": "The compound above has a molar mass of 180 g mol^-1. Find its molecular formula.",
+              "note": "Multiplier = 180 / 30 = 6, so the molecular formula is C6H12O6."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limiting-reagent-and-yield",
+      "title": "Limiting reagent, yield and concentration",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A balanced equation gives the mole ratio in which substances react, but a real mixture rarely supplies them in exactly that ratio. The reactant that is used up first is the limiting reagent, and it decides the amount of product. The method is always the same: convert every reactant to moles, divide each by its coefficient in the equation, and the smallest quotient belongs to the limiting reagent. The other reactant is in excess, and the amount left over is its starting moles minus the moles that reacted. Product calculations then start from the limiting reagent only."
+        },
+        {
+          "type": "paragraph",
+          "text": "The theoretical yield is the mass of product calculated from the limiting reagent. The actual yield is what the experiment gives, and percentage yield expresses the difference. A yield above 100% signals an impure or wet product, not a better reaction. Concentration has several measures: molarity is moles of solute per litre of solution, molality is moles of solute per kilogram of solvent, normality is gram-equivalents per litre, and mole fraction is the moles of one component divided by the total moles. Molarity changes with temperature because the volume of the solution changes; molality does not."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "text": "Do not start a stoichiometry calculation from grams of two reactants and compare those masses directly. Convert to moles first, because 4 g of hydrogen and 4 g of oxygen contain very different numbers of particles."
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Mole road map",
+      "description": "A central box labelled moles is joined to four other boxes: mass (divide by molar mass), number of particles (multiply by 6.022 x 10^23), volume of gas at STP (multiply by 22.4 L) and volume of solution (divide by molarity). Every stoichiometry problem travels through the central moles box.",
+      "labels": [
+        "mass in g",
+        "moles",
+        "particles",
+        "gas volume at STP",
+        "solution volume"
+      ]
+    },
+    {
+      "caption": "Limiting reagent decision",
+      "description": "A flow diagram: convert each reactant to moles, divide by its coefficient, compare the quotients, mark the smallest as limiting, then calculate product from that reactant and subtract reacted moles from the excess reactant.",
+      "labels": [
+        "moles of each reactant",
+        "divide by coefficient",
+        "smallest quotient = limiting",
+        "product from limiting reagent",
+        "excess left over"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "One mole contains 6.022 x 10^23 particles and has a mass equal to the molar mass in grams.",
+    "One mole of any gas occupies 22.4 L at STP (22.7 L at 273 K and 1 bar).",
+    "Percentage composition and empirical formulae are calculated through moles, not masses.",
+    "The molecular formula is the empirical formula multiplied by molar mass divided by empirical formula mass.",
+    "The limiting reagent is found by dividing moles of each reactant by its coefficient.",
+    "Percentage yield compares the actual mass of product with the theoretical mass.",
+    "Molarity uses litres of solution; molality uses kilograms of solvent."
+  ],
+  "examFocus": [
+    "Mass-mass and mass-volume calculations from a balanced equation.",
+    "Empirical and molecular formula from percentage composition.",
+    "Limiting reagent and the mass of excess reactant left.",
+    "Percentage yield and percentage purity.",
+    "Molarity, molality and dilution calculations.",
+    "Careful use of units and of the molar volume stated in the question."
+  ],
+  "vocabulary": [
+    {
+      "word": "mole",
+      "meaning": "the amount of substance that contains 6.022 x 10^23 elementary entities",
+      "context": "One mole of sodium chloride has a mass of 58.5 g."
+    },
+    {
+      "word": "molar mass",
+      "meaning": "the mass of one mole of a substance in grams per mole",
+      "context": "The molar mass of carbon dioxide is 44 g mol^-1."
+    },
+    {
+      "word": "empirical formula",
+      "meaning": "the simplest whole-number ratio of atoms in a compound",
+      "context": "The empirical formula of glucose is CH2O."
+    },
+    {
+      "word": "limiting reagent",
+      "meaning": "the reactant that is completely used up and so limits the amount of product",
+      "context": "Oxygen was the limiting reagent, so some hydrogen remained unreacted."
+    },
+    {
+      "word": "theoretical yield",
+      "meaning": "the mass of product calculated from the limiting reagent",
+      "context": "The theoretical yield was 50 g, but only 40 g was obtained."
+    },
+    {
+      "word": "molarity",
+      "meaning": "moles of solute per litre of solution",
+      "context": "The solution has a molarity of 0.2 mol L^-1."
+    },
+    {
+      "word": "molality",
+      "meaning": "moles of solute per kilogram of solvent",
+      "context": "Molality does not change when the solution is heated."
+    },
+    {
+      "word": "STP",
+      "meaning": "standard temperature and pressure, 273 K and 1 atm in the usual school convention",
+      "context": "At STP, 0.5 mol of gas occupies 11.2 L."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-chem-q-mole-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "How many moles are present in 9.8 g of H2SO4 (molar mass 98 g mol^-1)?",
+      "options": [
+        "0.05 mol",
+        "0.10 mol",
+        "0.98 mol",
+        "1.0 mol"
+      ],
+      "correctIndex": 1,
+      "answer": "0.10 mol",
+      "explanation": "n = mass / molar mass = 9.8 / 98 = 0.10 mol.",
+      "commonMistake": "Dividing 98 by 9.8 instead of the mass by the molar mass."
+    },
+    {
+      "id": "isc-11-chem-q-mole-02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Calculate the number of molecules in 0.50 mol of carbon dioxide.",
+      "answer": "0.50 x 6.022 x 10^23 = 3.011 x 10^23 molecules.",
+      "explanation": "The number of particles equals moles multiplied by the Avogadro constant.",
+      "commonMistake": "Forgetting to multiply by Avogadro's number and giving the mass instead."
+    },
+    {
+      "id": "isc-11-chem-q-mole-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What volume does 0.25 mol of an ideal gas occupy at STP (molar volume 22.4 L)?",
+      "options": [
+        "2.24 L",
+        "4.48 L",
+        "5.60 L",
+        "11.2 L"
+      ],
+      "correctIndex": 2,
+      "answer": "5.60 L",
+      "explanation": "Volume = n x 22.4 L = 0.25 x 22.4 = 5.60 L.",
+      "commonMistake": "Multiplying by 22.4 twice or using 0.25 as the answer in litres."
+    },
+    {
+      "id": "isc-11-chem-q-mole-04",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "A compound contains 40.0% carbon, 6.7% hydrogen and 53.3% oxygen by mass. Determine its empirical formula.",
+      "answer": "In 100 g: C = 40.0/12 = 3.33 mol, H = 6.7/1 = 6.7 mol, O = 53.3/16 = 3.33 mol. Dividing by 3.33 gives C 1 : H 2 : O 1, so the empirical formula is CH2O.",
+      "explanation": "Each mass is converted to moles by dividing by the atomic mass, and the smallest quotient is used as the divisor.",
+      "commonMistake": "Using the percentages directly as atom numbers."
+    },
+    {
+      "id": "isc-11-chem-q-mole-05",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "A compound has the empirical formula CH2O and a molar mass of 180 g mol^-1. Find its molecular formula.",
+      "answer": "Empirical formula mass = 12 + 2 + 16 = 30. Multiplier = 180/30 = 6, so the molecular formula is C6H12O6.",
+      "explanation": "The molecular formula is the empirical formula multiplied by the ratio of molar mass to empirical formula mass.",
+      "commonMistake": "Multiplying only the carbon atom by the multiplier."
+    },
+    {
+      "id": "isc-11-chem-q-mole-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which statement defines the limiting reagent?",
+      "options": [
+        "The reactant present in the largest amount by mass",
+        "The reactant with the largest molar mass",
+        "The reactant that is completely consumed and so limits the product",
+        "The product that forms in the smallest amount"
+      ],
+      "correctIndex": 2,
+      "answer": "The reactant that is completely consumed and so limits the product",
+      "explanation": "The limiting reagent is used up first, so no further product can form after it is gone.",
+      "commonMistake": "Choosing the reactant with the smaller mass, which says nothing about mole ratio."
+    },
+    {
+      "id": "isc-11-chem-q-mole-07",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "prompt": "4.0 g of hydrogen reacts with 16.0 g of oxygen: 2H2 + O2 -> 2H2O. Identify the limiting reagent, the mass of water formed and the mass of the excess reactant left.",
+      "answer": "H2: 4.0/2 = 2.0 mol; O2: 16.0/32 = 0.50 mol. Dividing by coefficients gives 1.0 for H2 and 0.50 for O2, so oxygen is limiting. 0.50 mol O2 gives 1.0 mol H2O = 18.0 g. Hydrogen used = 1.0 mol = 2.0 g, so 2.0 g of hydrogen remains.",
+      "explanation": "The coefficients of the balanced equation convert the moles of each reactant into comparable quotients; the smaller quotient identifies the limiting reagent, and the product follows from it.",
+      "commonMistake": "Calling hydrogen limiting because 4.0 g is smaller than 16.0 g."
+    },
+    {
+      "id": "isc-11-chem-q-mole-08",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "A reaction has a theoretical yield of 50 g and gives 40 g of product. Calculate the percentage yield.",
+      "answer": "Percentage yield = (40/50) x 100 = 80%.",
+      "explanation": "Percentage yield compares the actual mass obtained with the theoretical mass calculated from the limiting reagent.",
+      "commonMistake": "Dividing the theoretical yield by the actual yield."
+    },
+    {
+      "id": "isc-11-chem-q-mole-09",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Avogadro's law states that equal volumes of gases at the same temperature and pressure contain:",
+      "options": [
+        "equal masses",
+        "equal numbers of molecules",
+        "equal numbers of atoms",
+        "equal densities"
+      ],
+      "correctIndex": 1,
+      "answer": "equal numbers of molecules",
+      "explanation": "Equal volumes contain equal numbers of molecules, so volume ratios in gas reactions are also mole ratios.",
+      "commonMistake": "Confusing molecules with atoms, which differ for gases such as O2 and N2."
+    },
+    {
+      "id": "isc-11-chem-q-mole-10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "4.0 g of sodium hydroxide (molar mass 40 g mol^-1) is dissolved to make 500 mL of solution. Calculate the molarity.",
+      "answer": "Moles = 4.0/40 = 0.10 mol. Volume = 0.500 L. Molarity = 0.10/0.500 = 0.20 mol L^-1.",
+      "explanation": "Molarity is moles of solute divided by the volume of the solution in litres.",
+      "commonMistake": "Using 500 mL as 500 L, which makes the answer 1000 times too small."
+    },
+    {
+      "id": "isc-11-chem-q-mole-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "The same 4.0 g of sodium hydroxide is dissolved in 500 g of water. Calculate the molality.",
+      "answer": "Moles of NaOH = 0.10 mol; mass of solvent = 0.500 kg; molality = 0.10/0.500 = 0.20 mol kg^-1.",
+      "explanation": "Molality uses the mass of the solvent, not the volume of the solution.",
+      "commonMistake": "Using the solution volume as if it were the solvent mass."
+    },
+    {
+      "id": "isc-11-chem-q-mole-12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "One mole of which substance contains the greatest number of atoms?",
+      "options": [
+        "O2",
+        "CO2",
+        "CH4",
+        "H2O"
+      ],
+      "correctIndex": 2,
+      "answer": "CH4",
+      "explanation": "CH4 has five atoms per molecule (one carbon and four hydrogen), more than O2 (2), CO2 (3) or H2O (3).",
+      "commonMistake": "Comparing molar masses instead of atoms per molecule."
+    },
+    {
+      "id": "isc-11-chem-q-mole-13",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Calculate the percentage by mass of hydrogen and oxygen in water (H2O; H = 1.0, O = 16.0).",
+      "answer": "Molar mass = 18.0 g mol^-1. Hydrogen = (2.0/18.0) x 100 = 11.1%. Oxygen = (16.0/18.0) x 100 = 88.9%.",
+      "explanation": "Each element's mass in one mole is divided by the molar mass and multiplied by 100; the two percentages must add to 100.",
+      "commonMistake": "Using 1.0 and 16.0 as percentages without dividing by the molar mass."
+    },
+    {
+      "id": "isc-11-chem-q-mole-14",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "How many moles are contained in 11.2 L of a gas at STP?",
+      "answer": "n = 11.2/22.4 = 0.50 mol.",
+      "explanation": "At STP one mole occupies 22.4 L, so the volume divided by 22.4 gives the moles.",
+      "commonMistake": "Multiplying by 22.4 instead of dividing."
+    },
+    {
+      "id": "isc-11-chem-q-mole-15",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "A hydrocarbon contains 1.2 g of carbon and 0.2 g of hydrogen. Its empirical formula is:",
+      "options": [
+        "CH",
+        "CH2",
+        "C2H",
+        "C2H5"
+      ],
+      "correctIndex": 1,
+      "answer": "CH2",
+      "explanation": "C = 1.2/12 = 0.10 mol; H = 0.2/1 = 0.20 mol. The ratio is 1:2, so the empirical formula is CH2.",
+      "commonMistake": "Using the mass ratio 1.2:0.2 directly as 6:1."
+    },
+    {
+      "id": "isc-11-chem-q-mole-16",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "prompt": "16.0 g of methane burns completely in excess oxygen: CH4 + 2O2 -> CO2 + 2H2O. Calculate the mass of carbon dioxide and the mass of water formed.",
+      "answer": "Moles of CH4 = 16.0/16.0 = 1.0 mol. From the equation, 1.0 mol CH4 gives 1.0 mol CO2 = 44.0 g and 2.0 mol H2O = 36.0 g.",
+      "explanation": "The mole ratio from the balanced equation is applied to the moles of methane, and each product's moles are converted back to mass.",
+      "commonMistake": "Using the mass ratio 16:44 without checking the coefficients for water."
+    },
+    {
+      "id": "isc-11-chem-q-mole-17",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "State Gay-Lussac's law of gaseous volumes and give one example.",
+      "answer": "Gases react in simple whole-number ratios by volume at the same temperature and pressure. Example: 2 volumes of hydrogen react with 1 volume of oxygen to give 2 volumes of water vapour.",
+      "explanation": "The volume ratio equals the mole ratio because of Avogadro's law.",
+      "commonMistake": "Stating that gas volumes react in any ratio, which ignores the whole-number rule."
+    },
+    {
+      "id": "isc-11-chem-q-mole-18",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "For N2 + 3H2 -> 2NH3, 2.0 mol of N2 reacts with 3.0 mol of H2. The limiting reagent and the moles of ammonia formed are:",
+      "options": [
+        "N2; 4.0 mol",
+        "H2; 2.0 mol",
+        "N2; 2.0 mol",
+        "H2; 3.0 mol"
+      ],
+      "correctIndex": 1,
+      "answer": "H2; 2.0 mol",
+      "explanation": "Quotients: N2 2.0/1 = 2.0 and H2 3.0/3 = 1.0, so hydrogen is limiting. 3.0 mol H2 gives 2.0 mol NH3 because the ratio H2:NH3 is 3:2.",
+      "commonMistake": "Assuming the larger amount in moles must be in excess."
+    },
+    {
+      "id": "isc-11-chem-q-mole-19",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Define one mole.",
+      "answer": "One mole is the amount of substance that contains 6.022 x 10^23 elementary entities, the same number as there are atoms in 12 g of carbon-12.",
+      "explanation": "The definition fixes the count, not the mass; the mass of a mole depends on the substance.",
+      "commonMistake": "Saying that one mole always has a mass of 12 g."
+    },
+    {
+      "id": "isc-11-chem-q-mole-20",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "An oxide of iron contains 69.9% iron and 30.1% oxygen by mass. Find its empirical formula (Fe = 55.9, O = 16.0).",
+      "answer": "Fe = 69.9/55.9 = 1.25 mol; O = 30.1/16.0 = 1.88 mol. Dividing by 1.25 gives Fe 1 : O 1.5, and multiplying by 2 gives Fe2O3.",
+      "explanation": "A quotient ending in .5 is cleared by multiplying both subscripts by 2.",
+      "commonMistake": "Rounding 1:1.5 to 1:1 and reporting FeO."
+    },
+    {
+      "id": "isc-11-chem-q-mole-21",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "prompt": "The percentage yield of a reaction cannot exceed 100%. A student reports 112%. The most likely explanation is:",
+      "options": [
+        "The reaction produced extra energy",
+        "The product was impure or still wet",
+        "The limiting reagent was misidentified",
+        "The Avogadro constant was used incorrectly"
+      ],
+      "correctIndex": 1,
+      "answer": "The product was impure or still wet",
+      "explanation": "A yield above 100% means the measured mass includes something other than the pure product, such as water or unreacted starting material.",
+      "commonMistake": "Treating a yield above 100% as an especially efficient reaction."
+    },
+    {
+      "id": "isc-11-chem-q-mole-22",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "5.85 g of sodium chloride (molar mass 58.5 g mol^-1) is dissolved in 250 mL of solution. Calculate the concentration in g L^-1 and in mol L^-1.",
+      "answer": "Concentration = 5.85/0.250 = 23.4 g L^-1. Moles = 5.85/58.5 = 0.100 mol, so molarity = 0.100/0.250 = 0.400 mol L^-1.",
+      "explanation": "Mass concentration uses grams per litre; molarity converts the same data to moles per litre.",
+      "commonMistake": "Using 250 mL as 0.025 L or 2.5 L."
+    }
+  ]
+}

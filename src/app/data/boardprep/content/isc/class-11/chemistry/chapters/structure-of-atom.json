@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-chem-structure-atom",
+  "title": "Structure of Atom",
+  "kind": "chemistry",
+  "tagline": "From Planck's quantum and Bohr's orbits to orbitals, quantum numbers and the electronic configuration that explains the periodic table.",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Written and checked on 11 December 2026 against the ISC Class XI chemistry unit on atomic structure: formulae, numerical answers and electronic configurations were recalculated. External subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Chemistry syllabus (Structure of Atom; examination year 2027). No textbook passage or board paper was reproduced; every explanation, example and question is original practice."
+  },
+  "overview": {
+    "intro": "Atomic structure explains why elements have the properties they do. The chapter begins with the evidence that energy is quantised: black-body radiation, the photoelectric effect and line spectra. It then follows the models that tried to explain the atom, from Thomson and Rutherford to Bohr's successful model of the hydrogen atom, and shows where Bohr's model fails. The modern picture replaces fixed orbits with orbitals, regions where an electron is likely to be found, described by four quantum numbers. The final part uses the Aufbau principle, the Pauli exclusion principle and Hund's rule to build the electronic configurations that underlie periodicity, valency and magnetism.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Physical Chemistry - Structure of Atom"
+      },
+      {
+        "label": "Planck relation",
+        "value": "E = h nu, with h = 6.626 x 10^-34 J s"
+      },
+      {
+        "label": "Bohr energy",
+        "value": "E_n = -13.6 Z^2 / n^2 eV for a hydrogen-like species"
+      },
+      {
+        "label": "Bohr radius",
+        "value": "r_n = 0.529 n^2 / Z angstrom"
+      },
+      {
+        "label": "de Broglie relation",
+        "value": "lambda = h / (m v)"
+      },
+      {
+        "label": "Heisenberg relation",
+        "value": "delta x delta p >= h / (4 pi)"
+      },
+      {
+        "label": "Orbital capacity",
+        "value": "A subshell with azimuthal quantum number l holds 2(2l + 1) electrons"
+      },
+      {
+        "label": "Rydberg constant",
+        "value": "R = 1.097 x 10^7 m^-1; 1 / lambda = R (1/n1^2 - 1/n2^2)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain black-body radiation, the photoelectric effect and line spectra using the idea of quantised energy.",
+    "State the postulates of Bohr's model and use them to calculate the radius, energy and spectral lines of the hydrogen atom.",
+    "State the limitations of Bohr's model and explain why a quantum mechanical model is needed.",
+    "Apply the de Broglie relation and the Heisenberg uncertainty principle to simple numerical problems.",
+    "Describe an orbital and assign the four quantum numbers to an electron.",
+    "Write the electronic configuration of atoms and ions using the Aufbau principle, the Pauli exclusion principle and Hund's rule.",
+    "Explain the anomalous configurations of chromium and copper and relate configuration to magnetic behaviour."
+  ],
+  "learn": [
+    {
+      "id": "quantisation-of-energy",
+      "title": "Quantisation of energy and the evidence for it",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Classical physics treated energy as continuous, yet three experiments show that energy is exchanged in fixed packets called quanta. Planck, studying black-body radiation, found that a body emits radiation in packets of energy E = h nu, where h is Planck's constant and nu is the frequency. Einstein used the same idea for the photoelectric effect: light of frequency nu consists of photons of energy h nu, and an electron is ejected only if h nu is at least the work function phi of the metal. The ejected electron carries the surplus, h nu = phi + (1/2) m v^2. Increasing the intensity of light increases the number of photons and therefore the number of electrons, but it does not increase their maximum kinetic energy; only a higher frequency does that."
+        },
+        {
+          "type": "paragraph",
+          "text": "The third piece of evidence is the line spectrum of hydrogen. A heated gas does not emit a continuous rainbow; it emits a few sharp lines at fixed wavelengths. The visible lines belong to the Balmer series, and further series lie in the ultraviolet (Lyman) and infrared (Paschen, Brackett and Pfund) regions. A line spectrum means that the atom can possess only certain energies. When an electron falls from a higher energy level to a lower one, the atom emits a photon whose energy equals the difference between the two levels: h nu = E_2 - E_1. The Rydberg equation collects these wavelengths into one formula, 1/lambda = R (1/n1^2 - 1/n2^2), with n2 greater than n1."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Quantum",
+              "meaning": "The smallest fixed amount of energy that can be emitted or absorbed in a process."
+            },
+            {
+              "term": "Photon",
+              "meaning": "A particle of light carrying energy h nu."
+            },
+            {
+              "term": "Work function",
+              "meaning": "The minimum energy needed to remove an electron from the surface of a metal."
+            },
+            {
+              "term": "Line spectrum",
+              "meaning": "A spectrum of sharp lines at fixed wavelengths, produced by transitions between quantised energy levels."
+            },
+            {
+              "term": "Ground state",
+              "meaning": "The lowest allowed energy state of an atom or electron."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A photon has wavelength 600 nm. Find its energy.",
+              "note": "nu = c / lambda = 3.0 x 10^8 / 600 x 10^-9 = 5.0 x 10^14 s^-1. E = h nu = 6.626 x 10^-34 x 5.0 x 10^14 = 3.31 x 10^-19 J."
+            },
+            {
+              "text": "Why does a red light of high intensity not eject electrons from a metal that needs blue light?",
+              "note": "Each red photon carries less than the work function, so no single photon can free an electron. Intensity adds more photons, not more energy per photon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bohr-model",
+      "title": "Bohr's model of the hydrogen atom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rutherford's model had a tiny positive nucleus, but classical physics said that an orbiting electron should radiate energy continuously and spiral into the nucleus. Bohr removed that difficulty with three postulates. First, an electron moves in a circular orbit around the nucleus without radiating energy, and only certain orbits with fixed angular momentum are allowed; the angular momentum is an integral multiple of h/(2 pi). Second, an electron radiates or absorbs energy only when it jumps between two allowed orbits, and the photon energy equals the energy difference. Third, the allowed orbits are those for which the electrostatic attraction supplies exactly the centripetal force needed for the circular motion. These postulates give the radius r_n = 0.529 n^2 / Z angstrom and the energy E_n = -13.6 Z^2 / n^2 eV for a hydrogen-like ion of nuclear charge Z."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Angular momentum is quantised: m v r = n h / (2 pi).",
+            "The energy of the nth level is negative, which means the electron is bound to the nucleus.",
+            "The energy spacing becomes smaller as n increases, so the spectral lines crowd together at high n.",
+            "The first orbit of hydrogen has radius 0.529 angstrom and energy -13.6 eV.",
+            "The ionisation energy of hydrogen from the ground state is 13.6 eV, or about 1312 kJ mol^-1.",
+            "Bohr's model works for one-electron species such as H, He+ and Li2+ but fails for atoms with more than one electron."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: The first three spectral series of hydrogen",
+          "columns": ["Series", "Lower level n1", "Region", "Transition example"],
+          "rows": [
+            ["Lyman", "1", "Ultraviolet", "n = 2 to n = 1"],
+            ["Balmer", "2", "Visible", "n = 3 to n = 2"],
+            ["Paschen", "3", "Infrared", "n = 4 to n = 3"]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the energy of the photon emitted when a hydrogen electron falls from n = 3 to n = 2.",
+              "note": "E_3 = -13.6 / 9 = -1.51 eV and E_2 = -13.6 / 4 = -3.40 eV. The difference is 1.89 eV, so the photon energy is 1.89 eV, which lies in the visible red region."
+            },
+            {
+              "text": "Calculate the radius of the second Bohr orbit of hydrogen.",
+              "note": "r_2 = 0.529 x 2^2 = 2.116 angstrom, about four times the ground-state radius."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quantum-mechanical-model",
+      "title": "Wave nature, uncertainty and orbitals",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Bohr's model treats the electron as a particle on a definite path. Two ideas destroyed that picture. de Broglie proposed that a moving particle has a wave associated with it, with wavelength lambda = h / (m v); this wave nature was confirmed by electron diffraction. Heisenberg then showed that position and momentum cannot both be known exactly: delta x delta p is at least h/(4 pi). An electron therefore cannot be assigned both a sharp orbit and a sharp speed. The modern model describes instead an orbital, a region of space in which the probability of finding the electron is high. The square of the wave function gives the probability density, and the boundary surface of an orbital encloses the region where the electron is found most of the time."
+        },
+        {
+          "type": "paragraph",
+          "text": "Four quantum numbers label an electron completely. The principal quantum number n fixes the shell and the main energy level. The azimuthal quantum number l fixes the subshell and the shape of the orbital; l may take values from 0 to n - 1, and the letters s, p, d and f correspond to l = 0, 1, 2 and 3. The magnetic quantum number m_l fixes the orientation of the orbital and takes 2l + 1 values from -l to +l. The spin quantum number m_s is either +1/2 or -1/2 and describes the electron's spin. No two electrons in the same atom can have all four quantum numbers equal, which is the Pauli exclusion principle and the reason an orbital holds at most two electrons."
+        },
+        {
+          "type": "table",
+          "caption": "Table: Quantum numbers and orbital capacity",
+          "columns": ["n", "Possible l", "Subshells", "Number of orbitals", "Maximum electrons"],
+          "rows": [
+            ["1", "0", "1s", "1", "2"],
+            ["2", "0, 1", "2s, 2p", "1 + 3 = 4", "8"],
+            ["3", "0, 1, 2", "3s, 3p, 3d", "1 + 3 + 5 = 9", "18"],
+            ["4", "0, 1, 2, 3", "4s, 4p, 4d, 4f", "1 + 3 + 5 + 7 = 16", "32"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "An s orbital is spherical; a p orbital is dumbbell-shaped and has three orientations.",
+            "A d subshell has five orbitals and an f subshell has seven.",
+            "The number of radial nodes is n - l - 1, and the number of angular nodes equals l.",
+            "The 2s orbital has one radial node; the 2p orbitals have one angular node each.",
+            "The spin quantum number does not come from the Schrodinger equation but is needed to explain magnetic behaviour and the Pauli principle."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the de Broglie wavelength of an electron moving at 1.0 x 10^6 m s^-1.",
+              "note": "lambda = h / (m v) = 6.626 x 10^-34 / (9.11 x 10^-31 x 1.0 x 10^6) = 7.27 x 10^-10 m, about 0.73 nm."
+            },
+            {
+              "text": "How many orbitals are present in the n = 3 shell?",
+              "note": "The shell contains one 3s, three 3p and five 3d orbitals, giving nine orbitals in total."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronic-configuration",
+      "title": "Electronic configuration and its anomalies",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The configuration of an atom is built by filling orbitals in order of increasing energy. The Aufbau principle gives the order 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p and so on, which follows from the n + l rule: an orbital with a lower n + l value fills first, and for equal n + l the orbital with lower n fills first. The Pauli exclusion principle allows at most two electrons in an orbital, with opposite spins. Hund's rule says that degenerate orbitals are occupied singly first, with parallel spins, because this keeps electrons apart and lowers repulsion. The result is written either as a configuration such as 1s2 2s2 2p6 3s1 or in noble-gas shorthand such as [Ne] 3s1."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two elements break the simple order. Chromium has configuration [Ar] 3d5 4s1 rather than 3d4 4s2, and copper has [Ar] 3d10 4s1 rather than 3d9 4s2. A half-filled or completely filled d subshell has extra stability because the exchange energy is larger and the distribution is more symmetrical. Similar small anomalies occur in some heavier transition metals. Configuration also explains magnetism: an atom with unpaired electrons is paramagnetic and is attracted into a magnetic field, while an atom with all electrons paired is diamagnetic and is weakly repelled. The number of unpaired electrons follows from the orbital diagram, and the spin-only magnetic moment is mu = sqrt(n(n + 2)) Bohr magnetons."
+        },
+        {
+          "type": "table",
+          "caption": "Table: Configurations of some common atoms and ions",
+          "columns": ["Species", "Configuration", "Unpaired electrons"],
+          "rows": [
+            ["Na", "[Ne] 3s1", "1"],
+            ["Cl", "[Ne] 3s2 3p5", "1"],
+            ["Cl-", "[Ne] 3s2 3p6", "0"],
+            ["Fe", "[Ar] 3d6 4s2", "4"],
+            ["Fe2+", "[Ar] 3d6", "4"],
+            ["Fe3+", "[Ar] 3d5", "5"],
+            ["Cu", "[Ar] 3d10 4s1", "1"],
+            ["Cr", "[Ar] 3d5 4s1", "6"]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Write the electronic configuration of the chloride ion.",
+              "note": "Chlorine is [Ne] 3s2 3p5. Adding one electron gives [Ne] 3s2 3p6, the configuration of argon, so Cl- has no unpaired electrons."
+            },
+            {
+              "text": "Explain why Fe3+ is more stable than Fe2+ in many compounds.",
+              "note": "Fe3+ has the half-filled 3d5 configuration, which carries extra exchange stability, while Fe2+ has 3d6 with one paired orbital."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Bohr model and the hydrogen spectrum",
+      "description": "A nucleus at the centre with circular orbits labelled n = 1 to n = 4. Downward arrows mark transitions to n = 2, which produce the visible Balmer lines, and to n = 1, which produce the ultraviolet Lyman lines. The energy levels on the right crowd together as n increases.",
+      "labels": ["nucleus", "n = 1 ground state", "n = 2", "n = 3", "n = 4", "Balmer transition to n = 2", "Lyman transition to n = 1", "energy gap decreasing with n"]
+    },
+    {
+      "caption": "Figure: Shapes of s and p orbitals",
+      "description": "The 1s orbital is drawn as a sphere around the nucleus. The three 2p orbitals are drawn as dumbbells along the x, y and z axes, labelled 2px, 2py and 2pz, with a nodal plane through the nucleus in each.",
+      "labels": ["1s sphere", "2px along x", "2py along y", "2pz along z", "nodal plane", "nucleus at the centre"]
+    },
+    {
+      "caption": "Figure: Orbital filling and Hund's rule",
+      "description": "Box diagrams for the 2p subshell. The first two boxes show single electrons with parallel arrows for nitrogen, and the third shows all three boxes singly occupied. A second row shows oxygen with one box doubly occupied, illustrating that pairing starts only after every degenerate orbital has one electron.",
+      "labels": ["2p orbital boxes", "single occupation first", "parallel spins", "pairing after all boxes are singly filled", "nitrogen 2p3", "oxygen 2p4"]
+    }
+  ],
+  "keyPoints": [
+    "Energy is quantised: a photon carries E = h nu, and an atom emits or absorbs a photon only when its energy changes by that amount.",
+    "The photoelectric effect shows that light behaves as particles; the de Broglie relation shows that particles behave as waves.",
+    "Bohr's model quantises angular momentum and explains the hydrogen spectrum, but it fails for multi-electron atoms.",
+    "An orbital is a probability region, not a fixed path, and is described by n, l, m_l and m_s.",
+    "The Pauli exclusion principle limits an orbital to two electrons with opposite spins.",
+    "Hund's rule maximises parallel spins among degenerate orbitals.",
+    "The n + l rule gives the Aufbau filling order, with lower n first when n + l values are equal.",
+    "Chromium and copper adopt half-filled or fully filled d configurations for extra stability.",
+    "Unpaired electrons make an atom paramagnetic; paired electrons make it diamagnetic."
+  ],
+  "examFocus": [
+    "Use E = h nu and c = nu lambda together; convert wavelength in nm to metres before calculating.",
+    "For Bohr numericals, use E_n = -13.6 Z^2 / n^2 eV and remember that the energy difference is positive for emission.",
+    "In de Broglie and uncertainty numericals, keep SI units and give the answer with the correct power of ten.",
+    "Learn the n + l rule rather than memorising the filling order alone, and apply it to ions as well as atoms.",
+    "When writing an ion configuration, remove electrons from the highest n shell first for main-group elements and from 4s before 3d for transition-metal cations.",
+    "Explain anomalies with exchange energy and the stability of half-filled or fully filled subshells.",
+    "For magnetic moment questions, count unpaired electrons first, then use mu = sqrt(n(n + 2))."
+  ],
+  "vocabulary": [
+    {
+      "word": "Quantum",
+      "meaning": "The smallest fixed packet of energy exchanged in a process."
+    },
+    {
+      "word": "Photon",
+      "meaning": "A quantum of electromagnetic radiation with energy h nu."
+    },
+    {
+      "word": "Work function",
+      "meaning": "The minimum energy required to remove an electron from a metal surface."
+    },
+    {
+      "word": "Ionisation energy",
+      "meaning": "The energy needed to remove an electron from a gaseous atom or ion."
+    },
+    {
+      "word": "Orbital",
+      "meaning": "A region of space around the nucleus where the probability of finding an electron is high."
+    },
+    {
+      "word": "Node",
+      "meaning": "A region where the probability of finding an electron is zero."
+    },
+    {
+      "word": "Aufbau principle",
+      "meaning": "The rule that orbitals are filled in order of increasing energy."
+    },
+    {
+      "word": "Pauli exclusion principle",
+      "meaning": "No two electrons in an atom may have the same set of all four quantum numbers."
+    },
+    {
+      "word": "Hund's rule",
+      "meaning": "Degenerate orbitals are occupied singly with parallel spins before any is paired."
+    },
+    {
+      "word": "Paramagnetic",
+      "meaning": "Containing unpaired electrons and therefore attracted into a magnetic field."
+    },
+    {
+      "word": "Diamagnetic",
+      "meaning": "Containing only paired electrons and therefore weakly repelled by a magnetic field."
+    },
+    {
+      "word": "Exchange energy",
+      "meaning": "The stabilising energy that arises when electrons with parallel spins exchange positions in degenerate orbitals."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-chem-q-atom-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "How many orbitals are present in the n = 3 shell?",
+      "options": ["3", "6", "9", "18"],
+      "correctIndex": 2,
+      "answer": "9",
+      "explanation": "The n = 3 shell contains one 3s, three 3p and five 3d orbitals, giving 1 + 3 + 5 = 9 orbitals in total.",
+      "commonMistake": "Answering 18, which is the maximum number of electrons in the shell, not the number of orbitals."
+    },
+    {
+      "id": "isc-11-chem-q-atom-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What is the maximum number of electrons that a d subshell can hold?",
+      "options": ["2", "6", "10", "14"],
+      "correctIndex": 2,
+      "answer": "10",
+      "explanation": "A d subshell has l = 2, so it contains 2l + 1 = 5 orbitals and holds 2 x 5 = 10 electrons.",
+      "commonMistake": "Choosing 6, which is the capacity of a p subshell."
+    },
+    {
+      "id": "isc-11-chem-q-atom-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which quantum number determines the orientation of an orbital in space?",
+      "options": ["Principal quantum number", "Azimuthal quantum number", "Magnetic quantum number", "Spin quantum number"],
+      "correctIndex": 2,
+      "answer": "Magnetic quantum number",
+      "explanation": "The magnetic quantum number m_l takes 2l + 1 values from -l to +l and fixes the orientation of the orbital.",
+      "commonMistake": "Confusing m_l with l: l fixes the shape and subshell, while m_l fixes the orientation."
+    },
+    {
+      "id": "isc-11-chem-q-atom-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The de Broglie wavelength of a particle of mass m moving with speed v is:",
+      "options": ["h m v", "h / (m v)", "m v / h", "h v / m"],
+      "correctIndex": 1,
+      "answer": "h / (m v)",
+      "explanation": "The de Broglie relation is lambda = h / (m v), so wavelength decreases as mass or speed increases.",
+      "commonMistake": "Inverting the relation and writing m v / h."
+    },
+    {
+      "id": "isc-11-chem-q-atom-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which series of the hydrogen spectrum lies in the visible region?",
+      "options": ["Lyman series", "Balmer series", "Paschen series", "Brackett series"],
+      "correctIndex": 1,
+      "answer": "Balmer series",
+      "explanation": "Balmer lines end at n = 2 and their wavelengths fall in the visible region; Lyman lines end at n = 1 and are ultraviolet.",
+      "commonMistake": "Choosing Lyman because it is the first series, but it lies in the ultraviolet."
+    },
+    {
+      "id": "isc-11-chem-q-atom-06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The ground-state electronic configuration of chromium (Z = 24) is:",
+      "options": ["[Ar] 3d4 4s2", "[Ar] 3d5 4s1", "[Ar] 3d6", "[Ar] 3d3 4s2 4p1"],
+      "correctIndex": 1,
+      "answer": "[Ar] 3d5 4s1",
+      "explanation": "A half-filled 3d subshell with a single 4s electron gives extra exchange stability, so chromium is [Ar] 3d5 4s1.",
+      "commonMistake": "Writing the simple Aufbau result [Ar] 3d4 4s2 and ignoring the half-filled stability."
+    },
+    {
+      "id": "isc-11-chem-q-atom-07",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The shape of a p orbital is best described as:",
+      "options": ["Spherical", "Dumbbell-shaped", "Double dumbbell", "Tetrahedral"],
+      "correctIndex": 1,
+      "answer": "Dumbbell-shaped",
+      "explanation": "Each p orbital has two lobes on opposite sides of the nucleus, giving a dumbbell shape with a nodal plane through the nucleus.",
+      "commonMistake": "Calling it spherical, which describes an s orbital."
+    },
+    {
+      "id": "isc-11-chem-q-atom-08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "How many unpaired electrons are present in an Fe3+ ion?",
+      "options": ["2", "3", "4", "5"],
+      "correctIndex": 3,
+      "answer": "5",
+      "explanation": "Fe is [Ar] 3d6 4s2, so Fe3+ is [Ar] 3d5. The five d electrons occupy the five d orbitals singly, giving five unpaired electrons.",
+      "commonMistake": "Counting the 3d6 configuration of Fe2+ and reporting four unpaired electrons."
+    },
+    {
+      "id": "isc-11-chem-q-atom-09",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the energy of a photon of frequency nu is given by E = ________.",
+      "answer": "h nu",
+      "explanation": "Planck's relation states that the energy of one quantum is Planck's constant multiplied by the frequency, E = h nu.",
+      "commonMistake": "Writing h / nu, which would give the wrong dimensions."
+    },
+    {
+      "id": "isc-11-chem-q-atom-10",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the Heisenberg uncertainty principle states that the product of the uncertainties in position and momentum is at least ________.",
+      "answer": "h/4pi",
+      "explanation": "The modern form of the uncertainty principle is delta x delta p >= h / (4 pi), so exact simultaneous knowledge of position and momentum is impossible.",
+      "commonMistake": "Using h instead of h/4pi, which is the older order-of-magnitude form."
+    },
+    {
+      "id": "isc-11-chem-q-atom-11",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: for the principal quantum number n = 2, the allowed values of the azimuthal quantum number l are ________.",
+      "answer": "0 and 1",
+      "explanation": "The azimuthal quantum number may take any integer value from 0 to n - 1, so for n = 2 the values are 0 and 1.",
+      "commonMistake": "Including l = 2, which would require n to be at least 3."
+    },
+    {
+      "id": "isc-11-chem-q-atom-12",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "State two postulates of Bohr's model of the hydrogen atom.",
+      "answer": "An electron moves in certain allowed circular orbits without radiating energy, and its angular momentum in these orbits is an integral multiple of h/2pi. An electron emits or absorbs energy only when it jumps between two allowed orbits, the photon energy being equal to the difference in the energies of the two orbits.",
+      "explanation": "The two postulates that matter are the stationary orbits with quantised angular momentum and the radiation only during a transition.",
+      "commonMistake": "Describing the orbits as elliptical, which belongs to the Sommerfeld extension, not Bohr's original model."
+    },
+    {
+      "id": "isc-11-chem-q-atom-13",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Define an orbital and state how it differs from a Bohr orbit.",
+      "answer": "An orbital is a region of space around the nucleus in which the probability of finding an electron is high. A Bohr orbit is a definite circular path with a fixed radius, while an orbital gives only a probability distribution and has no sharp path.",
+      "explanation": "The key difference is certainty: a Bohr orbit is a path, an orbital is a probability region described by a wave function.",
+      "commonMistake": "Using orbit and orbital as synonyms; they describe different models."
+    },
+    {
+      "id": "isc-11-chem-q-atom-14",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "State the Pauli exclusion principle and use it to explain why an orbital holds at most two electrons.",
+      "answer": "No two electrons in the same atom can have the same set of all four quantum numbers. Electrons in one orbital share n, l and m_l, so they can differ only in the spin quantum number, which has just two values, +1/2 and -1/2. Therefore an orbital holds at most two electrons.",
+      "explanation": "The principle limits the occupancy because only the spin quantum number remains free to distinguish two electrons in the same orbital.",
+      "commonMistake": "Saying that the principle forbids two electrons in one orbital, when it forbids two electrons with all four quantum numbers equal."
+    },
+    {
+      "id": "isc-11-chem-q-atom-15",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain why the 4s orbital is filled before the 3d orbital, even though the principal quantum number of 4s is larger.",
+      "answer": "The filling order follows the n + l rule, not n alone. For 4s, n + l = 4 + 0 = 4, while for 3d, n + l = 3 + 2 = 5. The orbital with the lower n + l value has the lower energy and fills first, so 4s fills before 3d.",
+      "explanation": "The n + l rule explains the observed order and is more reliable than a simple shell-by-shell picture.",
+      "commonMistake": "Assuming that a lower n always means a lower energy, which fails for 4s and 3d."
+    },
+    {
+      "id": "isc-11-chem-q-atom-16",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "origin": "practice",
+      "prompt": "Describe Bohr's model of the hydrogen atom and explain its main limitations.",
+      "answer": "Bohr proposed that an electron revolves around the nucleus in allowed circular orbits without radiating energy, with angular momentum quantised as mvr = nh/2pi. The electrostatic attraction provides the centripetal force. An electron emits or absorbs a photon only when it moves between two orbits, and the photon energy equals the energy difference. The model gives the radius r_n = 0.529 n^2/Z angstrom and the energy E_n = -13.6 Z^2/n^2 eV, and it reproduces the hydrogen spectrum. Its limitations are that it applies only to one-electron species, cannot explain the fine structure or the relative intensities of spectral lines, says nothing about the wave nature of the electron, cannot explain the Zeeman and Stark effects fully, and treats the electron as a particle on a definite path, which the uncertainty principle forbids.",
+      "explanation": "A strong answer gives the postulates, the resulting formulae and at least three specific failures of the model.",
+      "commonMistake": "Listing limitations without first stating what the model actually says."
+    },
+    {
+      "id": "isc-11-chem-q-atom-17",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "origin": "practice",
+      "prompt": "Explain the photoelectric effect and show how Einstein's equation accounts for its main observations.",
+      "answer": "When light of suitable frequency falls on a metal surface, electrons are ejected. Einstein proposed that light consists of photons of energy h nu. An electron absorbs one photon and must spend at least the work function phi to escape, so h nu = phi + (1/2)mv^2. This explains three observations: no electrons are emitted below a threshold frequency nu_0 = phi/h, because a single photon then carries too little energy; the maximum kinetic energy increases linearly with frequency and does not depend on intensity; and the number of ejected electrons increases with intensity because a brighter beam supplies more photons. The existence of a threshold and the instantaneous emission cannot be explained by a continuous wave model.",
+      "explanation": "The answer must connect the equation to the threshold frequency, the intensity dependence and the kinetic-energy dependence.",
+      "commonMistake": "Saying that brighter light gives faster electrons; brighter light gives more electrons, not faster ones."
+    },
+    {
+      "id": "isc-11-chem-q-atom-18",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "origin": "practice",
+      "prompt": "Describe the shapes of s, p and d orbitals and explain the meaning of a node.",
+      "answer": "An s orbital is spherical and has no angular node; the 2s orbital has one radial node, a spherical surface where the probability density is zero. A p orbital is dumbbell-shaped with two lobes and one nodal plane through the nucleus; the three p orbitals point along the x, y and z axes. Four of the five d orbitals have four lobes arranged in a clover-leaf pattern, while the dz2 orbital has two lobes along the z axis and a torus around the middle. A node is a region where the probability of finding the electron is zero. The number of radial nodes is n - l - 1 and the number of angular nodes is l, so a 3p orbital has one radial node and one angular node.",
+      "explanation": "The shapes, the node definition and the node-count formulae together make a complete answer.",
+      "commonMistake": "Saying that a node is a place where the electron never is at any time, rather than a surface where the probability density is zero."
+    },
+    {
+      "id": "isc-11-chem-q-atom-19",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "An electron has kinetic energy 100 eV. Calculate its de Broglie wavelength. Use h = 6.626 x 10^-34 J s and m = 9.11 x 10^-31 kg.",
+      "answer": "100 eV = 100 x 1.602 x 10^-19 = 1.602 x 10^-17 J. The momentum is p = sqrt(2 m E) = sqrt(2 x 9.11 x 10^-31 x 1.602 x 10^-17) = 5.40 x 10^-24 kg m s^-1. Then lambda = h/p = 6.626 x 10^-34 / 5.40 x 10^-24 = 1.23 x 10^-10 m, or about 0.123 nm.",
+      "explanation": "Convert the energy to joules, find the momentum from the kinetic energy, then apply lambda = h/p.",
+      "commonMistake": "Using E = h nu for the electron, which applies to photons, not to a particle with mass."
+    },
+    {
+      "id": "isc-11-chem-q-atom-20",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "A photon has wavelength 500 nm. Calculate its frequency and energy. Use c = 3.0 x 10^8 m s^-1 and h = 6.626 x 10^-34 J s.",
+      "answer": "nu = c/lambda = 3.0 x 10^8 / 500 x 10^-9 = 6.0 x 10^14 s^-1. E = h nu = 6.626 x 10^-34 x 6.0 x 10^14 = 3.98 x 10^-19 J, which is about 2.48 eV.",
+      "explanation": "Convert nanometres to metres first, then use c = nu lambda and E = h nu.",
+      "commonMistake": "Leaving the wavelength in nanometres, which gives a frequency 10^9 times too large."
+    },
+    {
+      "id": "isc-11-chem-q-atom-21",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Write the electronic configurations of Cl (Z = 17), Cl-, Fe (Z = 26) and Fe2+, and state the number of unpaired electrons in each.",
+      "answer": "Cl is [Ne] 3s2 3p5 with one unpaired electron. Cl- is [Ne] 3s2 3p6 with no unpaired electrons. Fe is [Ar] 3d6 4s2 with four unpaired electrons. Fe2+ is [Ar] 3d6 with four unpaired electrons, because the two 4s electrons are removed first.",
+      "explanation": "For the anion add an electron to the p subshell; for the transition-metal cation remove 4s electrons before 3d electrons.",
+      "commonMistake": "Removing two 3d electrons to form Fe2+, which gives the wrong configuration and the wrong unpaired count."
+    },
+    {
+      "id": "isc-11-chem-q-atom-22",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Explain why the configurations of chromium and copper differ from the Aufbau prediction, and calculate the spin-only magnetic moment of a Cr atom.",
+      "answer": "The Aufbau prediction gives Cr as [Ar] 3d4 4s2 and Cu as [Ar] 3d9 4s2. The observed configurations are [Ar] 3d5 4s1 and [Ar] 3d10 4s1. A half-filled or completely filled d subshell has greater exchange energy and a more symmetrical distribution, and the energy gained exceeds the small promotion energy from 4s to 3d. Cr has six unpaired electrons, so mu = sqrt(n(n + 2)) = sqrt(6 x 8) = sqrt(48) = 6.93 Bohr magnetons.",
+      "explanation": "The answer needs both the observed configurations and the exchange-energy argument, followed by the magnetic moment calculation for n = 6.",
+      "commonMistake": "Saying the 4s electron is promoted to 3d without explaining why the resulting half-filled or filled subshell is more stable."
+    }
+  ]
+}

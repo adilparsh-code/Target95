@@ -10,8 +10,8 @@
     {
       "examYear": 2027,
       "status": "official-verified",
-      "source": "CISCE, ISC Examination Year 2027 Regulations and Syllabuses - Chemistry (www.cisce.org), corroborated by Oswal Publishers' 2026-27 reproduction.",
-      "note": "Verified October 2026. Units: Physical Chemistry: mole concept, structure of atom, periodic table, chemical bonding, states of matter, thermodynamics; Inorganic Chemistry: hydrogen, s-block, p-block (Group 13 & 14), transition elements; Organic Chemistry: fundamentals, hydrocarbons, alcohols/phenols/ethers, aldehydes/ketones/carboxylic acids."
+      "source": "CISCE, ISC Examination Year 2027 Regulations and Syllabuses, Chemistry (862), February 2025 — https://www.cisce.org/wp-content/uploads/2025/02/19.-ISC-Chemistry.pdf",
+      "note": "Aligned to the nine Class XI theory units in the official ISC Year 2027 Chemistry syllabus: Some Basic Concepts of Chemistry; Structure of Atom; Classification of Elements and Periodicity in Properties; Chemical Bonding and Molecular Structure; Chemical Thermodynamics; Equilibrium; Redox Reactions; Organic Chemistry: Some Basic Principles and Techniques; Hydrocarbons. The first four existing chapter files are retained; three metadata titles/slugs are aligned with CISCE terminology. The remaining five official units now have complete draft lesson files and 22-question banks with structural, question-field, duplicate-prompt and MCQ-key checks run remotely. The five new lesson files are registered as draft and available only on this feature branch. File-level structural checks passed; comprehensive academic sign-off, local strict validator execution, full CI and browser QA remain outstanding. Official theory weightage: Physical Chemistry 41 marks, Inorganic Chemistry 6 marks, Organic Chemistry 23 marks."
     }
   ],
   "sections": [
@@ -27,33 +27,140 @@
           "id": "isc-11-chem-physical",
           "title": "Physical Chemistry",
           "chapters": [
-            { "id": "isc-11-chem-mole-concept", "slug": "mole-concept-stoichiometry", "title": "Mole Concept and Stoichiometry", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Gay-Lussac, Avogadro, molar volume, empirical and molecular formula, limiting reagent." },
-            { "id": "isc-11-chem-structure-atom", "slug": "structure-of-atom", "title": "Structure of Atom", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Bohr's model, quantum numbers, shapes of orbitals, electronic configuration." },
-            { "id": "isc-11-chem-periodic-table", "slug": "periodic-table-and-periodicity", "title": "Periodic Table and Periodicity", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Modern periodic law, periodic trends, ionisation energy, electron affinity, atomic radii." },
-            { "id": "isc-11-chem-bonding", "slug": "chemical-bonding", "title": "Chemical Bonding", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Ionic, covalent, coordinate, metallic bonding; VSEPR shapes; hydrogen bonding; hybridisation." },
-            { "id": "isc-11-chem-states-matter", "slug": "states-of-matter", "title": "States of Matter", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Kinetic theory, gas laws, van der Waals equation, liquid and solid states." },
-            { "id": "isc-11-chem-thermodynamics", "slug": "chemical-thermodynamics", "title": "Chemical Thermodynamics", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "First law, enthalpy, Hess's law, entropy, Gibbs free energy, spontaneity." },
-            { "id": "isc-11-chem-equilibrium", "slug": "chemical-equilibrium", "title": "Chemical Equilibrium", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Equilibrium constant, Le Chatelier's principle, ionic and acid-base equilibria, pH, solubility product." }
+            {
+              "id": "isc-11-chem-mole-concept",
+              "slug": "some-basic-concepts-of-chemistry",
+              "title": "Some Basic Concepts of Chemistry",
+              "kind": "chemistry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Measurement, significant figures, laws of chemical combination, Dalton's atomic theory, mole concept, formulae, equivalents, concentration and stoichiometry.",
+              "file": "chapters/mole-concept-stoichiometry.json"
+            },
+            {
+              "id": "isc-11-chem-structure-atom",
+              "slug": "structure-of-atom",
+              "title": "Structure of Atom",
+              "kind": "chemistry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Bohr's model, quantum numbers, shapes of orbitals, electronic configuration.",
+              "file": "chapters/structure-of-atom.json"
+            },
+            {
+              "id": "isc-11-chem-periodic-table",
+              "slug": "classification-of-elements-and-periodicity",
+              "title": "Classification of Elements and Periodicity in Properties",
+              "kind": "chemistry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Mendeleev and modern periodic laws, long-form periodic table, blocks, periodic trends, anomalies and diagonal relationships.",
+              "file": "chapters/periodic-table-and-periodicity.json"
+            },
+            {
+              "id": "isc-11-chem-bonding",
+              "slug": "chemical-bonding-and-molecular-structure",
+              "title": "Chemical Bonding and Molecular Structure",
+              "kind": "chemistry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Ionic and covalent bonding, Lewis structures, Fajans' rules, VSEPR, hybridisation, molecular orbitals, resonance and hydrogen bonding.",
+              "file": "chapters/chemical-bonding.json"
+            },
+            {
+              "id": "isc-11-chem-thermodynamics",
+              "slug": "chemical-thermodynamics",
+              "title": "Chemical Thermodynamics",
+              "kind": "chemistry",
+              "status": "draft",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Systems, state functions, first law, heat, work, internal energy, enthalpy, calorimetry, Hess's law, entropy, Gibbs energy and spontaneity.",
+              "file": "chapters/chemical-thermodynamics.json",
+              "blob": "41f6b4566a57785332bc75015ae683a633f13b9e"
+            },
+            {
+              "id": "isc-11-chem-equilibrium",
+              "slug": "equilibrium",
+              "title": "Equilibrium",
+              "kind": "chemistry",
+              "status": "draft",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Dynamic equilibrium, Kc and Kp, reaction quotient, Le Chatelier's principle, pH, weak acids, buffers, salt hydrolysis and solubility product.",
+              "file": "chapters/equilibrium.json",
+              "blob": "3685b8f8366a8c90fb1ccf043eecbed62e7a5b9e"
+            }
           ]
         },
         {
           "id": "isc-11-chem-inorganic",
           "title": "Inorganic Chemistry",
           "chapters": [
-            { "id": "isc-11-chem-hydrogen", "slug": "hydrogen", "title": "Hydrogen", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Position in the periodic table, isotopes, preparation, properties, water and hydrogen peroxide." },
-            { "id": "isc-11-chem-s-block", "slug": "s-block-elements", "title": "s-Block Elements", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "General trends, alkali and alkaline earth metals, oxides, hydroxides, salts, diagonal relationship." },
-            { "id": "isc-11-chem-p-block-13", "slug": "p-block-group-13-14", "title": "p-Block Elements: Group 13 & 14", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Boron and aluminium chemistry, carbon, silicon, semiconductors." },
-            { "id": "isc-11-chem-transition", "slug": "transition-elements", "title": "Transition Elements", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "General characteristics, variable oxidation states, colour, magnetic properties, complexes, alloys." }
+            {
+              "id": "isc-11-chem-redox",
+              "slug": "redox-reactions",
+              "title": "Redox Reactions",
+              "kind": "chemistry",
+              "status": "draft",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Oxidation and reduction, oxidation numbers, oxidising and reducing agents, disproportionation, and balancing redox equations in acidic and basic media.",
+              "file": "chapters/redox-reactions.json",
+              "blob": "a6fcd8f457d49536c0589ff26dee80aab587e001"
+            }
           ]
         },
         {
           "id": "isc-11-chem-organic",
           "title": "Organic Chemistry",
           "chapters": [
-            { "id": "isc-11-chem-organic-basics", "slug": "organic-chemistry-fundamentals", "title": "Organic Chemistry: Fundamental Concepts", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Electronic effects, nomenclature, isomerism, reaction mechanisms (SN1, SN2, electrophilic addition/substitution)." },
-            { "id": "isc-11-chem-hydrocarbons", "slug": "hydrocarbons", "title": "Hydrocarbons", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Alkanes, alkenes, alkynes, arenes; preparation, properties and reactions of each class." },
-            { "id": "isc-11-chem-alcohols", "slug": "alcohols-phenols-ethers", "title": "Alcohols, Phenols and Ethers", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Classification, preparation, properties, distinguishing tests." },
-            { "id": "isc-11-chem-carbonyl", "slug": "aldehydes-ketones-carboxylic-acids", "title": "Aldehydes, Ketones and Carboxylic Acids", "kind": "chemistry", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Nucleophilic addition, oxidation and reduction reactions, preparation and properties." }
+            {
+              "id": "isc-11-chem-organic-basics",
+              "slug": "organic-chemistry-some-basic-principles-and-techniques",
+              "title": "Organic Chemistry: Some Basic Principles and Techniques",
+              "kind": "chemistry",
+              "status": "draft",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Classification, IUPAC nomenclature, isomerism, bond fission, electronic effects, reaction intermediates, purification and qualitative analysis.",
+              "file": "chapters/organic-chemistry-some-basic-principles-and-techniques.json",
+              "blob": "4c86c6ff1dca8bdbfffafb0dfd4563cd0328ea34"
+            },
+            {
+              "id": "isc-11-chem-hydrocarbons",
+              "slug": "hydrocarbons",
+              "title": "Hydrocarbons",
+              "kind": "chemistry",
+              "status": "draft",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Alkanes, alkenes, alkynes and aromatic hydrocarbons: structures, nomenclature, preparation, characteristic reactions and tests.",
+              "file": "chapters/hydrocarbons.json",
+              "blob": "31a1853e656b6946f119cd58f7be45b89d8e19d0"
+            }
           ]
         }
       ]

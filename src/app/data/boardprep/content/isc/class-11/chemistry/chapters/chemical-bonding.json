@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-chem-bonding",
+  "title": "Chemical Bonding",
+  "kind": "chemistry",
+  "tagline": "Why atoms join: ionic and covalent models, VSEPR shapes, hybridisation, hydrogen bonding and bond order.",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Written and checked on 12 December 2026 against the ISC Class XI chemistry unit on chemical bonding. Shapes, bond angles, hybridisation and bond orders were rechecked, and the dipole-moment comparison was verified against standard data. External subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Chemistry syllabus (Chemical Bonding; examination year 2027). No textbook passage or board paper was reproduced; every explanation, worked example and question is original practice."
+  },
+  "overview": {
+    "intro": "Atoms bond because the resulting arrangement has lower energy than the separated atoms. The ionic model transfers electrons from a metal to a non-metal and holds the ions together by electrostatic attraction. The covalent model shares electrons between atoms of comparable electronegativity. Neither model is complete on its own: most real bonds lie between the two extremes, which is why Fajans' rules and electronegativity differences matter. Once a bond exists, its length, enthalpy, order and angle determine the shape and reactivity of the molecule. VSEPR theory predicts shapes from electron-pair repulsion, hybridisation explains the geometry in terms of mixed orbitals, and molecular orbital theory explains properties that Lewis structures cannot, such as the paramagnetism of oxygen. The chapter ends with the weaker forces that hold liquids and solids together: hydrogen bonding and metallic bonding.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Physical Chemistry - Chemical Bonding"
+      },
+      {
+        "label": "Octet rule",
+        "value": "Atoms tend to gain, lose or share electrons to reach eight valence electrons"
+      },
+      {
+        "label": "VSEPR order of repulsion",
+        "value": "lone pair-lone pair > lone pair-bond pair > bond pair-bond pair"
+      },
+      {
+        "label": "Bond angle order",
+        "value": "CH4 (109.5 degrees) > NH3 (107 degrees) > H2O (104.5 degrees)"
+      },
+      {
+        "label": "Bond order of O2",
+        "value": "2, with two unpaired electrons in pi* orbitals, so O2 is paramagnetic"
+      },
+      {
+        "label": "Bond order of N2",
+        "value": "3, which explains its very high dissociation enthalpy"
+      },
+      {
+        "label": "Dipole moments",
+        "value": "NH3 1.47 D and NF3 0.24 D, because the lone pair and bond dipoles add differently"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain ionic bonding and use lattice enthalpy to compare the stability of ionic solids.",
+    "Draw Lewis structures for simple molecules and ions and assign formal charges.",
+    "Describe bond length, bond enthalpy, bond order and bond angle, and relate them to bond strength.",
+    "Predict molecular shape and bond angle using VSEPR theory.",
+    "Assign hybridisation and relate it to geometry in common molecules.",
+    "Use molecular orbital theory to calculate bond order and explain magnetism.",
+    "Explain hydrogen bonding, metallic bonding and the difference between intra- and intermolecular forces."
+  ],
+  "learn": [
+    {
+      "id": "ionic-bonding",
+      "title": "Ionic bonding and lattice enthalpy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An ionic bond forms when one atom transfers electrons to another and the resulting ions attract each other. Sodium loses its 3s electron to chlorine, giving Na+ with a neon configuration and Cl- with an argon configuration. The reaction is favourable because the ionisation enthalpy of sodium is more than repaid by the electron gain enthalpy of chlorine and, above all, by the lattice enthalpy released when the ions pack into a crystal. Lattice enthalpy is the energy needed to separate one mole of a solid ionic compound into gaseous ions, so a more negative lattice enthalpy means a more stable solid."
+        },
+        {
+          "type": "paragraph",
+          "text": "Coulomb's law explains the size of the lattice enthalpy: it grows with the product of the ionic charges and falls as the distance between the ion centres grows. Magnesium oxide therefore has a far higher melting point than sodium chloride, because Mg2+ and O2- carry double charges and are also smaller than Na+ and Cl-. The Born-Haber cycle applies Hess's law to the formation of an ionic solid: sublimation of the metal, ionisation of the metal, dissociation of the non-metal, electron gain by the non-metal and lattice formation must add up to the enthalpy of formation. The cycle is how lattice enthalpies are obtained experimentally, since they cannot be measured directly."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pure ionic bonding is an idealisation. Fajans' rules describe the drift towards covalent character: a small, highly charged cation polarises a large anion and shares electron density with it. Lithium chloride is more covalent than sodium chloride because Li+ is smaller and more polarising than Na+. The same reasoning makes aluminium chloride largely covalent, and it explains why some chlorides are soluble in organic solvents and volatilise on heating."
+        }
+      ]
+    },
+    {
+      "id": "covalent-bonding",
+      "title": "Covalent bonding, Lewis structures and bond parameters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A covalent bond is a shared pair of electrons. A Lewis structure shows the valence electrons as dots, with a line for each shared pair. The octet rule guides the structure: each atom ends with eight electrons, except hydrogen, which is satisfied with two. Formal charge, calculated as valence electrons minus non-bonding electrons minus half the bonding electrons, helps choose between possible structures; the structure with formal charges closest to zero is preferred. A coordinate or dative bond is a shared pair in which both electrons come from one atom, as in the formation of NH4+ when ammonia donates its lone pair to a proton."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bond parameters describe the bond once it exists. Bond length is the distance between the nuclei of the bonded atoms. Bond enthalpy is the energy needed to break one mole of the bonds in the gaseous state, so a larger bond enthalpy means a stronger bond. Bond order is the number of shared pairs: single, double or triple. Bond length decreases and bond enthalpy increases as bond order rises, which is why the C-C bond is longer and weaker than the C=C bond, which in turn is longer and weaker than the C#C bond. Bond angle is the angle between two bonds at the central atom and depends on the arrangement of electron pairs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Some molecules cannot be described by one Lewis structure. In carbonate, CO3^2-, the carbon is bonded to three oxygens, and three equivalent structures can be drawn by moving the double bond. The real ion is a resonance hybrid with three equal C-O bonds and a bond order of 1.33. Resonance lowers the energy of the molecule relative to any single contributing structure. Dipole moment is another measurable parameter: it is the product of charge and distance, and it reports whether the bond dipoles in a molecule cancel. Carbon dioxide has two polar C=O bonds arranged at 180 degrees, so the dipoles cancel and the molecule has zero dipole moment; water has two O-H bonds at about 104.5 degrees, so its dipoles add and the molecule is polar."
+        }
+      ]
+    },
+    {
+      "id": "vsepr-and-hybridisation",
+      "title": "VSEPR theory and hybridisation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "VSEPR theory predicts shape from the repulsion between electron pairs around the central atom. Pairs repel in the order lone pair-lone pair > lone pair-bond pair > bond pair-bond pair, so lone pairs squeeze the bond angles smaller. Two electron pairs give a linear arrangement, three give trigonal planar, four give tetrahedral, five give trigonal bipyramidal and six give octahedral. Methane has four bond pairs and a bond angle of 109.5 degrees. Ammonia has three bond pairs and one lone pair, so it is trigonal pyramidal with an angle of 107 degrees. Water has two bond pairs and two lone pairs, so it is bent with an angle of 104.5 degrees. The lone pairs occupy more space and push the bonds closer together."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hybridisation explains the geometry in terms of mixed orbitals. One s and one p orbital give two sp hybrids with 180 degrees between them, as in ethyne. One s and two p orbitals give three sp2 hybrids with 120 degrees, as in ethene and in boron trifluoride. One s and three p orbitals give four sp3 hybrids with 109.5 degrees, as in methane and the ammonium ion. The number of hybrid orbitals equals the number of electron domains around the central atom, so counting domains gives the hybridisation directly: two domains sp, three sp2, four sp3, five sp3d, six sp3d2."
+        },
+        {
+          "type": "table",
+          "caption": "Shapes predicted for common molecules",
+          "columns": ["Molecule", "Electron domains", "Lone pairs", "Shape", "Approximate bond angle"],
+          "rows": [
+            ["CO2", "2", "0", "linear", "180 degrees"],
+            ["BF3", "3", "0", "trigonal planar", "120 degrees"],
+            ["CH4", "4", "0", "tetrahedral", "109.5 degrees"],
+            ["NH3", "4", "1", "trigonal pyramidal", "107 degrees"],
+            ["H2O", "4", "2", "bent", "104.5 degrees"],
+            ["PCl5", "5", "0", "trigonal bipyramidal", "90 and 120 degrees"],
+            ["SF6", "6", "0", "octahedral", "90 degrees"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-orbitals-and-weak-forces",
+      "title": "Molecular orbitals, hydrogen bonds and metallic bonds",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Molecular orbital theory combines atomic orbitals into bonding and antibonding molecular orbitals. Bond order is half the difference between the number of bonding and antibonding electrons. For O2 the configuration gives a bond order of 2, and the last two electrons occupy pi* orbitals singly, so oxygen has two unpaired electrons and is paramagnetic. A Lewis structure cannot explain this, which is why the molecular orbital picture is needed. For N2 the bond order is 3 and all electrons are paired, so nitrogen is diamagnetic and its bond is exceptionally strong."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hydrogen bonding is a strong dipole-dipole attraction between a hydrogen atom bonded to a highly electronegative atom (F, O or N) and a lone pair on a nearby electronegative atom. It is weaker than a covalent bond but much stronger than ordinary dipole-dipole forces, which is why water boils at 100 degrees Celsius while hydrogen sulfide, with weaker intermolecular forces, boils at about -60 degrees Celsius. Hydrogen bonding also explains the high boiling point of hydrogen fluoride, the structure of ice, the solubility of alcohols in water and the secondary structure of proteins."
+        },
+        {
+          "type": "paragraph",
+          "text": "Metallic bonding is described by a lattice of positive metal ions held together by a sea of delocalised valence electrons. The mobile electrons explain electrical and thermal conductivity, malleability and ductility: a metal can be deformed without breaking bonds because the electron sea adjusts to the new ion positions. The strength of the metallic bond rises with the number of delocalised electrons per atom and falls as the ions become larger, which is why magnesium melts at a higher temperature than sodium."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "text": "Do not use hybridisation and VSEPR as competing explanations in an answer. VSEPR predicts the shape from electron-pair repulsion; hybridisation describes the orbitals that produce that shape. A good answer uses one to support the other."
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "VSEPR shapes from two to six electron domains",
+      "description": "Six small diagrams side by side: linear (two domains at 180 degrees), trigonal planar (three at 120 degrees), tetrahedral (four at 109.5 degrees), trigonal bipyramidal (five, with two axial and three equatorial positions), and octahedral (six at 90 degrees). A second row shows the bent shape of water and the pyramidal shape of ammonia after lone pairs are added.",
+      "labels": [
+        "linear",
+        "trigonal planar",
+        "tetrahedral",
+        "trigonal bipyramidal",
+        "octahedral",
+        "lone pair"
+      ]
+    },
+    {
+      "caption": "Hydrogen bonding in water",
+      "description": "Two water molecules drawn with their O-H bonds. A dotted line joins the hydrogen of one molecule to the lone pair on the oxygen of the other, labelled hydrogen bond. The diagram shows why each water molecule can form up to four hydrogen bonds in ice.",
+      "labels": [
+        "O-H covalent bond",
+        "lone pair on oxygen",
+        "hydrogen bond",
+        "second water molecule"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Ionic solids are stabilised by lattice enthalpy, which grows with ionic charge and falls with ionic size.",
+    "Fajans' rules explain the covalent character of small, highly charged cations.",
+    "Formal charge and the octet rule guide the choice of a Lewis structure.",
+    "Bond order rises from single to triple; bond length falls and bond enthalpy rises.",
+    "Lone pairs repel more strongly than bond pairs, so they reduce bond angles.",
+    "The number of electron domains gives the hybridisation: 2 sp, 3 sp2, 4 sp3.",
+    "Molecular orbital theory explains the paramagnetism of oxygen through unpaired pi* electrons.",
+    "Hydrogen bonds are stronger than ordinary dipole-dipole forces but weaker than covalent bonds."
+  ],
+  "examFocus": [
+    "Drawing Lewis structures and assigning formal charges.",
+    "Predicting shape, hybridisation and bond angle with VSEPR.",
+    "Explaining physical properties from intermolecular forces.",
+    "Using bond order to compare bond length and strength.",
+    "Explaining the paramagnetism of oxygen with molecular orbital theory.",
+    "Writing clear explanations that name the electrons and orbitals involved."
+  ],
+  "vocabulary": [
+    {
+      "word": "lattice enthalpy",
+      "meaning": "the energy needed to separate one mole of an ionic solid into gaseous ions",
+      "context": "Magnesium oxide has a larger lattice enthalpy than sodium chloride."
+    },
+    {
+      "word": "formal charge",
+      "meaning": "the charge an atom would carry if all bonding electrons were shared equally",
+      "context": "The formal charges in carbon dioxide are all zero."
+    },
+    {
+      "word": "bond order",
+      "meaning": "the number of electron pairs shared between two atoms",
+      "context": "The bond order of nitrogen is three."
+    },
+    {
+      "word": "resonance",
+      "meaning": "the description of a molecule by two or more equivalent Lewis structures",
+      "context": "Carbonate is a resonance hybrid of three structures."
+    },
+    {
+      "word": "hybridisation",
+      "meaning": "the mixing of atomic orbitals to give new orbitals of equal energy",
+      "context": "The carbon atoms in ethene are sp2 hybridised."
+    },
+    {
+      "word": "dipole moment",
+      "meaning": "a measure of the separation of positive and negative charge in a molecule",
+      "context": "Carbon dioxide has a zero dipole moment because its bond dipoles cancel."
+    },
+    {
+      "word": "paramagnetic",
+      "meaning": "attracted into a magnetic field because of unpaired electrons",
+      "context": "Oxygen is paramagnetic because of two unpaired electrons."
+    },
+    {
+      "word": "hydrogen bond",
+      "meaning": "a strong attraction between H bonded to N, O or F and a lone pair on another atom",
+      "context": "Hydrogen bonding raises the boiling point of water."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-chem-q-bonding-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Which compound is held together mainly by ionic bonds?",
+      "options": [
+        "NaCl",
+        "CO2",
+        "CH4",
+        "HCl"
+      ],
+      "correctIndex": 0,
+      "answer": "NaCl",
+      "explanation": "Sodium transfers an electron to chlorine, and the resulting Na+ and Cl- ions are held in a lattice by electrostatic attraction.",
+      "commonMistake": "Calling HCl ionic because it is a strong acid in water; the pure molecule has a polar covalent bond."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-02",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Explain why magnesium oxide has a much higher melting point than sodium chloride.",
+      "answer": "MgO contains doubly charged ions (Mg2+ and O2-), which are also smaller than Na+ and Cl-. The product of the charges is four times larger and the distance is smaller, so the lattice enthalpy of MgO is much greater and more energy is needed to melt it.",
+      "explanation": "Lattice enthalpy rises with the product of ionic charges and falls with ionic distance.",
+      "commonMistake": "Saying only that magnesium is a stronger metal."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the shape of the ammonia molecule?",
+      "options": [
+        "Tetrahedral",
+        "Trigonal planar",
+        "Trigonal pyramidal",
+        "Bent"
+      ],
+      "correctIndex": 2,
+      "answer": "Trigonal pyramidal",
+      "explanation": "Nitrogen has three bond pairs and one lone pair, so the four electron domains are tetrahedral but the molecular shape is trigonal pyramidal.",
+      "commonMistake": "Choosing tetrahedral because there are four electron domains."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-04",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Arrange CH4, NH3 and H2O in decreasing order of bond angle and explain the order.",
+      "answer": "CH4 (109.5 degrees) > NH3 (107 degrees) > H2O (104.5 degrees). All three have four electron domains, but the number of lone pairs increases from zero to two, and each lone pair repels the bond pairs more strongly than another bond pair does, reducing the angle.",
+      "explanation": "Lone pair-bond pair repulsion is stronger than bond pair-bond pair repulsion.",
+      "commonMistake": "Explaining the order by the size of the central atom."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The hybridisation of each carbon atom in ethyne (C2H2) is:",
+      "options": [
+        "sp3",
+        "sp2",
+        "sp",
+        "sp3d"
+      ],
+      "correctIndex": 2,
+      "answer": "sp",
+      "explanation": "Each carbon has two electron domains, one to hydrogen and one to the other carbon, so the hybridisation is sp and the molecule is linear.",
+      "commonMistake": "Counting the triple bond as three separate domains."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-06",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Use molecular orbital theory to state the bond order and magnetism of the oxygen molecule.",
+      "answer": "O2 has 10 bonding and 6 antibonding electrons, so bond order = (10 - 6)/2 = 2. The last two electrons occupy separate pi* orbitals with parallel spins, so O2 has two unpaired electrons and is paramagnetic.",
+      "explanation": "Bond order is half the difference between bonding and antibonding electrons, and unpaired electrons cause paramagnetism.",
+      "commonMistake": "Drawing a Lewis structure with a double bond and concluding that oxygen is diamagnetic."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-07",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which molecule has a zero dipole moment?",
+      "options": [
+        "H2O",
+        "NH3",
+        "CO2",
+        "SO2"
+      ],
+      "correctIndex": 2,
+      "answer": "CO2",
+      "explanation": "Carbon dioxide is linear, so its two equal C=O bond dipoles point in opposite directions and cancel exactly.",
+      "commonMistake": "Assuming that any molecule with polar bonds must be polar overall."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-08",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Draw the Lewis structure of carbon dioxide and calculate the formal charge on each atom.",
+      "answer": "O=C=O, with two lone pairs on each oxygen and no lone pair on carbon. Formal charge = valence electrons - non-bonding electrons - half the bonding electrons. Carbon: 4 - 0 - 4 = 0. Each oxygen: 6 - 4 - 2 = 0.",
+      "explanation": "The double-bonded structure gives zero formal charge on every atom, which is why it is preferred.",
+      "commonMistake": "Using single bonds and leaving large formal charges on the atoms."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Explain why boron trifluoride is planar with bond angles of 120 degrees.",
+      "answer": "Boron has three bond pairs and no lone pair, so there are three electron domains. Three domains adopt a trigonal planar arrangement with sp2 hybridisation and angles of 120 degrees.",
+      "explanation": "Repulsion is minimised when three domains lie in one plane at 120 degrees.",
+      "commonMistake": "Expecting a pyramidal shape because boron has only six valence electrons."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "How many sigma and pi bonds are present in one molecule of ethyne?",
+      "options": [
+        "2 sigma and 3 pi",
+        "3 sigma and 2 pi",
+        "4 sigma and 1 pi",
+        "5 sigma and 0 pi"
+      ],
+      "correctIndex": 1,
+      "answer": "3 sigma and 2 pi",
+      "explanation": "Ethyne has two C-H sigma bonds and one C-C sigma bond, plus two pi bonds formed from the unhybridised p orbitals.",
+      "commonMistake": "Counting the triple bond as three sigma bonds."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Using Fajans' rules, explain why lithium chloride has more covalent character than sodium chloride.",
+      "answer": "Li+ is smaller than Na+ and therefore has a higher charge density. It polarises the chloride ion more strongly, drawing electron density into the bond and giving LiCl more covalent character.",
+      "explanation": "A small, highly charged cation distorts a large anion and shares electron density with it.",
+      "commonMistake": "Saying that lithium is more metallic than sodium, which would predict the opposite."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-12",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "prompt": "Which substance has the strongest hydrogen bonding between its molecules?",
+      "options": [
+        "HF",
+        "H2O",
+        "NH3",
+        "H2S"
+      ],
+      "correctIndex": 0,
+      "answer": "HF",
+      "explanation": "Fluorine is the most electronegative element, so the H-F...F hydrogen bond is the strongest of the hydrogen bonds listed. H2S does not form hydrogen bonds.",
+      "commonMistake": "Choosing water because it has two hydrogen atoms available."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-13",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Explain why water boils at 100 degrees Celsius while hydrogen sulfide boils at about -60 degrees Celsius.",
+      "answer": "Oxygen is much more electronegative than sulfur, so water molecules form strong intermolecular hydrogen bonds while hydrogen sulfide molecules have only weak dipole-dipole and dispersion forces. Breaking hydrogen bonds needs much more energy, so water has the far higher boiling point.",
+      "explanation": "The difference is in the intermolecular forces, not in the strength of the O-H or S-H covalent bonds.",
+      "commonMistake": "Attributing the difference to the covalent bond strength."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-14",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "State the bond order of nitrogen and explain what it implies about the N-N bond.",
+      "answer": "The bond order of N2 is 3, a triple bond. It implies a short bond and a very high bond dissociation enthalpy, which is why nitrogen is chemically unreactive at room temperature.",
+      "explanation": "Higher bond order means more shared pairs, a shorter bond and a stronger bond.",
+      "commonMistake": "Confusing bond order with the number of atoms in the molecule."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-15",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Carbon tetrachloride has four polar C-Cl bonds but a zero dipole moment because:",
+      "options": [
+        "the C-Cl bonds are not polar",
+        "the molecule is tetrahedral and the bond dipoles cancel",
+        "carbon is more electronegative than chlorine",
+        "the molecule is planar"
+      ],
+      "correctIndex": 1,
+      "answer": "the molecule is tetrahedral and the bond dipoles cancel",
+      "explanation": "In a symmetrical tetrahedron the four equal bond dipoles add to zero.",
+      "commonMistake": "Assuming that polar bonds always give a polar molecule."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-16",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Describe the coordinate bond in the ammonium ion.",
+      "answer": "Ammonia donates its lone pair to a proton, so both electrons of the new N-H bond come from nitrogen. Once formed, all four N-H bonds are equivalent.",
+      "explanation": "A coordinate bond is a shared pair in which one atom supplies both electrons.",
+      "commonMistake": "Saying that the proton contributes an electron to the bond."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-17",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Which molecule is an exception to the octet rule?",
+      "options": [
+        "CH4",
+        "H2O",
+        "BF3",
+        "NH3"
+      ],
+      "correctIndex": 2,
+      "answer": "BF3",
+      "explanation": "Boron in BF3 has only six valence electrons around it, so it does not complete an octet.",
+      "commonMistake": "Counting the fluorine lone pairs as if they belonged to boron."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-18",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Describe metallic bonding and state one property it explains.",
+      "answer": "A metal is a lattice of positive ions surrounded by a sea of delocalised valence electrons. The mobile electrons explain electrical conductivity, because they can move through the lattice when a potential difference is applied.",
+      "explanation": "Delocalised electrons carry charge and allow the lattice to deform without breaking.",
+      "commonMistake": "Describing metallic bonding as electron sharing between two specific atoms."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-19",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Describe the shape of PCl5 and explain why its two bond angles are different.",
+      "answer": "PCl5 is trigonal bipyramidal with sp3d hybridisation. Three chlorines occupy equatorial positions with 120 degrees between them, and two occupy axial positions at 90 degrees to the equatorial bonds. Axial bond pairs experience more repulsion from the three equatorial pairs, so the axial bonds are slightly longer and weaker.",
+      "explanation": "Five electron domains give a trigonal bipyramid, and the two positions are not equivalent.",
+      "commonMistake": "Reporting a single bond angle for all five bonds."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-20",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The shape of the hydronium ion, H3O+, is:",
+      "options": [
+        "trigonal planar",
+        "tetrahedral",
+        "trigonal pyramidal",
+        "linear"
+      ],
+      "correctIndex": 2,
+      "answer": "trigonal pyramidal",
+      "explanation": "Oxygen has three bond pairs and one lone pair, so the electron domains are tetrahedral and the molecular shape is pyramidal.",
+      "commonMistake": "Calling it tetrahedral because it is derived from water."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-21",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 2,
+      "prompt": "Explain resonance in the carbonate ion and state the C-O bond order.",
+      "answer": "Three equivalent Lewis structures can be drawn by placing the double bond on a different oxygen each time. The real ion is a hybrid of the three, with three identical C-O bonds. There are four bonding pairs over three C-O positions, so the bond order is 4/3, about 1.33.",
+      "explanation": "Resonance spreads the bonding electrons equally over equivalent positions and lowers the energy.",
+      "commonMistake": "Saying that the double bond moves rapidly between the oxygens."
+    },
+    {
+      "id": "isc-11-chem-q-bonding-22",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "The dipole moment of NH3 is 1.47 D, while that of NF3 is only 0.24 D. Explain the difference.",
+      "answer": "In NH3 the lone pair on nitrogen and the three N-H bond dipoles point in the same direction, so they add to a large resultant. In NF3 the N-F bond dipoles point away from nitrogen, roughly opposite to the lone-pair moment, so they largely cancel and the resultant is small.",
+      "explanation": "The molecular dipole moment is the vector sum of all bond dipoles and the lone-pair moment.",
+      "commonMistake": "Assuming that the more electronegative fluorine must increase the dipole moment."
+    }
+  ]
+}

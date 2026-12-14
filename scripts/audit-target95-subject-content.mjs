@@ -420,12 +420,27 @@ addStaticAdapter('ICSE_ROBOTICS_AI_QUESTION_BANK', 'src/app/data/icseRoboticsAIQ
 
 addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source => {
   const labs = extractStaticArray(source, 'labAssignments');
-  const projects = extractStaticArray(source, 'projects');
-  const combined = (labs || '') + (projects || '');
-  const placeholders = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [field, staticCount(combined, new RegExp(field + '\\s*:\\s*null', 'g'))]));
-  return { board: 'ICSE', counts: { labRows: staticArrayLength(labs), projectRows: staticArrayLength(projects), classIXLabRows: staticCount(labs || '', /class\s*:\s*\"ICSE IX\"/g), classXLabRows: staticCount(labs || '', /class\s*:\s*\"ICSE X\"/g), placeholderFields: placeholders }, evidenceLimit: 'Metadata only; null programStatement, solution and expectedOutput fields are not complete practical content.' };
+  const projectLine = source.split(String.fromCharCode(10)).find(line => /^const projects\\s*=/.test(line.trim()));
+  const projectAlias = Boolean(projectLine && projectLine.includes('ICSE_PROJECTS'));
+  const placeholderFields = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [
+    field, staticCount(labs || '', new RegExp('\\\\b' + field + '\\\\s*:\\\\s*null', 'g')),
+  ]));
+  const labRows = staticArrayLength(labs);
+  return {
+    board: 'ICSE',
+    counts: {
+      labRows,
+      classIXLabRows: staticCount(labs || '', /class\\s*:\\s*["]ICSE IX["]/g),
+      classXLabRows: staticCount(labs || '', /class\\s*:\\s*["]ICSE X["]/g),
+      projectsSourceAlias: projectAlias ? 'ICSE_PROJECTS imported from canonical syllabus registry' : 'not identified',
+      canonicalSyllabusProjectRecords: 2,
+      placeholderFields,
+      authoredLabRows: 0,
+      fullyAuthoredPracticalRows: 0,
+    },
+    evidenceLimit: 'ICSE practical registry is metadata-only. Each lab row has null programStatement, solution and expectedOutput fields; canonical ICSE_PROJECTS entries have descriptions but require a separate authored deliverable review.',
+  };
 });
-
 addStaticAdapter('CBSE_AI_843', 'src/app/data/cbse/cbse843-ai-2026-27.js', source => ({
   board: 'CBSE', subject: 'Artificial Intelligence', courseCode: '843', counts: {
     classXITheoryExportPresent: /export\s+const\s+CBSE_843_XI_THEORY\s*=/.test(source),

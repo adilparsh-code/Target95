@@ -104,7 +104,7 @@ for (const classSlug of CLASSES) {
     ids.add(chapter.id);
     if (slugs.has(chapter.slug)) fail(`${classSlug}: duplicate registry chapter slug ${chapter.slug}`);
     slugs.add(chapter.slug);
-    if (chapter.status !== 'draft' && !(classSlug === 'class-9' && chapter.slug === 'julius-caesar-acts-1-2' && section === 'literature')) {
+    if (chapter.status !== 'draft') {
       fail(`${classSlug}/${chapter.slug}: unreviewed English content must remain draft`);
     }
     if (typeof chapter.blurb !== 'string' || chapter.blurb.length < 40 || !/[.!?]$/.test(chapter.blurb)) {
@@ -128,6 +128,7 @@ for (const classSlug of CLASSES) {
     catch (error) { fail(`${relative}: invalid JSON: ${error.message}`); continue; }
     if (lesson.id !== chapter.id) fail(`${relative}: lesson id ${lesson.id} does not match registry id ${chapter.id}`);
     if (lesson.reviewStatus !== 'draft') fail(`${relative}: unreviewed lesson must have reviewStatus=draft`);
+    if (chapter.status !== lesson.reviewStatus) fail(`${relative}: registry status ${chapter.status} does not match lesson reviewStatus ${lesson.reviewStatus}`);
     if (section === 'language' && (!Array.isArray(lesson.vocabulary) || lesson.vocabulary.length < 4)) {
       fail(`${relative}: language lesson needs at least four vocabulary entries`);
     }

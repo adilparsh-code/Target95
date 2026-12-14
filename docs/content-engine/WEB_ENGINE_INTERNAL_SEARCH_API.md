@@ -96,3 +96,14 @@ Expected upstream JSON shape:
 Each result is normalised through the shared external-result contract. Only credential-free HTTPS endpoint URLs are accepted, redirect following is disabled, response JSON is streamed with a 256 KiB cap, result count is limited to eight, and requests time out after five seconds. Invalid URLs and malformed rows are dropped. Citation metadata is generated from the canonical URL and includes its validated domain and retrieval time.
 
 The default placeholder endpoint is deliberately non-functional. Without `WEB_SEARCH_API_KEY`, the adapter returns `provider_unconfigured` and does not perform network I/O. A real provider must be selected and its response shape verified before setting production environment variables.
+
+
+## Phase 4 — ACE UI integration
+
+The existing `StudentGlobalSearch` component now calls the authenticated same-origin `POST /api/search` endpoint. It sends only the query and current board/class/subject filters; user identity and profile fields are not included. The UI retains the existing modal and adds:
+
+- 300 ms debouncing and request cancellation when the query/modal changes.
+- Existing Arrow Up/Down, Enter, Escape and clear interactions.
+- Separate Target95 and Web references sections.
+- Internal navigation restricted to local paths; external navigation restricted to HTTPS and opened with `noopener,noreferrer`.
+- Loading, no-results, request-error, provider-unconfigured and provider-unavailable states.

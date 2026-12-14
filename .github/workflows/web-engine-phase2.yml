@@ -1,12 +1,12 @@
-name: Web Engine Phase 3
+name: Web Engine Phase 4 ACE UI
 
 on:
   push:
     branches:
-      - feat/web-engine-phase3-external
+      - feat/web-engine-phase4-ace-ui
   pull_request:
     branches:
-      - feat/web-engine-api
+      - feat/web-engine-phase3-external
 
 permissions:
   contents: read
@@ -26,6 +26,8 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run Web Engine focused tests
         run: npm run test:web-engine
+      - name: Run ACE UI contract tests
+        run: node --test test/web-engine-ace-ui-contract.test.mjs
       - name: Run repository regression tests
         run: npm test
       - name: Run ESLint

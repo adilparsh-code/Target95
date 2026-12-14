@@ -131,11 +131,11 @@ test("bookmarks still resolve through the catalog (search change does not touch 
   assert.equal(api.resolveBookmarkedQuestion({ chapter: first.chapterSlug, questionId: first.id }).status, "found");
 });
 
-test("the search component imports the projection, never the content catalog", () => {
+test("ACE search uses the authenticated server API and never imports client-side question content", () => {
   const source = fs.readFileSync(path.join(process.cwd(), "src/app/components/StudentGlobalSearch.jsx"), "utf8");
-  assert.match(source, /import\("@\/lib\/content\/searchIndex"\)/);
-  assert.doesNotMatch(source, /@\/lib\/content["']/);
-  assert.doesNotMatch(source, /questionBank|staticSource|javaChapterQuestionBank/);
+  assert.match(source, /fetch\("\/api\/search"/);
+  assert.match(source, /credentials: "same-origin"/);
+  assert.doesNotMatch(source, /@\/lib\/content|questionBank|staticSource|javaChapterQuestionBank/);
   const wrapper = fs.readFileSync(path.join(process.cwd(), "src/lib/content/searchIndex.js"), "utf8");
   assert.doesNotMatch(wrapper, /staticSource|questionBank|lib\/content\/index/);
 });

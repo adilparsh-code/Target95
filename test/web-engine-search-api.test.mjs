@@ -298,6 +298,7 @@ test("returns only allow-listed internal DTO fields and never answer, explanatio
   }
   assert.deepEqual(body.webResults, []);
   assert.equal(body.status, "internal_only");
+  assert.equal(body.webStatus, "provider_unconfigured");
 });
 
 test("returns a generic unavailable response when internal search fails", async () => {
@@ -320,7 +321,6 @@ test("keeps internal results when external search is unconfigured or fails", asy
   assert.equal(unconfiguredBody.internalResults.length, 1);
   assert.deepEqual(unconfiguredBody.webResults, []);
   assert.equal(unconfiguredBody.webStatus, "provider_unconfigured");
-  assert.equal(unconfiguredBody.status, "internal_only");
 
   const { handler: failure } = makeHandler({
     searchExternal: async () => { throw new Error("vendor private detail"); },
@@ -332,6 +332,20 @@ test("keeps internal results when external search is unconfigured or fails", asy
   assert.deepEqual(failureBody.webResults, []);
   assert.equal(failureBody.webStatus, "provider_unavailable");
   assert.equal(JSON.stringify(failureBody).includes("vendor private detail"), false);
+});
+
+test("bounds a hung external provider and returns internal results", async () => {
+  const { handler } = makeHandler({
+    externalTimeoutMs: 20,
+    searchExternal: () => new Promise(() => {}),
+  });
+
+  const response = await handler(requestFor(validBody));
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.internalResults.length, 1);
+  assert.deepEqual(body.webResults, []);
+  assert.equal(body.webStatus, "provider_timeout");
 });
 
 test("returns validated external citations in a distinct lane", async () => {

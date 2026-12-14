@@ -81,6 +81,10 @@ export default async function ChapterPage({ params }) {
                 <figure key={figure.caption} className="rounded-xl border border-slate-200 p-4">
                   <figcaption className="font-semibold text-slate-800"><MathText>{figure.caption}</MathText></figcaption>
                   {figure.description && <p className="mt-2 text-sm text-slate-600"><MathText>{figure.description}</MathText></p>}
+                  {figure.src && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={figure.src} alt={figure.caption} className="mx-auto mt-3 h-auto w-full max-w-md rounded-lg" />
+                  )}
                   {figure.labels?.length > 0 && (
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {figure.labels.map((label) => (

@@ -106,6 +106,23 @@
       ]
     },
     {
+      "id": "vapour-density",
+      "title": "Vapour Density",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Vapour density of a gas is the ratio of the mass of a certain volume of the gas to the mass of the same volume of hydrogen at the same temperature and pressure. It has no unit."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Relative molecular mass = 2 × vapour density.",
+            "Example: a gas of vapour density 32 has relative molecular mass 64."
+          ]
+        }
+      ]
+    },
+    {
       "id": "percentage-composition-and-formulae",
       "title": "Percentage Composition, Empirical and Molecular Formulae",
       "blocks": [
@@ -160,6 +177,28 @@
       ]
     },
     {
+      "id": "stp-vd-and-worked-numericals",
+      "title": "STP, Vapour Density and Worked Numericals",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "STP means 0°C (273 K) and 1 atmosphere (760 mm of mercury). One mole of any gas occupies 22.4 litres at STP.",
+            "Atomicity is the number of atoms in one molecule: He 1, O₂ 2, O₃ 3.",
+            "Vapour density = mass of a volume of gas ÷ mass of the same volume of hydrogen. By Avogadro's law this is mass of one molecule of gas ÷ mass of one molecule of H₂. Since H₂ has mass 2, molecular mass = 2 × vapour density."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Mass and volume: 10 g of CaCO₃ reacts with excess HCl. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. Moles of CaCO₃ = 10 ÷ 100 = 0.1. So CO₂ = 0.1 mol = 0.1 × 22.4 = 2.24 L at STP, and CaCl₂ = 0.1 × 111 = 11.1 g."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gas volumes: CH₄ + 2O₂ → CO₂ + 2H₂O. 200 cm³ of methane needs 400 cm³ of oxygen and gives 200 cm³ of carbon dioxide, all measured at the same temperature and pressure."
+        }
+      ]
+    },
+    {
       "id": "problem-solving-strategies",
       "title": "Problem-Solving Strategies and Accuracy",
       "blocks": [
@@ -183,45 +222,6 @@
               "note": "Use molar volume for gaseous substances."
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "vapour-density",
-      "title": "Vapour Density",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Vapour density of a gas is the ratio of the mass of a certain volume of the gas to the mass of the same volume of hydrogen at the same temperature and pressure. It has no unit."
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "Relative molecular mass = 2 × vapour density.",
-            "Example: a gas of vapour density 32 has relative molecular mass 64."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "stp-vd-and-worked-numericals",
-      "title": "STP, Vapour Density and Worked Numericals",
-      "blocks": [
-        {
-          "type": "bullets",
-          "items": [
-            "STP means 0°C (273 K) and 1 atmosphere (760 mm of mercury). One mole of any gas occupies 22.4 litres at STP.",
-            "Atomicity is the number of atoms in one molecule: He 1, O₂ 2, O₃ 3.",
-            "Vapour density = mass of a volume of gas ÷ mass of the same volume of hydrogen. By Avogadro's law this is mass of one molecule of gas ÷ mass of one molecule of H₂. Since H₂ has mass 2, molecular mass = 2 × vapour density."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Mass and volume: 10 g of CaCO₃ reacts with excess HCl. CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂. Moles of CaCO₃ = 10 ÷ 100 = 0.1. So CO₂ = 0.1 mol = 0.1 × 22.4 = 2.24 L at STP, and CaCl₂ = 0.1 × 111 = 11.1 g."
-        },
-        {
-          "type": "paragraph",
-          "text": "Gas volumes: CH₄ + 2O₂ → CO₂ + 2H₂O. 200 cm³ of methane needs 400 cm³ of oxygen and gives 200 cm³ of carbon dioxide, all measured at the same temperature and pressure."
         }
       ]
     }
@@ -605,6 +605,38 @@
       "prompt": "What volume of oxygen is needed to burn 500 cm³ of propane completely, and what volume of CO₂ is formed? C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       "answer": "By Gay-Lussac's law, 1 volume of propane needs 5 volumes of oxygen and gives 3 volumes of carbon dioxide. Oxygen = 2500 cm³, CO₂ = 1500 cm³.",
       "explanation": "State the volume ratio before calculating."
+    },
+    {
+      "id": "icse-10-chem-ar-mole-concept-and-stoichiometry-1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "prompt": "Assertion (A): Equal volumes of hydrogen and oxygen at the same temperature and pressure have equal numbers of molecules. Reason (R): Hydrogen and oxygen molecules have the same mass.",
+      "options": [
+        "Both A and R are true, and R is the correct explanation of A.",
+        "Both A and R are true, but R is not the correct explanation of A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correctIndex": 2,
+      "answer": "A is true, but R is false.",
+      "explanation": "Explanation: Avogadro's law does not depend on molecular mass."
+    },
+    {
+      "id": "icse-10-chem-ar-mole-concept-and-stoichiometry-2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The volume occupied by 8.5 g of ammonia at STP is (N = 14, H = 1)",
+      "options": [
+        "22.4 L",
+        "8.5 L",
+        "5.6 L",
+        "11.2 L"
+      ],
+      "correctIndex": 3,
+      "answer": "11.2 L",
+      "explanation": "Explanation: 8.5 g is 0.5 mol."
     }
   ]
 }

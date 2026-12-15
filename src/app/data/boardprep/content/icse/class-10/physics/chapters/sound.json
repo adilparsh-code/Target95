@@ -4,13 +4,13 @@
   "title": "Sound",
   "kind": "physics",
   "tagline": "Study reflection of sound, echo, resonance and characteristics of sound waves.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "thirdParty": "ICSE Class 10 Physics syllabus scope for the named chapter (inferred from standard board-prescribed topic titles); CISCE primary document not directly fetched in this environment. Content independently authored for Target95 BoardPrep.",
+    "thirdParty": "Mapped to the official CISCE ICSE Examination Year 2027 Physics syllabus (official PDF: https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf). Sound coverage is restricted to the listed Class X scope: reflection of sound, echoes/reverberation, vibrations/resonance, and loudness, pitch and quality. Content is independently authored for Target95 BoardPrep.",
     "boardprep": "Original explanations, examples, figure descriptions and practice questions drafted for revision; not copied from textbooks or question banks."
   },
   "overview": {
-    "intro": "Sound is a mechanical wave produced by vibrating objects and transmitted through a medium. This chapter examines reflection of sound, echo and its applications, conditions for hearing distinct echoes, resonance and natural frequency, and characteristics of sound such as loudness, pitch and quality. Numerical problems involving speed of sound and echo distances are also included.",
+    "intro": "Sound is a mechanical wave produced by vibrating objects and transmitted through a medium. This chapter covers reflection of sound, echoes and reverberation, free and forced vibrations, resonance, and the characteristics of sound—loudness, pitch and quality.",
     "facts": [
       {
         "label": "Nature",
@@ -21,21 +21,21 @@
         "value": "Minimum distance ~17 m (air, ~0.1 s persistence)"
       },
       {
-        "label": "Speed relation",
-        "value": "v = fλ"
-      },
-      {
         "label": "Resonance",
         "value": "Large amplitude when driving frequency matches natural frequency"
+      },
+      {
+        "label": "Echo distance",
+        "value": "d = vt/2 (sound travels to the reflector and back)"
       }
     ]
   },
   "learningOutcomes": [
-    "Describe reflection of sound and conditions for formation of echo and reverberation.",
-    "Solve numerical problems involving echo, speed, distance and time.",
-    "Explain free vibrations, forced vibrations and resonance with examples.",
-    "Relate loudness, pitch and quality to amplitude, frequency and waveform.",
-    "Identify applications of echo and resonance in practical situations."
+    "Explain reflection of sound, echoes and their uses, including the basic principle of SONAR.",
+    "Explain reverberation and solve numerical problems based on echo time and distance.",
+    "Distinguish natural, damped and forced vibrations and explain resonance with suitable examples.",
+    "Relate loudness, pitch and quality to amplitude, frequency and waveform, and identify sound intensity and sound level in decibels.",
+    "Explain noise pollution, its sources, effects and ways to reduce it, and apply sound concepts to everyday situations."
   ],
   "learn": [
     {
@@ -48,19 +48,15 @@
         },
         {
           "type": "paragraph",
-          "text": "An echo is the repetition of sound heard after reflection from a distant surface. To hear a distinct echo, the reflected sound must reach the ear at least about 0.1 s after the original sound due to persistence of hearing. At a speed of about 340 m/s in air, this requires the reflecting surface to be at least about 17 m away (total distance travelled ~34 m)."
+          "text": "An echo is the repetition of sound heard after reflection from a distant surface. To hear a distinct echo, the reflected sound must reach the ear at least about 0.1 s after the original sound due to persistence of hearing. At a speed of about 340 m/s in air, this requires the reflecting surface to be about 17 m away (the sound travels roughly 34 m in total)."
         },
         {
-          "type": "examples",
+          "type": "bullets",
           "items": [
-            {
-              "text": "Clapping near a distant wall and hearing the sound again.",
-              "note": "The reflected sound is the echo."
-            },
-            {
-              "text": "Total distance = 2d, so d = vt/2 for echo problems.",
-              "note": "Sound travels to the reflector and back."
-            }
+            "Bats and dolphins use reflected sound for locating objects and navigating.",
+            "Fishermen use echo-sounding techniques to estimate water depth.",
+            "Medical ultrasound uses reflected high-frequency sound to form images of internal structures.",
+            "For a reflecting surface at distance d, the sound travels a round-trip distance 2d; hence d = vt/2."
           ]
         }
       ]
@@ -75,15 +71,15 @@
         },
         {
           "type": "paragraph",
-          "text": "Echoes are used in applications such as SONAR (Sound Navigation and Ranging) to measure depth of seas and locate underwater objects, in medical ultrasonography to image internal organs, and in determining distances or detecting obstacles. These methods rely on measuring the time taken for reflected sound or ultrasound to return."
+          "text": "SONAR (Sound Navigation and Ranging) uses reflected ultrasonic pulses to locate underwater objects or measure water depth. A transmitter sends a pulse towards the object; the receiver detects the echo. If the round-trip time is t and the speed of sound in water is v, the distance to the object is d = vt/2."
         },
         {
           "type": "bullets",
           "items": [
-            "Distinct echo requires sufficient time gap and distance.",
-            "Reverberation is due to multiple reflections in enclosed spaces.",
-            "SONAR uses ultrasonic waves in water for ranging and detection.",
-            "Absorbing materials reduce unwanted reflections."
+            "An echo is a distinct repetition caused by reflection from a sufficiently distant surface.",
+            "Repeated reflections in an enclosed space produce reverberation.",
+            "Soft, porous materials reduce unwanted reflections and improve clarity in halls.",
+            "SONAR determines distance from the time taken by a sound pulse to travel to an object and return."
           ]
         }
       ]
@@ -94,27 +90,23 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "When a body vibrates with its own natural frequency without external periodic force after being disturbed, it undergoes free (natural) vibrations, such as a tuning fork struck gently. When a body is made to vibrate by an external periodic force, it undergoes forced vibrations, and its frequency becomes that of the applied force."
+          "text": "When a body vibrates with its own natural frequency without an external periodic force after being disturbed, it undergoes free (natural) vibrations. When a body is made to vibrate by an external periodic force, it undergoes forced vibrations, and its frequency becomes that of the applied force."
         },
         {
           "type": "paragraph",
-          "text": "Resonance occurs when the frequency of the applied force equals the natural frequency of a body, causing it to vibrate with maximum amplitude. Examples include a tuning fork causing another identical fork to sound loudly, and air columns resonating in musical instruments. Resonance can be useful but may also be destructive if amplitudes become excessive."
+          "text": "Damped vibrations are vibrations whose amplitude gradually decreases with time because energy is dissipated by resistive forces such as friction or air resistance. The body may continue to oscillate with decreasing amplitude until the vibrations die away."
         },
         {
-          "type": "terms",
+          "type": "paragraph",
+          "text": "Resonance occurs when the frequency of the applied periodic force equals the natural frequency of a body, causing it to vibrate with maximum amplitude. Examples include one tuning fork causing another identical fork to vibrate strongly and air columns resonating in musical instruments. Resonance can be useful but may also be destructive if amplitudes become excessive."
+        },
+        {
+          "type": "bullets",
           "items": [
-            {
-              "term": "Natural frequency",
-              "meaning": "Frequency at which a body vibrates freely when disturbed."
-            },
-            {
-              "term": "Resonance",
-              "meaning": "Phenomenon of large-amplitude vibration when driving frequency equals natural frequency."
-            },
-            {
-              "term": "Reverberation",
-              "meaning": "Persistence of sound due to repeated reflections in an enclosure."
-            }
+            "Natural vibrations: a tuning fork vibrating after being struck.",
+            "Damped vibrations: a swing gradually coming to rest because of air resistance and friction.",
+            "Forced vibrations: a body vibrating under a continuous external periodic force.",
+            "Resonance: large-amplitude forced vibration when driving frequency equals natural frequency."
           ]
         }
       ]
@@ -125,59 +117,45 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Sounds are characterised by loudness, pitch and quality (timbre). Loudness is the sensation related to the amplitude of vibration; greater amplitude produces a louder sound. It is also influenced by distance from source and area of the vibrating body. Pitch is related to frequency: higher frequency sounds have higher pitch."
+          "text": "Sounds are characterised by loudness, pitch and quality (timbre). Loudness is the sensation related mainly to the amplitude of vibration; greater amplitude generally produces a louder sound. Sound intensity is an objective physical quantity, while loudness is subjective. Sound level is commonly expressed in decibels (dB)."
         },
         {
           "type": "paragraph",
-          "text": "Quality or timbre enables us to distinguish between sounds of the same loudness and pitch produced by different sources, such as different musical instruments or voices. It depends on the waveform, which is determined by the fundamental frequency and overtones present in the sound."
-        },
-        {
-          "type": "table",
-          "caption": "Characteristics of sound",
-          "columns": [
-            "Characteristic",
-            "Depends on",
-            "Effect perceived"
-          ],
-          "rows": [
-            [
-              "Loudness",
-              "Amplitude",
-              "Soft or loud sound"
-            ],
-            [
-              "Pitch",
-              "Frequency",
-              "Shrill (high) or flat (low) sound"
-            ],
-            [
-              "Quality (timbre)",
-              "Waveform/overtones",
-              "Distinguishes different sources"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "id": "numericals-and-wave-relations",
-      "title": "Wave Relations and Numerical Problems",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "The relation between speed (v), frequency (f) and wavelength (λ) of a wave is v = fλ. For sound, speed depends on the medium and its conditions, while frequency is determined by the source. In echo problems, the sound travels to the reflecting surface and back, so the total distance is twice the distance between source and reflector."
-        },
-        {
-          "type": "paragraph",
-          "text": "When solving numericals, convert units consistently and identify whether the given time corresponds to one-way or two-way travel. For multiple echoes or time intervals, interpret the situation carefully. Clear steps and correct formula selection are important for accurate answers."
+          "text": "Pitch is related to frequency: higher frequency sounds have higher pitch. Quality or timbre enables us to distinguish between sounds of the same loudness and pitch produced by different sources. It depends on the waveform and the combination of the fundamental frequency and overtones."
         },
         {
           "type": "bullets",
           "items": [
-            "Use d = vt/2 for simple echo distance calculations.",
-            "Persistence of hearing is about 0.1 s for distinct echo condition.",
-            "Pitch increases with frequency; loudness increases with amplitude.",
-            "Resonance gives maximum amplitude at natural frequency."
+            "Loudness: subjective perception; associated mainly with amplitude.",
+            "Intensity: objective sound power transmitted per unit area.",
+            "Sound level: expressed in decibels (dB); the unit is required at this level.",
+            "Pitch: related to frequency.",
+            "Quality (timbre): related to waveform."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Noise pollution is unwanted or excessive sound that disturbs people or the environment. Common sources include road traffic and unnecessary honking, construction work, industrial machinery, aircraft and amplified music or loudspeakers. Prolonged exposure to high sound levels can cause hearing damage and may contribute to stress, sleep disturbance and reduced concentration."
+        },
+        {
+          "type": "paragraph",
+          "text": "Noise can be reduced at its source by maintaining machinery, using silencers and avoiding unnecessary honking or excessive amplification. Acoustic enclosures and sound barriers reduce transmission; careful zoning and green belts can separate noisy activities from homes, schools and hospitals. Ear protection is appropriate where high noise cannot otherwise be avoided."
+        }
+      ]
+    },
+    {
+      "id": "echo-numericals",
+      "title": "Numerical Problems on Echo",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a distinct echo, the reflected sound must reach the listener after the persistence-of-hearing interval (about 0.1 s). If the speed of sound is v and the measured echo time is t, sound travels to the reflecting surface and back, so the distance d is d = vt/2."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Example: an echo is heard after 0.4 s and sound travels at 340 m/s. Distance = (340 × 0.4)/2 = 68 m.",
+            "For a reflecting wall 20 m away, the sound travels 40 m in total before returning."
           ]
         }
       ]
@@ -198,34 +176,45 @@
     }
   ],
   "keyPoints": [
-    "Sound is a longitudinal mechanical wave that requires a material medium.",
-    "Echo is heard when reflected sound reaches after about 0.1 s; minimum distance in air is about 17 m.",
-    "In echo problems, sound travels to and fro, so distance = vt/2.",
-    "Reverberation is persistence of sound due to repeated reflections in enclosed spaces.",
-    "Resonance occurs when driving frequency equals natural frequency, producing large amplitude.",
-    "Loudness depends on amplitude, pitch on frequency and quality on waveform.",
-    "Wave relation v = fλ connects speed, frequency and wavelength.",
-    "SONAR and ultrasonography use reflected sound/ultrasound for detection and imaging.",
-    "Hard surfaces reflect sound well; soft materials absorb sound.",
-    "Correct time and distance interpretation is essential in numerical problems."
+    "Sound is a mechanical wave and requires a material medium.",
+    "Reflection of sound follows the laws of reflection.",
+    "An echo is a distinct reflected sound; its uses include locating objects and measuring depth.",
+    "SONAR sends ultrasonic pulses and calculates distance from the round-trip echo time.",
+    "Reverberation is the persistence of sound due to repeated reflections.",
+    "Damped vibrations have decreasing amplitude because energy is dissipated.",
+    "Free vibrations occur at natural frequency; forced vibrations are driven by an external periodic force.",
+    "Resonance occurs when driving frequency equals natural frequency and produces large amplitude.",
+    "Loudness is subjective and related mainly to amplitude; intensity is objective; sound level is expressed in dB.",
+    "Pitch is associated with frequency and quality with waveform.",
+    "Noise pollution is unwanted or excessive sound; common sources include traffic, construction, industry and loud amplification.",
+    "Noise pollution can affect hearing, sleep, concentration and well-being; reduce it at source and along its path, and use ear protection where necessary."
   ],
   "examFocus": [
-    "Define echo and state conditions for hearing a distinct echo.",
-    "Solve numericals using d = vt/2 and v = fλ.",
-    "Differentiate free vibrations, forced vibrations and resonance.",
-    "Explain loudness, pitch and quality with their physical factors.",
-    "Describe applications of echo such as SONAR.",
-    "Explain how reverberation is reduced in halls.",
-    "Give examples illustrating resonance."
+    "State the laws of reflection of sound.",
+    "Define echo and explain the condition for hearing a distinct echo; give uses of echoes.",
+    "Explain the basic principle of SONAR and solve simple distance/depth problems using d = vt/2.",
+    "Explain reverberation and methods of reducing it in halls.",
+    "Differentiate natural, damped and forced vibrations.",
+    "Explain resonance with examples.",
+    "Explain loudness, intensity, pitch and quality, and state the factors associated with each; state dB as the unit of sound level.",
+    "Define noise pollution; state common sources and effects, and suggest practical measures to reduce it."
   ],
   "vocabulary": [
     {
       "word": "Echo",
-      "meaning": "Repetition of sound due to reflection from a distant surface."
+      "meaning": "Distinct repetition of sound due to reflection from a distant surface."
     },
     {
       "word": "Reverberation",
       "meaning": "Persistence of sound in a space due to repeated reflections."
+    },
+    {
+      "word": "SONAR",
+      "meaning": "Sound Navigation and Ranging; uses reflected sound pulses to locate underwater objects or measure depth."
+    },
+    {
+      "word": "Damped vibrations",
+      "meaning": "Vibrations whose amplitude gradually decreases because energy is dissipated."
     },
     {
       "word": "Resonance",
@@ -233,11 +222,19 @@
     },
     {
       "word": "Natural frequency",
-      "meaning": "Frequency at which a system vibrates when disturbed freely."
+      "meaning": "Frequency at which a body vibrates freely when disturbed."
     },
     {
       "word": "Loudness",
-      "meaning": "Perceived intensity of sound related mainly to amplitude."
+      "meaning": "Subjective perception of sound strength, related mainly to amplitude."
+    },
+    {
+      "word": "Intensity",
+      "meaning": "Objective sound power transmitted per unit area."
+    },
+    {
+      "word": "Decibel",
+      "meaning": "Unit used to express sound level (dB)."
     },
     {
       "word": "Pitch",
@@ -245,27 +242,19 @@
     },
     {
       "word": "Quality",
-      "meaning": "Timbre that distinguishes sounds of same loudness and pitch from different sources."
-    },
-    {
-      "word": "Amplitude",
-      "meaning": "Maximum displacement in a vibration, related to loudness."
-    },
-    {
-      "word": "Frequency",
-      "meaning": "Number of vibrations per second, measured in hertz."
-    },
-    {
-      "word": "Wavelength",
-      "meaning": "Distance between successive compressions or equivalent points in a wave."
-    },
-    {
-      "word": "SONAR",
-      "meaning": "Technique using sound/ultrasound reflection to detect objects or measure depth."
+      "meaning": "Timbre that distinguishes sounds of the same loudness and pitch from different sources."
     },
     {
       "word": "Persistence of hearing",
       "meaning": "Time for which the sensation of sound remains in the ear, about 0.1 s."
+    },
+    {
+      "word": "Noise pollution",
+      "meaning": "Unwanted or excessive sound that disturbs people or the environment."
+    },
+    {
+      "word": "Sound barrier",
+      "meaning": "A physical barrier that reduces the transmission of noise from a source to nearby areas."
     }
   ],
   "questions": [
@@ -342,24 +331,6 @@
       "origin": "practice"
     },
     {
-      "id": "icse-10-phy-q-sound-05",
-      "type": "mcq",
-      "difficulty": "medium",
-      "marks": 1,
-      "prompt": "If the speed of sound in air is 340 m/s, the minimum distance of a reflecting surface for a distinct echo is about:",
-      "options": [
-        "17 m",
-        "10 m",
-        "34 m",
-        "68 m"
-      ],
-      "correctIndex": 0,
-      "answer": "17 m",
-      "explanation": "Total distance = v × t = 340 × 0.1 = 34 m, so one-way distance = 17 m.",
-      "commonMistake": "Divide by 2 because sound travels to the reflector and back.",
-      "origin": "practice"
-    },
-    {
       "id": "icse-10-phy-q-sound-06",
       "type": "mcq",
       "difficulty": "easy",
@@ -382,16 +353,16 @@
       "type": "mcq",
       "difficulty": "medium",
       "marks": 1,
-      "prompt": "The relation between speed, frequency and wavelength of sound is:",
+      "prompt": "SONAR is primarily used to:",
       "options": [
-        "v = f/λ",
-        "v = λ/f",
-        "v = fλ",
-        "f = vλ"
+        "measure the speed of light",
+        "locate underwater objects and measure water depth",
+        "measure air pressure",
+        "produce visible light"
       ],
-      "correctIndex": 2,
-      "answer": "v = fλ",
-      "explanation": "Wave speed equals the product of frequency and wavelength.",
+      "correctIndex": 1,
+      "answer": "locate underwater objects and measure water depth",
+      "explanation": "SONAR sends sound pulses and uses their reflected echoes to estimate distance or depth.",
       "commonMistake": "Keep the variables in the correct positions.",
       "origin": "practice"
     },
@@ -502,17 +473,6 @@
       "origin": "practice"
     },
     {
-      "id": "icse-10-phy-q-sound-17",
-      "type": "long",
-      "difficulty": "hard",
-      "marks": 4,
-      "prompt": "Describe how SONAR is used to determine the depth of the sea.",
-      "answer": "In SONAR, an ultrasonic pulse is transmitted from a ship towards the seabed. The pulse reflects from the seabed and returns as an echo to a receiver on the ship. The time interval between transmission and reception is measured. Since the sound travels down and up, the depth d is calculated using d = vt/2, where v is the speed of sound in seawater and t is the total time taken. This method allows accurate measurement of sea depth and detection of underwater objects.",
-      "explanation": "Echo timing and known speed of sound in water give the distance.",
-      "commonMistake": "Use half the total time or divide total distance by 2.",
-      "origin": "practice"
-    },
-    {
       "id": "icse-10-phy-q-sound-18",
       "type": "long",
       "difficulty": "hard",
@@ -539,21 +499,10 @@
       "type": "analytical",
       "difficulty": "hard",
       "marks": 4,
-      "prompt": "Two tuning forks of frequencies 256 Hz and 512 Hz are sounded separately. Compare the pitch and state which has the higher pitch. If both produce waves in air at 340 m/s, compare their wavelengths.",
-      "answer": "Pitch depends on frequency, so the 512 Hz tuning fork produces a sound of higher pitch than the 256 Hz fork. Using v = fλ, wavelength λ = v/f. For 256 Hz, λ = 340/256 ≈ 1.33 m. For 512 Hz, λ = 340/512 ≈ 0.664 m. Thus, the higher-pitch sound has the shorter wavelength.",
-      "explanation": "At constant speed in the same medium, wavelength is inversely proportional to frequency.",
-      "commonMistake": "Higher frequency means higher pitch and shorter wavelength.",
-      "origin": "practice"
-    },
-    {
-      "id": "icse-10-phy-q-sound-21",
-      "type": "analytical",
-      "difficulty": "hard",
-      "marks": 5,
-      "prompt": "A ship sends an ultrasonic signal to the seabed and receives the echo after 4 s. If the speed of sound in seawater is 1500 m/s, calculate the depth of the sea. Why is ultrasound preferred over audible sound in such measurements?",
-      "answer": "Total distance travelled = v × t = 1500 × 4 = 6000 m. Depth of sea = total distance/2 = 6000/2 = 3000 m. Ultrasound is preferred because its high frequency gives shorter wavelengths and better directionality, allowing more accurate detection and ranging. It is also inaudible to humans and less affected by background noise in many applications.",
-      "explanation": "Echo method gives distance, and ultrasonic waves improve precision and practicality.",
-      "commonMistake": "Divide by 2 for the one-way depth and state practical reasons for using ultrasound.",
+      "prompt": "What are damped vibrations? State why their amplitude decreases with time and give one example.",
+      "answer": "Damped vibrations are vibrations whose amplitude gradually decreases with time because energy is dissipated by resistive forces such as friction or air resistance. A swing that gradually comes to rest is an example.",
+      "explanation": "The loss of mechanical energy reduces the amplitude of successive oscillations.",
+      "commonMistake": "Damping means the amplitude decreases as energy is dissipated; it is not a change in pitch or wavelength.",
       "origin": "practice"
     },
     {
@@ -566,6 +515,40 @@
       "explanation": "The same principle of frequency matching can produce beneficial or damaging effects.",
       "commonMistake": "Provide clear, relevant examples for both useful and harmful cases.",
       "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-sound-23",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "prompt": "State the laws of reflection of sound and explain how an echo is produced.",
+      "answer": "(1) The angle of incidence is equal to the angle of reflection. (2) The incident sound, reflected sound and the normal at the point of incidence lie in the same plane. An echo is produced when sound reflects from a distant surface and returns to the listener after a sufficient time gap to be heard distinctly.",
+      "explanation": "The laws describe the direction of reflected sound; a sufficiently long return time makes the reflection audible as a separate echo.",
+      "commonMistake": "Do not confuse an echo with reverberation, which involves many closely spaced reflections.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-sound-24",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 5,
+      "prompt": "A student stands 51 m from a large wall and shouts. Calculate the time taken for the echo to be heard if the speed of sound in air is 340 m/s. State one condition necessary for the echo to be heard distinctly.",
+      "answer": "Total distance travelled = 2 × 51 = 102 m. Time = distance/speed = 102/340 = 0.3 s. A distinct echo requires the reflected sound to arrive after the persistence-of-hearing interval (about 0.1 s).",
+      "explanation": "The sound covers the outward and return paths, so use 2d = vt. The calculated time exceeds 0.1 s.",
+      "commonMistake": "Do not use the one-way distance as the total distance.",
+      "origin": "practice"
+    },
+    {
+      "id": "icse-10-phy-q-sound-21",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 4,
+      "prompt": "What is noise pollution? Name two common sources, state two possible effects and suggest two ways to reduce it.",
+      "answer": "Noise pollution is unwanted or excessive sound that disturbs people or the environment. Sources include road traffic, construction, industrial machinery and loudspeakers. Possible effects include hearing damage, stress, sleep disturbance and reduced concentration. It can be reduced by maintaining machinery and using silencers, limiting unnecessary honking and excessive amplification, installing sound barriers, planning noisy activities away from sensitive areas and using ear protection where needed.",
+      "explanation": "Answers should cover the meaning, sources, effects and practical control measures.",
+      "commonMistake": "Do not list only sources; include both effects and ways to reduce noise.",
+      "origin": "practice"
     }
-  ]
+  ],
+  "reviewNote": "Reviewed 13 December 2026 against the official CISCE ICSE Year 2027 Physics syllabus and the Target95 content contract. Includes reflection/echo uses including SONAR, damped/forced vibrations, loudness, intensity, decibel, pitch, quality and noise pollution with sources/effects/control. The Class IX wave-speed relation remains excluded from the Class X assessments. Renderer-sensitive object blocks were converted to paragraph/bullet blocks. Internal review only; external subject-expert sign-off has not been recorded."
 }

@@ -489,29 +489,14 @@ addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source =>
   return { board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: { classIXPrimaryQuestionFields: staticCount(ixText, /\bquestion\s*:/g), classXPrimaryQuestionFields: staticCount(xText, /\bquestion\s*:/g), classXSupplementalQuestionFields: staticCount(xSource, /\bquestion\s*:/g), classIXSupplementalQuestionFields: staticCount(supSource, /\bquestion\s*:/g), parsedRecords: all.length, uniqueQuestionTexts: texts.size, exactDuplicateIds: duplicateIds.length, duplicateQuestionTexts: duplicateQuestionTexts.length, crossSourceTextMatches: crossSourceTextMatches.length }, duplicateIds, duplicateQuestionTexts, crossSourceTextMatches, evidenceLimit: 'Static source extraction flags exact normalized text duplicates. Semantically equivalent questions require teacher review.' };
 });
 addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source => {
-  const labs = extractStaticArray(source, 'labAssignments');
+  const labs = extractStaticArray(source, 'labAssignments') || '';
   const syllabusPath = path.join(ROOT, 'src/lib/icseSyllabus.js');
   const syllabusSource = fs.existsSync(syllabusPath) ? fs.readFileSync(syllabusPath, 'utf8') : '';
   const canonicalProjects = extractStaticArray(syllabusSource, 'ICSE_PROJECTS');
-  const classIXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE IX["]/g);
-  const classXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE X["]/g);
-  const placeholderFields = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [
-    field, staticCount(labs || '', new RegExp('\b' + field + '\s*:\s*null', 'g')),
-  ]));
-  return {
-    board: 'ICSE',
-    counts: {
-      labRows: classIXLabRows + classXLabRows,
-      classIXLabRows,
-      classXLabRows,
-      projectsSourceAlias: 'ICSE_PROJECTS imported from canonical syllabus registry',
-      canonicalSyllabusProjectRecords: staticArrayLength(canonicalProjects),
-      placeholderFields,
-      authoredLabRows: 0,
-      fullyAuthoredPracticalRows: 0,
-    },
-    evidenceLimit: 'ICSE practical registry is metadata-only. Each lab row has null programStatement, solution and expectedOutput fields; canonical ICSE_PROJECTS entries have descriptions but require a separate authored deliverable review.',
-  };
+  const classIXLabRows = staticCount(labs, /class\\s*:\\s*[\"']ICSE IX[\"']/g);
+  const classXLabRows = staticCount(labs, /class\\s*:\\s*[\"']ICSE X[\"']/g);
+  const placeholderFields = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [field, staticCount(labs, new RegExp('\\\\b' + field + '\\\\s*:\\\\s*null', 'g'))]));
+  return { board: 'ICSE', counts: { labRows: classIXLabRows + classXLabRows, classIXLabRows, classXLabRows, projectsSourceAlias: 'ICSE_PROJECTS imported from canonical syllabus registry', canonicalSyllabusProjectRecords: staticArrayLength(canonicalProjects), placeholderFields, authoredLabRows: 0, fullyAuthoredPracticalRows: 0 }, evidenceLimit: 'ICSE practical registry is metadata-only; null program/solution/output are placeholders. Projects require independent authored deliverable review.' };
 });
 addStaticAdapter('CBSE_AI_843', 'src/app/data/cbse/cbse843-ai-2026-27.js', source => {
   const literal = name => extractStaticArray(source, name) || '';

@@ -5,8 +5,7 @@ import { getBoards, getPublishedChapters, getSubjects } from "@/lib/boardprepCur
 
 import { officeApps } from "@/data/office";
 
-const siteUrl = "https://target95.web.app";
-const lastModified = "2026-10-15";
+const siteUrl = "https://target95.vercel.app";
 
 // Every routable /Java/[chapter] page (same slugs the route pre-renders),
 // so chapter pages are discoverable instead of only 9 hardcoded ones.
@@ -44,16 +43,22 @@ const legacyStudyChapters = [
 function collectBoardPrepRoutes() {
   const routes = new Set();
   for (const board of getBoards()) {
-    routes.add(`/learn/${board.slug}`);
+    let boardHasPublishedContent = false;
     for (const classInfo of board.classes || []) {
-      routes.add(`/learn/${board.slug}/${classInfo.slug}`);
+      let classHasPublishedContent = false;
       for (const subject of getSubjects(board.slug, classInfo.slug)) {
         const chapters = getPublishedChapters(board.slug, classInfo.slug, subject.slug);
         if (!chapters.length) continue;
+        classHasPublishedContent = true;
+        boardHasPublishedContent = true;
         routes.add(`/learn/${board.slug}/${classInfo.slug}/${subject.slug}`);
-        chapters.forEach((chapter) => routes.add(`/learn/${board.slug}/${classInfo.slug}/${subject.slug}/${chapter.slug}`));
+        chapters.forEach((chapter) =>
+          routes.add(`/learn/${board.slug}/${classInfo.slug}/${subject.slug}/${chapter.slug}`)
+        );
       }
+      if (classHasPublishedContent) routes.add(`/learn/${board.slug}/${classInfo.slug}`);
     }
+    if (boardHasPublishedContent) routes.add(`/learn/${board.slug}`);
   }
   return [...routes];
 }
@@ -67,7 +72,6 @@ function uniqueEntries(entries) {
   });
 }
 
-// Blog entries come from Firestore (never throws: falls back to the demo article).
 export const revalidate = 3600;
 
 function newestDate(articles) {
@@ -78,32 +82,40 @@ function newestDate(articles) {
     .pop();
 }
 
+// Do not invent lastmod dates for registry pages without verified timestamps.
+function sitemapEntry(route, { lastModified, changeFrequency = "monthly", priority = 0.7 } = {}) {
+  return {
+    url: `${siteUrl}${route}`,
+    ...(lastModified ? { lastModified } : {}),
+    changeFrequency,
+    priority,
+  };
+}
+
 export default async function sitemap() {
   const articles = await listPublishedArticles(200);
   const blogEntries = [
-    {
-      url: `${siteUrl}/blog`,
-      lastModified: newestDate(articles) || lastModified,
+    sitemapEntry("/blog", {
+      lastModified: newestDate(articles),
       changeFrequency: "weekly",
       priority: 0.7,
-    },
-    // Only categories that have articles, so empty pages are not advertised.
+    }),
     ...BLOG_CATEGORIES.map((category) => {
-      const inCategory = articles.filter((item) => item.category === category);
-      if (!inCategory.length) return null;
-      return {
-        url: `${siteUrl}/blog/${category}`,
-        lastModified: newestDate(inCategory) || lastModified,
+      const categoryArticles = articles.filter((article) => article.category === category);
+      if (!categoryArticles.length) return null;
+      return sitemapEntry(`/blog/${category}`, {
+        lastModified: newestDate(categoryArticles),
         changeFrequency: "weekly",
         priority: 0.5,
-      };
+      });
     }).filter(Boolean),
-    ...articles.map((article) => ({
-      url: `${siteUrl}${articlePath(article)}`,
-      lastModified: toIsoDate(article.updatedAt || article.publishedAt) || lastModified,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    })),
+    ...articles.map((article) =>
+      sitemapEntry(articlePath(article), {
+        lastModified: toIsoDate(article.updatedAt || article.publishedAt),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      })
+    ),
   ];
 
   const routes = [
@@ -119,7 +131,10 @@ export default async function sitemap() {
     "/cbse/class/11",
     "/cbse/class/12",
     "/office",
-    ...officeApps.flatMap((app) => [`/office/${app.id}`, ...app.chapters.map((chapter) => `/office/${app.id}/${chapter.id}`)]),
+    ...officeApps.flatMap((app) => [
+      `/office/${app.id}`,
+      ...app.chapters.map((chapter) => `/office/${app.id}/${chapter.id}`),
+    ]),
     "",
     "/Java",
     "/study",
@@ -136,30 +151,21 @@ export default async function sitemap() {
   ];
 
   return uniqueEntries([
-    ...routes.map((route) => ({
-      url: `${siteUrl}${route}`,
-      lastModified,
-      changeFrequency: route === "" ? "weekly" : "monthly",
-      priority: route === "" ? 1 : 0.8,
-    })),
-    ...[...collectChapterSlugs()].map((slug) => ({
-      url: `${siteUrl}/Java/${slug}`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })),
-    ...legacyStudyChapters.map((slug) => ({
-      url: `${siteUrl}/study/${slug}`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    })),
-    ...collectBoardPrepRoutes().map((route) => ({
-      url: `${siteUrl}${route}`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: route.split("/").length > 4 ? 0.6 : 0.7,
-    })),
+    ...routes.map((route) =>
+      sitemapEntry(route, {
+        changeFrequency: route === "" ? "weekly" : "monthly",
+        priority: route === "" ? 1 : 0.8,
+      })
+    ),
+    ...[...collectChapterSlugs()].map((slug) =>
+      sitemapEntry(`/Java/${slug}`, { priority: 0.7 })
+    ),
+    ...legacyStudyChapters.map((slug) =>
+      sitemapEntry(`/study/${slug}`, { priority: 0.7 })
+    ),
+    ...collectBoardPrepRoutes().map((route) =>
+      sitemapEntry(route, { priority: route.split("/").length > 4 ? 0.6 : 0.7 })
+    ),
     ...blogEntries,
   ]);
 }

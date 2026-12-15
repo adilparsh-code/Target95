@@ -72,3 +72,25 @@ test("inventory script parses and generates reports successfully", () => {
   assert.equal(practical.counts.placeholderFields.expectedOutput, 30);
   assert.equal(practical.counts.canonicalSyllabusProjectRecords, 3);
 });
+
+test("ISC XII adapter reports literal chapter and question-record observations", () => {
+  const run = spawnSync(process.execPath, [scriptPath], { cwd: root, encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr || run.stdout);
+  const report = JSON.parse(fs.readFileSync(path.join(root, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json"), "utf8"));
+  const adapter = report.legacyAdapters.find(item => item.id === "ISC_XII_COMPUTER_SCIENCE");
+  assert.ok(adapter, "ISC XII Computer Science adapter should be present");
+  assert.deepEqual(adapter.counts, {
+    chapterRecords: 10,
+    practiceArrays: 10,
+    questionRecords: 135,
+    mcqRecords: 31,
+    answerFields: 135,
+    explanationFields: 53,
+    questionsWithAnswerField: 135,
+    questionsWithoutAnswerField: 0,
+    questionsWithExplanationField: 53,
+    questionsWithoutExplanationField: 82,
+  });
+  assert.equal(adapter.chapterKeys.length, 10);
+  assert.ok(adapter.measurement.questionRecords.includes("question property occurrences"));
+});

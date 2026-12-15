@@ -222,6 +222,27 @@ jobs:
             adb pull /sdcard/target95-screen.png artifacts/target95-screen.png
             grep -F 'com.target95.app' artifacts/target95-window.xml
 
+            # Prove Capacitor's local errorPath is used when the remote site is unavailable.
+            adb shell svc wifi disable || true
+            adb shell svc data disable || true
+            adb shell cmd connectivity airplane-mode enable || true
+            adb shell pm clear com.target95.app
+            adb shell am start -n com.target95.app/com.target95.app.MainActivity
+
+            fallback_loaded=0
+            for attempt in $(seq 1 24); do
+              adb shell uiautomator dump /sdcard/target95-offline-window.xml >/dev/null 2>&1 || true
+              adb pull /sdcard/target95-offline-window.xml artifacts/target95-offline-window.xml >/dev/null 2>&1 || true
+              if grep -Fq "You're offline" artifacts/target95-offline-window.xml 2>/dev/null; then
+                fallback_loaded=1
+                break
+              fi
+              sleep 5
+            done
+            test "$fallback_loaded" -eq 1
+            adb shell screencap -p /sdcard/target95-offline-screen.png
+            adb pull /sdcard/target95-offline-screen.png artifacts/target95-offline-screen.png
+
       - name: Upload emulator smoke diagnostics
         if: always()
         uses: actions/upload-artifact@v4

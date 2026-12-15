@@ -100,3 +100,33 @@ These are server-rendered route smoke tests. They do not replace interaction tes
 **56/56 CHAPTER STRUCTURAL QA COMPLETE; MCQ ANSWER-KEY DEFECT FIXED; CI PASS; PRODUCTION ROUTES LIVE; FINAL ACADEMIC RELEASE SIGN-OFF PENDING.**
 
 Do not claim external teacher approval, full manual mathematical proof, copyright clearance or full device-level interactive QA. No new Maths chapters are required by this inventory; keep the current 56 published chapters and supplementary Mathematical Induction unpublished unless a verified syllabus decision changes the scope.
+
+
+## 9. Interactive desktop QA and keyboard-accessibility remediation — 15 December 2026
+
+A live interactive browser session tested ICSE Class X Mathematics:
+- Subject list: 18 chapter cards visible; no desktop horizontal overflow.
+- Quadratic Equations opened with learning outcomes, overview, lessons and 22 practice questions.
+- Breadcrumb links and Previous/Next chapter navigation worked.
+- MCQ option selection, correct/wrong feedback, explanation/common-mistake display and Try again/reset worked.
+- Superscripts rendered without clipping. Fractions remain inline text (e.g. 3/2); no KaTeX/MathJax/MathML fraction layout.
+- Keyboard observation: no visible focus indicator on radio options; Space-key behavior was not reliable in the observed session.
+- Mobile viewport resize to 390x844/320px and browser-console inspection were unavailable in the browser tool and remain unverified.
+
+Browser evidence: https://agent.tinyfish.ai/runs/3c6aec77-0e44-4604-80b8-f4e5d1f79289
+
+### Focus styling fix
+
+Added `focus-visible` outlines to the MCQ radio inputs and the Check answer / Try again buttons in `PracticeCard.jsx`. Added a regression test in `test/boardprep-cisce-mathematics.test.mjs`.
+
+- Source commit: `055831357a3aa8d0384a519dca130c5c43fa2c6f`.
+- Test commit: `259be8a8d3847beff180504424ddbd9f17fb7565`.
+- GitHub Actions run #1382: PASS (validate, build, unit tests, Firestore rules).
+
+**Deployment limit:** at the time of this update, current main head was `259be8a8d3847beff180504424ddbd9f17fb7565`, while the latest READY production deployment remained `dpl_JDCLCM25JMrKDPeR4PJUinY9JrwA` at `cfa8a37b8ee35bdab9fae3bde93fdc7c830c4347`. GitHub's Vercel status for the accessibility commit reports `build-rate-limit`. Do not claim this fix is live until a later production deployment matches or contains the fix and a fresh browser check is performed.
+
+## 10. Current gate
+
+**STRUCTURAL AUDIT COMPLETE; DESKTOP INTERACTION SAMPLE PASS WITH ACCESSIBILITY FIX COMMITTED AND CI GREEN; MOBILE QA BLOCKED; FULL 1,160-ANSWER MATHEMATICAL RECOMPUTATION AND INDEPENDENT TEACHER SIGN-OFF PENDING.**
+
+Issue tracker: https://github.com/adilparsh-code/Target95/issues/155

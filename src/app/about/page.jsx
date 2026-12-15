@@ -5,8 +5,8 @@ import Button from "../components/ui/Button";
 import CodingTeacherIllustration from "../components/about/CodingTeacherIllustration";
 
 export const metadata = {
-  title: "About Target95+ | Target95+",
-  description: "Learn about Target95+, the AI-powered learning platform for ICSE & ISC Computer Science students. Master Java programming and score 95+ with our comprehensive resources.",
+  title: "About Target95",
+  description: "Learn about Target95, an independent educational platform with study materials and practice resources for students.",
 };
 
 export default function AboutPage() {
@@ -22,7 +22,7 @@ export default function AboutPage() {
           <div className="mx-auto max-w-5xl text-center">
             <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/80 px-4 py-2 text-sm font-semibold text-blue-700 shadow-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-blue-600" />
-              <span>About Target95+</span>
+              <span>About Target95</span>
             </div>
             <h1 className="text-4xl font-black leading-[1.08] tracking-[-0.035em] text-slate-950 sm:text-5xl lg:text-7xl">
               Your Ultimate ICSE & ISC
@@ -30,7 +30,7 @@ export default function AboutPage() {
               Learning Platform
             </h1>
             <p className="mx-auto mt-7 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8 lg:text-xl">
-              Target95+ is designed to help ICSE and ISC Computer Science students achieve their best scores.
+              Target95 is designed to help ICSE and ISC Computer Science students achieve their best scores.
               We provide comprehensive practice materials, AI-powered learning, and detailed performance analytics.
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function AboutPage() {
             <h2 className="text-center text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Our Mission</h2>
             <div className="prose prose-lg mx-auto mt-8 max-w-3xl text-slate-600 prose-p:leading-8 prose-p:my-5">
               <p>
-                At Target95+, we believe every student has the potential to excel in Computer Science.
+                At Target95, we believe every student has the potential to excel in Computer Science.
                 Our platform bridges the gap between classroom learning and exam excellence by providing
                 targeted practice, instant feedback, and intelligent learning tools.
               </p>
@@ -83,7 +83,7 @@ export default function AboutPage() {
           <div className="absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-blue-50/80 to-transparent" />
           <div className="mx-auto max-w-6xl">
             <div className="mx-auto mb-12 max-w-2xl text-center">
-              <span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Why Target95+</span>
+              <span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Why Target95</span>
               <h2 className="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">What We Offer</h2>
             </div>
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -162,16 +162,29 @@ export default function AboutPage() {
           <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-blue-100 bg-gradient-to-br from-white via-blue-50/70 to-indigo-50/80 px-6 py-14 text-center shadow-[0_20px_70px_-40px_rgba(37,99,235,0.45)] sm:px-10 lg:px-16">
             <div className="absolute left-1/2 top-0 h-32 w-72 -translate-x-1/2 rounded-full bg-blue-400/10 blur-3xl" />
             <div className="relative">
-              <span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">The People Behind Target95+</span>
+              <span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">The People Behind Target95</span>
               <h2 className="mt-4 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Built for Students, Driven by Passion</h2>
               <p className="mx-auto mb-8 mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-                Target95+ is created by educators and developers who understand the ICSE and ISC curriculum
+                Target95 is created by educators and developers who understand the ICSE and ISC curriculum
                 inside out. We&apos;re committed to helping every student achieve their target score.
               </p>
               <Button variant="primary" href="/contact">
                 Get in Touch
               </Button>
             </div>
+          </div>
+        </section>
+
+        <section className="px-4 pb-12 sm:px-6 lg:px-8" aria-labelledby="independence-title">
+          <div className="mx-auto max-w-4xl rounded-2xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
+            <h2 id="independence-title" className="text-xl font-bold text-slate-950">Independent educational platform</h2>
+            <p className="mt-3 leading-7 text-slate-700">
+              Target95 is an independent educational platform. It is not affiliated with, endorsed by, sponsored by, or officially associated with the Council for the Indian School Certificate Examinations (CISCE), ICSE, or ISC.
+            </p>
+            <p className="mt-3 leading-7 text-slate-700">
+              References to ICSE, ISC, curricula, examination formats, and board names are used only to identify the educational context. Board names and third-party materials remain the property of their respective owners.
+            </p>
+            <a href="/disclaimer" className="mt-4 inline-flex font-semibold text-blue-700 underline underline-offset-4">Read the full disclaimer</a>
           </div>
         </section>
 
@@ -189,7 +202,7 @@ export default function AboutPage() {
               </p>
               <ContentSourceNotice />
               <p>
-                Target95+ is a study aid. Educational outcomes may vary, and we do not guarantee specific examination results. Our{" "}
+                Target95 is a study aid. Educational outcomes may vary, and we do not guarantee specific examination results. Our{" "}
                 <a href="/terms" className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Terms of Service</a>{" "}
                 set out the full platform disclaimer.
               </p>

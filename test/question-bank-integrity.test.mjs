@@ -45,6 +45,45 @@ test('ISC supplemental datasets remain available but outside the ICSE Java route
   assert.doesNotMatch(adapterSource, /"system-of-numeration":\s*\[/, 'ISC number systems must not be registered as ICSE Java route aliases');
 });
 
+test('ISC supplemental questions have unique ids and complete type-specific answer data', () => {
+  const supplemental = questionBank.getSupplementalQuestionSets();
+  const booleanQuestions = supplemental.booleanAlgebraQuestions;
+  const numerationQuestions = [
+    ...(supplemental.systemOfNumeration.mcqs || []),
+    ...(supplemental.systemOfNumeration.outputQuestions || []),
+  ];
+  const questions = [
+    ...booleanQuestions.map((question) => ({ source: 'Boolean Algebra', question })),
+    ...numerationQuestions.map((question) => ({ source: 'System of Numeration', question })),
+  ];
+
+  const seen = new Set(allQuestions.map(({ question }) => question.id));
+  for (const { source, question } of questions) {
+    assert.ok(typeof question.id === 'string' && question.id.trim(), `${source}: question without an id`);
+    assert.ok(!seen.has(question.id), `duplicate question id across banks: ${question.id}`);
+    seen.add(question.id);
+    assert.ok(typeof question.question === 'string' && question.question.trim(), `${question.id}: missing question text`);
+    assert.ok(typeof question.answer === 'string' && question.answer.trim() || typeof question.correctAnswer === 'string' && question.correctAnswer.trim(), `${question.id}: missing answer key`);
+    assert.ok(typeof question.explanation === 'string' && question.explanation.trim(), `${question.id}: missing explanation`);
+    assert.ok(Number.isFinite(question.marks) && question.marks > 0, `${question.id}: marks must be positive`);
+
+    if (question.type === 'mcq' || Array.isArray(question.options)) {
+      assert.ok(Array.isArray(question.options) && question.options.length === 4, `${question.id}: MCQ must have four options`);
+      if (question.correctAnswer) {
+        assert.ok(LETTERS.includes(question.correctAnswer), `${question.id}: invalid correctAnswer ${question.correctAnswer}`);
+        question.options.forEach((option, index) => {
+          assert.ok(option.startsWith(`${LETTERS[index]}) `) || option.startsWith(`${LETTERS[index]})`), `${question.id}: option ${index} must be lettered ${LETTERS[index]}`);
+        });
+      } else {
+        assert.ok(question.options.includes(question.answer), `${question.id}: answer must match one of its options`);
+      }
+    }
+  }
+
+  assert.equal(booleanQuestions.length, 6, 'Boolean Algebra supplemental question count changed; review intentionally');
+  assert.equal(numerationQuestions.length, 20, 'System of Numeration supplemental question count changed; review intentionally');
+});
+
 test('every question id is unique', () => {
   const seen = new Set();
   for (const { question } of allQuestions) {

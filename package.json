@@ -21,12 +21,12 @@
     "validate:projects": "node scripts/validate-projects.mjs",
     "audit:chapters": "node src/utils/auditChapters.js",
     "audit:links": "node scripts/audit-links.mjs",
-    "android:sync": "cap sync android",
-    "android:open": "cap open android",
-    "android:build": "npm run build && cap sync android",
-    "android:generate": "cap add android",
-    "android:check": "cap doctor",
-    "android:build:debug": "npm run build && cap sync android && cd android && ./gradlew assembleDebug",
+    "android:sync": "node node_modules/@capacitor/cli/bin/capacitor sync android",
+    "android:open": "node node_modules/@capacitor/cli/bin/capacitor open android",
+    "android:build": "npm run build && npm run android:sync",
+    "android:generate": "node node_modules/@capacitor/cli/bin/capacitor add android",
+    "android:check": "node node_modules/@capacitor/cli/bin/capacitor doctor",
+    "android:build:debug": "npm run build && npm run android:sync && cd android && ./gradlew assembleDebug",
     "android:check:all": "npm run android:sync && cd android && ./gradlew testDebugUnitTest lintDebug assembleDebug"
   },
   "dependencies": {

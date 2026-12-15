@@ -118,6 +118,16 @@ test("conic and 3-D chapter mathematics reproduce the stated standard results", 
   assert.match(byId.get("isc-11-math-q-3d-11").answer, /18 \+ 18 = 36/);
 });
 
+test("Maths practice controls expose visible keyboard focus styles", () => {
+  const practiceCard = fs.readFileSync(
+    path.join(process.cwd(), "src/app/components/boardprep/PracticeCard.jsx"),
+    "utf8",
+  );
+  assert.match(practiceCard, /focus-visible:outline-blue-700/);
+  assert.match(practiceCard, /focus-visible:outline-offset-4/);
+  assert.match(practiceCard, /focus-visible:outline-2/);
+});
+
 test("ICSE IX Compound Interest MCQ answer text matches its keyed option", () => {
   const compound = readJson("icse/class-9/mathematics/chapters/compound-interest.json");
   const question = compound.questions.find((item) => item.id === "icse-9-math-q-ci-02");

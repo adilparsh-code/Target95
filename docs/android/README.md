@@ -65,7 +65,11 @@ passes. After a reproducible install:
 
 - Do not put Firebase Admin credentials, service-account JSON, private API keys,
   or other server secrets in the Android bundle.
-- Keep cleartext traffic and mixed content disabled.
+- Request only the Android `INTERNET` permission; do not add storage, location, camera, contacts or notification permissions without a reviewed feature requirement.
+- Disable Android app-data backup and device transfer for this account-based remote app; student data remains server-side.
+- Explicitly block cleartext network traffic in both Capacitor and Android Network Security Config.
+- Keep the FileProvider limited to app-specific external files and cache; do not expose the shared external-storage root.
+- Do not include the Google Services Gradle plugin until a native Google/Firebase service genuinely needs it. The current web Firebase client remains part of the website, not a new Android SDK.
 - Restrict navigation to explicitly trusted origins.
 - Do not enable WebView debugging in release builds.
 - Do not add ad SDKs until consent, audience classification, privacy disclosures,

@@ -11,7 +11,7 @@ native operation.
 - Android application ID: `com.target95.app`
 - Display name: `Target95`
 - Remote origin: `https://target95.vercel.app`
-- Local `public/index.html`: connection-unavailable fallback only; it is not a bundled copy of the Target95 website.
+- Local `public/error.html`: configured through Capacitor `server.errorPath` and loaded when the remote origin fails; it is a connection-only fallback, not a bundled copy of the Target95 website.
 - Capacitor packages: `@capacitor/core`, `@capacitor/android`, and
   `@capacitor/cli`, all pinned to `8.7.1`
 - Node.js minimum: `22`
@@ -32,8 +32,9 @@ Unauthenticated users are routed to the existing `/login` flow; email
 verification and existing server authorization remain authoritative.
 
 The Capacitor `server.url` configuration loads the live Target95 web origin.
-The local `public/index.html` is only a fallback when the remote origin cannot
-load; it does not provide lessons, authentication or offline-first operation.
+The local `public/error.html` is selected through `server.errorPath` when the
+remote origin cannot load; it does not provide lessons, authentication or
+offline-first operation.
 Before a Play Store release, decide and implement the production packaging model:
 
 1. Keep a remote origin only if the Play policy review and app functionality

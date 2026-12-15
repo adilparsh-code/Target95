@@ -464,7 +464,8 @@ addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source =>
   const extract = (text, classLabel, file) => {
     const rows = [];
     const re = /\{\s*id\s*:\s*(['"])(.*?)\1[\s\S]*?\bquestion\s*:\s*(['"])((?:\\.|(?!\3)[\s\S])*?)\3[\s\S]*?\}/g;
-    let m; while ((m = re.exec(text))) rows.push({ id: m[2], question: m[4].replace(/\\([\"'`\\])/g, '$1'), class: classLabel, source: file });
+    let m;
+    while ((m = re.exec(text))) rows.push({ id: m[2], question: m[4].replace(/\\(["'`\\])/g, '$1'), class: classLabel, source: file });
     return rows;
   };
   const normalize = value => value.toLowerCase().normalize('NFKC').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -486,7 +487,7 @@ addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source =>
     else texts.set(key, row);
   }
   const ixText = source.slice(ixStart, xStart), xText = source.slice(xStart, endClass);
-  return { board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: { classIXPrimaryQuestionFields: staticCount(ixText, /\bquestion\s*:/g), classXPrimaryQuestionFields: staticCount(xText, /\bquestion\s*:/g), classXSupplementalQuestionFields: staticCount(xSource, /\bquestion\s*:/g), classIXSupplementalQuestionFields: staticCount(supSource, /\bquestion\s*:/g), parsedRecords: all.length, uniqueQuestionTexts: texts.size, exactDuplicateIds: duplicateIds.length, duplicateQuestionTexts: duplicateQuestionTexts.length, crossSourceTextMatches: crossSourceTextMatches.length }, duplicateIds, duplicateQuestionTexts, crossSourceTextMatches, evidenceLimit: 'Static source extraction flags exact normalized text duplicates. Semantically equivalent questions require teacher review.' };
+  return { board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: { classIXPrimaryQuestionRecords: primaryIX.length, classXPrimaryQuestionRecords: primaryX.length, classXSupplementalQuestionRecords: extraX.length, classIXSupplementalQuestionRecords: supplemental.length, parsedRecords: all.length, uniqueQuestionTexts: texts.size, exactDuplicateIds: duplicateIds.length, duplicateQuestionTexts: duplicateQuestionTexts.length, crossSourceTextMatches: crossSourceTextMatches.length }, duplicateIds, duplicateQuestionTexts, crossSourceTextMatches, evidenceLimit: 'Static source extraction flags exact normalized text duplicates. Semantically equivalent questions require teacher review.' };
 });
 addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source => {
   const labs = extractStaticArray(source, 'labAssignments') || '';

@@ -70,8 +70,21 @@ The reviewed student-facing scope does not teach the following as Class XII 2027
 ## 6. Release gates and limitations
 
 - The ten Class XII Physics chapters are marked `published` in the feature-branch subject registry.
-- Migration validator expected totals were updated to 168 published chapters and 2,893 questions, preserving the existing Mathematics, Chemistry and Class X Physics counts.
+- Migration validator expected totals were updated to 203 published chapters and 3,263 questions, preserving the existing Mathematics, Chemistry and Class X Physics counts.
 - GitHub Actions full validation, schema/data checks, production build and tests must pass on the final PR head before merge.
 - Latest-head Codex review and Preview student-facing browser QA must be completed before the release recommendation.
 - Real 390×844 mobile viewport testing and independent qualified Physics-teacher academic sign-off remain separate gates; neither is claimed by this internal content audit.
 - This branch/Preview publication status does not itself publish the chapters to Production. No Production deployment is performed by this task.
+
+
+## 7. Academic review corrections applied on the follow-up head
+
+- Corrected the Ray Optics fish-to-bird refraction explanation: air-to-water bends towards the normal, and the apparent bird is farther above the interface.
+- Added the hydrogen Bohr orbital speed, kinetic energy and potential energy expressions, with a worked n = 2 example.
+- Added pair production and mutual annihilation, including the electron-positron threshold and two-photon rest-annihilation example.
+- Added the prescribed A = 240 fission binding-energy estimate (Q = 216 MeV, approximately 200 MeV) and explicit charge/nucleon conservation.
+- Added isotope, isobar and isotone nuclide examples.
+- Corrected helical-orbit radius to use |q| and clarified the dielectric field-ratio condition in the Electrostatics MCQ.
+- Added the CISCE wavelength-unit reminder (nm, not Å) to the hydrogen-spectrum lesson and exam guidance.
+
+These are internal content corrections only. They do not constitute independent qualified-teacher sign-off, real 390×844 mobile QA, or Production approval.

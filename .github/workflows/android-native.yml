@@ -59,6 +59,14 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Verify Capacitor CLI executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ls --depth=0 @capacitor/cli @capacitor/core @capacitor/android
+          test -x node_modules/.bin/cap
+          node_modules/.bin/cap --version
+
       - name: Generate Android project when absent
         shell: bash
         run: |

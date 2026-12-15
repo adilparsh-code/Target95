@@ -59,29 +59,29 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Verify Capacitor CLI executable
+      - name: Verify Capacitor CLI package
         shell: bash
         run: |
           set -euo pipefail
           npm ls --depth=0 @capacitor/cli @capacitor/core @capacitor/android
-          test -x node_modules/.bin/cap
-          node_modules/.bin/cap --version
+          test -f node_modules/@capacitor/cli/bin/capacitor
+          node node_modules/@capacitor/cli/bin/capacitor --version
 
       - name: Generate Android project when absent
         shell: bash
         run: |
           set -euo pipefail
           if [ ! -f android/gradlew ]; then
-            ./node_modules/.bin/cap add android
+            node node_modules/@capacitor/cli/bin/capacitor add android
           fi
           test -f android/gradlew
           test -f android/app/build.gradle || test -f android/app/build.gradle.kts
 
       - name: Synchronize Capacitor plugins and configuration
-        run: ./node_modules/.bin/cap sync android
+        run: node node_modules/@capacitor/cli/bin/capacitor sync android
 
       - name: Check Capacitor configuration
-        run: ./node_modules/.bin/cap doctor
+        run: node node_modules/@capacitor/cli/bin/capacitor doctor
 
       - name: Run Android lint, unit tests and debug APK build
         working-directory: android

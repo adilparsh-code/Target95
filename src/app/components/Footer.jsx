@@ -72,7 +72,7 @@ export default function Footer() {
               Independent educational learning resources for students following ICSE, ISC and other curricula.
             </p>
             <p className="mt-4 inline-flex rounded-full border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-400">
-              Built with care from the Heart of the Three Rivers ❤️
+              Independent educational platform
             </p>
           </div>
 

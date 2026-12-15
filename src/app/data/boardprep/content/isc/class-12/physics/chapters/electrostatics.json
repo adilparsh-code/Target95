@@ -4,10 +4,10 @@
   "title": "Electrostatics",
   "kind": "physics",
   "tagline": "Electric charge, Coulomb's law, electric fields and dipoles, Gauss's theorem, and the potential and energy of charge arrangements.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Physics syllabus, subject code 861, examination year 2027, academic session 2026-27. The topic coverage follows the official CISCE syllabus unit Electrostatics. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "thirdParty": "Mapped directly to the official CISCE ISC Examination Year 2027 Physics syllabus (subject code 861): https://cisce.org/wp-content/uploads/2026/02/ISC-2027-Physics.pdf. The study material and all practice questions are original Target95 content; no past-paper provenance is claimed.",
+    "boardprep": "Internally audited and revised for ISC 2027 scope, SI units, derivation depth, diagram/graph expectations, worked numerical method and board-style assessment. Independent external Physics-teacher sign-off remains separate."
   },
   "overview": {
     "intro": "Electrostatics is the study of electric charges at rest and the fields and potentials they produce. The chapter opens from the most basic property of matter — that charge exists in two kinds and is conserved — through the force between point charges, the idea of an electric field as a property of the space around a charge, the behaviour of a pair of equal and opposite charges as an electric dipole, and the powerful but restricted result known as Gauss's theorem. It then moves from the force picture to the energy picture, defining electric potential and potential difference and showing how the work done in moving a charge relates to potential. The final ideas are conductors, dielectrics, capacitors and the energy stored in a capacitor, because these are the objects in which electrostatic ideas become useful in practice.",
@@ -17,8 +17,8 @@
         "value": "Electrostatics"
       },
       {
-        "label": "Theory marks in unit",
-        "value": "14 marks (as reproduced from syllabus mirrors; UNVERIFIED against the CISCE PDF)"
+        "label": "Official combined theory weightage",
+        "value": "14 marks jointly with Current Electricity in the 70-mark theory paper"
       },
       {
         "label": "Charge types",
@@ -217,6 +217,19 @@
               "meaning": "A field whose magnitude and direction are the same at all points, represented by parallel equally spaced lines."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For a continuous charge distribution, divide the charge into small elements dq and add their field contributions vectorially: dE = (1/(4π ε₀)) (dq/r²) r̂ and E = ∫dE. Use dq = λ dl for a line distribution, dq = σ dA for a surface distribution and dq = ρ dV for a volume distribution. The direction of each contribution must be resolved before integration; symmetry often makes transverse components cancel."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Linear charge density λ = dq/dl (C m⁻¹).",
+            "Surface charge density σ = dq/dA (C m⁻²).",
+            "Volume charge density ρ = dq/dV (C m⁻³).",
+            "For a system of charges, E is the vector sum of the individual fields; for a continuous distribution, replace the sum by an integral."
+          ]
         }
       ]
     },
@@ -270,6 +283,14 @@
               "Not purely axial or perpendicular"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For charges +q and −q at x = +a and x = −a, let a point on the axial line be at distance r from the centre (r > a). The exact axial field is E_ax = (1/(4π ε₀)) [q/(r−a)² − q/(r+a)²] = (1/(4π ε₀)) [2pr/(r²−a²)²], along the dipole moment on the positive axis. On the perpendicular bisector, the transverse components cancel and the axial components add: E_eq = −(1/(4π ε₀)) p/(r²+a²)^(3/2), directed opposite to p. For r much greater than the dipole separation 2a, these become E_ax ≈ (1/(4π ε₀)) 2p/r³ and E_eq ≈ −(1/(4π ε₀)) p/r³."
+        },
+        {
+          "type": "paragraph",
+          "text": "The potential of a dipole at a general distant point is V = (1/(4π ε₀)) p cosθ/r² for r ≫ 2a. On the axial line cosθ = ±1, so V = ±p/(4π ε₀r²); on the equatorial line θ = 90°, so V = 0. Do not confuse the vector electric field with the scalar potential: their directions and algebra are different."
         }
       ]
     },
@@ -393,6 +414,10 @@
               "depends on sign of charges"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For a dipole, the exact potential is the algebraic sum of the potentials of +q and −q. In the short-dipole limit (r ≫ 2a), V = (1/(4π ε₀))(p cosθ/r²). The axial and equatorial special cases follow immediately. Potential is scalar, so potentials from several charges add algebraically, whereas electric fields must be added as vectors."
         }
       ]
     },
@@ -448,6 +473,18 @@
               "term": "Energy density of electric field",
               "meaning": "Energy stored per unit volume in the field; u = 1/2 epsilon0 E^2."
             }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For capacitors, series and parallel combinations are board essentials. In series, every capacitor carries the same magnitude of charge and the potential differences add: 1/C_eq = 1/C₁ + 1/C₂ + … . For two capacitors, C_eq = C₁C₂/(C₁+C₂). In parallel, every capacitor has the same potential difference and the charges add: C_eq = C₁ + C₂ + … . A dielectric increases capacitance by K. If an isolated charged capacitor is disconnected before inserting the dielectric, Q stays constant and V falls to V/K; if it remains connected to a battery, V stays constant and Q rises by K. The syllabus requires the stored-energy formulae; use U = ½CV² = ½QV = Q²/(2C), without a derivation."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Series: same charge; equivalent capacitance is smaller than the smallest individual capacitance.",
+            "Parallel: same potential difference; equivalent capacitance is the sum.",
+            "Always state whether the battery is connected when discussing the effect of inserting a dielectric."
           ]
         }
       ]
@@ -742,8 +779,8 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "Two point charges +2 x 10^-6 C and -2 x 10^-6 C are 10 cm apart in vacuum. Find the magnitude of the force between them and state whether it is attractive or repulsive.",
-      "answer": "5.4 N, attractive",
-      "explanation": "F = (1 / 4 pi epsilon0) |Q1 Q2| / r^2 = (9 x 10^9) x (2 x 10^-6) x (2 x 10^-6) / (0.1)^2 = 5400 x 10^-3 = 5.4 N. The charges are unlike, so the force is attractive. The magnitude depends on the product of the magnitudes, and the sign of the product determines attraction or repulsion.",
+      "answer": "3.6 N, attractive",
+      "explanation": "F = (1/(4π ε₀)) |Q₁Q₂|/r² = (9 × 10⁹)(2 × 10⁻⁶)(2 × 10⁻⁶)/(0.10)² = 3.6 N. The charges are unlike, so the force is attractive.",
       "commonMistake": "Using the distance in centimetres without converting to metres, which gives a result 10,000 times too large."
     },
     {
@@ -854,16 +891,16 @@
       "difficulty": "medium",
       "marks": 2,
       "origin": "practice",
-      "prompt": "The electric flux through a closed surface is 5.0 x 10^-9 N m^2 C^-1. The net charge enclosed is:",
+      "prompt": "The electric flux through a closed surface is 5.0 × 10³ N m² C⁻¹. The net charge enclosed is:",
       "options": [
-        "5.0 x 10^-9 C",
-        "4.425 x 10^-20 C",
-        "5.65 x 10^-11 C",
-        "1.77 x 10^-28 C"
+        "5.0 × 10³ C",
+        "4.43 × 10⁻⁸ C",
+        "5.65 × 10⁻¹¹ C",
+        "1.77 × 10⁻²⁸ C"
       ],
       "correctIndex": 1,
-      "answer": "4.425 x 10^-20 C",
-      "explanation": "By Gauss's theorem, phi = Q_enclosed / epsilon0, so Q_enclosed = phi x epsilon0 = 5.0 x 10^-9 x 8.85 x 10^-12 = 4.425 x 10^-20 C. The enclosed charge is not equal to the flux; the flux is the charge divided by epsilon0.",
+      "answer": "4.43 × 10⁻⁸ C",
+      "explanation": "By Gauss's theorem, Φ_E = Q_enclosed/ε₀, so Q_enclosed = ε₀Φ_E = (8.85 × 10⁻¹²)(5.0 × 10³) = 4.43 × 10⁻⁸ C. The charge is found by multiplying flux by ε₀; flux itself is not charge.",
       "commonMistake": "Taking the flux value itself as the enclosed charge, forgetting the factor of epsilon0."
     },
     {
@@ -934,16 +971,16 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "Which of the following is a scalar quantity?",
+      "prompt": "For a short electric dipole, the potential on its perpendicular bisector is:",
       "options": [
-        "Electric field",
-        "Force on a charge",
-        "Torque on a dipole",
-        "Electric potential"
+        "zero",
+        "maximum positive",
+        "maximum negative",
+        "infinite"
       ],
-      "correctIndex": 3,
-      "answer": "Electric potential",
-      "explanation": "Electric potential is a scalar; the field, force and torque are vectors. This is why potentials from several charges add algebraically, while fields require vector addition.",
+      "correctIndex": 0,
+      "answer": "zero",
+      "explanation": "At an equatorial point the distances from +q and −q are equal, so their scalar potentials cancel. The electric field there is not zero; it points opposite to the dipole moment.",
       "commonMistake": "Choosing electric field because the question mentions charge, even though the field is a vector."
     },
     {

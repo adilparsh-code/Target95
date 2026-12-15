@@ -16,7 +16,9 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // The 10 ICSE X Physics chapters (220 questions) are added by PR #142.
 // The ICSE X History, Civics and Geography chapters plus Chemistry practice questions
 // add 35 chapters and 370 questions.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 193, questions: 3043 };
+// ISC Class XII Physics adds nine official theory units in ten learner-facing chapters
+// (220 practice questions); Optics is split into Ray and Wave Optics.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 203, questions: 3263 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

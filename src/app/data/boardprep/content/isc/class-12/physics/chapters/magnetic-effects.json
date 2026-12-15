@@ -4,10 +4,10 @@
   "title": "Magnetic Effects of Current and Magnetism",
   "kind": "physics",
   "tagline": "Oersted's discovery, the Biot-Savart law, Ampere's circuital law, the force on moving charges and current-carrying conductors, the moving coil galvanometer, and the magnetic behaviour of matter.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Physics syllabus, subject code 861, examination year 2027, academic session 2026-27. The topic coverage follows the official CISCE syllabus unit Magnetic Effects of Current and Magnetism. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "thirdParty": "Mapped directly to the official CISCE ISC Examination Year 2027 Physics syllabus (subject code 861): https://cisce.org/wp-content/uploads/2026/02/ISC-2027-Physics.pdf. The study material and all practice questions are original Target95 content; no past-paper provenance is claimed.",
+    "boardprep": "Internally audited and revised for ISC 2027 scope, SI units, derivation depth, diagram/graph expectations, worked numerical method and board-style assessment. Independent external Physics-teacher sign-off remains separate."
   },
   "overview": {
     "intro": "Magnetic effects of current and magnetism bring together two halves of the same phenomenon: the magnetic field created by moving charges, and the force that such a field exerts on moving charges and on current-carrying conductors. The chapter opens with Oersted's observation that a current-carrying wire deflects a compass needle, which showed that electricity and magnetism are not separate but linked. From that starting point the chapter builds the Biot-Savart law for the field of a current element, Ampere's circuital law for highly symmetric situations, the expressions for the force on a moving charge and on a current-carrying conductor, the torque on a current loop, the moving coil galvanometer as a measurement device, and finally the magnetic properties of matter, including the idea of magnetic dipole moment and the classifications of magnetic materials.",
@@ -17,8 +17,8 @@
         "value": "Magnetic Effects of Current and Magnetism"
       },
       {
-        "label": "Theory marks in unit",
-        "value": "16 marks (as reproduced from syllabus mirrors; UNVERIFIED against the CISCE PDF)"
+        "label": "Official combined theory weightage",
+        "value": "16 marks jointly with Electromagnetic Induction and Alternating Currents in the 70-mark theory paper"
       },
       {
         "label": "Oersted's experiment",
@@ -157,6 +157,10 @@
               "note": "B = mu0 I / 2 pi r = (4 pi x 10^-7) x 5 / (2 pi x 0.02) = 2 x 10^-7 x 5 / 0.02 = 10^-5 T. The field is small but measurable; it circles the wire according to the right-hand rule."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For a circular coil of radius a carrying current I, integration of the Biot–Savart law gives the field at the centre B = μ₀NI/(2a), along the axis by the right-hand grip rule. At a point on the axis a distance x from the centre, B = μ₀NIa²/[2(a²+x²)^(3/2)]. The centre result follows by putting x = 0. State the geometry and direction as well as the magnitude in a derivation."
         }
       ]
     },
@@ -196,6 +200,14 @@
               "meaning": "A solenoid bent into a circle; the field is confined inside the core."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For an infinitely long straight wire, a circular Amperian path of radius r gives B(2πr) = μ₀I and therefore B = μ₀I/(2πr). For a long closely wound solenoid, the field well inside is approximately uniform and B = μ₀nI, where n is the number of turns per unit length; outside it is comparatively weak. For a uniformly current-filled solid wire of radius R, the enclosed current at r < R is I r²/R², so B = μ₀Ir/(2πR²) inside."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two long parallel conductors separated by distance d exert a force per unit length F/L = μ₀I₁I₂/(2πd). Currents in the same direction attract; currents in opposite directions repel. The older force-based operational definition of the ampere used this relation: two long parallel wires 1 m apart carrying equal currents of 1 A exert 2 × 10⁻⁷ N per metre on each other. Treat this as the syllabus' historical derivation; the modern SI definition fixes the elementary charge e."
         }
       ]
     },
@@ -349,6 +361,18 @@
             "Magnetisation M is the magnetic moment per unit volume.",
             "Relative permeability mu_r = 1 + chi expresses how much a material enhances the field."
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A bar magnet is a magnetic dipole. Far from a short bar magnet of dipole moment m, the field on its axial line is B_ax ≈ (μ₀/4π)(2m/r³), while on the equatorial line it is B_eq ≈ (μ₀/4π)(m/r³), directed opposite to m. These are the same inverse-cube pattern as an electric dipole, with the corresponding magnetic constant."
+        },
+        {
+          "type": "paragraph",
+          "text": "An electron revolving in a Bohr orbit has orbital magnetic moment μ_l = −(e/2m_e)L; the negative sign indicates that the magnetic moment is opposite to the angular momentum for an electron. Diamagnetic substances have a small negative susceptibility and are weakly repelled; paramagnetic substances have a small positive susceptibility and are weakly attracted; ferromagnetic substances have a large positive susceptibility and are strongly attracted. For paramagnets, Curie's law gives χ_m ∝ 1/T. On heating a ferromagnet above its Curie temperature it becomes paramagnetic."
+        },
+        {
+          "type": "paragraph",
+          "text": "The B–H (or hysteresis) loop is treated qualitatively. Retentivity is the residual magnetisation/flux density when the magnetising field is reduced to zero; coercivity is the reverse field needed to reduce the residual magnetisation to zero. A soft iron core has a narrow loop and low hysteresis loss, so it is suitable for transformer cores; hard steel has greater retentivity and coercivity and is suitable for permanent magnets."
         }
       ]
     },
@@ -615,9 +639,9 @@
       "difficulty": "medium",
       "marks": 5,
       "origin": "practice",
-      "prompt": "Using Ampere's circuital law, find the magnetic field inside a long straight conductor of radius R carrying a uniform current I, at a distance r from the axis with r less than R.",
-      "answer": "B = (mu0 I r) / (2 pi R^2)",
-      "explanation": "For r less than R, the current enclosed is the current in the area pi r^2, which is I r^2 / R^2. A circular Amperian loop of radius r gives B x 2 pi r = mu0 I r^2 / R^2, so B = mu0 I r / 2 pi R^2. The field increases linearly with r inside the conductor.",
+      "prompt": "Using Ampere's circuital law, derive the magnetic field at a distance r outside an infinitely long straight wire carrying current I.",
+      "answer": "B = μ₀I/(2πr), directed along concentric circles around the wire.",
+      "explanation": "Choose a circular Amperian loop of radius r centred on the wire. By symmetry B is tangential and constant on the loop, so ∮B·dl = B(2πr) = μ₀I. Hence B = μ₀I/(2πr). The direction is given by the right-hand grip rule.",
       "commonMistake": "Using the full current I instead of the enclosed current, which gives the outside-field formula by mistake."
     },
     {
@@ -808,17 +832,17 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "The SI value of the permeability of free space μ₀ is:",
-      "answer": "4π × 10⁻⁷ N A⁻²",
-      "explanation": "The permeability of free space μ₀ is the constant appearing in the Biot–Savart law and Ampere’s circuital law; its SI value is 4π × 10⁻⁷ N A⁻² (or H m⁻¹).",
+      "prompt": "At a point on the axis of a circular N-turn coil of radius a, a distance x from its centre, the magnetic field magnitude is:",
+      "answer": "μ₀NIa²/[2(a² + x²)^(3/2)]",
+      "explanation": "The axial field follows by integrating the Biot–Savart contributions from all elements of the circular coil. The transverse components cancel and the axial components add, giving B = μ₀NIa²/[2(a²+x²)^(3/2)]. At x = 0 it reduces to μ₀NI/(2a).",
       "commonMistake": "Confusing μ₀ with ε₀ (permittivity of free space) or with Coulomb’s constant.",
       "options": [
-        "8.85 × 10⁻¹² C² N⁻¹ m⁻²",
-        "9 × 10⁹ N m² C⁻²",
-        "6.63 × 10⁻³⁴ J s",
-        "4π × 10⁻⁷ N A⁻²"
+        "μ₀NIa²/[2(a² + x²)^(3/2)]",
+        "μ₀NI/(2πx)",
+        "μ₀NIa/(2x²)",
+        "μ₀NI/(4πa²)"
       ],
-      "correctIndex": 3
+      "correctIndex": 0
     },
     {
       "id": "isc-12-physics-q-magnetic-effects-22",

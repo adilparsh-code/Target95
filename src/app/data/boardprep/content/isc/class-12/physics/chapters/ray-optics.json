@@ -4,10 +4,10 @@
   "title": "Ray Optics",
   "kind": "physics",
   "tagline": "Reflection, refraction, total internal reflection, lenses, prisms and optical instruments treated with the paraxial ray model used in the ISC XII syllabus.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Physics syllabus (Unit 6 — Optics, ray optics portion; examination year 2027). No board examination paper was consulted, so every question is original practice and not a previous year question. Sub-topic selection follows the syllabus topics registered for this chapter; UNVERIFIED against the primary CISCE PDF in this environment.",
-    "thirdParty": "Based on the publicly documented CISCE ISC 2027 Physics syllabus (Unit 6 — Optics); no textbook passage has been reproduced."
+    "thirdParty": "Mapped directly to the official CISCE ISC Examination Year 2027 Physics syllabus (subject code 861): https://cisce.org/wp-content/uploads/2026/02/ISC-2027-Physics.pdf. The study material and all practice questions are original Target95 content; no past-paper provenance is claimed.",
+    "boardprep": "Internally audited and revised for ISC 2027 scope, SI units, derivation depth, diagram/graph expectations, worked numerical method and board-style assessment. Independent external Physics-teacher sign-off remains separate."
   },
   "overview": {
     "intro": "Ray optics is the branch of optics that treats light as travelling along straight-line rays, except where reflection or refraction changes the ray direction at a surface. It is an excellent model when the features the light encounters are much larger than the wavelength of light, so that diffraction and interference can be ignored. This chapter covers the rules that govern how rays behave at plane and curved surfaces, how images are formed by mirrors and lenses, how prisms split and bend light, how total internal reflection gives us optical fibres and mirages, and how a few standard optical instruments work. The mathematical core is the paraxial or small-angle approximation, in which sin theta is approximately theta and the standard mirror, lens and prism formulas are accurate enough for syllabus work.",
@@ -17,8 +17,8 @@
         "value": "Optics — ray optics portion"
       },
       {
-        "label": "Theory marks context",
-        "value": "Unit 6 Optics in the reproduced 70-mark theory structure; UNVERIFIED against the CISCE PDF"
+        "label": "Official theory weightage",
+        "value": "Optics (Ray Optics and Wave Optics combined) carries 18 marks in the 70-mark theory paper"
       },
       {
         "label": "Reflection law",
@@ -59,16 +59,29 @@
       {
         "label": "Angular magnification",
         "value": "for an instrument, ratio of the angle subtended by the image to the angle subtended by the object at the unaided eye"
+      },
+      {
+        "label": "Prism i–δ graph",
+        "value": "Deviation reaches a minimum for the symmetric path, where i = e"
+      },
+      {
+        "label": "Microscope resolving power",
+        "value": "Minimum separation d_min ≈ 0.61λ/(μ sin α); resolving power is 1/d_min."
+      },
+      {
+        "label": "Telescope resolving power",
+        "value": "θ_min ≈ 1.22λ/D_o for a circular objective"
       }
     ]
   },
   "learningOutcomes": [
     "State and apply the laws of reflection and refraction, and use Snell's law with the definition of refractive index.",
     "Derive and use the mirror formula and magnification formula for concave and convex mirrors under the paraxial approximation, with the Cartesian sign convention.",
-    "Derive and use the thin lens formula, lens maker's formula and the power of a lens, including combinations of lenses in contact.",
+    "Derive and use the thin lens formula, lens maker's formula and the power of a lens, including combinations of lenses and simple lens–mirror systems.",
     "Explain total internal reflection, define the critical angle, and give examples such as mirages and optical fibres.",
-    "Analyse a prism, define angle of deviation and minimum deviation, and state the relation between refractive index and minimum deviation.",
-    "Describe the working of simple optical instruments including the human eye, simple and compound microscopes and the astronomical telescope, with their magnifying powers."
+    "Analyse a prism, define angle of deviation and minimum deviation, and sketch or interpret the qualitative i–δ graph.",
+    "Describe the working and magnifying power of simple and compound microscopes and refracting and reflecting telescopes.",
+    "Explain resolving power and identify how wavelength, numerical aperture or objective aperture affects resolution."
   ],
   "learn": [
     {
@@ -351,6 +364,10 @@
               "note": "f1 = +20 cm, f2 = -50 cm, so 1/F = 1/20 - 1/50 = 3/100 and F = 100/3 ≈ 33.3 cm. The combination is converging, though weaker than the convex lens alone."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For two thin lenses separated by a small distance d in air, the equivalent power in the paraxial approximation is P = P₁ + P₂ − dP₁P₂, where d is in metres and powers are in dioptres. When d = 0 this reduces to the contact formula P = P₁ + P₂. In combined lens–mirror arrangements, trace the image formed by the first element and use it as the object for the next element; apply the Cartesian sign convention separately at each surface or mirror."
         }
       ]
     },
@@ -388,40 +405,75 @@
               "note": "n = sin((A + delta_m)/2) / sin(A/2) = sin(45)/sin(30) = (1/sqrt(2)) / (1/2) = sqrt(2) ≈ 1.414."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The angle of deviation δ changes with the angle of incidence i. As i increases from a small value, δ decreases, reaches a minimum δ_m at the symmetric path (i = e), and then increases. The graph of δ against i is therefore a smooth U-shaped curve with its lowest point at minimum deviation. At that point the internal refraction angles are equal and the refractive-index relation n = sin[(A + δ_m)/2]/sin(A/2) applies."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "At minimum deviation, i = e and the path through the prism is symmetric.",
+            "On an i–δ graph, mark the minimum point δ_m and the corresponding angle of incidence.",
+            "The graph is qualitative; use the minimum point to identify the symmetric ray path."
+          ]
         }
       ]
     },
     {
       "id": "optical-instruments",
-      "title": "Optical instruments: eye, microscopes and telescope",
+      "title": "Optical instruments: microscopes and refracting/reflecting telescopes",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Optical instruments are devices that use lenses and mirrors to produce a magnified or otherwise useful image of an object. The most important measure of their performance is magnifying power, which for an instrument is the ratio of the angle subtended by the image at the eye to the angle subtended by the object at the unaided eye. This is different from linear magnification and is the reason large astronomical telescopes are useful even when the picture on the retina is small. The standard instruments in this syllabus are the human eye, the simple microscope or magnifying glass, the compound microscope and the astronomical telescope in normal and near-point adjustment."
+          "text": "A simple microscope is a converging lens used as a magnifying glass. Its angular magnifying power is M = 1 + D/f when the final image is at the near point and M = D/f when the final image is at infinity, where D = 25 cm for a normal eye. A compound microscope uses a short-focal-length objective to form a real enlarged intermediate image and an eyepiece to magnify it. For final image at the near point, M ≈ (L/f_o)(1 + D/f_e); for final image at infinity, M ≈ (L/f_o)(D/f_e), with the usual approximation L ≫ f_o."
+        },
+        {
+          "type": "paragraph",
+          "text": "A refracting astronomical telescope uses a large-focal-length objective lens and a short-focal-length eyepiece. In normal adjustment its angular magnifying power is M = f_o/f_e (magnitude), and the final image is at infinity. A reflecting telescope uses a concave mirror as the objective. A large mirror can collect more light, avoids chromatic aberration at the objective and can be supported from behind. Newtonian and Cassegrain arrangements use secondary mirrors to direct the light to the eyepiece or detector."
+        },
+        {
+          "type": "paragraph",
+          "text": "Resolving power measures the ability to distinguish two close objects as separate. For a microscope, the minimum resolvable separation is approximately d_min = 0.61λ/(μ sin α), so resolving power is proportional to μ sin α/λ, where μ is the refractive index of the medium and α is the semi-angle of the light cone accepted by the objective. For a circular telescope objective of diameter D_o, the Rayleigh criterion gives the minimum angular separation θ_min ≈ 1.22λ/D_o. A larger aperture and shorter wavelength improve resolution."
+        },
+        {
+          "type": "table",
+          "caption": "Optical instruments and their main features",
+          "columns": [
+            "Instrument",
+            "Objective",
+            "Key result/use"
+          ],
+          "rows": [
+            [
+              "Simple microscope",
+              "One converging lens",
+              "Angular magnification; near-point or relaxed-eye adjustment"
+            ],
+            [
+              "Compound microscope",
+              "Short-focal-length objective and eyepiece",
+              "Large magnification for very small nearby objects"
+            ],
+            [
+              "Refracting telescope",
+              "Objective lens and eyepiece",
+              "Angular magnification M = f_o/f_e in normal adjustment"
+            ],
+            [
+              "Reflecting telescope",
+              "Concave mirror objective",
+              "Large light-gathering aperture; no objective chromatic aberration"
+            ]
+          ]
         },
         {
           "type": "bullets",
           "items": [
-            "Near point D is the closest distance at which the unaided eye can see clearly; standard value 25 cm.",
-            "Simple microscope magnifying power: M = 1 + D/f when image at near point; M = D/f when image at infinity.",
-            "Compound microscope: objective forms a real enlarged image, eyepiece acts as a simple microscope to view it.",
-            "Compound microscope magnifying power M = (L/f_o)(1 + D/f_e) for image at near point, where L is the tube length.",
-            "Astronomical telescope in normal adjustment: M = f_o/f_e, with final image at infinity.",
-            "Astronomical telescope with final image at near point: M = (f_o/f_e)(1 + f_e/D).",
-            "Terrestrial telescopes use an erecting system so the image is upright; the astronomical telescope gives an inverted image."
-          ]
-        },
-        {
-          "type": "examples",
-          "items": [
-            {
-              "text": "A simple microscope has focal length 5 cm. Find its magnifying power when the image is formed at the near point D = 25 cm.",
-              "note": "M = 1 + D/f = 1 + 25/5 = 6. If the image were at infinity, M = D/f = 5."
-            },
-            {
-              "text": "An astronomical telescope has objective focal length 100 cm and eyepiece focal length 5 cm. Find the magnifying power in normal adjustment and the tube length.",
-              "note": "In normal adjustment, M = f_o/f_e = 100/5 = 20, and the tube length is f_o + f_e = 105 cm."
-            }
+            "Use D = 25 cm for the least distance of distinct vision of a normal eye.",
+            "For a microscope, improved resolution means a smaller d_min; increasing μ sin α or decreasing λ improves it.",
+            "For a telescope, θ_min ≈ 1.22λ/D_o; larger objective aperture improves resolving power.",
+            "A refracting telescope uses a lens objective; a reflecting telescope uses a concave-mirror objective."
           ]
         }
       ]
@@ -437,7 +489,11 @@
     "Thin lenses in contact add their powers: P = P1 + P2 + ...",
     "For a prism, deviation delta = i1 + i2 - A, and at minimum deviation n = sin((A + delta_m)/2) / sin(A/2).",
     "Magnifying power, not linear magnification, is the key figure of merit for optical instruments; in normal adjustment an astronomical telescope has M = f_o/f_e.",
-    "In ray optics problems, always state and apply the Cartesian sign convention explicitly before substituting numbers."
+    "In ray optics problems, always state and apply the Cartesian sign convention explicitly before substituting numbers.",
+    "The prism deviation δ varies with incidence angle i; the i–δ graph has a minimum at the symmetric path where i = e.",
+    "A reflecting telescope uses a concave-mirror objective; a refracting telescope uses a lens objective.",
+    "Microscope resolving power improves when the minimum resolvable separation d_min decreases; telescope θ_min ≈ 1.22λ/D_o.",
+    "For combined lenses and mirrors, use the first image as the object for the next optical element and apply the Cartesian convention at each stage."
   ],
   "examFocus": [
     "Use the Cartesian sign convention correctly; many mark losses come from signs rather than from the formula itself.",
@@ -446,7 +502,11 @@
     "State clearly when an image is real or virtual, erect or inverted, enlarged or diminished, and whether it can be caught on a screen.",
     "For prisms, remember that minimum deviation is the symmetric case and that the n = sin((A + delta_m)/2)/sin(A/2) result is a standard syllabus derivation.",
     "For instruments, be able to give magnifying power both at the near point and at infinity, and explain why normal adjustment is convenient.",
-    "Watch the units: power in dioptres requires the focal length in metres, and near-point values are often taken as 25 cm."
+    "Watch the units: power in dioptres requires the focal length in metres, and near-point values are often taken as 25 cm.",
+    "Sketch and interpret the prism i–δ graph and identify the condition at minimum deviation.",
+    "Compare refracting and reflecting telescopes and state how aperture affects resolving power.",
+    "Use the compound microscope and telescope magnifying-power relations for the stated adjustment.",
+    "Solve a simple combined lens–mirror system by tracing the intermediate image."
   ],
   "vocabulary": [
     {
@@ -524,6 +584,22 @@
     {
       "word": "Dispersion",
       "meaning": "The splitting of white light into its constituent colours because the refractive index of the material differs slightly for different wavelengths."
+    },
+    {
+      "word": "Resolving power",
+      "meaning": "The ability of an optical instrument to distinguish two close objects as separate; higher resolving power corresponds to a smaller minimum resolvable separation or angle."
+    },
+    {
+      "word": "Reflecting telescope",
+      "meaning": "An astronomical telescope that uses a concave mirror as its objective to collect and focus light."
+    },
+    {
+      "word": "Refracting telescope",
+      "meaning": "An astronomical telescope that uses a converging objective lens and an eyepiece."
+    },
+    {
+      "word": "Minimum resolvable separation",
+      "meaning": "The smallest separation between two object points that a microscope can distinguish as separate."
     }
   ],
   "figures": [
@@ -572,6 +648,30 @@
         "principal focus on the other side",
         "parallel ray converges at focus",
         "principal axis"
+      ]
+    },
+    {
+      "caption": "Figure: Prism i–δ characteristic",
+      "description": "A qualitative U-shaped graph of angle of deviation δ on the vertical axis against angle of incidence i on the horizontal axis. The curve falls to a minimum deviation δ_m and then rises. The minimum point is labelled with i = e to show the symmetric ray path through the prism.",
+      "labels": [
+        "angle of incidence i",
+        "angle of deviation δ",
+        "minimum deviation δ_m",
+        "symmetric path",
+        "i = e"
+      ]
+    },
+    {
+      "caption": "Figure: Refracting and reflecting telescopes",
+      "description": "Two simplified telescope layouts. The refracting telescope has a convex objective lens forming an intermediate image viewed by an eyepiece. The reflecting telescope has a concave primary mirror collecting parallel rays and focusing them; a secondary mirror directs the light to the eyepiece or detector.",
+      "labels": [
+        "refracting telescope objective lens",
+        "eyepiece",
+        "intermediate image",
+        "reflecting telescope primary concave mirror",
+        "secondary mirror",
+        "focus",
+        "incoming parallel rays"
       ]
     }
   ],
@@ -726,10 +826,10 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "A ray of light travelling from a denser medium to a rarer medium is totally internally reflected when the angle of incidence is greater than the ______ angle.",
-      "answer": "critical",
-      "explanation": "The critical angle is the angle of incidence in the denser medium for which the angle of refraction in the rarer medium is 90 degrees; larger angles give total internal reflection.",
-      "commonMistake": "Writing 'refraction' or 'limiting' instead of 'critical'."
+      "prompt": "At minimum deviation through a prism, the angle of incidence i is ______ the angle of emergence e.",
+      "answer": "equal to",
+      "explanation": "At minimum deviation the ray travels symmetrically through the prism, so i = e and the refraction angles inside are equal.",
+      "commonMistake": "Writing that i and e are complementary; at minimum deviation they are equal."
     },
     {
       "id": "isc-12-physics-q-ray-optics-10",
@@ -761,7 +861,7 @@
       "origin": "practice",
       "prompt": "State the two laws of reflection and mention what they imply for the image formed by a plane mirror.",
       "answer": "Reflection obeys two laws: (1) the angle of incidence equals the angle of reflection, and (2) the incident ray, the reflected ray and the normal all lie in the same plane. For a plane mirror these laws lead to a virtual, erect image that is the same size as the object and is as far behind the mirror as the object is in front.",
-      "explanation": "The laws of reflection are exact for any smooth surface; the plane mirror image properties follow from them together with simple geometry of equal angles.",
+      "explanation": "State both laws clearly and distinguish the virtual image from a real image that can be caught on a screen.",
       "commonMistake": "Giving only one law or forgetting to state the plane containing the rays and the normal."
     },
     {
@@ -825,9 +925,9 @@
       "difficulty": "medium",
       "marks": 4,
       "origin": "practice",
-      "prompt": "Explain with a ray diagram how a convex lens forms a virtual magnified image. State the conditions under which this happens.",
-      "answer": "A convex lens forms a virtual, erect and magnified image when the object lies between the optical centre and the principal focus. In the ray diagram, draw the object close to the lens on the incident-light side. Take a ray from the object tip parallel to the principal axis; after refraction it passes through the focus on the other side. Take a second ray through the optical centre, which passes straight through undeviated. These two rays diverge after the lens, and their backward extensions meet on the same side as the object. That meeting point is the tip of the virtual image, which is larger than the object and erect. The conditions are that the object distance is less than the focal length and the lens is converging, so the rays leave the lens still diverging but from a larger apparent source.",
-      "explanation": "The answer should explain both rays, show the backward extensions, identify the image as virtual, erect and magnified, and state that the object must be inside the focal length.",
+      "prompt": "A compound microscope has objective focal length 1.0 cm, eyepiece focal length 5.0 cm and tube length 16 cm. Estimate its magnifying power when the final image is at the near point D = 25 cm.",
+      "answer": "M ≈ (L/f_o)(1 + D/f_e) = (16/1.0)(1 + 25/5) = 16 × 6 = 96.",
+      "explanation": "Use the compound microscope near-point expression M ≈ (L/f_o)(1 + D/f_e). Substitute lengths in the same unit. The magnifying power is an angular ratio and is dimensionless.",
       "commonMistake": "Drawing the image on the opposite side of the lens or claiming the virtual image is real and inverted."
     },
     {
@@ -858,9 +958,9 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "An object is placed in front of a concave mirror. A student claims that if the object is at the focus, the image is formed at the centre of curvature. Identify the error and state where the image actually forms, supporting your answer with the mirror formula.",
-      "answer": "The student is wrong. If the object is at the focus of a concave mirror, u = -f. Using the mirror formula, 1/v = 1/f - 1/u = 1/f - 1/(-f) = 1/f + 1/f = 2/f, so v is not equal to the radius of curvature; in fact 1/v = 2/f means v = f/2, but the physically meaningful case here is that the object at the focus sends rays that become parallel after reflection, so the image is formed at infinity. The mirror formula reflects this as the limit: when u approaches -f, v grows without bound, meaning the reflected rays are parallel and meet only at infinity. The image at the centre of curvature occurs when the object is at the centre of curvature, not at the focus.",
-      "explanation": "The expected reasoning is that an object at the focus produces a parallel reflected beam, so the image is at infinity, not at C; the mirror formula should be used to show that v becomes very large.",
+      "prompt": "An object is placed at the principal focus of a concave mirror. Where is its image formed? Explain using the reflected rays and the mirror formula.",
+      "answer": "The image is formed at infinity. A ray from the object through the principal focus is reflected parallel to the principal axis; the reflected rays are parallel and therefore meet only at infinity. With the Cartesian convention for a concave mirror, u = f (both negative) and 1/f = 1/v + 1/u gives 1/v = 0, so v tends to infinity.",
+      "explanation": "Do not substitute a positive focal-length magnitude while ignoring its negative Cartesian sign. An object at the centre of curvature forms an image at the centre of curvature; an object at the focus forms an image at infinity.",
       "commonMistake": "Substituting u = -f into 1/f = 1/v + 1/u and concluding v = f/2 without interpreting the parallel-ray limit correctly."
     },
     {
@@ -869,9 +969,9 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "Two lenses of focal lengths 10 cm and -20 cm are placed 5 cm apart on the same axis, with the convex lens first. An object is placed 15 cm in front of the convex lens. Find where the final image is formed and its nature. Explain the reasoning step by step.",
-      "answer": "Treat the combination as two successive lenses. For the first convex lens, f1 = +10 cm, u1 = -15 cm, so 1/v1 = 1/10 + 1/(-15) = 3/30 - 2/30 = 1/30, giving v1 = +30 cm on the far side of the first lens. This image acts as the object for the second lens. Since the lenses are 5 cm apart, the object for the second lens is 30 - 5 = 25 cm beyond it, so u2 = -25 cm. For the second lens, f2 = -20 cm, so 1/v2 = 1/f2 + 1/u2 = -1/20 - 1/25 = -5/100 - 4/100 = -9/100, giving v2 = -100/9 ≈ -11.1 cm. The negative v2 means the final image is on the same side of the second lens as its object, so it is virtual, erect relative to that intermediate image, and located about 11.1 cm in front of the diverging lens. The intermediate image was real and inverted, so the final image is inverted relative to the original object.",
-      "explanation": "The answer should show the first lens image position, convert it into the object distance for the second lens using the separation, then apply the lens formula again and interpret the final sign.",
+      "prompt": "A converging lens of focal length 15 cm is 20 cm to the left of a plane mirror. An object is placed 30 cm to the left of the lens. Find the image formed by the lens and then the final image after reflection at the plane mirror.",
+      "answer": "For the lens, u₁ = −30 cm and f₁ = +15 cm. From 1/f = 1/v − 1/u, 1/15 = 1/v + 1/30, so v₁ = +30 cm. The first image is 30 cm to the right of the lens, which is 10 cm behind the plane mirror at x = 20 cm. It is therefore a virtual object for the mirror. A plane mirror forms its image the same distance in front of the mirror, so the final image is 10 cm to the left of the mirror (at x = 10 cm), real for the reflected rays.",
+      "explanation": "Treat the image formed by the lens as the object for the mirror. A point 10 cm behind a plane mirror is a virtual object (u = +10 cm with the incident light directed towards the mirror). For a plane mirror f = ∞, so 1/v + 1/u = 0 and v = −10 cm. The final image is 10 cm in front of the mirror.",
       "commonMistake": "Ignoring the 5 cm separation and using u2 = -30 cm, or adding the powers as if the lenses were in contact."
     }
   ]

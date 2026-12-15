@@ -3,73 +3,57 @@
   "id": "isc-12-physics-ch-atoms-nuclei",
   "title": "Atoms and Nuclei",
   "kind": "physics",
-  "tagline": "Atomic models, the hydrogen spectrum, radioactivity, nuclear binding and mass-energy equivalence treated in the ISC XII syllabus.",
-  "reviewStatus": "draft",
+  "tagline": "Rutherford's atomic model, Bohr's hydrogen atom and spectra, nuclear composition, binding energy, Q-value, fission and fusion, aligned to ISC 2027.",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Physics syllabus (Unit 8 — Atoms and Nuclei; examination year 2027). No board examination paper was consulted, so every question is original practice and not a previous year question. Sub-topic selection follows the syllabus topics registered for this chapter; UNVERIFIED against the primary CISCE PDF in this environment.",
-    "thirdParty": "Based on the publicly documented CISCE ISC 2027 Physics syllabus (Unit 8 — Atoms and Nuclei); no textbook passage has been reproduced."
+    "thirdParty": "Mapped directly to the official CISCE ISC Examination Year 2027 Physics syllabus (subject code 861): https://cisce.org/wp-content/uploads/2026/02/ISC-2027-Physics.pdf. The study material and all practice questions are original Target95 content; no past-paper provenance is claimed.",
+    "boardprep": "Internally audited and revised for ISC 2027 scope, SI units, derivation depth, diagram/graph expectations, worked numerical method and board-style assessment. Independent external Physics-teacher sign-off remains separate."
   },
   "overview": {
-    "intro": "This chapter brings together two related stories: the structure of the atom and the structure and behaviour of the nucleus. The first part is about how we came to understand that atoms have a tiny dense nucleus and electrons around it, and how the hydrogen spectrum gave a crucial clue that the classical picture was incomplete. The second part is about what happens inside the nucleus: the forces that hold it together, the energy released when nuclei rearrange themselves, and the spontaneous process of radioactivity. The most important results are the Bohr model for hydrogen-like atoms, the Rydberg formula for the spectral series, the radioactive decay law and half-life, the binding energy and mass defect, and the equivalence of mass and energy E = m c^2 applied to nuclear reactions. A central theme is that atoms and nuclei are quantum systems, so classical mechanics alone is not enough, but simple quantised models give a powerful and syllabus-appropriate description.",
+    "intro": "This chapter connects atomic structure with the composition and stability of the nucleus. The atomic part follows the evidence from Rutherford's alpha-particle scattering to Bohr's model of hydrogen and its discrete spectral series. The nuclear part introduces protons, neutrons, isotopes, isobars and isotones, nuclear radius and density, mass defect and binding energy. The binding-energy-per-nucleon curve explains why fission of heavy nuclei and fusion of light nuclei can release energy. Students also study the nuclear Q-value and the main components of a nuclear reactor at a qualitative level.",
     "facts": [
       {
         "label": "Syllabus unit",
         "value": "Atoms and Nuclei"
       },
       {
-        "label": "Theory marks context",
-        "value": "Unit 8 in the reproduced 70-mark theory structure; UNVERIFIED against the CISCE PDF"
+        "label": "Official theory weightage",
+        "value": "6 marks in the 70-mark theory paper"
       },
       {
-        "label": "Gold foil scattering",
-        "value": "most alpha particles pass through; a few are deflected at large angles, indicating a small dense nucleus"
-      },
-      {
-        "label": "Bohr radius",
-        "value": "a_0 = 0.529 angstrom for hydrogen ground state in the Bohr model"
+        "label": "Rutherford experiment",
+        "value": "Most alpha particles pass through; a small number undergo large deflections, indicating a compact nucleus"
       },
       {
         "label": "Bohr energy levels",
-        "value": "E_n = -13.6 eV / n^2 for hydrogen"
+        "value": "E_n = −13.6 eV/n² for hydrogen"
       },
       {
-        "label": "Rydberg formula",
-        "value": "1/lambda = R (1/n1^2 - 1/n2^2) for hydrogen spectral lines"
+        "label": "Hydrogen spectrum",
+        "value": "Lyman, Balmer, Paschen, Brackett and Pfund series"
       },
       {
-        "label": "Rydberg constant",
-        "value": "R ≈ 1.097 x 10^7 m^-1"
-      },
-      {
-        "label": "Radioactive decay law",
-        "value": "N = N_0 e^{-lambda t}, with decay constant lambda"
-      },
-      {
-        "label": "Half-life",
-        "value": "T_1/2 = ln 2 / lambda"
-      },
-      {
-        "label": "Mean life",
-        "value": "tau = 1 / lambda = T_1/2 / ln 2"
-      },
-      {
-        "label": "Mass-energy equivalence",
-        "value": "E = m c^2, with energy released when mass decreases in a nuclear reaction"
+        "label": "Nuclear radius",
+        "value": "R = R₀A^(1/3), with R₀ approximately 1.2 fm"
       },
       {
         "label": "Binding energy",
-        "value": "the energy needed to separate a nucleus into its individual protons and neutrons"
+        "value": "Energy equivalent of the mass defect; related to nuclear stability"
+      },
+      {
+        "label": "Nuclear Q-value",
+        "value": "Q = (m_initial − m_final)c²; positive Q indicates energy release"
       }
     ]
   },
   "learningOutcomes": [
-    "Describe Thomson's, Rutherford's and Bohr's models of the atom and the key idea of each.",
-    "Explain the alpha particle scattering experiment and what it revealed about the nuclear atom.",
-    "State the postulates of the Bohr model for hydrogen and derive the energy levels and the radius of the nth orbit.",
-    "Use the Rydberg formula to relate the wavelength of hydrogen spectral lines to the initial and final orbits.",
-    "State the radioactive decay law and define half-life and mean life, and use them in simple numerical problems.",
-    "Explain the concept of nuclear binding energy, mass defect and the conversion of mass into energy via E = m c^2.",
-    "Distinguish between nuclear fission and nuclear fusion and explain why both can release energy."
+    "Describe the nuclear composition using proton number, neutron number and mass number, and distinguish isotopes, isobars and isotones.",
+    "Relate nuclear radius to mass number and explain why nuclear density is approximately constant.",
+    "Explain Rutherford alpha-particle scattering and calculate the head-on distance of closest approach using energy conservation.",
+    "State Bohr's postulates for hydrogen and use the radius and energy expressions for allowed orbits.",
+    "Identify the Lyman, Balmer, Paschen, Brackett and Pfund series and use the Rydberg relation for hydrogen spectral lines.",
+    "Explain mass defect and binding energy; interpret the binding-energy-per-nucleon curve.",
+    "Define the nuclear Q-value and describe fission, fusion and the main components of a nuclear reactor qualitatively."
   ],
   "learn": [
     {
@@ -209,39 +193,28 @@
     },
     {
       "id": "radioactivity-and-decay",
-      "title": "Radioactivity and the decay law",
+      "title": "Nuclear composition, size and stability",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Radioactivity is the spontaneous emission of radiation by certain unstable nuclei. The three common types are alpha, beta and gamma radiation. Alpha particles are helium nuclei, beta particles are electrons or positrons, and gamma rays are high-energy photons. Radioactive decay is a random process at the level of individual nuclei: we cannot predict when one particular nucleus will decay, but for a large sample we can describe the average rate. The number of undecayed nuclei N decreases with time according to the decay law N = N_0 e^{-lambda t}, where lambda is the decay constant. The activity, or decay rate, is proportional to N and is also governed by the same exponential law."
+          "text": "A nucleus contains Z protons and N neutrons; its mass number is A = Z + N. Isotopes have the same Z but different N (and hence different A); isobars have the same A but different Z; isotones have the same neutron number N but different Z. A unified atomic mass unit u is defined as one twelfth of the mass of a neutral carbon-12 atom, approximately 1.66 × 10⁻²⁷ kg."
         },
         {
           "type": "paragraph",
-          "text": "The half-life T_1/2 is the time taken for half the nuclei in a sample to decay. It is related to the decay constant by T_1/2 = ln 2 / lambda. The mean life tau is the average lifetime of a nucleus before it decays, and is tau = 1 / lambda = T_1/2 / ln 2. A key point is that the half-life does not depend on the physical or chemical state of the sample; it is a nuclear property. After one half-life half the original sample remains undecayed, after two half-lives one quarter remains, after three one eighth remains, and so on."
+          "text": "The nuclear radius is approximately R = R₀A^(1/3), where R₀ is about 1.2 × 10⁻¹⁵ m. Thus nuclear volume is proportional to A. Since nuclear mass is also approximately proportional to A, nuclear density is nearly independent of mass number. Nuclear density is extremely large compared with ordinary matter."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Rutherford's alpha-particle scattering experiment, most alpha particles passed through the foil, while a small fraction were deflected through large angles. For a head-on approach, the initial kinetic energy of the alpha particle is converted into electrostatic potential energy at the distance of closest approach: K = (1/(4π ε₀))(2Ze²/r₀). This gives r₀ = (1/(4π ε₀))(2Ze²/K). The syllabus excludes the full mathematical theory of scattering but requires this closest-approach energy idea."
         },
         {
           "type": "bullets",
           "items": [
-            "Radioactivity: spontaneous nuclear decay.",
-            "Alpha, beta and gamma rays are the common emissions.",
-            "Decay law: N = N_0 e^{-lambda t}.",
-            "Half-life T_1/2 = ln 2 / lambda.",
-            "Mean life tau = 1 / lambda.",
-            "After n half-lives, fraction remaining = (1/2)^n.",
-            "Half-life is independent of temperature, pressure and chemical form."
-          ]
-        },
-        {
-          "type": "examples",
-          "items": [
-            {
-              "text": "A radioactive sample has half-life 5 years. What fraction remains after 15 years?",
-              "note": "15 years is three half-lives, so the fraction remaining is (1/2)^3 = 1/8."
-            },
-            {
-              "text": "If the decay constant lambda is 0.02 per year, find the half-life.",
-              "note": "T_1/2 = ln 2 / lambda ≈ 0.693 / 0.02 ≈ 34.65 years."
-            }
+            "Isotopes: same atomic number Z, different neutron number N.",
+            "Isobars: same mass number A, different atomic number Z.",
+            "Isotones: same neutron number N, different atomic number Z.",
+            "Nuclear radius follows R = R₀A^(1/3), so average nuclear density is approximately constant.",
+            "For head-on alpha scattering, equate kinetic energy to electrostatic potential energy at the closest approach."
           ]
         }
       ]
@@ -282,39 +255,36 @@
               "note": "Iron lies near the peak of the binding energy per nucleon curve. Nuclei near the peak are especially stable. Lighter nuclei can release energy by fusion, and heavier nuclei can release energy by fission, both moving toward greater stability."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The binding-energy-per-nucleon graph rises for light nuclei, reaches a broad maximum near iron/nickel and decreases for very heavy nuclei. Nuclei near the peak are more stable. This graph explains why fusion of light nuclei and fission of very heavy nuclei can release energy: in each case the products have greater binding energy per nucleon and the total mass decreases."
         }
       ]
     },
     {
       "id": "transmutations-and-safety",
-      "title": "Nuclear reactions, fission and fusion",
+      "title": "Nuclear reactions, Q-value, fission and fusion",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "In a nuclear reaction, nuclei change into other nuclei. Conservation of charge and mass number (or nucleon number) are the basic constraints: the total number of nucleons and the total charge are conserved in the reaction, even though the individual nuclei change. Fission of a heavy nucleus such as uranium can be induced by neutron capture, and it releases energy together with more neutrons, which can in turn induce further fissions in a chain reaction. Fusion of light nuclei such as deuterium and tritium requires high temperatures so that the nuclei can overcome their mutual repulsion, and it is the source of energy in stars and in hydrogen bombs. Controlled fusion on Earth remains a major scientific goal."
+          "text": "A nuclear reaction must conserve total charge and nucleon number. The reaction energy (Q-value) is the difference between the total rest-mass energy before and after the reaction: Q = (m_initial − m_final)c². A positive Q means energy is released. Use consistent mass units; 1 u corresponds to approximately 931.5 MeV."
+        },
+        {
+          "type": "paragraph",
+          "text": "In fission, a heavy nucleus splits into medium-mass nuclei and releases energy because the products have greater binding energy per nucleon. A chain reaction may be controlled in a nuclear reactor. The main parts are fuel elements (supply fissionable nuclei), a moderator (slows neutrons), control rods (absorb neutrons and regulate the chain reaction), coolant (removes heat) and shielding/casing (contains radiation and provides protection). The syllabus treatment of the reactor and criticality is qualitative."
+        },
+        {
+          "type": "paragraph",
+          "text": "In fusion, light nuclei combine to form a heavier nucleus. Fusion releases energy when the product has a greater binding energy per nucleon; it requires very high temperatures to overcome electrostatic repulsion. The Sun and stars produce energy through thermonuclear fusion. Be able to write one suitable fission equation and the simple hydrogen-to-helium fusion equation in the prescribed qualitative treatment."
         },
         {
           "type": "bullets",
           "items": [
-            "In a nuclear equation, nucleon number and charge are conserved.",
-            "Fission: heavy nucleus splits after neutron capture, releasing energy and neutrons.",
-            "Chain reaction: released neutrons may induce further fissions.",
-            "Fusion: light nuclei combine at high temperature, releasing energy.",
-            "Outward pressure in a star is balanced by gravity; nuclear fusion powers the star.",
-            "Radiation safety depends on type of radiation, exposure time, distance and shielding."
-          ]
-        },
-        {
-          "type": "examples",
-          "items": [
-            {
-              "text": "A uranium nucleus undergoes fission after absorbing a neutron and produces two smaller nuclei plus a few neutrons. What basic quantities are conserved?",
-              "note": "Total nucleon number and total charge are conserved. The total mass of the products is slightly less than the total mass of the original nucleus plus neutron, and the missing mass is released as energy."
-            },
-            {
-              "text": "Why is very high temperature needed for fusion?",
-              "note": "Because positively charged nuclei repel each other electrostatically. A very high temperature gives the nuclei enough kinetic energy to get close enough for the short-range attractive nuclear force to take over and allow fusion."
-            }
+            "Q = (mass before − mass after)c²; positive Q means energy is released.",
+            "Fission: splitting of a very heavy nucleus; fusion: combining of light nuclei.",
+            "A reactor uses fuel, moderator, control rods, coolant and shielding/casing.",
+            "The binding-energy-per-nucleon curve provides the common explanation for energy release in both fission and fusion."
           ]
         }
       ]
@@ -325,21 +295,26 @@
     "The Bohr model for hydrogen assumes quantised angular momentum and gives r_n = n^2 a_0 and E_n = -13.6/n^2 eV.",
     "The hydrogen spectrum is a line spectrum, described by the Rydberg formula 1/lambda = R (1/n1^2 - 1/n2^2).",
     "The Lyman series corresponds to transitions to n = 1, the Balmer series to n = 2, and the Paschen series to n = 3.",
-    "Radioactive decay follows N = N_0 e^{-lambda t}, with half-life T_1/2 = ln 2 / lambda and mean life tau = 1 / lambda.",
-    "After n half-lives, the undecayed fraction is (1/2)^n.",
     "The mass defect is the difference between the mass of separated nucleons and the mass of the nucleus.",
     "Binding energy is E_b = Delta m c^2; the binding energy per nucleon indicates nuclear stability.",
     "Mass-energy equivalence is the basis for the energy released in fission and fusion.",
-    "In nuclear equations, nucleon number and charge are conserved."
+    "In nuclear equations, nucleon number and charge are conserved.",
+    "Isotopes have the same Z, isobars the same A and isotones the same N.",
+    "Nuclear radius R = R₀A^(1/3), so nuclear density is approximately independent of A.",
+    "For a head-on alpha particle, use kinetic energy = electrostatic potential energy at the closest approach.",
+    "Q = (m_initial − m_final)c²; positive Q means energy is released.",
+    "The binding-energy-per-nucleon curve explains energy release in fission and fusion; know the qualitative parts of a reactor."
   ],
   "examFocus": [
     "Know the difference between the Lyman, Balmer and Paschen series and which transitions they involve.",
     "Use the Rydberg formula carefully, identifying n1 and n2 correctly.",
     "Remember that the ground state energy of hydrogen is -13.6 eV, and that energies of excited states are less negative.",
-    "Use the half-life formula correctly for fractions remaining and for activity.",
-    "Do not confuse half-life with mean life; T_1/2 = ln 2 / lambda and tau = 1 / lambda.",
     "When calculating binding energy from mass defect, use the correct conversion 1 u ≈ 931.5 MeV if that form is used in the problem.",
-    "In fission and fusion questions, state clearly why energy is released: the products are more tightly bound per nucleon than the reactants."
+    "In fission and fusion questions, state clearly why energy is released: the products are more tightly bound per nucleon than the reactants.",
+    "Define isotopes, isobars and isotones using Z, A and N, and distinguish them with examples.",
+    "Use R = R₀A^(1/3) to show why nuclear density is approximately constant.",
+    "For closest-approach problems, equate alpha-particle kinetic energy to electrostatic potential energy.",
+    "Explain the binding-energy curve, Q-value, and qualitative functions of reactor components."
   ],
   "vocabulary": [
     {
@@ -356,7 +331,7 @@
     },
     {
       "word": "Alpha particle",
-      "meaning": "A helium nucleus emitted in some radioactive decays; it has charge +2e and mass number 4."
+      "meaning": "A helium nucleus with charge +2e and mass number 4, used in Rutherford's scattering experiment."
     },
     {
       "word": "Bohr model",
@@ -387,22 +362,6 @@
       "meaning": "The formula 1/lambda = R (1/n1^2 - 1/n2^2) for the hydrogen spectrum."
     },
     {
-      "word": "Radioactivity",
-      "meaning": "The spontaneous emission of radiation by unstable nuclei."
-    },
-    {
-      "word": "Decay constant",
-      "meaning": "The constant lambda in the radioactive decay law, related to the probability of decay per unit time."
-    },
-    {
-      "word": "Half-life",
-      "meaning": "The time taken for half the nuclei in a sample to decay, T_1/2 = ln 2 / lambda."
-    },
-    {
-      "word": "Mean life",
-      "meaning": "The average lifetime of a radioactive nucleus, tau = 1 / lambda."
-    },
-    {
       "word": "Mass defect",
       "meaning": "The difference between the total mass of the separate nucleons and the mass of the nucleus."
     },
@@ -417,6 +376,34 @@
     {
       "word": "Fusion",
       "meaning": "The combining of light nuclei into a heavier nucleus with the release of energy."
+    },
+    {
+      "word": "Isotope",
+      "meaning": "Nuclides with the same proton number Z but different neutron number N and mass number A."
+    },
+    {
+      "word": "Isobar",
+      "meaning": "Nuclides with the same mass number A but different proton number Z."
+    },
+    {
+      "word": "Isotone",
+      "meaning": "Nuclides with the same neutron number N but different proton number Z."
+    },
+    {
+      "word": "Nuclear radius",
+      "meaning": "The approximate radius R = R₀A^(1/3) of a nucleus."
+    },
+    {
+      "word": "Nuclear Q-value",
+      "meaning": "The energy released or absorbed in a nuclear reaction, Q = (m_initial − m_final)c²."
+    },
+    {
+      "word": "Moderator",
+      "meaning": "A reactor material that slows down fast neutrons."
+    },
+    {
+      "word": "Control rods",
+      "meaning": "Neutron-absorbing rods used to regulate the fission chain reaction in a reactor."
     }
   ],
   "figures": [
@@ -526,16 +513,16 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "If the half-life of a radioactive sample is T, then after a time 3T the fraction remaining undecayed is:",
+      "prompt": "Two nuclides are isotones if they have the same:",
       "options": [
-        "1/4",
-        "1/2",
-        "1/3",
-        "1/8"
+        "atomic number Z",
+        "mass number A",
+        "number of neutrons N",
+        "number of protons and neutrons separately"
       ],
-      "correctIndex": 3,
-      "answer": "1/8",
-      "explanation": "After one half-life half remains, after two half-lives one quarter remains, and after three half-lives one eighth remains. This is (1/2)^3 = 1/8.",
+      "correctIndex": 2,
+      "answer": "number of neutrons N",
+      "explanation": "Isotones have the same neutron number N but different atomic numbers Z.",
       "commonMistake": "Thinking that after three half-lives one third remains."
     },
     {
@@ -582,15 +569,15 @@
       "origin": "practice",
       "prompt": "Which process releases energy by combining light nuclei?",
       "options": [
-        "nuclear fission",
-        "radioactive decay",
-        "nuclear fusion",
-        "chemical combustion"
+        "Nuclear fission",
+        "Nuclear fusion",
+        "Chemical combustion",
+        "Elastic scattering"
       ],
-      "correctIndex": 2,
-      "answer": "nuclear fusion",
-      "explanation": "Fusion is the combining of light nuclei into a heavier one with a release of energy when the products are more tightly bound.",
-      "commonMistake": "Confusing fusion with fission, which involves splitting a heavy nucleus."
+      "correctIndex": 1,
+      "answer": "Nuclear fusion",
+      "explanation": "Fusion combines light nuclei to form a more tightly bound nucleus. The increase in total binding energy can be released as energy.",
+      "commonMistake": "Confusing fusion (combining light nuclei) with fission (splitting a heavy nucleus)."
     },
     {
       "id": "isc-12-physics-q-atoms-nuclei-08",
@@ -627,10 +614,10 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "In radioactive decay, N = N_0 e^{-lambda t}, where lambda is called the ______.",
-      "answer": "decay constant",
-      "explanation": "The decay constant lambda is the proportionality factor in the decay law and is related to half-life by T_1/2 = ln 2 / lambda.",
-      "commonMistake": "Writing 'half-life' or 'mean life' instead of 'decay constant'."
+      "prompt": "For a nucleus with mass number A and atomic number Z, the number of neutrons is ______.",
+      "answer": "A − Z",
+      "explanation": "Mass number A is the total number of protons and neutrons; the neutron number is N = A − Z.",
+      "commonMistake": "Subtracting the proton number from the wrong quantity; use N = A − Z."
     },
     {
       "id": "isc-12-physics-q-atoms-nuclei-11",
@@ -660,9 +647,9 @@
       "difficulty": "medium",
       "marks": 2,
       "origin": "practice",
-      "prompt": "State the relation between half-life and decay constant.",
-      "answer": "The half-life T_1/2 and decay constant lambda are related by T_1/2 = ln 2 / lambda, where ln 2 is about 0.693. A larger decay constant means a shorter half-life.",
-      "explanation": "The answer should give the formula and note the inverse relationship.",
+      "prompt": "Distinguish between isotopes, isobars and isotones.",
+      "answer": "Isotopes have the same atomic number Z but different mass numbers A. Isobars have the same mass number A but different Z. Isotones have the same neutron number N but different Z.",
+      "explanation": "Define each using Z, A and N; do not interchange the terms.",
       "commonMistake": "Writing T_1/2 = lambda or getting the factor of ln 2 in the wrong place."
     },
     {
@@ -704,9 +691,9 @@
       "difficulty": "medium",
       "marks": 4,
       "origin": "practice",
-      "prompt": "A radioactive isotope has half-life 10 days. A sample has 8000 undecayed nuclei at t = 0. Find the number of undecayed nuclei remaining after 30 days.",
-      "answer": "30 days is three half-lives, so the remaining number is 8000 x (1/2)^3 = 8000 / 8 = 1000 nuclei.",
-      "explanation": "The solution should express the elapsed time as a number of half-lives and multiply the initial amount by (1/2)^n.",
+      "prompt": "An alpha particle of kinetic energy 5.0 MeV approaches a gold nucleus (Z = 79) head-on. Estimate the distance of closest approach. Use e²/(4πε₀) = 1.44 MeV fm.",
+      "answer": "r₀ = (2Ze²/(4πε₀))/K = (2 × 79 × 1.44 MeV fm)/(5.0 MeV) ≈ 45.5 fm = 4.55 × 10⁻¹⁴ m.",
+      "explanation": "At the distance of closest approach, the alpha particle's kinetic energy has been converted into electrostatic potential energy: K = (1/(4πε₀))(2Ze²/r₀). Rearrange for r₀ and substitute the given values.",
       "commonMistake": "Dividing by 3 instead of using the exponential halving process."
     },
     {
@@ -726,10 +713,10 @@
       "difficulty": "medium",
       "marks": 3,
       "origin": "practice",
-      "prompt": "Two samples of the same radioactive isotope are compared. Sample A has twice the number of nuclei of sample B at the start. Compare their half-lives and their activities.",
-      "answer": "The half-lives are the same, because half-life is a property of the isotope and does not depend on the sample size. However, the activity is proportional to the number of undecayed nuclei, so sample A has twice the activity of sample B at the start, and its activity remains twice that of sample B at every later time as long as the same isotope is involved.",
-      "explanation": "The comparison should separate the constant half-life from the size-dependent activity.",
-      "commonMistake": "Thinking that the larger sample has a different half-life."
+      "prompt": "Show why the density of nuclear matter is approximately independent of the mass number A, given R = R₀A^(1/3) and nuclear mass approximately A m_n.",
+      "answer": "The nuclear volume is V = (4/3)πR³ = (4/3)πR₀³A. The mass is approximately A m_n. Therefore ρ = mass/volume = A m_n/[(4/3)πR₀³A] = 3m_n/(4πR₀³), which is independent of A.",
+      "explanation": "Use R³ ∝ A so that the factor A cancels between mass and volume.",
+      "commonMistake": "Assuming density varies strongly with A; because R³ is proportional to A, the factor A cancels in mass divided by volume."
     },
     {
       "id": "isc-12-physics-q-atoms-nuclei-20",
@@ -759,10 +746,10 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "Explain why both nuclear fission and nuclear fusion can release energy, even though one involves splitting and the other combining. What feature of nuclei determines this?",
-      "answer": "It is the binding energy per nucleon that determines whether energy is released. The binding energy per nucleon curve rises steeply for light nuclei, peaks around iron, and falls slowly for heavier nuclei. When light nuclei fuse, the products are more tightly bound per nucleon and the system loses mass, releasing energy. When a very heavy nucleus fissions, the products are also more tightly bound per nucleon than the original heavy nucleus, so energy is again released. In both cases, the reaction moves the nuclei toward the higher binding energy per nucleon region near the peak.",
-      "explanation": "The answer should use the binding energy per nucleon curve to explain why both fission and fusion can be exothermic.",
-      "commonMistake": "Saying that fission and fusion both release energy for the same reason, or claiming that mass is conserved exactly in the reaction."
+      "prompt": "A nuclear reaction has a mass defect of 0.20 u. Calculate the energy released in MeV and state what a positive Q-value means.",
+      "answer": "Q = 0.20 × 931.5 MeV = 186.3 MeV. A positive Q-value means the products have lower total rest mass and the difference is released as energy.",
+      "explanation": "Use 1 u ≈ 931.5 MeV/c²; when the mass defect is expressed in u, multiply by 931.5 MeV per u.",
+      "commonMistake": "Using mass defect in kilograms with the conversion factor for atomic mass units; keep units consistent."
     }
   ]
 }

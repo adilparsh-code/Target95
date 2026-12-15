@@ -47,12 +47,18 @@ Before a Play Store release, decide and implement the production packaging model
 
 ## Required native generation and QA
 
-The native Gradle project is generated in CI for validation. The repository
-still needs the generated native scaffold committed after the build workflow
-passes. After a reproducible install:
+The native Gradle project has been generated with the pinned Capacitor 8 CLI and
+committed to this Android feature branch. The first complete hosted native
+validation passed: Capacitor sync/doctor, Gradle lint, Android unit tests and
+debug APK assembly. Newer manifest/network/FileProvider hardening changes are
+being revalidated in CI.
 
-1. Generate and commit the native Android project using the pinned Capacitor CLI.
-2. Run `npm run android:sync`, `npm run android:check`, `npm run android:check:all`, and debug APK build.
+The verified generated Gradle defaults are `minSdkVersion = 24`,
+`compileSdkVersion = 36`, and `targetSdkVersion = 36`. Recheck these values
+whenever the Android platform template is regenerated.
+
+1. Run `npm run android:sync`, `npm run android:check`,
+   `npm run android:check:all`, and the debug APK build after every native change.
 3. Validate login, registration, email verification, Google OAuth, session
    persistence, deep links, downloads, external links, and Android back behavior
    on emulator and a physical Android device.
@@ -78,6 +84,8 @@ passes. After a reproducible install:
 ## Release gate
 
 Keep the PR in Draft. Do not merge, create a signed AAB, or deploy production
-until the native project is generated, current CI and native Gradle build pass,
-authentication and navigation are verified on Android devices, and security,
-privacy, Play Console and independent review gates are complete.
+until the latest CI passes after the security hardening, authentication and
+navigation are verified on Android emulator and physical devices, app branding
+is finalized, and security, privacy, Play Console and independent review gates
+are complete. Reconcile this feature branch with the latest `main` before any
+merge and rerun the full validation.

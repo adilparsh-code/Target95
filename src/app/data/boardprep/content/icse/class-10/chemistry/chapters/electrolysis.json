@@ -62,6 +62,42 @@
       ]
     },
     {
+      "id": "selective-discharge",
+      "title": "Selective Discharge of Ions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When more than one kind of ion reaches an electrode, only one is normally discharged. The choice depends on the position of the ion in the electrochemical series, the concentration of the ion and the nature of the electrode."
+        },
+        {
+          "type": "table",
+          "caption": "Order of discharge (ease increases from left to right)",
+          "columns": [
+            "Ions",
+            "Order"
+          ],
+          "rows": [
+            [
+              "Cations",
+              "K⁺, Ca²⁺, Na⁺, Mg²⁺, Al³⁺, Zn²⁺, Fe²⁺, Pb²⁺, H⁺, Cu²⁺, Ag⁺"
+            ],
+            [
+              "Anions",
+              "SO₄²⁻, NO₃⁻, Cl⁻, Br⁻, I⁻, OH⁻"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Acidified water, cathode: 4H⁺ + 4e⁻ → 2H₂",
+            "Acidified water, anode: 4OH⁻ → 2H₂O + O₂ + 4e⁻",
+            "A high concentration can change the order: concentrated hydrochloric acid gives chlorine at the anode."
+          ]
+        }
+      ]
+    },
+    {
       "id": "electrolysis-molten-lead-bromide",
       "title": "Electrolysis of Molten Lead Bromide",
       "blocks": [
@@ -155,65 +191,6 @@
       ]
     },
     {
-      "id": "factors-and-applications",
-      "title": "Factors Affecting Products and Practical Applications",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "The products of electrolysis of aqueous solutions depend on the relative ease of discharge of ions, concentration of ions and nature of electrodes. For example, at the cathode, ions lower in the reactivity/electrochemical tendency may be discharged preferentially, while active anodes can participate in the reaction instead of releasing anions."
-        },
-        {
-          "type": "paragraph",
-          "text": "Applications of electrolysis include extraction of reactive metals, manufacture of chemicals, electroplating for protection and appearance, and electrorefining for purity. Understanding electrode reactions allows prediction of mass changes, gas evolution and changes in electrolyte composition."
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "Use clean surfaces for uniform electroplating.",
-            "Low, steady current often gives better plating quality.",
-            "In electrorefining, anode loses mass while cathode gains mass.",
-            "Identify oxidation at anode and reduction at cathode in all examples."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "selective-discharge",
-      "title": "Selective Discharge of Ions",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "When more than one kind of ion reaches an electrode, only one is normally discharged. The choice depends on the position of the ion in the electrochemical series, the concentration of the ion and the nature of the electrode."
-        },
-        {
-          "type": "table",
-          "caption": "Order of discharge (ease increases from left to right)",
-          "columns": [
-            "Ions",
-            "Order"
-          ],
-          "rows": [
-            [
-              "Cations",
-              "K⁺, Ca²⁺, Na⁺, Mg²⁺, Al³⁺, Zn²⁺, Fe²⁺, Pb²⁺, H⁺, Cu²⁺, Ag⁺"
-            ],
-            [
-              "Anions",
-              "SO₄²⁻, NO₃⁻, Cl⁻, Br⁻, I⁻, OH⁻"
-            ]
-          ]
-        },
-        {
-          "type": "bullets",
-          "items": [
-            "Acidified water, cathode: 4H⁺ + 4e⁻ → 2H₂",
-            "Acidified water, anode: 4OH⁻ → 2H₂O + O₂ + 4e⁻",
-            "A high concentration can change the order: concentrated hydrochloric acid gives chlorine at the anode."
-          ]
-        }
-      ]
-    },
-    {
       "id": "silver-plating-and-electrolyte-strength",
       "title": "Silver Plating, Strong and Weak Electrolytes",
       "blocks": [
@@ -253,20 +230,45 @@
           ]
         }
       ]
+    },
+    {
+      "id": "factors-and-applications",
+      "title": "Factors Affecting Products and Practical Applications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The products of electrolysis of aqueous solutions depend on the relative ease of discharge of ions, concentration of ions and nature of electrodes. For example, at the cathode, ions lower in the reactivity/electrochemical tendency may be discharged preferentially, while active anodes can participate in the reaction instead of releasing anions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Applications of electrolysis include extraction of reactive metals, manufacture of chemicals, electroplating for protection and appearance, and electrorefining for purity. Understanding electrode reactions allows prediction of mass changes, gas evolution and changes in electrolyte composition."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Use clean surfaces for uniform electroplating.",
+            "Low, steady current often gives better plating quality.",
+            "In electrorefining, anode loses mass while cathode gains mass.",
+            "Identify oxidation at anode and reduction at cathode in all examples."
+          ]
+        }
+      ]
     }
   ],
   "figures": [
-    {
-      "caption": "Electrolysis of molten lead bromide.",
-      "description": "Electrolytic cell showing Pb²⁺ moving to cathode forming lead and Br⁻ moving to anode forming bromine."
-    },
     {
       "caption": "Electrolysis of acidified water.",
       "description": "Hoffman-like apparatus collecting hydrogen and oxygen gases in 2:1 ratio at cathode and anode."
     },
     {
-      "caption": "Electroplating setup.",
-      "description": "Object at cathode, metal plate at anode, and electrolyte containing ions of plating metal."
+      "caption": "Electrolysis of molten lead bromide.",
+      "description": "Draw and label the battery, both graphite electrodes and the molten electrolyte.",
+      "src": "/visuals/icse-x/lead-bromide-cell.svg"
+    },
+    {
+      "caption": "Electroplating an article with silver.",
+      "description": "The article is the cathode and pure silver is the anode.",
+      "src": "/visuals/icse-x/silver-plating-cell.svg"
     }
   ],
   "keyPoints": [
@@ -625,6 +627,38 @@
       "prompt": "For silver plating a spoon, name the anode, the cathode and the electrolyte, and give the cathode reaction.",
       "answer": "Anode: pure silver. Cathode: the spoon. Electrolyte: sodium argentocyanide solution. Cathode reaction: [Ag(CN)₂]⁻ + e⁻ → Ag + 2CN⁻.",
       "explanation": "Name all three parts before writing the equation."
+    },
+    {
+      "id": "icse-10-chem-ar-electrolysis-1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "prompt": "Assertion (A): During electrolysis of acidified water the volume of hydrogen is twice that of oxygen. Reason (R): Water is a weak electrolyte.",
+      "options": [
+        "Both A and R are true, and R is the correct explanation of A.",
+        "Both A and R are true, but R is not the correct explanation of A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correctIndex": 1,
+      "answer": "Both A and R are true, but R is not the correct explanation of A.",
+      "explanation": "Explanation: Both are true, but the volume ratio follows from the formula H₂O, not from weak ionisation."
+    },
+    {
+      "id": "icse-10-chem-ar-electrolysis-2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which change occurs at the anode when copper sulphate solution is electrolysed with copper electrodes?",
+      "options": [
+        "Copper dissolves as Cu²⁺",
+        "Oxygen is evolved",
+        "Sulphur dioxide is evolved",
+        "Copper is deposited"
+      ],
+      "correctIndex": 0,
+      "answer": "Copper dissolves as Cu²⁺",
+      "explanation": "Explanation: An active anode loses electrons itself."
     }
   ]
 }

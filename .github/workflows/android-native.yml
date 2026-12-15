@@ -71,7 +71,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ ! -f android/gradlew ]; then
+          if [ ! -f android/gradlew ] || { [ ! -f android/app/build.gradle ] && [ ! -f android/app/build.gradle.kts ]; }; then
+            rm -rf android
             npm run android:generate
           fi
           test -f android/gradlew

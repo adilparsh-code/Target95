@@ -65,6 +65,25 @@ function flatten(subject) {
   return rows;
 }
 
+const CLASS_X_AI_REVIEW_PATH = path.join(CONTENT_ROOT, 'class-10', 'english', 'ai-review.json');
+let classXAiReview = null;
+try {
+  classXAiReview = JSON.parse(fs.readFileSync(CLASS_X_AI_REVIEW_PATH, 'utf8'));
+} catch (error) {
+  fail(`Missing or invalid Class X AI review manifest: ${error.message}`);
+}
+const aiApprovedModuleIds = new Set(classXAiReview?.approvedModuleIds || []);
+if (
+  classXAiReview?.status !== 'approved_for_controlled_preview'
+  || classXAiReview?.releaseScope !== 'controlled_preview_only'
+  || classXAiReview?.reviewer?.id !== 'gpt-6'
+  || classXAiReview?.reviewer?.credentialedICSEEnglishTeacher !== false
+  || classXAiReview?.humanTeacherSignoff !== false
+  || classXAiReview?.productionReleaseApproved !== false
+) {
+  fail('Class X AI review manifest must explicitly identify AI-only controlled-Preview approval and no human/Production sign-off.');
+}
+
 for (const classSlug of CLASSES) {
   const subjectPath = path.join(CONTENT_ROOT, classSlug, 'english', 'subject.json');
   if (!fs.existsSync(subjectPath)) { fail(`Missing English subject registry: ${subjectPath}`); continue; }
@@ -77,6 +96,19 @@ for (const classSlug of CLASSES) {
   }
 
   const entries = flatten(subject);
+  if (classSlug === 'class-10') {
+    const registeredIds = new Set(entries.map(({ chapter }) => chapter.id));
+    const missingApproval = [...registeredIds].filter((id) => !aiApprovedModuleIds.has(id));
+    const unregisteredApproval = [...aiApprovedModuleIds].filter((id) => !registeredIds.has(id));
+    if (aiApprovedModuleIds.size !== entries.length || missingApproval.length || unregisteredApproval.length) {
+      fail(`class-10: AI review manifest must exactly cover all registered modules (missing: ${missingApproval.join(', ') || 'none'}; unregistered: ${unregisteredApproval.join(', ') || 'none'}).`);
+    }
+    const moduleReviewIds = new Set((classXAiReview?.moduleReviews || []).map((item) => item.id));
+    if (!Array.isArray(classXAiReview?.moduleReviews) || moduleReviewIds.size !== entries.length
+      || [...registeredIds].some((id) => !moduleReviewIds.has(id))) {
+      fail('class-10: AI review manifest must contain one unique chapter-level review record per module.');
+    }
+  }
   const ids = new Set();
   const slugs = new Set();
   const paths = new Set();
@@ -109,8 +141,10 @@ for (const classSlug of CLASSES) {
     ids.add(chapter.id);
     if (slugs.has(chapter.slug)) fail(`${classSlug}: duplicate registry chapter slug ${chapter.slug}`);
     slugs.add(chapter.slug);
-    if (chapter.status !== 'draft') {
-      fail(`${classSlug}/${chapter.slug}: unreviewed English content must remain draft`);
+    const aiApprovedForPreview = classSlug === 'class-10' && aiApprovedModuleIds.has(chapter.id);
+    const expectedStatus = aiApprovedForPreview ? 'published' : 'draft';
+    if (chapter.status !== expectedStatus) {
+      fail(`${classSlug}/${chapter.slug}: expected status ${expectedStatus} under the current academic review gate`);
     }
     if (typeof chapter.blurb !== 'string' || chapter.blurb.length < 40 || !/[.!?]$/.test(chapter.blurb)) {
       fail(`${classSlug}/${chapter.slug}: registry blurb is missing, truncated or incomplete`);
@@ -132,8 +166,20 @@ for (const classSlug of CLASSES) {
     try { lesson = JSON.parse(fs.readFileSync(filePath, 'utf8')); }
     catch (error) { fail(`${relative}: invalid JSON: ${error.message}`); continue; }
     if (lesson.id !== chapter.id) fail(`${relative}: lesson id ${lesson.id} does not match registry id ${chapter.id}`);
-    if (lesson.reviewStatus !== 'draft') fail(`${relative}: unreviewed lesson must have reviewStatus=draft`);
     if (chapter.status !== lesson.reviewStatus) fail(`${relative}: registry status ${chapter.status} does not match lesson reviewStatus ${lesson.reviewStatus}`);
+    if (aiApprovedForPreview) {
+      const review = lesson.aiReview;
+      if (
+        review?.reviewerId !== classXAiReview?.reviewer?.id
+        || review?.reviewDate !== classXAiReview?.reviewDate
+        || review?.decision !== 'approved_for_controlled_preview'
+        || review?.humanTeacherSignoff !== false
+      ) {
+        fail(`${relative}: published Class X lesson is missing matching AI-only controlled-Preview review metadata`);
+      }
+    } else if (lesson.reviewStatus !== 'draft') {
+      fail(`${relative}: unreviewed English lesson must have reviewStatus=draft`);
+    }
     if (section === 'language' && (!Array.isArray(lesson.vocabulary) || lesson.vocabulary.length < 4)) {
       fail(`${relative}: language lesson needs at least four vocabulary entries`);
     }

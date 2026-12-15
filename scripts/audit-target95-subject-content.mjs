@@ -413,7 +413,7 @@ addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonConte
 addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.js', source => {
   function parseCalls(literal) {
     const rows = [];
-    const re = /\\bq\\s*\\(/g;
+    const re = /\bq\s*\(/g;
     let match;
     while ((match = re.exec(literal || ''))) {
       const open = match.index + match[0].lastIndexOf('(');
@@ -443,11 +443,11 @@ addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.j
         if (ch === '(' || ch === '[' || ch === '{') { nested += 1; token = true; continue; }
         if (ch === ')' || ch === ']' || ch === '}') { nested -= 1; continue; }
         if (ch === ',' && nested === 0) { args += 1; token = false; continue; }
-        if (!/\\s/.test(ch)) token = true;
+        if (!/\s/.test(ch)) token = true;
       }
       if (token) args += 1;
-      const id = /^\\s*(['"])(.*?)\\1\\s*,/.exec(argsText);
-      const unitId = /^\\s*(['"])(.*?)\\1\\s*,\\s*(['"])(.*?)\\3\\s*,/.exec(argsText);
+      const id = /^\s*(['"])(.*?)\1\s*,/.exec(argsText);
+      const unitId = /^\s*(['"])(.*?)\1\s*,\s*(['"])(.*?)\3\s*,/.exec(argsText);
       rows.push({ malformed: false, argCount: args, id: id ? id[2] : null, unitId: unitId ? unitId[4] : null });
       re.lastIndex = end + 1;
     }
@@ -463,8 +463,8 @@ addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.j
 addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source => {
   const extract = (text, classLabel, file) => {
     const rows = [];
-    const re = /\\{\\s*id\\s*:\\s*(['"])(.*?)\\1[\\s\\S]*?\\bquestion\\s*:\\s*(['"])((?:\\\\.|(?!\\3)[\\s\\S])*?)\\3[\\s\\S]*?\\}/g;
-    let m; while ((m = re.exec(text))) rows.push({ id: m[2], question: m[4].replace(/\\\\([\\"'`\\\\])/g, '$1'), class: classLabel, source: file });
+    const re = /\{\s*id\s*:\s*(['"])(.*?)\1[\s\S]*?\bquestion\s*:\s*(['"])((?:\\.|(?!\3)[\s\S])*?)\3[\s\S]*?\}/g;
+    let m; while ((m = re.exec(text))) rows.push({ id: m[2], question: m[4].replace(/\\([\"'`\\])/g, '$1'), class: classLabel, source: file });
     return rows;
   };
   const normalize = value => value.toLowerCase().normalize('NFKC').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -486,7 +486,7 @@ addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source =>
     else texts.set(key, row);
   }
   const ixText = source.slice(ixStart, xStart), xText = source.slice(xStart, endClass);
-  return { board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: { classIXPrimaryQuestionFields: staticCount(ixText, /\\bquestion\\s*:/g), classXPrimaryQuestionFields: staticCount(xText, /\\bquestion\\s*:/g), classXSupplementalQuestionFields: staticCount(xSource, /\\bquestion\\s*:/g), classIXSupplementalQuestionFields: staticCount(supSource, /\\bquestion\\s*:/g), parsedRecords: all.length, uniqueQuestionTexts: texts.size, exactDuplicateIds: duplicateIds.length, duplicateQuestionTexts: duplicateQuestionTexts.length, crossSourceTextMatches: crossSourceTextMatches.length }, duplicateIds, duplicateQuestionTexts, crossSourceTextMatches, evidenceLimit: 'Static source extraction flags exact normalized text duplicates. Semantically equivalent questions require teacher review.' };
+  return { board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: { classIXPrimaryQuestionFields: staticCount(ixText, /\bquestion\s*:/g), classXPrimaryQuestionFields: staticCount(xText, /\bquestion\s*:/g), classXSupplementalQuestionFields: staticCount(xSource, /\bquestion\s*:/g), classIXSupplementalQuestionFields: staticCount(supSource, /\bquestion\s*:/g), parsedRecords: all.length, uniqueQuestionTexts: texts.size, exactDuplicateIds: duplicateIds.length, duplicateQuestionTexts: duplicateQuestionTexts.length, crossSourceTextMatches: crossSourceTextMatches.length }, duplicateIds, duplicateQuestionTexts, crossSourceTextMatches, evidenceLimit: 'Static source extraction flags exact normalized text duplicates. Semantically equivalent questions require teacher review.' };
 });
 addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source => {
   const labs = extractStaticArray(source, 'labAssignments');
@@ -496,7 +496,7 @@ addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source
   const classIXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE IX["]/g);
   const classXLabRows = staticCount(labs || '', /class\s*:\s*["]ICSE X["]/g);
   const placeholderFields = Object.fromEntries(['programStatement', 'solution', 'expectedOutput'].map(field => [
-    field, staticCount(labs || '', new RegExp('\\b' + field + '\\s*:\\s*null', 'g')),
+    field, staticCount(labs || '', new RegExp('\b' + field + '\s*:\s*null', 'g')),
   ]));
   return {
     board: 'ICSE',
@@ -515,8 +515,8 @@ addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source
 });
 addStaticAdapter('CBSE_AI_843', 'src/app/data/cbse/cbse843-ai-2026-27.js', source => {
   const literal = name => extractStaticArray(source, name) || '';
-  const records = name => staticCount(literal(name), /\\{\\s*id\\s*:/g);
-  const unitData = name => { const text = literal(name); return { units: staticCount(text, /\\bunit\\s*\\(/g), topicLines: staticCount(text, /^\\s{4,}['"][^'"]+['"]\\s*,?$/gm), outcomeArrays: staticCount(text, /\\],\\s*\\[/g) }; };
+  const records = name => staticCount(literal(name), /\{\s*id\s*:/g);
+  const unitData = name => { const text = literal(name); return { units: staticCount(text, /\bunit\s*\(/g), topicLines: staticCount(text, /^\s{4,}['"][^'"]+['"]\s*,?$/gm), outcomeArrays: staticCount(text, /\],\s*\[/g) }; };
   const xi = unitData('CBSE_843_XI_THEORY'), xii = unitData('CBSE_843_XII_THEORY');
   return { board: 'CBSE', subject: 'Artificial Intelligence', courseCode: '843', session: '2026-27', counts: { classXI: { ...xi, projects: records('CBSE_843_XI_PROJECTS') }, classXII: { ...xii, projects: records('CBSE_843_XII_PROJECTS') } }, measurement: { units: 'unit(...) factory calls inside exported theory arrays', topicLines: 'quoted literal topic lines inside theory arrays', projects: 'objects with id properties inside exported project arrays' }, evidenceLimit: 'Source structure counts only; official curriculum completeness and project deliverable quality require academic review.' };
 });

@@ -74,7 +74,7 @@ export default async function ChapterPage({ params }) {
           <section className="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
             <h2 className="text-2xl font-bold">Figures to know</h2>
             <p className="mt-2 text-sm text-slate-600">
-              Study each labelled structure. Draw and label these diagrams from memory for revision.
+              Practise drawing and labelling these from memory. Where a diagram is not shown here, use your textbook.
             </p>
             <div className="mt-5 space-y-4">
               {chapter.figures.map((figure) => (

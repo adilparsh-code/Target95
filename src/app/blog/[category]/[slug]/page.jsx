@@ -83,7 +83,7 @@ export async function generateMetadata({ params }) {
 // Tailwind's preflight strips default element styles and the typography plugin
 // is not installed, so every element is styled explicitly here.
 function renderInline(text, keyPrefix) {
-  return text.split(/(\\*\\*[^*]+\\*\\*|`[^`]+`)/g).map((part, i) => {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
     const key = `${keyPrefix}-${i}`;
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return <strong key={key} className="font-bold text-slate-900 dark:text-white">{part.slice(2, -2)}</strong>;
@@ -99,11 +99,11 @@ const bodyText = "text-base leading-8 text-slate-700 sm:text-lg sm:leading-9 dar
 
 function renderContent(content) {
   const normalised = String(content || "")
-    .replace(/\\r\\n/g, "\\n")
+    .replace(/\r\n/g, "\n")
     // A heading directly followed by text is still its own block.
-    .replace(/^(#{2,3} [^\\n]+)\\n(?!\\n)/gm, "$1\\n\\n");
+    .replace(/^(#{2,3} [^\n]+)\n(?!\n)/gm, "$1\n\n");
 
-  return normalised.split(/\\n\\n+/).map((block, index) => {
+  return normalised.split(/\n\n+/).map((block, index) => {
     const text = block.trim();
     if (!text) return null;
     if (text.startsWith("## ")) {
@@ -113,7 +113,7 @@ function renderContent(content) {
       return <h3 key={index} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), index)}</h3>;
     }
 
-    const codeMatch = text.match(/^\\x60\\x60\\x60(?:[a-zA-Z0-9_-]+)?\\n([\\s\\S]*?)\\n\\x60\\x60\\x60$/);
+    const codeMatch = text.match(/^\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)\n\x60\x60\x60$/);
     if (codeMatch) {
       return (
         <pre key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
@@ -122,7 +122,7 @@ function renderContent(content) {
       );
     }
 
-    const lines = text.split("\\n").map((line) => line.trim()).filter(Boolean);
+    const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
     const isMarkdownTable = lines.length >= 3
       && lines.every((line) => line.startsWith("|") && line.endsWith("|"))
       && lines[1].split("|").slice(1, -1).every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
@@ -143,17 +143,17 @@ function renderContent(content) {
         </div>
       );
     }
-    if (lines.length && lines.every((line) => /^[-*]\\s+/.test(line))) {
+    if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
       return (
         <ul key={index} className={`mt-5 list-disc space-y-2 pl-6 ${bodyText}`}>
-          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^[-*]\\s+/, ""), `${index}-${i}`)}</li>)}
+          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^[-*]\s+/, ""), `${index}-${i}`)}</li>)}
         </ul>
       );
     }
-    if (lines.length && lines.every((line) => /^\\d+[.)]\\s+/.test(line))) {
+    if (lines.length && lines.every((line) => /^\d+[.)]\s+/.test(line))) {
       return (
         <ol key={index} className={`mt-5 list-decimal space-y-2 pl-6 ${bodyText}`}>
-          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^\\d+[.)]\\s+/, ""), `${index}-${i}`)}</li>)}
+          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^\d+[.)]\s+/, ""), `${index}-${i}`)}</li>)}
         </ol>
       );
     }

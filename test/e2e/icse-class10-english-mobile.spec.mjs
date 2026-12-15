@@ -1,12 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-test('ICSE Class X English lessons, practice and navigation work at 390px and 360px', async ({ page }, testInfo) => {
+test('ICSE Class X English lessons, practice and navigation work on mobile and desktop', async ({ page }, testInfo) => {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
   const viewports = [
     { width: 390, height: 844 },
     { width: 360, height: 800 },
+    { width: 1366, height: 900 },
   ];
 
   for (const viewport of viewports) {
@@ -24,7 +25,7 @@ test('ICSE Class X English lessons, practice and navigation work at 390px and 36
         clientWidth: document.documentElement.clientWidth,
       };
     });
-    expect(classGridLayout.columns).toBe(1);
+    expect(classGridLayout.columns).toBe(viewport.width < 768 ? 1 : 3);
     expect(classGridLayout.scrollWidth).toBeLessThanOrEqual(classGridLayout.clientWidth);
 
     const englishCard = page.locator('a[href="/learn/icse/class-10/english"]');
@@ -60,6 +61,12 @@ test('ICSE Class X English lessons, practice and navigation work at 390px and 36
     await page.getByRole('button', { name: 'Check answer' }).first().click();
     await expect(page.getByRole('status').first()).toHaveText('Correct.');
     await expect(page.getByText('The defence of Roman liberty', { exact: true }).last()).toBeVisible();
+
+    const secondQuestion = page.locator('article').filter({
+      hasText: 'How does Antony turn the crowd after Brutus has spoken?',
+    }).last();
+    await secondQuestion.getByText('Show answer', { exact: true }).click();
+    await expect(secondQuestion).toContainText('Antony begins by appearing respectful and restrained');
 
     const pager = page.locator('nav[aria-label="Chapter navigation"]');
     await expect(pager).toContainText('Chapter 1 of 18');

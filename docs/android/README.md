@@ -11,6 +11,7 @@ native operation.
 - Android application ID: `com.target95.app`
 - Display name: `Target95`
 - Remote origin: `https://target95.vercel.app`
+- Local `public/index.html`: connection-unavailable fallback only; it is not a bundled copy of the Target95 website.
 - Capacitor packages: `@capacitor/core`, `@capacitor/android`, and
   `@capacitor/cli`, all pinned to `8.7.1`
 - Node.js minimum: `22`
@@ -30,24 +31,28 @@ and backend. It does not establish a separate authentication boundary.
 Unauthenticated users are routed to the existing `/login` flow; email
 verification and existing server authorization remain authoritative.
 
-The Capacitor `server.url` configuration is a remote development/foundation
-approach, not an offline-capable packaged web application. Before a Play Store
-release, decide and implement the production packaging model:
+The Capacitor `server.url` configuration loads the live Target95 web origin.
+The local `public/index.html` is only a fallback when the remote origin cannot
+load; it does not provide lessons, authentication or offline-first operation.
+Before a Play Store release, decide and implement the production packaging model:
 
 1. Keep a remote origin only if the Play policy review and app functionality
    qualify for an acceptable web-wrapper app.
-2. Otherwise, implement an approved local web asset build/export strategy for
-   Next.js routes. Do not point Capacitor at `public/` and assume that this
-   directory contains a complete built application.
+2. Do not enable Next.js static export without a separate compatibility project:
+   the current app uses request-time Proxy, cookies, redirects and response
+   headers that static export does not support. Preserve the server-backed app
+   unless those features are deliberately redesigned and fully tested.
 3. If remote content remains necessary, define an explicit trusted-origin,
    network-failure, versioning, and fallback strategy.
 
 ## Required native generation and QA
 
-The Android Gradle project is not generated yet. After a reproducible install:
+The native Gradle project is generated in CI for validation. The repository
+still needs the generated native scaffold committed after the build workflow
+passes. After a reproducible install:
 
-1. Run `npx cap add android` and commit the generated native Android project.
-2. Run `npx cap sync android`, `npm run android:check`, `npm run android:check:all`, and debug APK build.
+1. Generate and commit the native Android project using the pinned Capacitor CLI.
+2. Run `npm run android:sync`, `npm run android:check`, `npm run android:check:all`, and debug APK build.
 3. Validate login, registration, email verification, Google OAuth, session
    persistence, deep links, downloads, external links, and Android back behavior
    on emulator and a physical Android device.

@@ -59,9 +59,12 @@ whenever the Android platform template is regenerated.
 
 1. Run `npm run android:sync`, `npm run android:check`,
    `npm run android:check:all`, and the debug APK build after every native change.
+2. The Android Native Validation workflow now includes an API 36 emulator
+   install/launch smoke test and uploads screenshot/logcat diagnostics. Review
+   the first successful run before treating emulator smoke coverage as complete.
 3. Validate login, registration, email verification, Google OAuth, session
    persistence, deep links, downloads, external links, and Android back behavior
-   on emulator and a physical Android device.
+   on the emulator and a physical Android device.
 4. Validate offline/network failure behavior. The current remote-origin mode
    cannot be described as offline-first.
 5. Review app identity, icon, splash screen, privacy policy, Data Safety,

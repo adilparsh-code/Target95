@@ -88,3 +88,4 @@ The reviewed student-facing scope does not teach the following as Class XII 2027
 - Added the CISCE wavelength-unit reminder (nm, not Å) to the hydrogen-spectrum lesson and exam guidance.
 
 These are internal content corrections only. They do not constitute independent qualified-teacher sign-off, real 390×844 mobile QA, or Production approval.
+- Updated Dual Nature lesson text, figures, key points and affected answers to express de Broglie wavelengths in nm (including electron/proton numerical results), consistent with the CISCE unit instruction.

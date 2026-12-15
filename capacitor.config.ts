@@ -1,8 +1,8 @@
 /**
  * Capacitor configuration for the Target95 Android shell.
  *
- * This is currently a remote-origin wrapper foundation. The native Android
- * project is not generated yet. Do not describe this as offline capable.
+ * The native Android Gradle project is committed. This is a remote-origin
+ * wrapper; lessons, authentication and progress still require network access.
  */
 const config = {
   appId: "com.target95.app",

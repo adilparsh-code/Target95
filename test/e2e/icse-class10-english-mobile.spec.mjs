@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('ICSE Class X English routes remain usable at 390px and 360px', async ({ page }, testInfo) => {
+test('ICSE Class X English lessons, practice and navigation work at 390px and 360px', async ({ page }, testInfo) => {
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
@@ -11,14 +11,12 @@ test('ICSE Class X English routes remain usable at 390px and 360px', async ({ pa
 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-
     await page.goto('/learn/icse/class-10');
-    await expect(page.locator('main h1')).toBeVisible();
+    await expect(page.locator('main h1')).toHaveText('Class X');
 
     const subjectGrid = page.locator('main section.grid').first();
     await expect(subjectGrid).toBeVisible();
-
-    const gridLayout = await subjectGrid.evaluate((element) => {
+    const classGridLayout = await subjectGrid.evaluate((element) => {
       const style = getComputedStyle(element);
       return {
         columns: style.gridTemplateColumns.split(' ').length,
@@ -26,46 +24,63 @@ test('ICSE Class X English routes remain usable at 390px and 360px', async ({ pa
         clientWidth: document.documentElement.clientWidth,
       };
     });
-    expect(gridLayout.columns).toBe(1);
-    expect(gridLayout.scrollWidth).toBeLessThanOrEqual(gridLayout.clientWidth);
+    expect(classGridLayout.columns).toBe(1);
+    expect(classGridLayout.scrollWidth).toBeLessThanOrEqual(classGridLayout.clientWidth);
 
-    const englishCard = page.locator('article[aria-label="English: coming soon"]');
+    const englishCard = page.locator('a[href="/learn/icse/class-10/english"]');
     await expect(englishCard).toBeVisible();
-    await expect(englishCard).toContainText('No published chapters yet.');
-    await expect(englishCard.locator('a')).toHaveCount(0);
+    await expect(englishCard).toContainText('English');
+    await expect(englishCard).toContainText('18 published chapters');
+    await englishCard.click();
 
-    const cardBounds = await englishCard.boundingBox();
-    expect(cardBounds).not.toBeNull();
-    expect(cardBounds.x).toBeGreaterThanOrEqual(0);
-    expect(cardBounds.x + cardBounds.width).toBeLessThanOrEqual(viewport.width + 1);
-
-    await page.screenshot({
-      path: testInfo.outputPath(`class-x-subjects-${viewport.width}px.png`),
-      fullPage: true,
-    });
-
-    await page.goto('/learn/icse/class-10/english');
     await expect(page.getByRole('heading', { name: 'English', exact: true })).toBeVisible();
-    await expect(
-      page.getByText('Content for this registered subject has not been published yet.', { exact: true }),
-    ).toBeVisible();
-    await expect(page.locator('main section a')).toHaveCount(0);
+    await expect(page.getByText(/18 published chapters · 231 practice questions/)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Drama', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Prose', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Poetry', exact: true })).toBeVisible();
+    await expect(page.locator('a[href^="/learn/icse/class-10/english/"]')).toHaveCount(18);
 
-    const subjectsLink = page.getByRole('link', { name: '← Subjects' });
-    await expect(subjectsLink).toHaveAttribute('href', '/learn/icse/class-10');
-    await subjectsLink.click();
-    await expect(page.locator('main h1')).toBeVisible();
-
-    const subjectPageWidth = await page.evaluate(
+    const englishWidth = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
-    expect(subjectPageWidth).toBeLessThanOrEqual(0);
-
-    await page.goto('/learn/icse/class-10/english');
+    expect(englishWidth).toBeLessThanOrEqual(0);
     await page.screenshot({
-      path: testInfo.outputPath(`class-x-english-placeholder-${viewport.width}px.png`),
+      path: testInfo.outputPath(`class-x-english-chapters-${viewport.width}px.png`),
       fullPage: true,
     });
+
+    await page.goto('/learn/icse/class-10/english/julius-caesar-acts-3-5');
+    await expect(page.getByRole('heading', { name: 'Julius Caesar (Acts III, IV and V)', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Learning outcomes' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Practice' })).toBeVisible();
+    await expect(page.getByText("What is Brutus's main public justification for Caesar's assassination?", { exact: true })).toBeVisible();
+
+    await page.getByRole('radio', { name: /The defence of Roman liberty/ }).check();
+    await page.getByRole('button', { name: 'Check answer' }).first().click();
+    await expect(page.getByRole('status').first()).toHaveText('Correct.');
+    await expect(page.getByText('The defence of Roman liberty', { exact: true }).last()).toBeVisible();
+
+    const pager = page.locator('nav[aria-label="Chapter navigation"]');
+    await expect(pager).toContainText('Chapter 1 of 18');
+    const nextChapter = pager.getByRole('link', { name: /Next/ });
+    await expect(nextChapter).toBeVisible();
+    await nextChapter.click();
+    await expect(page.getByRole('heading', { name: 'With the Photographer', exact: true })).toBeVisible();
+
+    const chapterWidth = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(chapterWidth).toBeLessThanOrEqual(0);
+    await page.screenshot({
+      path: testInfo.outputPath(`class-x-lesson-${viewport.width}px.png`),
+      fullPage: true,
+    });
+
+    const subjectBack = page.getByRole('link', { name: /All .* chapters/ });
+    await expect(subjectBack).toBeVisible();
+    await subjectBack.click();
+    await expect(page.getByRole('heading', { name: 'English', exact: true })).toBeVisible();
   }
 
   expect(pageErrors).toEqual([]);

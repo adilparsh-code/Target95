@@ -32,25 +32,27 @@ jobs:
           npm ci --prefer-offline=false --ignore-scripts --no-audit --no-fund
 
       - name: Validate academic data
-        shell: bash
         run: npm run validate:data
 
       - name: Audit chapter content
-        shell: bash
         run: npm run audit:chapters
 
       - name: Validate ICSE English content
-        shell: bash
         run: npm run validate:icse-english
 
       - name: Audit internal links
-        shell: bash
         run: npm run audit:links
 
       - name: Build application
         env:
           NODE_OPTIONS: --max-old-space-size=7168
         run: npm run build
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: ICSE Class X English mobile responsive regression
+        run: npx playwright test test/e2e/icse-class10-english-mobile.spec.mjs --project=mobile
 
       - name: Unit tests
         run: npm test
@@ -62,8 +64,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

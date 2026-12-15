@@ -91,3 +91,12 @@ These are internal content corrections only. They do not constitute independent 
 - Updated Dual Nature lesson text, figures, key points and affected answers to express de Broglie wavelengths in nm (including electron/proton numerical results), consistent with the CISCE unit instruction.
 - Follow-up full question-bank read-through also corrected the EM spectrum's increasing-wavelength order (X-rays, ultraviolet, visible, microwaves), refined the microwave-heating explanation, clarified the EMI capacitive-reactance prompt, and replaced unrelated `commonMistake` guidance in the metre-bridge, EM-wave, Atoms and Nuclei, and Electronic Devices questions.
 - Completed a full read-through of all 220 prompts, answer keys, explanations and student-facing common-mistake notes. Corrected the general electric-field/potential relation to E = −∇V (with the radial special case stated separately).
+
+
+## 8. Latest release-gate status
+
+- The latest successful GitHub Actions validation run is #1396 on the earlier head `6ce44d5c8e5905dd33406e18d9297cbd70d3c7c2`; it is not validation of the current head after the subsequent question-bank and audit edits.
+- The current head's Vercel status is `failure` with `build-rate-limit`; therefore there is no confirmed fresh Preview deployment for the latest corrections. The browser inspection at 942 × 895 CSS px used the last available branch Preview and must not be treated as latest-head QA.
+- The exact 390 × 844 mobile viewport remains untested.
+- The latest exact-head Codex review request and qualified external Physics-teacher sign-off remain pending.
+- No merge or Production deployment has been performed.

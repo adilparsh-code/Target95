@@ -20,7 +20,14 @@
     "validate:cisce-ai": "node scripts/validate-cisce-ai.mjs",
     "validate:projects": "node scripts/validate-projects.mjs",
     "audit:chapters": "node src/utils/auditChapters.js",
-    "audit:links": "node scripts/audit-links.mjs"
+    "audit:links": "node scripts/audit-links.mjs",
+    "android:sync": "node node_modules/@capacitor/cli/bin/capacitor sync android",
+    "android:open": "node node_modules/@capacitor/cli/bin/capacitor open android",
+    "android:build": "npm run build && npm run android:sync",
+    "android:generate": "node node_modules/@capacitor/cli/bin/capacitor add android",
+    "android:check": "node node_modules/@capacitor/cli/bin/capacitor doctor",
+    "android:build:debug": "npm run build && npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:check:all": "npm run android:sync && cd android && ./gradlew testDebugUnitTest lintDebug assembleDebug"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -33,13 +40,19 @@
     "next-themes": "^0.4.6",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "react-syntax-highlighter": "^16.1.1"
+    "react-syntax-highlighter": "^16.1.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/android": "8.7.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "^16.4.5",
-    "tailwindcss": "^4"
+    "tailwindcss": "^4",
+    "@capacitor/cli": "8.7.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

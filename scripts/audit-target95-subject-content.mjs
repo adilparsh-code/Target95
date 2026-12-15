@@ -410,54 +410,84 @@ addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonConte
     evidenceLimit: 'Static property scans observe fields in the exported object literal; they do not validate question correctness, academic accuracy, official syllabus completeness or runtime rendering.',
   };
 });
-addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.js', source => ({
-  board: 'ISC', subject: 'Artificial Intelligence', courseCode: '883',
-  counts: {
-    xiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XI_PRACTICE')),
-    xiiArrayEntries: staticArrayLength(extractStaticArray(source, 'ISC_AI_XII_PRACTICE')),
-    questionFactoryCalls: staticCount(source, /\bq\s*\(/g),
-    unitIdFields: null,
-    answerFields: null,
-    explanationFields: null,
-  },
-  measurement: {
-    xiArrayEntries: 'direct array entries from allowlisted literal; verify question schema before calling them validated questions',
-    xiiArrayEntries: 'direct array entries from allowlisted literal; verify question schema before calling them validated questions',
-    questionFactoryCalls: 'includes helper declaration; diagnostic source count only',
-    unitIdFields: 'not measured by this adapter; unitId is passed as a q() argument, not an object property',
-    answerFields: 'not measured; answer is a positional helper argument',
-    explanationFields: 'not measured; explanation is a positional helper argument',
-  },
-  evidenceLimit: 'Question records are created through q() helper calls; current array-boundary parser counts entries but does not parse argument values or assess answer/explanation quality.',
-}));
-addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source => ({
-  board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: {
-    classIXUnitIdFields: staticCount(source.slice(source.indexOf('classIX:'), source.indexOf('classX:')), /\bid\s*:/g),
-    classXUnitIdFields: staticCount(source.slice(source.indexOf('classX:'), source.indexOf('projectFramework:')), /\bid\s*:/g),
-    questionFields: staticCount(source, /\bquestion\s*:/g),
-    answerFields: staticCount(source, /\banswer\s*:/g),
-    explanationFields: staticCount(source, /\bexplanation\s*:/g),
-  }, evidenceLimit: 'Field occurrences do not establish unique question totals.'
-}));
-
-addStaticAdapter('ICSE_ROBOTICS_AI_CLASS_X', 'src/app/data/icseRoboticsAIClassX.js', source => ({
-  board: 'ICSE', class: 'X', subject: 'Robotics & Artificial Intelligence', counts: {
-    unitIdFields: staticCount(source, /\bid\s*:/g),
-    questionFields: staticCount(source, /\bquestion\s*:/g),
-    answerFields: staticCount(source, /\banswer\s*:/g),
-    explanationFields: staticCount(source, /\bexplanation\s*:/g),
-  }, evidenceLimit: 'Field occurrence counts only.'
-}));
-
-addStaticAdapter('ICSE_ROBOTICS_AI_QUESTION_BANK', 'src/app/data/icseRoboticsAIQuestionBank.js', source => ({
-  board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: {
-    questionIdFields: staticCount(source, /\bid\s*:/g),
-    questionFields: staticCount(source, /\bquestion\s*:/g),
-    answerFields: staticCount(source, /\banswer\s*:/g),
-    explanationFields: staticCount(source, /\bexplanation\s*:/g),
-  }, evidenceLimit: 'Field occurrence counts only; duplicate reconciliation is pending.'
-}));
-
+addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.js', source => {
+  function parseCalls(literal) {
+    const rows = [];
+    const re = /\\bq\\s*\\(/g;
+    let match;
+    while ((match = re.exec(literal || ''))) {
+      const open = match.index + match[0].lastIndexOf('(');
+      let depth = 0, quote = null, escaped = false, line = false, block = false, end = -1;
+      for (let i = open; i < literal.length; i += 1) {
+        const ch = literal[i], next = literal[i + 1];
+        if (line) { if (ch === String.fromCharCode(10)) line = false; continue; }
+        if (block) { if (ch === '*' && next === '/') { block = false; i += 1; } continue; }
+        if (quote !== null) { if (escaped) { escaped = false; continue; } if (ch.charCodeAt(0) === 92) { escaped = true; continue; } if (ch === quote) quote = null; continue; }
+        if (ch === '/' && next === '/') { line = true; i += 1; continue; }
+        if (ch === '/' && next === '*') { block = true; i += 1; continue; }
+        const code = ch.charCodeAt(0); if (code === 39 || code === 34 || code === 96) { quote = ch; continue; }
+        if (ch === '(') depth += 1;
+        if (ch === ')') { depth -= 1; if (depth === 0) { end = i; break; } }
+      }
+      if (end < 0) { rows.push({ malformed: true }); continue; }
+      const argsText = literal.slice(open + 1, end);
+      let args = 0, nested = 0, argQuote = null, argEscaped = false, argLine = false, argBlock = false, token = false;
+      for (let i = 0; i < argsText.length; i += 1) {
+        const ch = argsText[i], next = argsText[i + 1];
+        if (argLine) { if (ch === String.fromCharCode(10)) argLine = false; continue; }
+        if (argBlock) { if (ch === '*' && next === '/') { argBlock = false; i += 1; } continue; }
+        if (argQuote !== null) { token = true; if (argEscaped) { argEscaped = false; continue; } if (ch.charCodeAt(0) === 92) { argEscaped = true; continue; } if (ch === argQuote) argQuote = null; continue; }
+        if (ch === '/' && next === '/') { argLine = true; i += 1; continue; }
+        if (ch === '/' && next === '*') { argBlock = true; i += 1; continue; }
+        const code = ch.charCodeAt(0); if (code === 39 || code === 34 || code === 96) { argQuote = ch; token = true; continue; }
+        if (ch === '(' || ch === '[' || ch === '{') { nested += 1; token = true; continue; }
+        if (ch === ')' || ch === ']' || ch === '}') { nested -= 1; continue; }
+        if (ch === ',' && nested === 0) { args += 1; token = false; continue; }
+        if (!/\\s/.test(ch)) token = true;
+      }
+      if (token) args += 1;
+      const id = /^\\s*(['"])(.*?)\\1\\s*,/.exec(argsText);
+      const unitId = /^\\s*(['"])(.*?)\\1\\s*,\\s*(['"])(.*?)\\3\\s*,/.exec(argsText);
+      rows.push({ malformed: false, argCount: args, id: id ? id[2] : null, unitId: unitId ? unitId[4] : null });
+      re.lastIndex = end + 1;
+    }
+    return rows;
+  }
+  const xi = parseCalls(extractStaticArray(source, 'ISC_AI_XI_PRACTICE') || '');
+  const xii = parseCalls(extractStaticArray(source, 'ISC_AI_XII_PRACTICE') || '');
+  const duplicateIds = rows => { const ids = new Map(); for (const row of rows) if (row.id) ids.set(row.id, (ids.get(row.id) || 0) + 1); return [...ids].filter(([, n]) => n > 1).map(([id, count]) => ({ id, count })); };
+  const summarize = rows => ({ questionRecords: rows.length, malformedCalls: rows.filter(r => r.malformed).length, missingId: rows.filter(r => !r.id).length, missingUnitId: rows.filter(r => !r.unitId).length, missingAnswerArgument: rows.filter(r => !r.malformed && r.argCount < 8).length, missingExplanationArgument: rows.filter(r => !r.malformed && r.argCount < 9).length, optionsArgumentPresent: rows.filter(r => !r.malformed && r.argCount >= 10).length, duplicateIds: duplicateIds(rows) });
+  const combined = [...xi, ...xii];
+  return { board: 'ISC', subject: 'Artificial Intelligence', courseCode: '883', counts: { classXI: summarize(xi), classXII: summarize(xii), combinedQuestionRecords: combined.length, combinedMalformedCalls: combined.filter(r => r.malformed).length, combinedDuplicateIds: duplicateIds(combined) }, measurement: { questionRecords: 'balanced q(...) calls within each exported class practice array', answer: 'q() positional argument 8 (1-based)', explanation: 'q() positional argument 9 (1-based)', options: 'optional q() positional argument 10 (1-based)' }, evidenceLimit: 'Counts positional argument presence and IDs only; does not execute q(), assess correctness or certify syllabus completeness.' };
+});
+addStaticAdapter('ICSE_ROBOTICS_AI', 'src/app/data/icseRoboticsAI.js', source => {
+  const extract = (text, classLabel, file) => {
+    const rows = [];
+    const re = /\\{\\s*id\\s*:\\s*(['"])(.*?)\\1[\\s\\S]*?\\bquestion\\s*:\\s*(['"])((?:\\\\.|(?!\\3)[\\s\\S])*?)\\3[\\s\\S]*?\\}/g;
+    let m; while ((m = re.exec(text))) rows.push({ id: m[2], question: m[4].replace(/\\\\([\\"'`\\\\])/g, '$1'), class: classLabel, source: file });
+    return rows;
+  };
+  const normalize = value => value.toLowerCase().normalize('NFKC').replace(/[^a-z0-9]+/g, ' ').trim();
+  const ixStart = source.indexOf('classIX:'), xStart = source.indexOf('classX:'), endClass = source.indexOf('projectFramework:');
+  const primaryIX = extract(source.slice(ixStart, xStart), 'IX', 'icseRoboticsAI.js');
+  const primaryX = extract(source.slice(xStart, endClass), 'X', 'icseRoboticsAI.js');
+  const xPath = path.join(ROOT, 'src/app/data/icseRoboticsAIClassX.js');
+  const xSource = fs.existsSync(xPath) ? fs.readFileSync(xPath, 'utf8') : '';
+  const supPath = path.join(ROOT, 'src/app/data/icseRoboticsAIQuestionBank.js');
+  const supSource = fs.existsSync(supPath) ? fs.readFileSync(supPath, 'utf8') : '';
+  const extraX = extract(xSource, 'X', 'icseRoboticsAIClassX.js');
+  const supplemental = extract(supSource, 'IX-supplemental', 'icseRoboticsAIQuestionBank.js');
+  const all = [...primaryIX, ...primaryX, ...extraX, ...supplemental];
+  const ids = new Map(), texts = new Map(), duplicateIds = [], duplicateQuestionTexts = [], crossSourceTextMatches = [];
+  for (const row of all) {
+    if (ids.has(row.id)) duplicateIds.push({ id: row.id, first: ids.get(row.id).source, duplicate: row.source }); else ids.set(row.id, row);
+    const key = normalize(row.question);
+    if (texts.has(key)) { const first = texts.get(key); duplicateQuestionTexts.push({ firstId: first.id, duplicateId: row.id, firstSource: first.source, duplicateSource: row.source }); if (first.source !== row.source) crossSourceTextMatches.push({ firstId: first.id, duplicateId: row.id, firstSource: first.source, duplicateSource: row.source }); }
+    else texts.set(key, row);
+  }
+  const ixText = source.slice(ixStart, xStart), xText = source.slice(xStart, endClass);
+  return { board: 'ICSE', subject: 'Robotics & Artificial Intelligence', counts: { classIXPrimaryQuestionFields: staticCount(ixText, /\\bquestion\\s*:/g), classXPrimaryQuestionFields: staticCount(xText, /\\bquestion\\s*:/g), classXSupplementalQuestionFields: staticCount(xSource, /\\bquestion\\s*:/g), classIXSupplementalQuestionFields: staticCount(supSource, /\\bquestion\\s*:/g), parsedRecords: all.length, uniqueQuestionTexts: texts.size, exactDuplicateIds: duplicateIds.length, duplicateQuestionTexts: duplicateQuestionTexts.length, crossSourceTextMatches: crossSourceTextMatches.length }, duplicateIds, duplicateQuestionTexts, crossSourceTextMatches, evidenceLimit: 'Static source extraction flags exact normalized text duplicates. Semantically equivalent questions require teacher review.' };
+});
 addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source => {
   const labs = extractStaticArray(source, 'labAssignments');
   const syllabusPath = path.join(ROOT, 'src/lib/icseSyllabus.js');
@@ -483,16 +513,13 @@ addStaticAdapter('ICSE_PRACTICAL_REGISTRY', 'src/app/data/practicals.js', source
     evidenceLimit: 'ICSE practical registry is metadata-only. Each lab row has null programStatement, solution and expectedOutput fields; canonical ICSE_PROJECTS entries have descriptions but require a separate authored deliverable review.',
   };
 });
-addStaticAdapter('CBSE_AI_843', 'src/app/data/cbse/cbse843-ai-2026-27.js', source => ({
-  board: 'CBSE', subject: 'Artificial Intelligence', courseCode: '843', counts: {
-    classXITheoryExportPresent: /export\s+const\s+CBSE_843_XI_THEORY\s*=/.test(source),
-    classXIITheoryExportPresent: /export\s+const\s+CBSE_843_XII_THEORY\s*=/.test(source),
-    classXIProjectsExportPresent: /export\s+const\s+CBSE_843_XI_PROJECTS\s*=/.test(source),
-    classXIIProjectsExportPresent: /export\s+const\s+CBSE_843_XII_PROJECTS\s*=/.test(source),
-    unitTitleFields: staticCount(source, /\bunitTitle\s*:/g),
-    outcomeFields: staticCount(source, /\boutcome\s*:/g),
-  }, evidenceLimit: 'Export presence and field counts only; a per-export record parser remains pending.'
-}));
+addStaticAdapter('CBSE_AI_843', 'src/app/data/cbse/cbse843-ai-2026-27.js', source => {
+  const literal = name => extractStaticArray(source, name) || '';
+  const records = name => staticCount(literal(name), /\\{\\s*id\\s*:/g);
+  const unitData = name => { const text = literal(name); return { units: staticCount(text, /\\bunit\\s*\\(/g), topicLines: staticCount(text, /^\\s{4,}['"][^'"]+['"]\\s*,?$/gm), outcomeArrays: staticCount(text, /\\],\\s*\\[/g) }; };
+  const xi = unitData('CBSE_843_XI_THEORY'), xii = unitData('CBSE_843_XII_THEORY');
+  return { board: 'CBSE', subject: 'Artificial Intelligence', courseCode: '843', session: '2026-27', counts: { classXI: { ...xi, projects: records('CBSE_843_XI_PROJECTS') }, classXII: { ...xii, projects: records('CBSE_843_XII_PROJECTS') } }, measurement: { units: 'unit(...) factory calls inside exported theory arrays', topicLines: 'quoted literal topic lines inside theory arrays', projects: 'objects with id properties inside exported project arrays' }, evidenceLimit: 'Source structure counts only; official curriculum completeness and project deliverable quality require academic review.' };
+});
 
 const adapterTotals = { adaptersCompleted: legacyAdapters.length, adapterErrors: adapterErrors.length };
 

@@ -143,3 +143,17 @@ This section records a separate content-quality pass. Registry coverage and stru
 - The Vercel integration reported a build-rate-limit failure and has not created an exact-head Preview for the current branch head. Older Preview QA is not exact-head evidence.
 - Browser checks on the earlier Preview covered six desktop student-shell routes, but the browser could not resize to a 390px or 360px viewport. Actual mobile QA remains incomplete.
 - Student lesson/question interactions remain gated because English chapters are still draft. Do not publish solely to make the routes testable; record qualified teacher sign-off first.
+
+## Class X release checkpoint — 15 December 2026
+
+This section supersedes earlier Preview/CI notes above where their deployment SHA or CI status is older.
+
+- Current focus: ICSE Class X English, comprising seven Paper 1 Language modules and eleven Paper 2 Literature modules.
+- Academic approval: **pending**. No qualified ICSE English teacher review submission or chapter-level sign-off is recorded in PR #134. All 18 registry entries and lesson reviewStatus values remain draft.
+- Exact Preview desktop check before the mobile regression addition: commit 3463c88783a4633ee860075f5b6738ed43b326e3, deployment READY at https://target95-kfeqzhkjb-my-self18.vercel.app. Class X subject listing and English registered-subject placeholder were verified; no draft lessons/questions were exposed.
+- A follow-up browser run confirmed the same student-facing state on desktop width. The browser automation cannot set actual 390px or 360px viewports, so its run is not a mobile pass.
+- Added Playwright E2E spec test/e2e/icse-class10-english-mobile.spec.mjs. It checks the class subject grid at 390x844 and 360x800, no horizontal overflow, the English Coming soon/zero-chapter gate, the subject placeholder, and back-navigation.
+- Updated .github/workflows/validate.yml to install Chromium and run that Playwright spec in the mobile project after the production build. The test runs against the exact commit's local production build and does not disable Vercel protection or publish draft content.
+- Fresh Actions validation and a READY Vercel Preview for the new PR head must be confirmed separately; the preceding green Actions run and READY Preview belonged to the earlier head.
+- Student lesson/question/answer interactions remain unavailable until a qualified teacher explicitly approves chapters and only those approved modules are published to a controlled Preview.
+- No chapter status was changed, no merge was performed, and no Production deployment or alias change was made.

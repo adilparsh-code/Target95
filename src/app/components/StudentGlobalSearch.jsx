@@ -31,6 +31,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const [results, setResults] = useState([]);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
+  const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
   const router = useRouter();
   
   const activeBoard = personalization?.board;
@@ -48,8 +50,9 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   }, [activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus();
+    if (isOpen) {
+      previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      inputRef.current?.focus();
     }
     if (!isOpen) {
       setQuery("");
@@ -57,6 +60,10 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       setResults([]);
       setSelectedIndex(-1);
     }
+    return () => {
+      const previous = previousFocusRef.current;
+      if (previous?.isConnected) previous.focus();
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -166,6 +173,15 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   }, [debouncedQuery, chapters, activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   const handleKeyDown = (e) => {
+    if (e.key === "Tab") {
+      const focusable = dialogRef.current?.querySelectorAll('button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])');
+      if (!focusable?.length) { e.preventDefault(); dialogRef.current?.focus(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      return;
+    }
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setSelectedIndex((prev) => (prev < results.length - 1 ? prev + 1 : 0));
@@ -188,6 +204,12 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
 
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Target95 search"
+        tabIndex={-1}
+        onKeyDown={handleKeyDown}
         className="relative w-full max-w-2xl mx-4 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >

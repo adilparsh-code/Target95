@@ -157,3 +157,15 @@ This section supersedes earlier Preview/CI notes above where their deployment SH
 - Fresh Actions validation and a READY Vercel Preview for the new PR head must be confirmed separately; the preceding green Actions run and READY Preview belonged to the earlier head.
 - Student lesson/question/answer interactions remain unavailable until a qualified teacher explicitly approves chapters and only those approved modules are published to a controlled Preview.
 - No chapter status was changed, no merge was performed, and no Production deployment or alias change was made.
+
+## AI academic review and controlled Preview decision — 15 December 2026
+
+- The project owner asked GPT-6 to assume the Class X English review role because no qualified human reviewer was available. This is an explicitly **AI-only** review, not a credentialed human ICSE English teacher certificate or official CISCE approval.
+- All 18 Class X ICSE English modules (7 Language, 11 Literature) have been reviewed against the official CISCE 2027 syllabus and Appendix I. The AI outcome is approved for **controlled Preview only**.
+- Detailed report: `docs/content/ICSE_CLASS_X_ENGLISH_AI_REVIEW_2027.md`. Machine-readable manifest: `src/app/data/boardprep/content/icse/class-10/english/ai-review.json`.
+- All 18 Class X registry statuses and corresponding lesson `reviewStatus` values are `published` for this Preview batch only. Each lesson carries matching AI review metadata. Class IX remains draft.
+- Class X contains **231 practice questions**: 105 Language and 126 Literature. Registry/lesson IDs, question IDs, prompts, answers, explanations, MCQ key parity and status parity were rechecked. The integrated Paper 1 mock passage has 477 words; the guided comprehension passage has 607 words.
+- Corrections during review: clarified Alsace and Lorraine in `The Last Lesson`; clarified the billy goat's intervention in `The Power of Music`; corrected the Portia news sequence in `Julius Caesar`; added text-specific question coverage to `With the Photographer`, `The Elevator` and `The Girl Who Can`.
+- `scripts/validate-icse-english.mjs` now allows Class X publication only when the AI-only controlled-Preview manifest exactly matches all 18 registered IDs and every published lesson's review metadata. Other unreviewed English material remains draft.
+- Playwright mobile E2E tests target the published Class X subject page and actual lesson/practice/navigation flows at 390×844 and 360×800.
+- Production release remains NOT APPROVED. Exact-head CI and a READY Preview for the current commit must pass before student-facing QA can be signed off. The earlier Vercel daily deployment quota failure blocked a fresh Preview. The exact school-used Shakespeare and *Treasure Chest* editions were not supplied, so edition-specific line references and translation wording remain a limitation.

@@ -57,6 +57,11 @@ The verified generated Gradle defaults are `minSdkVersion = 24`,
 `compileSdkVersion = 36`, and `targetSdkVersion = 36`. Recheck these values
 whenever the Android platform template is regenerated.
 
+The launcher icon now follows Target95's existing target/bullseye brand cue
+(blue field, white/red target and yellow arrow) in adaptive and legacy vector
+resources. The generated splash bitmap set still needs its final branded design
+and visual review before a store release.
+
 1. Run `npm run android:sync`, `npm run android:check`,
    `npm run android:check:all`, and the debug APK build after every native change.
 2. The Android Native Validation workflow now includes an API 36 emulator
@@ -67,8 +72,8 @@ whenever the Android platform template is regenerated.
    on the emulator and a physical Android device.
 4. Validate offline/network failure behavior. The current remote-origin mode
    cannot be described as offline-first.
-5. Review app identity, icon, splash screen, privacy policy, Data Safety,
-   audience/age classification, consent, and applicable Google Play policies.
+5. Review app identity, launcher icon and splash screen, privacy policy, Data
+   Safety, audience/age classification, consent, and applicable Google Play policies.
 
 ## Security
 

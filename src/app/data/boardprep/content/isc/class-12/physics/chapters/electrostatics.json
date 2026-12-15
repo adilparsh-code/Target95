@@ -924,13 +924,13 @@
       "options": [
         "epsilon / epsilon0",
         "epsilon0 / epsilon",
-        "both epsilon / epsilon0 and E_vacuum / E_medium",
-        "E_vacuum / E_medium"
+        "epsilon / epsilon0 only when the field is uniform",
+        "E_vacuum / E_medium in every geometry"
       ],
-      "correctIndex": 2,
-      "answer": "both epsilon / epsilon0 and E_vacuum / E_medium",
-      "explanation": "The dielectric constant is epsilon / epsilon0 by definition, and because the field inside a dielectric is reduced by the same factor, K also equals E_vacuum / E_medium. Both expressions describe the same physical property: the factor by which the material polarises.",
-      "commonMistake": "Treating the two equivalent forms as different definitions and choosing only one."
+      "correctIndex": 0,
+      "answer": "epsilon / epsilon0",
+      "explanation": "The relative permittivity (dielectric constant) is defined by K = epsilon/epsilon0 = C'/C for the same capacitor geometry. For a fully filled, uniform linear dielectric with the same free charge and geometry, E_medium = E_vacuum/K, so the field ratio also equals K under those stated conditions. The field-ratio form is not an unconditional definition for every geometry or boundary condition.",
+      "commonMistake": "Using E_vacuum/E_medium as an unconditional definition without specifying the dielectric arrangement and what is held fixed."
     },
     {
       "id": "isc-12-physics-q-electrostatics-18",

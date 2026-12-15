@@ -94,3 +94,28 @@ test("ISC XII adapter reports literal chapter and question-record observations",
   assert.equal(adapter.chapterKeys.length, 10);
   assert.ok(adapter.measurement.questionRecords.includes("question property occurrences"));
 });
+test("ISC AI 883 parser counts positional helper arguments per class bank", () => {
+  const run = spawnSync(process.execPath, [scriptPath], { cwd: root, encoding: "utf8" }); assert.equal(run.status, 0, run.stderr || run.stdout);
+  const report = JSON.parse(fs.readFileSync(path.join(root, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json"), "utf8"));
+  const adapter = report.legacyAdapters.find(item => item.id === "ISC_AI_883"); assert.ok(adapter);
+  assert.equal(adapter.counts.classXI.questionRecords, 22); assert.equal(adapter.counts.classXII.questionRecords, 15);
+  assert.equal(adapter.counts.classXI.malformedCalls, 0); assert.equal(adapter.counts.classXII.malformedCalls, 0);
+  assert.equal(adapter.counts.classXI.missingAnswerArgument, 0); assert.equal(adapter.counts.classXII.missingExplanationArgument, 0);
+  assert.deepEqual(adapter.counts.combinedDuplicateIds, []);
+});
+
+test("CBSE AI 843 parser counts theory units and project records", () => {
+  const run = spawnSync(process.execPath, [scriptPath], { cwd: root, encoding: "utf8" }); assert.equal(run.status, 0, run.stderr || run.stdout);
+  const report = JSON.parse(fs.readFileSync(path.join(root, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json"), "utf8"));
+  const adapter = report.legacyAdapters.find(item => item.id === "CBSE_AI_843"); assert.ok(adapter);
+  assert.equal(adapter.counts.classXI.units, 8); assert.equal(adapter.counts.classXII.units, 8);
+  assert.equal(adapter.counts.classXI.projects, 6); assert.equal(adapter.counts.classXII.projects, 6);
+  assert.ok(adapter.counts.classXI.topicLines > 0); assert.ok(adapter.counts.classXII.topicLines > 0);
+});
+
+test("Robotics parser detects exact IDs and normalized text duplicates across source banks", () => {
+  const run = spawnSync(process.execPath, [scriptPath], { cwd: root, encoding: "utf8" }); assert.equal(run.status, 0, run.stderr || run.stdout);
+  const report = JSON.parse(fs.readFileSync(path.join(root, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json"), "utf8"));
+  const adapter = report.legacyAdapters.find(item => item.id === "ICSE_ROBOTICS_AI"); assert.ok(adapter);
+  assert.ok(adapter.counts.parsedRecords > 0); assert.equal(adapter.counts.exactDuplicateIds, 0); assert.equal(adapter.counts.duplicateQuestionTexts, 0);
+});

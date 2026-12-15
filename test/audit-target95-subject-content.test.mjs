@@ -118,4 +118,9 @@ test("Robotics parser detects exact IDs and normalized text duplicates across so
   const report = JSON.parse(fs.readFileSync(path.join(root, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json"), "utf8"));
   const adapter = report.legacyAdapters.find(item => item.id === "ICSE_ROBOTICS_AI"); assert.ok(adapter);
   assert.ok(adapter.counts.parsedRecords > 0); assert.equal(adapter.counts.exactDuplicateIds, 0); assert.equal(adapter.counts.duplicateQuestionTexts, 0);
+  assert.equal(adapter.counts.classIXPrimaryQuestionRecords, 37);
+  assert.equal(adapter.counts.classXPrimaryQuestionRecords, 0);
+  assert.equal(adapter.counts.classXSupplementalQuestionRecords, 28);
+  assert.equal(adapter.counts.classIXSupplementalQuestionRecords, 33);
+  assert.equal(adapter.counts.parsedRecords, 98);
 });

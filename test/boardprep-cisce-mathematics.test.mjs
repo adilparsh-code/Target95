@@ -217,3 +217,41 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+test("ICSE X quadratic lesson follows the 2027 syllabus scope and classifies the k-parameter correctly", () => {
+  const chapter = readJson("icse/class-10/mathematics/chapters/quadratic-equations.json");
+  const nature = chapter.learn.find((section) => section.id === "nature-of-the-roots");
+  assert.ok(nature, "the nature-of-roots section must exist");
+  const kExample = nature.blocks
+    .flatMap((block) => block.items || [])
+    .find((item) => item.text?.includes("4x squared plus kx plus 9"));
+  assert.ok(kExample, "the parameterised quadratic example must exist");
+  assert.match(kExample.note, /k > 12 or k < −12/);
+  assert.match(kExample.note, /−12 < k < 12/);
+  assert.doesNotMatch(kExample.note, /For any other k the discriminant is positive/);
+
+  assert.ok(
+    chapter.keyPoints.some((point) => /factorisation and .*quadratic formula/i.test(point)),
+    "the key points must name both ICSE-required solution methods",
+  );
+  assert.doesNotMatch(
+    chapter.keyPoints.join(" "),
+    /methods include factorisation, completing the square, and quadratic formula/i,
+  );
+
+  const extension = chapter.learn.find((section) => section.id === "sum-and-product-of-roots");
+  assert.match(extension.title, /Extension/);
+  assert.ok(
+    chapter.learningOutcomes.some((outcome) => /Optional enrichment/.test(outcome)),
+    "sum-and-product identities must be marked as optional enrichment",
+  );
+
+  const q16 = chapter.questions.find((question) => question.id === "icse-10-math-q-qe-16");
+  assert.match(q16.prompt, /rational coefficients/i);
+  const q20 = chapter.questions.find((question) => question.id === "icse-10-math-q-qe-20");
+  assert.match(q20.prompt, /integer coefficients/i);
+
+  assert.ok(chapter.vocabulary.some((entry) => entry.word === "Inadmissible root"));
+  assert.doesNotMatch(JSON.stringify(chapter), /Invalid √\(context\)|select valid √\(s\)/);
+});
+

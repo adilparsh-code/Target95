@@ -352,24 +352,64 @@ addStaticAdapter('ISC_XI_COMPUTER_SCIENCE', 'src/app/data/iscClassXIContent.js',
   }, evidenceLimit: 'Factory-call counts are source observations, not normalized question-bank counts.' };
 });
 
-addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonContent.js', source => ({
-  board: 'ISC', class: 'XII', subject: 'Computer Science',
-  counts: {
-    chapterKeyDeclarations: staticCount(source, /^\s{2,}["'][^"']+["']\s*:/gm),
-    learnFields: null,
-    questionCollectionFields: staticCount(source, /\b(?:mcqs|questions|practice|exercises)\s*:/g),
-    answerFields: null,
-    explanationFields: null,
-  },
-  measurement: {
-    chapterKeyDeclarations: 'static object-key occurrence count; verify against export shape before treating as chapter total',
-    questionCollectionFields: 'static property-name occurrence count; not question record total',
-    learnFields: 'not measured by this adapter',
-    answerFields: 'not measured by this adapter',
-    explanationFields: 'not measured by this adapter',
-  },
-  evidenceLimit: 'This adapter currently emits only source property-name observations. It does not parse ISC XII Java/Python question records or completeness.',
-}));
+addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonContent.js', source => {
+  // This module exports one top-level chapter map. Parse its literal text only.
+  const exportStart = source.indexOf('export const ISC_XII_JAVA_PYTHON_CONTENT = {');
+  const mapStart = exportStart < 0 ? -1 : source.indexOf('{', exportStart);
+  let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, mapEnd = -1;
+  if (mapStart >= 0) {
+    for (let i = mapStart; i < source.length; i += 1) {
+      const ch = source[i], next = source[i + 1];
+      if (lineComment) { if (ch === String.fromCharCode(10)) lineComment = false; continue; }
+      if (blockComment) { if (ch === '*' && next === '/') { blockComment = false; i += 1; } continue; }
+      if (quote !== null) {
+        if (escaped) { escaped = false; continue; }
+        if (ch.charCodeAt(0) === 92) { escaped = true; continue; }
+        if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === '/' && next === '/') { lineComment = true; i += 1; continue; }
+      if (ch === '/' && next === '*') { blockComment = true; i += 1; continue; }
+      const code = ch.charCodeAt(0);
+      if (code === 39 || code === 34 || code === 96) { quote = ch; continue; }
+      if (ch === '{') depth += 1;
+      if (ch === '}') { depth -= 1; if (depth === 0) { mapEnd = i + 1; break; } }
+    }
+  }
+  const mapSource = mapEnd > mapStart ? source.slice(mapStart, mapEnd) : '';
+  const chapterKeys = [...mapSource.matchAll(/^\s{2,}["']([^"']+)["']\s*:/gm)].map(match => match[1]);
+  const practiceArrays = staticCount(mapSource, /\bpractice\s*:\s*\[/g);
+  const questionRecords = staticCount(mapSource, /\bquestion\s*:/g);
+  const mcqRecords = staticCount(mapSource, /\btype\s*:\s*["']mcq["']/g);
+  const answerFields = staticCount(mapSource, /\banswer\s*:/g);
+  const explanationFields = staticCount(mapSource, /\bexplanation\s*:/g);
+  const recordsWithAnswer = Math.min(questionRecords, answerFields);
+  const recordsWithExplanation = Math.min(questionRecords, explanationFields);
+  return {
+    board: 'ISC', class: 'XII', subject: 'Computer Science',
+    counts: {
+      chapterRecords: chapterKeys.length,
+      practiceArrays,
+      questionRecords,
+      mcqRecords,
+      answerFields,
+      explanationFields,
+      questionsWithAnswerField: recordsWithAnswer,
+      questionsWithoutAnswerField: questionRecords - recordsWithAnswer,
+      questionsWithExplanationField: recordsWithExplanation,
+      questionsWithoutExplanationField: questionRecords - recordsWithExplanation,
+    },
+    chapterKeys,
+    measurement: {
+      chapterRecords: 'top-level quoted chapter keys inside the exported literal map',
+      practiceArrays: 'practice array declarations inside the exported literal map',
+      questionRecords: 'question property occurrences inside the exported literal map',
+      answerFields: 'answer property occurrences inside the exported literal map',
+      explanationFields: 'explanation property occurrences inside the exported literal map',
+    },
+    evidenceLimit: 'Static property scans observe fields in the exported object literal; they do not validate question correctness, academic accuracy, official syllabus completeness or runtime rendering.',
+  };
+});
 addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.js', source => ({
   board: 'ISC', subject: 'Artificial Intelligence', courseCode: '883',
   counts: {

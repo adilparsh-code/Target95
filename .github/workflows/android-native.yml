@@ -64,16 +64,16 @@ jobs:
         run: |
           set -euo pipefail
           if [ ! -f android/gradlew ]; then
-            npx cap add android
+            ./node_modules/.bin/cap add android
           fi
           test -f android/gradlew
           test -f android/app/build.gradle || test -f android/app/build.gradle.kts
 
       - name: Synchronize Capacitor plugins and configuration
-        run: npx cap sync android
+        run: ./node_modules/.bin/cap sync android
 
       - name: Check Capacitor configuration
-        run: npx cap doctor
+        run: ./node_modules/.bin/cap doctor
 
       - name: Run Android lint, unit tests and debug APK build
         working-directory: android

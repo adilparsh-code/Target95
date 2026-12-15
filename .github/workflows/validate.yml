@@ -39,6 +39,10 @@ jobs:
         shell: bash
         run: npm run audit:chapters
 
+      - name: Validate ICSE English content
+        shell: bash
+        run: npm run validate:icse-english
+
       - name: Audit internal links
         shell: bash
         run: npm run audit:links

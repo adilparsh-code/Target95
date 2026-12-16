@@ -291,3 +291,14 @@ test("ICSE X Shares and Dividends lesson uses the correct nominal-to-market rati
   assert.doesNotMatch(text, /sixty rupees .* ratio of five to six/i);
 });
 
+test("ICSE X ratio and proportion states absolute temperature for the gas-law example", () => {
+  const ratio = readJson("icse/class-10/mathematics/chapters/ratio-and-proportion.json");
+  const section = ratio.learn.find((item) => item.title === "Combined and partial variation");
+  const gas = section.blocks.flatMap((block) => block.items || [])
+    .find((item) => item.text?.includes("pressure of a gas"));
+  assert.ok(gas, "the gas pressure variation example must exist");
+  assert.match(gas.text, /absolute temperature \(measured in kelvin\)/i);
+  assert.match(gas.note, /fixed amount of gas/i);
+  assert.doesNotMatch(section.blocks.find((block) => block.type === "paragraph").text, /road grows steeper/);
+});
+

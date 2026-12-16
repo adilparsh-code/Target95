@@ -489,3 +489,30 @@ test("ICSE X Probability sample-space, without-replacement and conditional answe
   assert.match(byId.get("icse-10-math-q-prob-24").answer, /1\/2/);
 });
 
+test("ICSE IX Rational and Irrational Numbers distinguishes recurring rationals and non-recurring irrationals", () => {
+  const rational = readJson("icse/class-9/mathematics/chapters/rational-and-irrational-numbers.json");
+  assert.equal(rational.questions.length, 28);
+  const irrational = rational.learn.find((section) => section.title === "Irrational numbers and non-terminating decimals");
+  const paragraph = irrational.blocks.find((block) => block.type === "paragraph" && block.text.includes("Every rational number"));
+  assert.match(paragraph.text, /non-terminating but recurring/);
+  assert.match(paragraph.text, /non-terminating and non-recurring/);
+  assert.doesNotMatch(paragraph.text, /a fraction cannot be written.*without ever repeating/i);
+
+  const q3 = rational.questions.find((question) => question.id === "icse-9-math-q-rin-03");
+  assert.equal(q3.options[q3.correctIndex], "(√3 + 1)/(√3 - 1)");
+  assert.match(q3.explanation, /first expression simplifies to 3/);
+
+  const q20 = rational.questions.find((question) => question.id === "icse-9-math-q-rin-20");
+  assert.match(q20.explanation, /√15 = p\/q in lowest terms/);
+  assert.match(q20.explanation, /3 and 5 also divide q/);
+
+  const q25 = rational.questions.find((question) => question.id === "icse-9-math-q-rin-25");
+  assert.equal(q25.options[q25.correctIndex], "21/28");
+  assert.match(q25.explanation, /21\/28 reduces to 3\/4/);
+  assert.match(q25.explanation, /factor 7/);
+
+  const rationalisation = rational.learn.find((section) => section.title === "Rationalisation of the denominator");
+  const note = rationalisation.blocks.find((block) => block.type === "paragraph" && block.text.includes("cube roots"));
+  assert.match(note.text, /different factorisation identity/);
+});
+

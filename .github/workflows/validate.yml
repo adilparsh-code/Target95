@@ -32,15 +32,12 @@ jobs:
           npm ci --prefer-offline=false --ignore-scripts --no-audit --no-fund
 
       - name: Validate academic data
-        shell: bash
         run: npm run validate:data
 
       - name: Audit chapter content
-        shell: bash
         run: npm run audit:chapters
 
       - name: Audit internal links
-        shell: bash
         run: npm run audit:links
 
       - name: Build application
@@ -51,15 +48,37 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      - name: Live Java route HTTP regression
+      - name: Live Java route HTTP regression (local production server)
+        env:
+          PORT: 3002
+          HOSTNAME: 127.0.0.1
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3002 > /tmp/target95-next-start.log 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3002/Java/arrays > /dev/null; then
+              break
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat /tmp/target95-next-start.log
+              exit 1
+            fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:3002/Java/arrays > /dev/null
+          node --test test/java-route-http.integration.test.mjs
+
+      - name: Preview Java route HTTP regression (when URL is configured)
         if: vars.TARGET95_PREVIEW_URL != ''
         env:
           TARGET95_PREVIEW_URL: ${{ vars.TARGET95_PREVIEW_URL }}
         run: node --test test/java-route-http.integration.test.mjs
-
-      - name: Report live HTTP regression configuration
-        if: vars.TARGET95_PREVIEW_URL == ''
-        run: echo "::warning::TARGET95_PREVIEW_URL is not configured; live Java HTTP regression tests were not run."
 
   firestore-rules:
     runs-on: ubuntu-latest

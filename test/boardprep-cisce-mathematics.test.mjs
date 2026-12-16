@@ -516,3 +516,24 @@ test("ICSE IX Rational and Irrational Numbers distinguishes recurring rationals 
   assert.match(note.text, /different factorisation identity/);
 });
 
+test("ICSE IX Compound Interest explains the first-year SI/CI equality and rounds population counts", () => {
+  const ci = readJson("icse/class-9/mathematics/chapters/compound-interest.json");
+  assert.equal(ci.questions.length, 28);
+  const q2 = ci.questions.find((question) => question.id === "icse-9-math-q-ci-02");
+  assert.equal(q2.options[q2.correctIndex], "interest is calculated on the original principal in the first year");
+  assert.match(q2.explanation, /calculated on the original principal/);
+  assert.doesNotMatch(q2.explanation, /interest is paid only once/);
+
+  const q5 = ci.questions.find((question) => question.id === "icse-9-math-q-ci-05");
+  assert.match(q5.prompt, /under annual compounding/);
+  assert.match(q5.answer, /n, the number of years/);
+
+  const q12 = ci.questions.find((question) => question.id === "icse-9-math-q-ci-12");
+  assert.match(q12.answer, /approximately 28122 people/);
+  assert.match(q12.explanation, /population count must be a whole number/);
+
+  const formula = ci.learn.find((section) => section.title === "The three standard formulae");
+  const bullets = formula.blocks.find((block) => block.type === "bullets").items.join(" ");
+  assert.match(bullets, /For annual compounding/);
+});
+

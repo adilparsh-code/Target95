@@ -391,3 +391,12 @@ test("ICSE X Loci construction guidance relies on compass geometry, not continuo
   assert.doesNotMatch(bullets, /verify your construction by measurement/i);
 });
 
+test("ICSE X Circles semicircle question distinguishes the requested right angle from the third angle", () => {
+  const circles = readJson("icse/class-10/mathematics/chapters/circles.json");
+  assert.equal(circles.questions.length, 22);
+  const q = circles.questions.find((item) => item.id === "icse-10-math-q-circles-07");
+  assert.equal(q.answer, "∠BCA = 90°.");
+  assert.match(q.explanation, /∠BCA = 90°/);
+  assert.match(q.explanation, /∠ABC = 180° − 90° − 30° = 60°/);
+});
+

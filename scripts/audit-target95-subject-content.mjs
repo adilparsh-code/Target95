@@ -353,62 +353,73 @@ addStaticAdapter('ISC_XI_COMPUTER_SCIENCE', 'src/app/data/iscClassXIContent.js',
 });
 
 addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonContent.js', source => {
-  // This module exports one top-level chapter map. Parse its literal text only.
   const exportStart = source.indexOf('export const ISC_XII_JAVA_PYTHON_CONTENT = {');
   const mapStart = exportStart < 0 ? -1 : source.indexOf('{', exportStart);
-  let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false, mapEnd = -1;
-  if (mapStart >= 0) {
-    for (let i = mapStart; i < source.length; i += 1) {
-      const ch = source[i], next = source[i + 1];
-      if (lineComment) { if (ch === String.fromCharCode(10)) lineComment = false; continue; }
-      if (blockComment) { if (ch === '*' && next === '/') { blockComment = false; i += 1; } continue; }
-      if (quote !== null) {
-        if (escaped) { escaped = false; continue; }
-        if (ch.charCodeAt(0) === 92) { escaped = true; continue; }
-        if (ch === quote) quote = null;
-        continue;
-      }
-      if (ch === '/' && next === '/') { lineComment = true; i += 1; continue; }
-      if (ch === '/' && next === '*') { blockComment = true; i += 1; continue; }
-      const code = ch.charCodeAt(0);
-      if (code === 39 || code === 34 || code === 96) { quote = ch; continue; }
-      if (ch === '{') depth += 1;
-      if (ch === '}') { depth -= 1; if (depth === 0) { mapEnd = i + 1; break; } }
+  const balancedEnd = (text, start, openChar, closeChar) => {
+    let depth = 0, quote = null, escaped = false, line = false, block = false;
+    for (let i = start; i < text.length; i += 1) {
+      const ch = text[i], next = text[i + 1];
+      if (line) { if (ch === String.fromCharCode(10)) line = false; continue; }
+      if (block) { if (ch === '*' && next === '/') { block = false; i += 1; } continue; }
+      if (quote !== null) { if (escaped) { escaped = false; continue; } if (ch.charCodeAt(0) === 92) { escaped = true; continue; } if (ch === quote) quote = null; continue; }
+      if (ch === '/' && next === '/') { line = true; i += 1; continue; }
+      if (ch === '/' && next === '*') { block = true; i += 1; continue; }
+      const code = ch.charCodeAt(0); if (code === 39 || code === 34 || code === 96) { quote = ch; continue; }
+      if (ch === openChar) depth += 1;
+      if (ch === closeChar) { depth -= 1; if (depth === 0) return i + 1; }
     }
-  }
-  const mapSource = mapEnd > mapStart ? source.slice(mapStart, mapEnd) : '';
-  const chapterKeys = [...mapSource.matchAll(/^\s{2,}["']([^"']+)["']\s*:/gm)].map(match => match[1]);
-  const practiceArrays = staticCount(mapSource, /\bpractice\s*:\s*\[/g);
-  const questionRecords = staticCount(mapSource, /\bquestion\s*:/g);
-  const mcqRecords = staticCount(mapSource, /\btype\s*:\s*["']mcq["']/g);
-  const answerFields = staticCount(mapSource, /\banswer\s*:/g);
-  const explanationFields = staticCount(mapSource, /\bexplanation\s*:/g);
-  const recordsWithAnswer = Math.min(questionRecords, answerFields);
-  const recordsWithExplanation = Math.min(questionRecords, explanationFields);
-  return {
-    board: 'ISC', class: 'XII', subject: 'Computer Science',
-    counts: {
-      chapterRecords: chapterKeys.length,
-      practiceArrays,
-      questionRecords,
-      mcqRecords,
-      answerFields,
-      explanationFields,
-      questionsWithAnswerField: recordsWithAnswer,
-      questionsWithoutAnswerField: questionRecords - recordsWithAnswer,
-      questionsWithExplanationField: recordsWithExplanation,
-      questionsWithoutExplanationField: questionRecords - recordsWithExplanation,
-    },
-    chapterKeys,
-    measurement: {
-      chapterRecords: 'top-level quoted chapter keys inside the exported literal map',
-      practiceArrays: 'practice array declarations inside the exported literal map',
-      questionRecords: 'question property occurrences inside the exported literal map',
-      answerFields: 'answer property occurrences inside the exported literal map',
-      explanationFields: 'explanation property occurrences inside the exported literal map',
-    },
-    evidenceLimit: 'Static property scans observe fields in the exported object literal; they do not validate question correctness, academic accuracy, official syllabus completeness or runtime rendering.',
+    return -1;
   };
+  const mapEnd = mapStart < 0 ? -1 : balancedEnd(source, mapStart, '{', '}');
+  const mapSource = mapEnd > mapStart ? source.slice(mapStart, mapEnd) : '';
+  const chapterPattern = /^\\s{2,}([\"'])([^\"']+)\\1\\s*:/gm;
+  const chapterMatches = [...mapSource.matchAll(chapterPattern)];
+  const chapters = [];
+  const allQuestions = [];
+  for (let index = 0; index < chapterMatches.length; index += 1) {
+    const match = chapterMatches[index];
+    const key = match[2];
+    const entryStart = match.index + match[0].length;
+    const objectStart = mapSource.indexOf('{', entryStart);
+    if (objectStart < 0) continue;
+    const nextEntry = chapterMatches[index + 1]?.index ?? mapSource.length;
+    if (objectStart >= nextEntry) continue;
+    const objectEnd = balancedEnd(mapSource, objectStart, '{', '}');
+    if (objectEnd < 0 || objectEnd > nextEntry + 2) continue;
+    const chapterSource = mapSource.slice(objectStart, objectEnd);
+    const practiceMatch = /\\bpractice\\s*:\\s*\\[/g.exec(chapterSource);
+    if (!practiceMatch) { chapters.push({ chapterKey:key, practiceArrays:0, questionRecords:0, missingAnswer:0, missingExplanation:0, mcqRecords:0, duplicateQuestionTexts:0 }); continue; }
+    const arrayStart = practiceMatch.index + practiceMatch[0].lastIndexOf('[');
+    const arrayEnd = balancedEnd(chapterSource, arrayStart, '[', ']');
+    const arraySource = arrayEnd > arrayStart ? chapterSource.slice(arrayStart + 1, arrayEnd - 1) : '';
+    const objects = [];
+    let depth = 0, quote = null, escaped = false, line = false, block = false, objectStartIndex = -1;
+    for (let i = 0; i < arraySource.length; i += 1) {
+      const ch = arraySource[i], next = arraySource[i + 1];
+      if (line) { if (ch === String.fromCharCode(10)) line = false; continue; }
+      if (block) { if (ch === '*' && next === '/') { block = false; i += 1; } continue; }
+      if (quote !== null) { if (escaped) { escaped = false; continue; } if (ch.charCodeAt(0) === 92) { escaped = true; continue; } if (ch === quote) quote = null; continue; }
+      if (ch === '/' && next === '/') { line = true; i += 1; continue; }
+      if (ch === '/' && next === '*') { block = true; i += 1; continue; }
+      const code = ch.charCodeAt(0); if (code === 39 || code === 34 || code === 96) { quote = ch; continue; }
+      if (ch === '{') { if (depth === 0) objectStartIndex = i; depth += 1; }
+      if (ch === '}') { depth -= 1; if (depth === 0 && objectStartIndex >= 0) { objects.push(arraySource.slice(objectStartIndex, i + 1)); objectStartIndex = -1; } }
+    }
+    const rows = objects.filter(item => /\\bquestion\\s*:/.test(item)).map(item => {
+      const type = /\\btype\\s*:\\s*([\"'])(.*?)\\1/.exec(item)?.[2] || 'unknown';
+      const question = /\\bquestion\\s*:\\s*([\"'])((?:\\\\.|(?!\\1)[\\s\\S])*?)\\1/.exec(item)?.[2] || '';
+      const id = /\\b(?:id|questionId)\\s*:\\s*([\"'])(.*?)\\1/.exec(item)?.[2] || null;
+      const row = { chapterKey:key, type, id, question, hasAnswer:/\\banswer\\s*:/.test(item), hasExplanation:/\\bexplanation\\s*:/.test(item), hasOptions:/\\boptions\\s*:/.test(item) };
+      allQuestions.push(row); return row;
+    });
+    const normalized = new Map(); let duplicateCount = 0;
+    for (const row of rows) { const normalizedText = row.question.toLowerCase().normalize('NFKC').replace(/[^a-z0-9]+/g, ' ').trim(); if (normalizedText && normalized.has(normalizedText)) duplicateCount += 1; else if (normalizedText) normalized.set(normalizedText, row); }
+    chapters.push({ chapterKey:key, practiceArrays:1, questionRecords:rows.length, mcqRecords:rows.filter(row => row.type === 'mcq').length, missingAnswer:rows.filter(row => !row.hasAnswer).length, missingExplanation:rows.filter(row => !row.hasExplanation).length, missingOptions:rows.filter(row => row.type === 'mcq' && !row.hasOptions).length, duplicateQuestionTexts:duplicateCount });
+  }
+  const duplicateTexts = new Map(); const duplicates = [];
+  for (const row of allQuestions) { const key = row.question.toLowerCase().normalize('NFKC').replace(/[^a-z0-9]+/g, ' ').trim(); if (!key) continue; if (duplicateTexts.has(key)) duplicates.push({ firstChapter:duplicateTexts.get(key).chapterKey, duplicateChapter:row.chapterKey, firstId:duplicateTexts.get(key).id, duplicateId:row.id, question:row.question.slice(0,160) }); else duplicateTexts.set(key,row); }
+  const sum = field => chapters.reduce((total, chapter) => total + chapter[field], 0);
+  return { board:'ISC', class:'XII', subject:'Computer Science', counts:{ chapterRecords:chapterMatches.length, practiceArrays:sum('practiceArrays'), questionRecords:allQuestions.length, mcqRecords:sum('mcqRecords'), questionsWithoutAnswerField:sum('missingAnswer'), questionsWithoutExplanationField:sum('missingExplanation'), mcqWithoutOptions:sum('missingOptions'), duplicateQuestionTexts:duplicates.length }, chapters, duplicateQuestionTexts:duplicates, measurement:{ questionRecords:'question objects extracted from each chapter practice array', missingExplanation:'question objects without an explanation property', duplicateQuestionTexts:'exact normalized question text within this source map' }, evidenceLimit:'Static object-literal parsing only; field presence does not validate answer correctness, explanation quality, syllabus completeness or runtime rendering.' };
 });
 addStaticAdapter('ISC_AI_883', 'src/app/data/iscArtificialIntelligencePractice.js', source => {
   function parseCalls(literal) {

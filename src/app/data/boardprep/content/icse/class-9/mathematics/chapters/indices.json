@@ -65,7 +65,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "All five laws follow from the definition of an index, and between them they handle every index question in the syllabus. They hold for positive, negative and fractional indices, and the base must be non-zero except where a zero index is deliberately being considered."
+          "text": "The five laws follow from the definition of an index. For integer indices, the multiplication, division and power laws below hold whenever the expressions are defined; any base raised to a negative index must be non-zero, and a denominator must never be zero. For fractional indices in this chapter, use positive bases so that the required roots are real. State these conditions when simplifying an expression."
         },
         {
           "type": "bullets",
@@ -312,11 +312,11 @@
         "3⁶",
         "3⁸",
         "3¹⁶",
-        "9⁴"
+        "3⁴"
       ],
       "correctIndex": 1,
       "answer": "3⁸",
-      "explanation": "The power of a power rule multiplies the indices: (3²)⁴ = 3⁸ = 3⁸.",
+      "explanation": "The power-of-a-power law multiplies the indices: (3²)⁴ = 3^(2×4) = 3⁸. The other options have different exponents.",
       "commonMistake": "Choosing 3⁶ by adding 2 and 4, which is the rule for multiplying two powers, not for nesting them."
     },
     {
@@ -486,8 +486,8 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "If 2ˣ = 32, find x, and hence evaluate 2²ˣ + 2⁻ˣ.",
-      "answer": "2⁵ = 32, so x = 5. Then 2²ˣ = 2¹⁰ = 1024 and 2⁻ˣ = 2⁻⁵ = 1/32. The sum is 1024 + 1/32 = 32768/32 + 1/32 = 32769/32.",
+      "prompt": "If 2^x = 32, find x, and hence evaluate 2^(2x) + 2^(−x).",
+      "answer": "Since 32 = 2⁵, x = 5. Then 2^(2x) = 2¹⁰ = 1024 and 2^(−x) = 2⁻⁵ = 1/32. The sum is 1024 + 1/32 = 32768/32 + 1/32 = 32769/32.",
       "explanation": "Finding x once and reusing it avoids working with 32 and its reciprocal separately, which is the point of the question.",
       "commonMistake": "Writing 2⁻ˣ as -32."
     },
@@ -497,9 +497,9 @@
       "difficulty": "medium",
       "marks": 3,
       "origin": "practice",
-      "prompt": "Simplify (a/b)⁵ × (a/b)⁻² and express the result with a positive index.",
-      "answer": "Same base throughout, so the indices add: (a/b)³ = (a/b)³ = a³/b³.",
-      "explanation": "Even though one index is negative, the addition rule still applies because the base is identical; only afterwards does the sign matter.",
+      "prompt": "If a and b are non-zero, simplify (a/b)⁵ × (a/b)⁻² and express the result with a positive index.",
+      "answer": "Same base throughout, so the indices add: (a/b)^(5−2) = (a/b)³ = a³/b³.",
+      "explanation": "The base a/b must be non-zero because it is raised to a negative index, and b must also be non-zero because it is a denominator. Once these conditions are stated, the same-base law gives 5 + (−2) = 3, so the expression is a³/b³.",
       "commonMistake": "Dividing the indices 5 and -2 instead of adding them."
     },
     {

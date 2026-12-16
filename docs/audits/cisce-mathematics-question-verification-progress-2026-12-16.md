@@ -10,12 +10,12 @@
 | Class | Published chapters | Questions | AI-assisted recomputed-pass | Still needing review |
 |---|---:|---:|---:|---:|
 | ICSE IX | 14 | 372 | 0 | 372 |
-| ICSE X | 18 | 396 | 154 | 242 |
+| ICSE X | 18 | 396 | 176 | 220 |
 | ISC XI | 17 | 238 | 0 | 238 |
 | ISC XII | 7 | 154 | 0 | 154 |
-| **Total** | **56** | **1,160** | **154** | **1,006** |
+| **Total** | **56** | **1,160** | **176** | **984** |
 
-The CSV ledger contains exactly 1,160 unique question IDs, with 154 `recomputed-pass` and 1,006 `needs-review` records. The pass status records an AI-assisted teacher-style recomputation, not independent human approval.
+The CSV ledger contains exactly 1,160 unique question IDs, with 176 `recomputed-pass` and 984 `needs-review` records. The pass status records an AI-assisted teacher-style recomputation, not independent human approval.
 
 ## Chapters reviewed in the first ICSE X batch
 
@@ -28,7 +28,7 @@ The CSV ledger contains exactly 1,160 unique question IDs, with 154 `recomputed-
 | Linear Inequations | 22 | All 22 questions checked; no mathematical answer defect found |
 | Ratio and Proportion | 22 | All 22 questions checked; gas-law assumptions clarified |
 | Factorisation of Polynomials | 22 | All 22 questions checked; rational-root theorem scope clarified |
-| **Total** | **154** | **154 question-level records marked recomputed-pass** |
+| **Total** | **176** | **176 question-level records marked recomputed-pass** |
 
 ## Defects and corrections recorded
 
@@ -43,7 +43,7 @@ Regression tests were added for the corrected claims. The Linear Inequations cha
 
 ## What is not complete
 
-- The remaining **1,006 questions** still require question-by-question mathematical review: ICSE X 242, ICSE IX 372, ISC XI 238 and ISC XII 154.
+- The remaining **1,006 questions** still require question-by-question mathematical review: ICSE X 220, ICSE IX 372, ISC XI 238 and ISC XII 154.
 - A question marked `recomputed-pass` has been checked by the assistant; it is not an independent qualified teacher's approval.
 - A qualified external Mathematics teacher has not yet signed the exact reviewed SHA. This approval is **not recorded**.
 - The existing interactive sample covers one ICSE X chapter at desktop. Mobile testing at 390×844 and 320px remains blocked with the available browser viewport controls. The other classes need desktop/mobile interaction tests.

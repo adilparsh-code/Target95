@@ -615,3 +615,24 @@ test("ICSE IX simultaneous equations uses correct uniqueness criteria and checks
   assert.match(choice.answer, /21x \+ 6y = 75 and 21x \+ 35y = 203/);
 });
 
+test("ICSE IX Indices states exponent domains and avoids equivalent MCQ options", () => {
+  const indices = readJson("icse/class-9/mathematics/chapters/indices.json");
+  assert.equal(indices.questions.length, 28);
+  const laws = indices.learn.find((section) => section.title === "The five laws of exponents");
+  const lawsText = laws.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(lawsText, /negative index must be non-zero/i);
+  assert.match(lawsText, /fractional indices.*positive bases/i);
+
+  const q3 = indices.questions.find((question) => question.id === "icse-9-math-q-ind-03");
+  assert.equal(q3.options[q3.correctIndex], "3⁸");
+  assert.equal(new Set(q3.options).size, q3.options.length);
+  assert.doesNotMatch(q3.options, /9⁴/);
+
+  const q18 = indices.questions.find((question) => question.id === "icse-9-math-q-ind-18");
+  assert.match(q18.prompt, /2\^\(2x\) \+ 2\^\(−x\)/);
+
+  const q19 = indices.questions.find((question) => question.id === "icse-9-math-q-ind-19");
+  assert.match(q19.prompt, /a and b are non-zero/);
+  assert.match(q19.explanation, /base a\/b must be non-zero/);
+});
+

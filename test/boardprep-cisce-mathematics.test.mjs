@@ -400,3 +400,24 @@ test("ICSE X Circles semicircle question distinguishes the requested right angle
   assert.match(q.explanation, /∠ABC = 180° − 90° − 30° = 60°/);
 });
 
+test("ICSE X Constructions uses valid ruler-compass steps and triangle-sum intersection", () => {
+  const constructions = readJson("icse/class-10/mathematics/chapters/constructions.json");
+  assert.equal(constructions.questions.length, 22);
+  const intro = constructions.learn.find((section) => section.title === "Introduction to Constructions");
+  const introText = intro.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  const introBullets = intro.blocks.find((block) => block.type === "bullets").items.join(" ");
+  assert.match(introText, /pencil may be lifted between steps/i);
+  assert.match(introBullets, /pencil may be lifted/i);
+  assert.doesNotMatch(introText + introBullets, /lifting the pencil invalidates|must not be lifted/i);
+
+  const copy = constructions.learn.find((section) => section.title === "Construction 4: Construct an Angle Equal to a Given Angle");
+  const copyText = copy.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  const copyBullets = copy.blocks.find((block) => block.type === "bullets").items.join(" ");
+  assert.match(copyBullets, /protractor is not part of the ruler-and-compass construction/i);
+  assert.doesNotMatch(copyText + copyBullets, /verify.*using a protractor/i);
+
+  const sum = constructions.questions.find((question) => question.id === "icse-10-math-q-constructions-17");
+  assert.match(sum.answer, /intersection A on the segment BD/);
+  assert.match(sum.explanation, /AB \+ AC = AB \+ AD = BD = 10 cm/);
+});
+

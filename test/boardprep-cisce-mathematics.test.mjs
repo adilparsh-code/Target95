@@ -421,3 +421,24 @@ test("ICSE X Constructions uses valid ruler-compass steps and triangle-sum inter
   assert.match(sum.explanation, /AB \+ AC = AB \+ AD = BD = 10 cm/);
 });
 
+test("ICSE X Solids distinguishes cylinder circumference and all exposed combined-solid surfaces", () => {
+  const solids = readJson("icse/class-10/mathematics/chapters/solids.json");
+  assert.equal(solids.questions.length, 22);
+  const basics = solids.learn.find((section) => section.title === "Three-Dimensional Solids: Basics");
+  const diagramText = basics.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(diagramText, /2πr \(circumference of the circular base/);
+  assert.doesNotMatch(diagramText, /2h \(curved height\)/);
+
+  const combined = solids.learn.find((section) => section.title === "Combined Solids");
+  const combinedText = combined.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(combinedText, /every exposed surface, both curved and flat/);
+  assert.doesNotMatch(combinedText, /add the exposed curved surfaces/);
+
+  const hemisphereCube = solids.questions.find((question) => question.id === "icse-10-math-q-solids-05");
+  assert.match(hemisphereCube.answer, /216 \+ 9π cm²/);
+  const melted = solids.questions.find((question) => question.id === "icse-10-math-q-solids-20");
+  assert.match(melted.answer, /14 spheres/);
+  const wire = solids.questions.find((question) => question.id === "icse-10-math-q-solids-25");
+  assert.match(wire.answer, /7200 cm \(72 m\)/);
+});
+

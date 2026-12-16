@@ -337,3 +337,12 @@ test("ICSE X matrices lesson uses valid non-zero zero divisors and the correct p
   assert.match(q22.answer, /C = \[\[0, 0, 0\], \[1, 0, 0\]\]/);
 });
 
+test("ICSE X arithmetic progression admits both orders when the common difference can be positive or negative", () => {
+  const ap = readJson("icse/class-10/mathematics/chapters/arithmetic-progression.json");
+  const question = ap.questions.find((item) => item.id === "icse-10-math-q-ap-13");
+  assert.match(question.answer, /5, 8 and 11/);
+  assert.match(question.answer, /11, 8 and 5/);
+  assert.match(question.explanation, /d = 3 or d = −3/);
+  assert.match(question.explanation, /Both ordered progressions/);
+});
+

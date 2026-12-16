@@ -315,3 +315,25 @@ test("ICSE X cubic factorisation distinguishes monic and non-monic rational-root
   assert.doesNotMatch(cubic.blocks.map((block) => block.text || "").join(" "), /derivative vanish/);
 });
 
+test("ICSE X matrices lesson uses valid non-zero zero divisors and the correct product-sum rule", () => {
+  const matrices = readJson("icse/class-10/mathematics/chapters/matrices.json");
+  const zero = matrices.learn.find((section) => section.title === "The zero matrix");
+  const zeroText = zero.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(zeroText, /Both A and C are non-zero/);
+  assert.match(zeroText, /AC = O does not permit you to cancel A/);
+  assert.doesNotMatch(zeroText, /non-zero matrix multiplied by the zero matrix.*zero divisor/i);
+
+  const checking = matrices.learn.find((section) => section.title === "Checking a matrix answer");
+  const sumText = checking.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(sumText, /column sum of the first matrix.*row sum of the second matrix/i);
+
+  const q20 = matrices.questions.find((question) => question.id === "icse-10-math-q-mat-20");
+  assert.match(q20.prompt, /column sums of A and the row sums of B/i);
+  assert.match(q20.explanation, /5 × 6 \+ 5 × 8 = 70/);
+
+  const q22 = matrices.questions.find((question) => question.id === "icse-10-math-q-mat-22");
+  assert.match(q22.prompt, /Give non-zero compatible matrices/i);
+  assert.match(q22.answer, /A = \[\[1, 0\], \[0, 0\]\]/);
+  assert.match(q22.answer, /C = \[\[0, 0, 0\], \[1, 0, 0\]\]/);
+});
+

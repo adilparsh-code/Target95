@@ -475,3 +475,17 @@ test("ICSE X Statistics mode examples use the supplied modal-class frequencies",
   assert.doesNotMatch(q9.explanation, /f₂ = 0 \(no class follows\)/);
 });
 
+test("ICSE X Probability sample-space, without-replacement and conditional answers remain correct", () => {
+  const probability = readJson("icse/class-10/mathematics/chapters/probability.json");
+  assert.equal(probability.questions.length, 22);
+  const byId = new Map(probability.questions.map((question) => [question.id, question]));
+  assert.match(byId.get("icse-10-math-q-prob-04").answer, /1\/2.*3\/4/);
+  assert.match(byId.get("icse-10-math-q-prob-05").answer, /2\/13/);
+  assert.match(byId.get("icse-10-math-q-prob-07").answer, /11\/36/);
+  assert.match(byId.get("icse-10-math-q-prob-10").answer, /1\/5/);
+  assert.match(byId.get("icse-10-math-q-prob-10").answer, /1\/3/);
+  assert.match(byId.get("icse-10-math-q-prob-10").answer, /13\/35/);
+  assert.match(byId.get("icse-10-math-q-prob-23").answer, /3\/19/);
+  assert.match(byId.get("icse-10-math-q-prob-24").answer, /1\/2/);
+});
+

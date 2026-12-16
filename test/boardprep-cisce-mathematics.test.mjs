@@ -456,3 +456,22 @@ test("ICSE X Trigonometry states the acute-angle condition and correct tangent c
   assert.doesNotMatch(example.note, /tan 40° = cot 50°/);
 });
 
+test("ICSE X Statistics mode examples use the supplied modal-class frequencies", () => {
+  const statistics = readJson("icse/class-10/mathematics/chapters/statistics.json");
+  const modeSection = statistics.learn.find((section) => section.blocks
+    .some((block) => (block.items || []).some((item) => item.text?.includes("marks obtained by 80 students"))));
+  const modeExample = modeSection.blocks.flatMap((block) => block.items || [])
+    .find((item) => item.text?.includes("marks obtained by 80 students"));
+  assert.match(modeExample.note, /f = 20, f₁ = 15 and f₂ = 18/);
+  assert.match(modeExample.note, /≈ 37\.14/);
+
+  const q9 = statistics.questions.find((question) => question.id === "icse-10-math-q-stats-09");
+  assert.match(q9.prompt, /40–50 \| 50–60/);
+  assert.match(q9.prompt, /30 \| 25 \| 10/);
+  assert.match(q9.answer, /Mean = 34/);
+  assert.match(q9.answer, /Median = 35/);
+  assert.match(q9.answer, /Mode ≈ 36\.67/);
+  assert.match(q9.explanation, /f₁ = 20 and f₂ = 25/);
+  assert.doesNotMatch(q9.explanation, /f₂ = 0 \(no class follows\)/);
+});
+

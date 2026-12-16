@@ -282,3 +282,12 @@ test("ICSE X Banking lesson solves the unknown RD term with the correct quadrati
   assert.doesNotMatch(example.note, /gives n\(n\+1\)=240/);
 });
 
+test("ICSE X Shares and Dividends lesson uses the correct nominal-to-market ratios", () => {
+  const shares = readJson("icse/class-10/mathematics/chapters/shares-and-dividends.json");
+  const section = shares.learn.find((item) => item.title === "Computing the income from a holding");
+  const text = section.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(text, /sixty rupees .* ninety-six spent, a ratio of five to eight/i);
+  assert.match(text, /one hundred rupees .* one hundred and twenty spent, a ratio of five to six/i);
+  assert.doesNotMatch(text, /sixty rupees .* ratio of five to six/i);
+});
+

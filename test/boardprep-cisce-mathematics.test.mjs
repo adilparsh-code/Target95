@@ -442,3 +442,17 @@ test("ICSE X Solids distinguishes cylinder circumference and all exposed combine
   assert.match(wire.answer, /7200 cm \(72 m\)/);
 });
 
+test("ICSE X Trigonometry states the acute-angle condition and correct tangent co-function", () => {
+  const trigonometry = readJson("icse/class-10/mathematics/chapters/trigonometry.json");
+  const byId = new Map(trigonometry.questions.map((question) => [question.id, question]));
+  const q = byId.get("icse-10-math-q-trig-07");
+  assert.match(q.prompt, /θ is acute/);
+  assert.equal(q.answer, "sin θ = 4/5.");
+
+  const section = trigonometry.learn.find((item) => item.title === "Trigonometric Ratios of Complementary Angles");
+  const example = section.blocks.flatMap((block) => block.items || [])
+    .find((item) => item.text?.includes("Express tan 50°"));
+  assert.match(example.note, /tan 50° = cot\(90° − 50°\) = cot 40°/);
+  assert.doesNotMatch(example.note, /tan 40° = cot 50°/);
+});
+

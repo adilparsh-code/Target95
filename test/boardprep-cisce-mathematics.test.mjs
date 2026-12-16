@@ -537,3 +537,26 @@ test("ICSE IX Compound Interest explains the first-year SI/CI equality and round
   assert.match(bullets, /For annual compounding/);
 });
 
+test("ICSE IX Expansions checks the difference-of-squares rearrangement and decimal expression", () => {
+  const expansions = readJson("icse/class-9/mathematics/chapters/expansions.json");
+  assert.equal(expansions.questions.length, 30);
+
+  const section = expansions.learn.find((item) => item.title === "Evaluating expressions without expanding");
+  const example = section.blocks.flatMap((block) => block.items || [])
+    .find((item) => item.text?.includes("Evaluate 15²"));
+  assert.match(example.note, /\(15 \+ 10\)² − 2\(10²\) = 625 − 200 = 425/);
+  assert.match(example.note, /225 − 100 \+ 300 = 425/);
+  assert.doesNotMatch(example.note, /625 − 100 = 525/);
+
+  const q23 = expansions.questions.find((question) => question.id === "icse-9-math-q-exp-23");
+  assert.match(q23.prompt, /student claims that a² − b² = 48/);
+  assert.match(q23.answer, /a = 6/);
+  assert.match(q23.answer, /b = 4/);
+  assert.match(q23.answer, /correct value.*20/);
+
+  const q26 = expansions.questions.find((question) => question.id === "icse-9-math-q-exp-26");
+  assert.match(q26.answer, /0.04 \/ 0.10 = 0.4/);
+  assert.match(q26.explanation, /0.06 \+ 0.04 = 0.10/);
+  assert.doesNotMatch(q26.answer, /0.052/);
+});
+

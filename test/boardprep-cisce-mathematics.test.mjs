@@ -379,3 +379,15 @@ test("ICSE X Similarity chapter uses the correct equal-area scale and map-scale 
   assert.match(parallel.explanation, /actual segment length can differ from one transversal to another/);
 });
 
+test("ICSE X Loci construction guidance relies on compass geometry, not continuous pencil strokes or measurement proof", () => {
+  const loci = readJson("icse/class-10/mathematics/chapters/loci.json");
+  assert.equal(loci.questions.length, 22);
+  const section = loci.learn.find((item) => item.title === "Constructing Loci with Ruler and Compass");
+  const bullets = section.blocks.find((block) => block.type === "bullets").items.join(" ");
+  assert.match(bullets, /separate compass arcs and straight-line strokes/i);
+  assert.match(bullets, /equal compass radii/i);
+  assert.match(bullets, /measurement is only a rough visual check, not a proof/i);
+  assert.doesNotMatch(bullets, /pencil must not be lifted/i);
+  assert.doesNotMatch(bullets, /verify your construction by measurement/i);
+});
+

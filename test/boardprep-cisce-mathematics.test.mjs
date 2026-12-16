@@ -255,3 +255,17 @@ test("ICSE X quadratic lesson follows the 2027 syllabus scope and classifies the
   assert.doesNotMatch(JSON.stringify(chapter), /Invalid √\(context\)|select valid √\(s\)/);
 });
 
+test("ICSE X GST lesson correctly separates discount revenue and tax reductions", () => {
+  const gst = readJson("icse/class-10/mathematics/chapters/gst.json");
+  const trade = gst.learn.find((section) => section.title === "Trade discounts and the transaction value");
+  const tradeText = trade.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(tradeText, /1,200 × 12\/100 = 144/);
+  assert.match(tradeText, /3,000 × 12\/100 = 360/);
+  assert.doesNotMatch(tradeText, /1296 is revenue and 48 is tax/);
+
+  const itc = gst.learn.find((section) => section.title === "Input tax, output tax and the credit");
+  const itcText = itc.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(itcText, /If the rates differ/);
+  assert.doesNotMatch(itcText, /A negative result is impossible in a profitable trading business/);
+});
+

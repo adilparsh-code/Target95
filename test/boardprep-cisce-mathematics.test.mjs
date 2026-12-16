@@ -269,3 +269,16 @@ test("ICSE X GST lesson correctly separates discount revenue and tax reductions"
   assert.doesNotMatch(itcText, /A negative result is impossible in a profitable trading business/);
 });
 
+test("ICSE X Banking lesson solves the unknown RD term with the correct quadratic", () => {
+  const banking = readJson("icse/class-10/mathematics/chapters/banking.json");
+  const section = banking.learn.find((item) => item.title === "Recovering the rate or the term");
+  const example = section.blocks.flatMap((block) => block.items || [])
+    .find((item) => item.text?.includes("An instalment of 1000 rupees at 8 per cent"));
+  assert.ok(example, "the unknown-term recurring deposit example must exist");
+  assert.match(example.note, /n² \+ 301n − 4740 = 0/);
+  assert.match(example.note, /\(n − 15\)\(n \+ 316\) = 0/);
+  assert.match(example.note, /n = 15 or n = −316/);
+  assert.match(example.note, /15000 \+ 800 = 15800/);
+  assert.doesNotMatch(example.note, /gives n\(n\+1\)=240/);
+});
+

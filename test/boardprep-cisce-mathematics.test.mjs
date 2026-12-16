@@ -346,3 +346,18 @@ test("ICSE X arithmetic progression admits both orders when the common differenc
   assert.match(question.explanation, /Both ordered progressions/);
 });
 
+test("ICSE X Coordinate Geometry reflection, section, midpoint and line results remain verified", () => {
+  const coordinate = readJson("icse/class-10/mathematics/chapters/coordinate-geometry-reflection.json");
+  const byId = new Map(coordinate.questions.map((question) => [question.id, question]));
+  assert.equal(byId.get("icse-10-math-q-cg-01").answer, "three, minus five");
+  assert.equal(byId.get("icse-10-math-q-cg-02").answer, "four, seven");
+  assert.equal(byId.get("icse-10-math-q-cg-04").answer, "one, three");
+  assert.equal(byId.get("icse-10-math-q-cg-08").answer, "(7, 4)");
+  assert.equal(byId.get("icse-10-math-q-cg-09").answer, "one, zero, which lies on the x-axis");
+  assert.match(byId.get("icse-10-math-q-cg-11").answer, /Four, eight and six, ten/);
+  assert.equal(byId.get("icse-10-math-q-cg-13").answer, "Gradient 2 and equation y = 2x - 1");
+  assert.equal(byId.get("icse-10-math-q-cg-14").answer, "x = -2");
+  assert.match(byId.get("icse-10-math-q-cg-20").answer, /y = 2x - 10/);
+  assert.match(byId.get("icse-10-math-q-cg-22").answer, /mid-point formula/);
+});
+

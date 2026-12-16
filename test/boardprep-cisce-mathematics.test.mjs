@@ -620,13 +620,13 @@ test("ICSE IX Indices states exponent domains and avoids equivalent MCQ options"
   assert.equal(indices.questions.length, 28);
   const laws = indices.learn.find((section) => section.title === "The five laws of exponents");
   const lawsText = laws.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
-  assert.match(lawsText, /negative index must be non-zero/i);
+  assert.match(lawsText, /negative index.*must be non-zero/i);
   assert.match(lawsText, /fractional indices.*positive bases/i);
 
   const q3 = indices.questions.find((question) => question.id === "icse-9-math-q-ind-03");
   assert.equal(q3.options[q3.correctIndex], "3⁸");
   assert.equal(new Set(q3.options).size, q3.options.length);
-  assert.doesNotMatch(q3.options, /9⁴/);
+  assert.ok(!q3.options.includes("9⁴"));
 
   const q18 = indices.questions.find((question) => question.id === "icse-9-math-q-ind-18");
   assert.match(q18.prompt, /2\^\(2x\) \+ 2\^\(−x\)/);

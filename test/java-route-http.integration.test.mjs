@@ -1,24 +1,21 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const baseUrl = process.env.TARGET95_PREVIEW_URL;
-const describe = (name, fn) => test(name, { skip: !baseUrl }, fn);
+const baseUrl = process.env.TARGET95_PREVIEW_URL || "http://127.0.0.1:3002";
 
 async function request(path) {
-  const response = await fetch(new URL(path, baseUrl), {
+  return fetch(new URL(path, baseUrl), {
     redirect: "manual",
     headers: { "user-agent": "Target95-Route-Regression/1.0" },
   });
-  return response;
 }
 
-describe("Java route HTTP regression", async (t) => {
+test("Java route HTTP regression", async (t) => {
   await t.test("canonical uppercase chapter serves 200 without redirect", async () => {
     const response = await request("/Java/arrays");
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("location"), null);
-    const html = await response.text();
-    assert.match(html, /Arrays \| Target95\+/);
+    assert.match(await response.text(), /Arrays \| Target95\+/);
   });
 
   await t.test("lowercase chapter permanently redirects to uppercase", async () => {
@@ -57,7 +54,8 @@ describe("Java route HTTP regression", async (t) => {
       if (![301, 302, 303, 307, 308].includes(response.status)) break;
       const location = response.headers.get("location");
       assert.ok(location, "redirect response must include Location");
-      current = new URL(location, baseUrl).pathname + new URL(location, baseUrl).search;
+      const next = new URL(location, baseUrl);
+      current = next.pathname + next.search;
     }
     assert.ok(response, "request must complete");
     assert.equal(response.status, 200);

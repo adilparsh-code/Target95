@@ -302,3 +302,16 @@ test("ICSE X ratio and proportion states absolute temperature for the gas-law ex
   assert.doesNotMatch(section.blocks.find((block) => block.type === "paragraph").text, /road grows steeper/);
 });
 
+test("ICSE X cubic factorisation distinguishes monic and non-monic rational-root tests", () => {
+  const factorisation = readJson("icse/class-10/mathematics/chapters/factorisation-and-remainder-theorem.json");
+  const cubic = factorisation.learn.find((section) => section.title === "Factoring a cubic completely");
+  const intro = cubic.blocks.find((block) => block.type === "paragraph").text;
+  assert.match(intro, /For a monic cubic with integer coefficients/);
+  assert.match(intro, /For a non-monic cubic with integer coefficients/);
+  assert.match(intro, /q dividing the leading coefficient/);
+  assert.match(intro, /may split into two real linear factors.*or have no real roots/);
+  const repeat = cubic.blocks.find((block) => block.type === "paragraph" && block.text.includes("repeated factor"));
+  assert.match(repeat.text, /same root in the remaining quadratic/);
+  assert.doesNotMatch(cubic.blocks.map((block) => block.text || "").join(" "), /derivative vanish/);
+});
+

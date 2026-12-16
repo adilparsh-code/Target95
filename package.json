@@ -20,7 +20,8 @@
     "validate:cisce-ai": "node scripts/validate-cisce-ai.mjs",
     "validate:projects": "node scripts/validate-projects.mjs",
     "audit:chapters": "node src/utils/auditChapters.js",
-    "audit:links": "node scripts/audit-links.mjs"
+    "audit:links": "node scripts/audit-links.mjs",
+    "test:web-engine": "node --test test/web-engine-search-contract.test.mjs test/web-engine-internal-search.test.mjs test/web-engine-search-api.test.mjs test/web-engine-external-search.test.mjs test/web-engine-ace-ui-contract.test.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

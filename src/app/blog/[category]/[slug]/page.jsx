@@ -103,23 +103,32 @@ function renderContent(content) {
     // A heading directly followed by text is still its own block.
     .replace(/^(#{2,3} [^\n]+)\n(?!\n)/gm, "$1\n\n");
 
-  return normalised.split(/\n\n+/).map((block, index) => {
+  // Protect fenced code before paragraph splitting so blank lines inside
+  // Java examples remain part of one <pre> block.
+  const codeBlocks = [];
+  const protectedContent = normalised.replace(/\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\n[\\s\\S]*?\n\x60\x60\x60/g, (match) => {
+    const token = `\\u0000TARGET95_CODE_${codeBlocks.length}\\u0000`;
+    codeBlocks.push(match);
+    return token;
+  });
+
+  return protectedContent.split(/\n\n+/).map((block, index) => {
     const text = block.trim();
     if (!text) return null;
+    const codeTokenMatch = text.match(/^\\u0000TARGET95_CODE_(\\d+)\\u0000$/);
+    if (codeTokenMatch) {
+      const codeMatch = codeBlocks[Number(codeTokenMatch[1])].match(/^\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\n([\\s\\S]*?)\n\x60\x60\x60$/);
+      return (
+        <pre key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
+          <code>{codeMatch?.[1] || ""}</code>
+        </pre>
+      );
+    }
     if (text.startsWith("## ")) {
       return <h2 key={index} className="mt-12 mb-4 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl dark:text-white">{renderInline(text.slice(3), index)}</h2>;
     }
     if (text.startsWith("### ")) {
       return <h3 key={index} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), index)}</h3>;
-    }
-
-    const codeMatch = text.match(/^\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)\n\x60\x60\x60$/);
-    if (codeMatch) {
-      return (
-        <pre key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
-          <code>{codeMatch[1]}</code>
-        </pre>
-      );
     }
 
     const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);

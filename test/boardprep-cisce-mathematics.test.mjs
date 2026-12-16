@@ -583,3 +583,35 @@ test("ICSE IX Factorisation uses HCF terminology, a valid sum-of-cubes quotient 
   assert.match(q23.answer, /x = 3 is not a root/);
 });
 
+test("ICSE IX simultaneous equations uses correct uniqueness criteria and checks word-problem solutions", () => {
+  const simultaneous = readJson("icse/class-9/mathematics/chapters/simultaneous-linear-equations.json");
+  assert.equal(simultaneous.questions.length, 26);
+
+  const intro = simultaneous.learn.find((section) => section.title === "What simultaneous equations are");
+  const criterion = intro.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
+  assert.match(criterion, /a₁b₂ − a₂b₁ ≠ 0/);
+  assert.match(criterion, /coefficient pairs are proportional/);
+  assert.doesNotMatch(criterion, /neither is a multiple of the other/);
+
+  const substitution = simultaneous.learn.find((section) => section.title === "Elimination by substitution");
+  const pen = substitution.blocks.flatMap((block) => block.items || [])
+    .find((item) => item.text?.includes("Three pens and two pencils cost"));
+  assert.match(pen.note, /q = 5\.80 rupees/);
+  assert.match(pen.note, /19\.60 \+ 17\.40 = 37/);
+  assert.doesNotMatch(pen.note, /41\/10/);
+
+  const digits = simultaneous.questions.find((question) => question.id === "icse-9-math-q-sle-14");
+  assert.match(digits.answer, /12, 24, 36 and 48/);
+  assert.match(digits.answer, /four possible pairs/);
+
+  const ages = simultaneous.questions.find((question) => question.id === "icse-9-math-q-sle-15");
+  assert.match(ages.prompt, /allow fractional years/);
+  assert.match(ages.answer, /44\.4 years/);
+  assert.match(ages.answer, /15\.6 years/);
+  assert.match(ages.answer, /38\.4 = 4 × 9\.6/);
+
+  const choice = simultaneous.questions.find((question) => question.id === "icse-9-math-q-sle-23");
+  assert.match(choice.answer, /35x \+ 10y = 125 and 6x \+ 10y = 58/);
+  assert.match(choice.answer, /21x \+ 6y = 75 and 21x \+ 35y = 203/);
+});
+

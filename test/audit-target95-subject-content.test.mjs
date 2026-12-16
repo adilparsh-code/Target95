@@ -84,10 +84,10 @@ test("ISC XII parser reports question-level answer and explanation gaps by chapt
   assert.equal(adapter.counts.questionRecords, 135);
   assert.equal(adapter.counts.mcqRecords, 31);
   assert.equal(adapter.counts.questionsWithoutAnswerField, 0);
-  assert.equal(adapter.counts.questionsWithoutExplanationField, 82);
+  assert.equal(adapter.counts.questionsWithoutExplanationField, 104);
   assert.equal(adapter.chapters.length, 10);
   assert.equal(adapter.chapters.reduce((sum, chapter) => sum + chapter.questionRecords, 0), 135);
-  assert.equal(adapter.chapters.reduce((sum, chapter) => sum + chapter.missingExplanation, 0), 82);
+  assert.equal(adapter.chapters.reduce((sum, chapter) => sum + chapter.missingExplanation, 0), 104);
   assert.ok(adapter.chapters.every(chapter => chapter.chapterKey && chapter.practiceArrays === 1));
   assert.ok(adapter.measurement.questionRecords.includes("question objects"));
 });

@@ -4,6 +4,7 @@ test('ICSE Class X English lessons, practice and navigation work on mobile and d
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
 
+  // The flat English sequence begins with seven Language modules; Julius Caesar is chapter 8 and With the Photographer is chapter 9.
   const viewports = [
     { width: 390, height: 844 },
     { width: 360, height: 800 },
@@ -69,25 +70,25 @@ test('ICSE Class X English lessons, practice and navigation work on mobile and d
     await expect(secondQuestion).toContainText('Antony begins by appearing respectful and restrained');
 
     const pager = page.locator('nav[aria-label="Chapter navigation"]');
-    await expect(pager).toContainText('Chapter 1 of 18');
+    await expect(pager).toContainText('Chapter 8 of 18');
     const nextChapter = pager.getByRole('link', { name: /Next/ });
     await expect(nextChapter).toBeVisible();
     await nextChapter.click();
     await expect(page.getByRole('heading', { name: 'With the Photographer', exact: true })).toBeVisible();
-    await expect(pager).toContainText('Chapter 2 of 18');
+    await expect(pager).toContainText('Chapter 9 of 18');
 
     const previousChapter = pager.getByRole('link', { name: /Previous/ });
     await expect(previousChapter).toBeVisible();
     await expect(previousChapter).toContainText('Julius Caesar');
     await previousChapter.click();
     await expect(page.getByRole('heading', { name: 'Julius Caesar (Acts III, IV and V)', exact: true })).toBeVisible();
-    await expect(pager).toContainText('Chapter 1 of 18');
+    await expect(pager).toContainText('Chapter 8 of 18');
 
     const forwardAgain = pager.getByRole('link', { name: /Next/ });
     await expect(forwardAgain).toBeVisible();
     await forwardAgain.click();
     await expect(page.getByRole('heading', { name: 'With the Photographer', exact: true })).toBeVisible();
-    await expect(pager).toContainText('Chapter 2 of 18');
+    await expect(pager).toContainText('Chapter 9 of 18');
 
     const chapterWidth = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

@@ -73,26 +73,23 @@ test("inventory script parses and generates reports successfully", () => {
   assert.equal(practical.counts.canonicalSyllabusProjectRecords, 3);
 });
 
-test("ISC XII adapter reports literal chapter and question-record observations", () => {
+test("ISC XII parser reports question-level answer and explanation gaps by chapter", () => {
   const run = spawnSync(process.execPath, [scriptPath], { cwd: root, encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr || run.stdout);
   const report = JSON.parse(fs.readFileSync(path.join(root, "docs/audits/TARGET95_SUBJECT_CONTENT_INVENTORY.json"), "utf8"));
   const adapter = report.legacyAdapters.find(item => item.id === "ISC_XII_COMPUTER_SCIENCE");
-  assert.ok(adapter, "ISC XII Computer Science adapter should be present");
-  assert.deepEqual(adapter.counts, {
-    chapterRecords: 10,
-    practiceArrays: 10,
-    questionRecords: 135,
-    mcqRecords: 31,
-    answerFields: 135,
-    explanationFields: 53,
-    questionsWithAnswerField: 135,
-    questionsWithoutAnswerField: 0,
-    questionsWithExplanationField: 53,
-    questionsWithoutExplanationField: 82,
-  });
-  assert.equal(adapter.chapterKeys.length, 10);
-  assert.ok(adapter.measurement.questionRecords.includes("question property occurrences"));
+  assert.ok(adapter);
+  assert.equal(adapter.counts.chapterRecords, 10);
+  assert.equal(adapter.counts.practiceArrays, 10);
+  assert.equal(adapter.counts.questionRecords, 135);
+  assert.equal(adapter.counts.mcqRecords, 31);
+  assert.equal(adapter.counts.questionsWithoutAnswerField, 0);
+  assert.equal(adapter.counts.questionsWithoutExplanationField, 82);
+  assert.equal(adapter.chapters.length, 10);
+  assert.equal(adapter.chapters.reduce((sum, chapter) => sum + chapter.questionRecords, 0), 135);
+  assert.equal(adapter.chapters.reduce((sum, chapter) => sum + chapter.missingExplanation, 0), 82);
+  assert.ok(adapter.chapters.every(chapter => chapter.chapterKey && chapter.practiceArrays === 1));
+  assert.ok(adapter.measurement.questionRecords.includes("question objects"));
 });
 test("ISC AI 883 parser counts positional helper arguments per class bank", () => {
   const run = spawnSync(process.execPath, [scriptPath], { cwd: root, encoding: "utf8" }); assert.equal(run.status, 0, run.stderr || run.stdout);

@@ -560,3 +560,26 @@ test("ICSE IX Expansions checks the difference-of-squares rearrangement and deci
   assert.doesNotMatch(q26.answer, /0.052/);
 });
 
+test("ICSE IX Factorisation uses HCF terminology, a valid sum-of-cubes quotient and unique MCQ options", () => {
+  const factorisation = readJson("icse/class-9/mathematics/chapters/factorisation.json");
+  assert.equal(factorisation.questions.length, 30);
+  const common = factorisation.learn.find((section) => section.title === "Taking out a common factor");
+  const commonText = common.blocks.map((block) => block.text || "").join(" ");
+  assert.match(commonText, /highest common factor \(HCF\)/i);
+  assert.doesNotMatch(commonText, /least common multiple/i);
+
+  const grouping = factorisation.learn.find((section) => section.title === "Grouping, and simplifying a quotient of cubes");
+  const groupingBullets = grouping.blocks.find((block) => block.type === "bullets").items.join(" ");
+  assert.match(groupingBullets, /\(x³ \+ y³\)\/\(x \+ y\)/);
+  assert.doesNotMatch(groupingBullets, /\(x² \+ y³\)\/\(x \+ y\)/);
+
+  const q5 = factorisation.questions.find((question) => question.id === "icse-9-math-q-fac-05");
+  assert.equal(q5.options[q5.correctIndex], "4 and −3");
+  assert.equal(new Set(q5.options.map(option => option.replace(/\s/g, ""))).size, 4);
+
+  const q23 = factorisation.questions.find((question) => question.id === "icse-9-math-q-fac-23");
+  assert.match(q23.prompt, /student claims/);
+  assert.match(q23.answer, /one repeated real root/);
+  assert.match(q23.answer, /x = 3 is not a root/);
+});
+

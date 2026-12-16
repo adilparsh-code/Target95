@@ -196,7 +196,7 @@
             },
             {
               "text": "Evaluate 15² - 10² + 2 × 15 × 10.",
-              "note": "Rearrange to (15 + 10)² - 100 = 625 - 100 = 525. Equivalently, x² + 2xy - y² with x = 15, y = 10 gives 225 + 300 - 100 = 425; recomputing, 15² = 225, 2 × 15 × 10 = 300, so the value is 225 - 100 + 300 = 425."
+              "note": "Use x² + 2xy − y² = (x + y)² − 2y². With x = 15 and y = 10, this is (15 + 10)² − 2(10²) = 625 − 200 = 425. Direct checking gives 15² − 10² + 2 × 15 × 10 = 225 − 100 + 300 = 425."
             }
           ]
         }
@@ -534,9 +534,9 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "If a and b are such that a + b = 10 and a - b = 2, find the values of a and b, and hence verify that a² - b² = 48.",
-      "answer": "Adding the two equations gives 2a = 12, so a = 6; subtracting gives 2b = 8, so b = 4. Then a² - b² = 36 - 16 = 20. The claim that it equals 48 is therefore incorrect for these values; note a² - b² = (a + b)(a - b) = 10 × 2 = 20, not 48.",
-      "explanation": "The identity a² - b² = (a + b)(a - b) gives 10 × 2 = 20. The stated 48 is simply wrong, and the correct response is to report 20.",
+      "prompt": "Given a + b = 10 and a − b = 2, a student claims that a² − b² = 48. Check the claim, find a and b, and state the correct value of a² − b².",
+      "answer": "Adding the equations gives 2a = 12, so a = 6. Subtracting gives 2b = 8, so b = 4. Hence a² − b² = 36 − 16 = 20. The claim that the value is 48 is incorrect; the identity also gives (a + b)(a − b) = 10 × 2 = 20.",
+      "explanation": "Adding a + b = 10 and a − b = 2 gives 2a = 12, so a = 6. Subtracting the second equation from the first gives 2b = 8, so b = 4. Therefore a² − b² = (a + b)(a − b) = 10 × 2 = 20. Direct calculation gives 6² − 4² = 36 − 16 = 20, so the student's claimed value 48 is false.",
       "commonMistake": "Accepting the stated value of 48 without computing. Always verify what a question asserts."
     },
     {
@@ -568,9 +568,9 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find the value of 0.2 × 0.2 / (0.06 + 0.04) using expansions.",
-      "answer": "Recognise 0.2² = 0.2 × 0.2 and write it as (0.06 + 0.04)(0.10 - 0.02) = 0.006 - 0.0008 = 0.0052. Dividing by (0.06 + 0.04) = 0.10 gives 0.0052 / 0.10 = 0.052.",
-      "explanation": "Writing 0.2 as the sum 0.06 + 0.04 turns the numerator into a difference of squares, so no squaring of decimals is needed.",
-      "commonMistake": "Attempting to divide 0.04 by 0.10 and getting 0.4, having misread the expression."
+      "answer": "0.2 × 0.2 = 0.04 and 0.06 + 0.04 = 0.10. Therefore the value is 0.04 / 0.10 = 0.4.",
+      "explanation": "First square 0.2: 0.2² = 0.04. The denominator is 0.06 + 0.04 = 0.10. Dividing gives 0.04 / 0.10 = 0.4. The previous expression using (0.06 + 0.04)(0.10 − 0.02) did not equal the numerator 0.2 × 0.2.",
+      "commonMistake": "Changing 0.2 into 0.06 + 0.04; that sum is 0.10, not 0.20. Keep the numerator and denominator separate before simplifying."
     },
     {
       "id": "icse-9-math-q-exp-27",

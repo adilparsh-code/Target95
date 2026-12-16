@@ -329,7 +329,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A cubic expression with integer coefficients can be broken into three linear factors, but the route runs through the quadratic formula at the end rather than around it. The procedure is: locate one linear factor by testing small integer values until the polynomial vanishes; divide by that factor to obtain a quadratic; then factor or solve the quadratic by whatever method its discriminant permits. The first step is the only one with any trial in it, and the trial is bounded, because any rational root of a monic cubic with integer coefficients must be an integer dividing the constant term. That restricts the candidates to the divisors of one number."
+          "text": "A cubic polynomial can be reduced by first locating a rational root, then dividing by the corresponding linear factor to obtain a quadratic. The remaining quadratic may split into two real linear factors, have a repeated real factor, or have no real roots; use its discriminant to decide which case applies. The rational-root theorem helps organise the trial. For a monic cubic with integer coefficients, every rational root is an integer divisor of the constant term. For a non-monic cubic with integer coefficients, a rational root p/q in lowest terms must have p dividing the constant term and q dividing the leading coefficient. This gives a finite candidate list without assuming that every cubic has three real roots."
         },
         {
           "type": "examples",
@@ -350,7 +350,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The repeated factor in the third example is not an accident and is detectable in advance. If a value makes both the polynomial and its derivative vanish, the corresponding factor appears twice; a cheaper signal available without calculus is that the same small integer succeeds twice in succession. When your first division yields a quadratic that again has your chosen value as a root, the factor is squared. Recognising this saves a second search and also explains why a cubic can have fewer than three distinct linear factors while still having degree three."
+          "text": "The repeated factor in the third example is not an accident and can be detected without calculus. After dividing by the first factor, test the same root in the remaining quadratic. If it is also a root of the quotient, the original linear factor appears twice. In this example x = 1 also makes x squared − 3x + 2 equal zero, so the complete factorisation contains (x − 1) squared. This is a practical check for multiplicity that uses only the factor theorem and the quadratic factor."
         },
         {
           "type": "table",
@@ -385,10 +385,11 @@
         {
           "type": "bullets",
           "items": [
-            "Test the divisors of the constant term, smallest first, both positive and negative.",
+            "For a monic cubic, test the positive and negative integer divisors of the constant term.",
+            "For a non-monic cubic, use the rational-root theorem: candidates are p/q in lowest terms, with p dividing the constant term and q dividing the leading coefficient.",
             "Divide by the first factor found to reduce the cubic to a quadratic.",
-            "Factor or solve the quadratic; use the discriminant to know what to expect.",
-            "If the same value roots the quadratic, the linear factor is squared.",
+            "Use the quadratic discriminant to determine whether the remaining factor gives two real roots, an equal root, or no real roots.",
+            "If the same value roots the quotient, the linear factor is repeated.",
             "Multiply all factors back out to confirm the original coefficients."
           ]
         }

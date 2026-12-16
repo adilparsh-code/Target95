@@ -760,7 +760,7 @@
       "origin": "practice",
       "prompt": "On a map of scale 1 : 60000, a distance of eighteen kilometres would be drawn as ______ centimetres.",
       "answer": "30",
-      "explanation": "Eighteen kilometres is 1800000 centimetres, and the drawing length is the ground length divided by the second number of the scale: 1800000 / 60000 = 30 centimetres. Check by reversing: thirty centimetres x 60000 = 1800000 centimetres, which is eighteen kilometres, returning the given value. Doing the division as eighteen over sixty rather than eighteen hundred thousand over sixty thousand gives the same answer in kilometres, namely 0.3 of a thousand metres, that is three hundred metres per centimetre, so thirty centimetres covers eighteen kilometres.",
+      "explanation": "Eighteen kilometres is 1,800,000 centimetres, and the drawing length is the ground length divided by 60,000: 1,800,000 / 60,000 = 30 centimetres. Check the scale in the forward direction: 1 centimetre represents 60,000 centimetres, or 600 metres; therefore 30 centimetres represents 30 × 600 = 18,000 metres, which is 18 kilometres.",
       "commonMistake": "Applying the scale to kilometres directly, which mixes units on the two sides of the ratio."
     },
     {
@@ -793,14 +793,14 @@
       "origin": "practice",
       "prompt": "Three equally spaced parallel lines are cut by two transversals. The intercepts on the transversals are:",
       "options": [
-        "Proportional to the slopes of the transversals",
-        "Equal only if the transversals are perpendicular",
-        "Always in the ratio one to two",
-        "Equal on both transversals"
+        "Intercepts are proportional to the slopes of the transversals",
+        "Segments are equal only if the transversals are perpendicular",
+        "The two intercepts are always in the ratio one to two",
+        "Each transversal is divided into equal segments"
       ],
       "correctIndex": 3,
-      "answer": "Equal on both transversals",
-      "explanation": "Equally spaced parallels give an intercept ratio of one to one on any transversal, so each transversal is divided into equal segments, whatever its direction. The length of an individual segment does depend on how slanted the transversal is, but within one transversal the parts are equal, and that is the claim being made.",
+      "answer": "Each transversal is divided into equal segments",
+      "explanation": "Equally spaced parallel lines give an intercept ratio of one to one on any transversal, so each transversal is divided into two equal segments. The actual segment length can differ from one transversal to another because it depends on the angle of the transversal; only the two segments on the same transversal are guaranteed equal.",
       "commonMistake": "Thinking the segments have the same length on both transversals, when only the equality within each transversal is guaranteed."
     },
     {
@@ -823,14 +823,14 @@
       "prompt": "Two similar triangles have equal areas. Their scale factor is:",
       "options": [
         "0",
-        "ratio 1:4",
+        "ratio 1:1",
         "2",
         "It cannot be determined"
       ],
       "correctIndex": 1,
-      "answer": "ratio 1:4",
-      "explanation": "The area factor is the square of the linear factor, so a squared factor of one forces the linear factor to be one as well. Both triangles are therefore congruent: the same shape and the same size. Any factor other than one would make the areas differ, since squaring a positive number other than one does not give one.",
-      "commonMistake": "Choosing zero, which would collapse the figure to a point and give zero area rather than equal area."
+      "answer": "ratio 1:1",
+      "explanation": "For similar triangles, the area scale factor is the square of the linear scale factor. Equal areas give an area ratio of 1:1, so the positive linear scale factor is √1 = 1, giving corresponding sides in the ratio 1:1. Thus the triangles are congruent as well as similar.",
+      "commonMistake": "Using 1:4 without checking that the square of the claimed side ratio must equal the area ratio; (1/4)² is 1/16, not 1."
     },
     {
       "id": "icse-10-math-q-sim-17",

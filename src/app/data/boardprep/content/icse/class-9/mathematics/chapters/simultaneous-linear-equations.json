@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Two equations may have exactly one solution, no solution, or infinitely many solutions. Exactly one solution occurs when the equations are independent, that is when neither is a multiple of the other. If one equation is a multiple of the other the lines coincide and there are infinitely many solutions. If the coefficients are in proportion but the constants are not, the lines are parallel and there is no solution."
+          "text": "For equations a₁x + b₁y = c₁ and a₂x + b₂y = c₂, there is exactly one solution when the coefficient pairs (a₁, b₁) and (a₂, b₂) are not proportional; equivalently, a₁b₂ − a₂b₁ ≠ 0. If the coefficient pairs are proportional, compare the constants: if the constants have the same ratio, the two equations describe the same line and there are infinitely many solutions; if the constants are not in that ratio, the lines are parallel and there is no solution."
         },
         {
           "type": "bullets",
@@ -95,8 +95,8 @@
         {
           "type": "bullets",
           "items": [
-            "x + 3y = 11 and x - y = 1: from the second, x = 1 + y. Substitute into the first: 1 + y + 3y = 11, so 4y = 10, y = 5/2 and x = 7/2.",
-            "Do not use substitution when neither unknown can be isolated without dividing by a coefficient, since that introduces fractions early."
+            "Substitution is usually quickest when one unknown already stands alone or has coefficient 1 or −1.",
+            "If an unknown has another non-zero coefficient, you may still isolate it by division; choose elimination instead when that keeps the arithmetic simpler."
           ]
         },
         {
@@ -112,7 +112,7 @@
             },
             {
               "text": "Three pens and two pencils cost 41 rupees; two pens and three pencils cost 37 rupees. Find the cost of each.",
-              "note": "Let a pen be p rupees and a pencil be q rupees: 3p + 2q = 41 and 2p + 3q = 37. Multiplying the first by 3 and the second by 2 gives 9p + 6q = 123 and 4p + 6q = 74; subtracting gives 5p = 49, so p = 49/5 = 9.80 rupees and q = (41 - 3 × 49/5)/2 = 41/5 / 2 = 41/10 = 4.10 rupees. Check: 3(9.80) + 2(4.10) = 29.40 + 8.20 = 37.60, which is not 41, so these figures are inconsistent; the equations as given have no solution that satisfies both, and this should be reported rather than forced."
+              "note": "Let a pen cost p rupees and a pencil cost q rupees: 3p + 2q = 41 and 2p + 3q = 37. Multiply the first equation by 3 and the second by 2: 9p + 6q = 123 and 4p + 6q = 74. Subtracting gives 5p = 49, so p = 49/5 = 9.80 rupees. Then 3(9.80) + 2q = 41 gives 2q = 11.60 and q = 5.80 rupees. Check the second equation: 2(9.80) + 3(5.80) = 19.60 + 17.40 = 37. Both conditions are satisfied."
             }
           ]
         }
@@ -400,8 +400,8 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A two-digit number is 4 times the sum of its digits. Find the number.",
-      "answer": "Let the tens digit be a and the units digit be b. The number is 10a + b and the sum of the digits is a + b, so 10a + b = 4(a + b) = 4a + 4b. Therefore 6a = 3b, giving b = 2a. Since a is at least 1 and b is at most 9, a can only be 1, 2, 3 or 4; substituting b = 2a gives 24, 48, 6 and 84 respectively, but each must satisfy the original equation, and only a = 1 works: 12 = 4 × 3 = 12. Checking a = 2 gives b = 4 and 24 = 4 × 6 = 24, which also holds, so both 12 and 24 are solutions.",
-      "explanation": "The equation b = 2a admits two valid digit pairs, 1 and 2 and 2 and 4, giving the two-digit numbers 12 and 24. A careful solver checks every admissible digit rather than stopping at the first.",
+      "answer": "Let the tens digit be a and the units digit be b. Then 10a + b = 4(a + b), so 6a = 3b and b = 2a. Since a is 1, 2, 3 or 4 and b must remain a digit, the four possible pairs are (a,b) = (1,2), (2,4), (3,6) and (4,8). The numbers are 12, 24, 36 and 48; each is four times the sum of its digits.",
+      "explanation": "From 10a + b = 4(a + b), obtain 6a = 3b and hence b = 2a. The tens digit a can be 1, 2, 3 or 4 so that b = 2a remains at most 9. This gives 12, 24, 36 and 48. Check: 12 = 4×3, 24 = 4×6, 36 = 4×9 and 48 = 4×12.",
       "commonMistake": "Finding 12, stopping, and missing the second solution 24."
     },
     {
@@ -410,9 +410,9 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "The ages of a father and his son add to 60. Six years ago the father was four times as old as the son. Find their present ages.",
-      "answer": "Let the present ages be x and y. Then x + y = 60. Six years ago the ages were x - 6 and y - 6, and x - 6 = 4(y - 6). Substituting x = 60 - y gives 60 - y - 6 = 4y - 24, so 54 - y = 4y - 24 and 78 = 5y, hence y = 78/5. The data as given do not yield whole-number ages; this indicates the problem has been transcribed incorrectly and should be checked rather than forced to an answer.",
-      "explanation": "The correct first step is unambiguous: define the unknowns and write the age difference as constant, so father minus son is fixed. When the algebra produces a non-integer age for a word problem about people, the figures should be reported as inconsistent.",
+      "prompt": "The ages of a father and his son add to 60 years. Six years ago the father was four times as old as the son. Find their present ages in years (allow fractional years).",
+      "answer": "Let the present ages be x and y years. Then x + y = 60 and x − 6 = 4(y − 6). Substituting x = 60 − y gives 54 − y = 4y − 24, so 78 = 5y and y = 15.6 years. Therefore x = 60 − 15.6 = 44.4 years. Check: six years ago their ages were 38.4 and 9.6 years, and 38.4 = 4 × 9.6.",
+      "explanation": "The equations give y = 78/5 = 15.6 and x = 222/5 = 44.4. These fractional-year ages are mathematically consistent because the question permits fractional years. Substitution verifies both the present sum of 60 and the past four-to-one ratio.",
       "commonMistake": "Writing x - 6 = 4y instead of x - 6 = 4(y - 6), which forgets that the son also aged."
     },
     {
@@ -499,8 +499,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Explain how you would decide whether to eliminate x or y in the equations 7x + 2y = 25 and 3x + 5y = 29.",
-      "answer": "Eliminating y needs multipliers that make 2 and 5 equal or opposite, which requires multiplying the first by 5 and the second by 2. Eliminating x needs multipliers 2 and 7, multiplying the first by 2 and the second by 7. The y route uses smaller multipliers and produces smaller products (35x + 10y = 125 against 35x + 10y = 125 from the other route), so eliminating y involves less arithmetic overall.",
-      "explanation": "The choice rests on which unknown has the smaller coefficients, since those need smaller multipliers. In this example the y coefficients are 2 and 5 against 7 and 3 for x, so y is the cheaper to remove.",
+      "answer": "To eliminate y, multiply the first equation by 5 and the second by 2: 35x + 10y = 125 and 6x + 10y = 58. Subtracting gives 29x = 67. To eliminate x instead, multiply the first equation by 3 and the second by 7, giving 21x + 6y = 75 and 21x + 35y = 203; this uses the larger multipliers 3 and 7. Therefore eliminating y is the more economical choice.",
+      "explanation": "For y, the required multipliers are 5 and 2, producing 35x + 10y = 125 and 6x + 10y = 58; subtraction eliminates y. For x, the required multipliers are 3 and 7, producing 21x + 6y = 75 and 21x + 35y = 203. Since 5 and 2 are smaller than 3 and 7, eliminating y uses smaller multipliers and less arithmetic.",
       "commonMistake": "Always eliminating y out of habit without checking which multipliers are smaller."
     },
     {

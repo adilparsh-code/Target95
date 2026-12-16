@@ -37,7 +37,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Compound interest charges interest on the outstanding amount, not on the principal. After each conversion period the interest is added to the amount, and the next period's interest is calculated on the enlarged figure. If the amount after one year is A1 = P(1 + r/100), then after n years the amount is A = P(1 + r/100) raised to the power n, and the compound interest is A - P."
+          "text": "For annual compounding, if the amount after one year is A₁ = P(1 + r/100), then after n years the amount is A = P(1 + r/100)ⁿ, and the compound interest is A − P. For a different conversion frequency, use the rate and number of conversion periods for that frequency."
         },
         {
           "type": "terms",
@@ -90,9 +90,9 @@
         {
           "type": "bullets",
           "items": [
-            "Amount: A = P(1 + r/100)ⁿ, so CI = A - P.",
-            "Compound interest directly: CI = P[(1 + r/100)ⁿ - 1].",
-            "Difference after n years: CI - SI = P[(1 + r/100)ⁿ - (1 + RT/100)]. For n = 2 this collapses to P(r/100)²."
+            "For annual compounding: Amount A = P(1 + r/100)ⁿ, so CI = A − P.",
+            "For annual compounding directly: CI = P[(1 + r/100)ⁿ − 1].",
+            "For n years of annual compounding, CI − SI = P[(1 + r/100)ⁿ − (1 + nr/100)]. For n = 2 this simplifies to P(r/100)²."
           ]
         },
         {
@@ -171,7 +171,7 @@
             },
             {
               "text": "A town of 25000 people grows at 4% per annum for 3 years.",
-              "note": "Population = 25000 × (1.04)³ = 25000 × 1.124864 = 28121.60, so the increase is 3121.60."
+              "note": "Population = 25000 × (1.04)³ = 25000 × 1.124864 = 28121.60, so the estimated population is approximately 28,122 people (population counts are whole numbers)."
             },
             {
               "text": "Shares of 2000 rupees pay a 12% dividend per annum.",
@@ -300,14 +300,14 @@
       "origin": "practice",
       "prompt": "The amount after one year at compound interest equals the amount after one year at simple interest because:",
       "options": [
-        "the rates are the same",
+        "interest is calculated on the original principal in the first year",
         "interest is paid only once in that year",
         "principal and amount are equal",
         "the time is less than two years"
       ],
-      "correctIndex": 1,
-      "answer": "interest is paid only once in that year",
-      "explanation": "In the first year both methods compute interest on the original principal, so they agree. They diverge only from the second period, when compound interest begins earning interest on the first period's interest.",
+      "correctIndex": 0,
+      "answer": "interest is calculated on the original principal in the first year",
+      "explanation": "During the first year, compound interest is calculated on the original principal, just as simple interest is. The methods differ only after the first year's interest is added to the amount and begins to earn interest in later periods.",
       "commonMistake": "Believing simple interest is always larger. It is never larger than compound interest for the same data."
     },
     {
@@ -352,9 +352,9 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "Fill in the blank: the amount after n years under compound interest is A = P(1 + r/100) raised to the power ________.",
-      "answer": "n, the number of years or conversion periods",
-      "explanation": "The exponent is the number of conversion periods, which for annual compounding equals the number of years."
+      "prompt": "Fill in the blank: under annual compounding, the amount after n years is A = P(1 + r/100) raised to the power ________.",
+      "answer": "n, the number of years",
+      "explanation": "With annual compounding there is one conversion period per year, so the exponent n is the number of years. For half-yearly or quarterly compounding, the exponent is the total number of conversion periods instead."
     },
     {
       "id": "icse-9-math-q-ci-06",
@@ -427,8 +427,8 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "A town has a population of 25000 which grows at 4% per annum. Find its population after 3 years.",
-      "answer": "P = 25000 × (1.04)³ = 25000 × 1.124864 = 28121.60.",
-      "explanation": "The same compound formula applies. The increase over three years is 28121.60 - 25000 = 3121.60.",
+      "answer": "P = 25000 × (1.04)³ = 25000 × 1.124864 = 28121.60, so the estimated population is approximately 28122 people.",
+      "explanation": "Population = 25000 × (1.04)³ = 25000 × 1.124864 = 28121.60. Since a population count must be a whole number, the estimated population is approximately 28,122 people.",
       "commonMistake": "Reporting the increase instead of the final population."
     },
     {

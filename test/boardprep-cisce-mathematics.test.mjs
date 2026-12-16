@@ -361,3 +361,21 @@ test("ICSE X Coordinate Geometry reflection, section, midpoint and line results 
   assert.match(byId.get("icse-10-math-q-cg-22").answer, /mid-point formula/);
 });
 
+test("ICSE X Similarity chapter uses the correct equal-area scale and map-scale conversion", () => {
+  const similarity = readJson("icse/class-10/mathematics/chapters/similarity.json");
+  const byId = new Map(similarity.questions.map((question) => [question.id, question]));
+  const equalArea = byId.get("icse-10-math-q-sim-16");
+  assert.equal(equalArea.answer, "ratio 1:1");
+  assert.equal(equalArea.options[equalArea.correctIndex], "ratio 1:1");
+  assert.match(equalArea.explanation, /positive linear scale factor is √1 = 1/);
+
+  const map = byId.get("icse-10-math-q-sim-11");
+  assert.match(map.explanation, /60,000 centimetres, or 600 metres/);
+  assert.match(map.explanation, /30 × 600 = 18,000 metres/);
+  assert.doesNotMatch(map.explanation, /300 metres per centimetre/);
+
+  const parallel = byId.get("icse-10-math-q-sim-14");
+  assert.equal(parallel.options[parallel.correctIndex], "Each transversal is divided into equal segments");
+  assert.match(parallel.explanation, /actual segment length can differ from one transversal to another/);
+});
+

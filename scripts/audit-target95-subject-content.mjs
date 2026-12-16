@@ -372,7 +372,7 @@ addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonConte
   };
   const mapEnd = mapStart < 0 ? -1 : balancedEnd(source, mapStart, '{', '}');
   const mapSource = mapEnd > mapStart ? source.slice(mapStart, mapEnd) : '';
-  const chapterPattern = /^\\s{2,}([\"'])([^\"']+)\\1\\s*:/gm;
+  const chapterPattern = /^\s{2,}([\"'])([^\"']+)\1\s*:/gm;
   const chapterMatches = [...mapSource.matchAll(chapterPattern)];
   const chapters = [];
   const allQuestions = [];
@@ -387,7 +387,7 @@ addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonConte
     const objectEnd = balancedEnd(mapSource, objectStart, '{', '}');
     if (objectEnd < 0 || objectEnd > nextEntry + 2) continue;
     const chapterSource = mapSource.slice(objectStart, objectEnd);
-    const practiceMatch = /\\bpractice\\s*:\\s*\\[/g.exec(chapterSource);
+    const practiceMatch = /\bpractice\s*:\s*\[/g.exec(chapterSource);
     if (!practiceMatch) { chapters.push({ chapterKey:key, practiceArrays:0, questionRecords:0, missingAnswer:0, missingExplanation:0, mcqRecords:0, duplicateQuestionTexts:0 }); continue; }
     const arrayStart = practiceMatch.index + practiceMatch[0].lastIndexOf('[');
     const arrayEnd = balancedEnd(chapterSource, arrayStart, '[', ']');
@@ -405,11 +405,11 @@ addStaticAdapter('ISC_XII_COMPUTER_SCIENCE', 'src/app/data/iscXIIJavaPythonConte
       if (ch === '{') { if (depth === 0) objectStartIndex = i; depth += 1; }
       if (ch === '}') { depth -= 1; if (depth === 0 && objectStartIndex >= 0) { objects.push(arraySource.slice(objectStartIndex, i + 1)); objectStartIndex = -1; } }
     }
-    const rows = objects.filter(item => /\\bquestion\\s*:/.test(item)).map(item => {
-      const type = /\\btype\\s*:\\s*([\"'])(.*?)\\1/.exec(item)?.[2] || 'unknown';
-      const question = /\\bquestion\\s*:\\s*([\"'])((?:\\\\.|(?!\\1)[\\s\\S])*?)\\1/.exec(item)?.[2] || '';
-      const id = /\\b(?:id|questionId)\\s*:\\s*([\"'])(.*?)\\1/.exec(item)?.[2] || null;
-      const row = { chapterKey:key, type, id, question, hasAnswer:/\\banswer\\s*:/.test(item), hasExplanation:/\\bexplanation\\s*:/.test(item), hasOptions:/\\boptions\\s*:/.test(item) };
+    const rows = objects.filter(item => /\bquestion\s*:/.test(item)).map(item => {
+      const type = /\btype\s*:\s*([\"'])(.*?)\1/.exec(item)?.[2] || 'unknown';
+      const question = /\bquestion\s*:\s*([\"'])((?:\\.|(?!\1)[\s\S])*?)\1/.exec(item)?.[2] || '';
+      const id = /\b(?:id|questionId)\s*:\s*([\"'])(.*?)\1/.exec(item)?.[2] || null;
+      const row = { chapterKey:key, type, id, question, hasAnswer:/\banswer\s*:/.test(item), hasExplanation:/\bexplanation\s*:/.test(item), hasOptions:/\boptions\s*:/.test(item) };
       allQuestions.push(row); return row;
     });
     const normalized = new Map(); let duplicateCount = 0;

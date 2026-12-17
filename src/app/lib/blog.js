@@ -164,8 +164,8 @@ export async function listPublishedArticlesByCategory(category, limit = 30) {
   );
 }
 
-// Mirrors metadataBase in src/app/layout.js and siteUrl in src/app/sitemap.js.
-export const BLOG_SITE_URL = "https://target95.web.app";
+// Use the verified public Vercel domain consistently for canonical URLs and structured data.
+export const BLOG_SITE_URL = "https://target95.vercel.app";
 
 export function articlePath(article) {
   return `/blog/${article.category}/${article.slug}`;

@@ -55,8 +55,17 @@ export const ISC_XII_PRACTICAL = {
   practicalLanguage: "Java",
 };
 
-// ISC XII audit passed — all blocks verified and student-facing.
-export const ISC_XII_VERIFICATION_REQUIRED = false;
+// No ISC chapter is student-publishable until chapter-level academic,
+// provenance, answer/code and route QA has been recorded in the release matrix.
+export const ISC_XI_VERIFIED_CHAPTER_IDS = [];
+export const ISC_XII_VERIFIED_CHAPTER_IDS = [];
+export const ISC_XII_VERIFICATION_REQUIRED = true;
+
+export const isISCChapterVerified = (className, topicId) => {
+  if (className === "ISC XI") return ISC_XI_VERIFIED_CHAPTER_IDS.includes(topicId);
+  if (className === "ISC XII") return ISC_XII_VERIFIED_CHAPTER_IDS.includes(topicId);
+  return false;
+};
 
 export const getISCClassXITopic = (id) => ISC_XI_TOPICS.find((topic) => topic.id === id) ?? null;
 export const getISCClassXIITopic = (id) => ISC_XII_TOPICS.find((topic) => topic.id === id) ?? null;

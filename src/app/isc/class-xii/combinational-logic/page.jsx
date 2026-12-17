@@ -1,5 +1,7 @@
 import Link from "next/link";
 import combinational from "@/app/data/iscXIICombinationalLogic";
+import { notFound } from "next/navigation";
+import { isISCChapterVerified } from "@/lib/iscSyllabus";
 
 function Card({ title, children }) {
   return <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h3 className="text-xl font-bold">{title}</h3><div className="mt-3">{children}</div></article>;
@@ -10,6 +12,8 @@ function TruthTable({ rows, columns }) {
 }
 
 export default function CombinationalLogicPage(){
+  if (!isISCChapterVerified("ISC XII", "xii-computer-hardware")) notFound();
+
   return <main className="min-h-screen bg-slate-50 text-slate-900"><div className="mx-auto max-w-6xl px-6 py-10">
     <Link href="/isc/class-xii" className="text-sm font-semibold text-slate-600">← ISC Class XII</Link>
     <header className="mt-6 rounded-[2rem] bg-slate-950 p-8 text-white"><p className="text-sm uppercase tracking-[0.2em] text-slate-400">ISC Class XII · Combinational Logic</p><h1 className="mt-3 text-4xl font-black md:text-6xl">Adders, MUX, Encoder & Decoder</h1><p className="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Understand each circuit from its input-output behaviour, then practise ISC-style applications.</p></header>

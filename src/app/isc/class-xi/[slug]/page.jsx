@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ISC_XI_TOPICS } from "@/lib/iscSyllabus";
+import { ISC_XI_TOPICS, isISCChapterVerified } from "@/lib/iscSyllabus";
 import { getISCClassXIContent } from "@/app/data/iscClassXIContent";
 import { ISC_XI_CHAPTER_ENHANCEMENTS } from "@/app/data/iscXIChapterEnhancements";
 
@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export default async function ISCClassXIChapterPage({ params }) {
   const { slug } = await params;
   const topic = ISC_XI_TOPICS.find((item) => item.id === slug);
-  if (!topic) notFound();
+  if (!topic || !isISCChapterVerified("ISC XI", slug)) notFound();
 
   const content = getISCClassXIContent(slug) || getISCClassXIContent(topic.id) || null;
   const enhancement = ISC_XI_CHAPTER_ENHANCEMENTS[slug] || null;
@@ -78,14 +78,7 @@ export default async function ISCClassXIChapterPage({ params }) {
             <div className="mt-4 grid gap-8">
               {content.diagrams.map((d, i) => (
                 <figure key={i} className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-                  <Image
-                    src={d.src}
-                    alt={d.alt || d.title || ""}
-                    width={1200}
-                    height={700}
-                    className="mx-auto h-auto w-full max-w-3xl"
-                    sizes="(max-width: 768px) 100vw, 1200px"
-                  />
+                  <Image src={d.src} alt={d.alt || d.title || ""} width={1200} height={700} className="mx-auto h-auto w-full max-w-3xl" sizes="(max-width: 768px) 100vw, 1200px" />
                   {d.caption && <figcaption className="mt-3 text-sm text-slate-600">{d.caption}</figcaption>}
                 </figure>
               ))}

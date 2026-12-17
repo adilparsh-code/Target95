@@ -15,6 +15,7 @@ export const KMAP_GUIDE = {
     "Diagonal cells are not adjacent.",
     "Overlapping groups are allowed when they remove more variables or are needed for coverage.",
     "For SOP, group 1s and keep variables that stay constant; for POS, group 0s and keep variables that stay constant with the POS rule.",
+    "If the function is identically 0 (SOP) or identically 1 (POS), no group is needed; write the constant result directly.",
     "Do not change variable order after placing minterms/maxterms."
   ],
   workflow: [
@@ -81,6 +82,10 @@ export const KMAP_GUIDE = {
       }
     }
   },
+  constantCases: [
+    { type: "SOP", function: "F=Σm( )", condition: "No minterms are selected; every output is 0.", result: "F=0" },
+    { type: "POS", function: "F=ΠM( )", condition: "No maxterms are selected; every output is 1.", result: "F=1" }
+  ],
   specialPatterns: [
     { title: "Wrap-around grouping", rule: "The first and last column are adjacent, and the first and last row are adjacent.", example: "In a 4-column K-map, columns 00 and 10 are neighbours because they differ in one Gray-code bit." },
     { title: "Corner grouping", rule: "All four corners can form a valid group of four in a 4-variable map.", example: "The corners are adjacent through both horizontal and vertical wrap-around." },
@@ -113,6 +118,8 @@ export const KMAP_GUIDE = {
     { id: "KM-03", variables: "A,B,C,D", minterms: "Σm(0,1,2,3)", result: "A'B'", idea: "The 4-cell group keeps A=0 and B=0 while C,D vary." }
   ],
   practice: [
+    { id: "KM-P-07", difficulty: "easy", question: "A Boolean function is 0 for every input combination. What is its simplified SOP result?", answer: "F=0. There are no minterms to group." },
+    { id: "KM-P-08", difficulty: "easy", question: "A Boolean function is 1 for every input combination. What is its simplified POS result?", answer: "F=1. There are no maxterms to group." },
     { id: "KM-P-01", difficulty: "easy", question: "Place Σm(1,3) on a 2-variable K-map and simplify.", answer: "B" },
     { id: "KM-P-02", difficulty: "medium", question: "Simplify F(A,B,C)=Σm(1,3,5,7) using a 3-variable K-map.", answer: "C" },
     { id: "KM-P-03", difficulty: "medium", question: "Simplify F(A,B,C,D)=Σm(0,1,2,3).", answer: "A'B'" },

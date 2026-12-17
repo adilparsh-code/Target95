@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getISCXIIJavaPythonContent, ISC_XII_JAVA_PYTHON_CONTENT } from "@/app/data/iscXIIJavaPythonContent";
+import { isISCChapterVerified } from "@/lib/iscSyllabus";
 
 export function generateStaticParams() {
   return Object.keys(ISC_XII_JAVA_PYTHON_CONTENT).map((topic) => ({ topic }));
@@ -59,7 +60,8 @@ function PracticeItem({ item, index }) {
 export default async function ISCClassXIITopicPage({ params }) {
   const { topic } = await params;
   const content = getISCXIIJavaPythonContent(topic);
-  if (!content) notFound();
+  const chapterId = `xii-${topic.replace(/-/g, "-")}`;
+  if (!content || !isISCChapterVerified("ISC XII", chapterId)) notFound();
 
   const practiceByType = (content.practice || []).reduce((acc, item) => {
     const t = item.type || "other";
@@ -76,7 +78,6 @@ export default async function ISCClassXIITopicPage({ params }) {
         <Link href="/isc/class-xii" className="text-sm font-semibold text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
           ← Class XII
         </Link>
-
         <header className="mt-8 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
             ISC XII · Section {content.section}
@@ -87,62 +88,31 @@ export default async function ISCClassXIITopicPage({ params }) {
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <h2 className="text-2xl font-black">Core concepts</h2>
-          <ul className="mt-5 space-y-3">
-            {content.concepts.map((item, i) => (
-              <li key={i} className="rounded-2xl bg-slate-50 p-4 leading-7 dark:bg-slate-950">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <ul className="mt-5 space-y-3">{content.concepts.map((item, i) => <li key={i} className="rounded-2xl bg-slate-50 p-4 leading-7 dark:bg-slate-950">{item}</li>)}</ul>
         </section>
 
         {Array.isArray(content.diagrams) && content.diagrams.length > 0 && (
           <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-2xl font-black">Diagrams</h2>
-            <div className="mt-5 grid gap-8">
-              {content.diagrams.map((d, i) => (
-                <figure key={i} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950">
-                  <Image
-                    src={d.src}
-                    alt={d.alt || d.title || ""}
-                    width={1200}
-                    height={700}
-                    className="mx-auto h-auto w-full max-w-3xl"
-                    sizes="(max-width: 768px) 100vw, 1200px"
-                  />
-                  {d.caption && (
-                    <figcaption className="mt-3 text-sm text-slate-600 dark:text-slate-300">{d.caption}</figcaption>
-                  )}
-                </figure>
-              ))}
-            </div>
+            <div className="mt-5 grid gap-8">{content.diagrams.map((d, i) => (
+              <figure key={i} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950">
+                <Image src={d.src} alt={d.alt || d.title || ""} width={1200} height={700} className="mx-auto h-auto w-full max-w-3xl" sizes="(max-width: 768px) 100vw, 1200px" />
+                {d.caption && <figcaption className="mt-3 text-sm text-slate-600 dark:text-slate-300">{d.caption}</figcaption>}
+              </figure>
+            ))}</div>
           </section>
         )}
 
         <section className="mt-8 rounded-3xl border border-blue-200 bg-blue-50 p-7 dark:border-blue-900 dark:bg-blue-950/30">
           <h2 className="text-2xl font-black">Worked example</h2>
           <p className="mt-4 leading-7">{content.workedExample}</p>
-          {content.workedExampleCode && (
-            <pre className="mt-5 overflow-x-auto rounded-2xl bg-slate-950 p-5 text-xs leading-6 text-slate-100">
-              <code>{content.workedExampleCode}</code>
-            </pre>
-          )}
+          {content.workedExampleCode && <pre className="mt-5 overflow-x-auto rounded-2xl bg-slate-950 p-5 text-xs leading-6 text-slate-100"><code>{content.workedExampleCode}</code></pre>}
         </section>
 
         {Array.isArray(content.related) && content.related.length > 0 && (
           <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <h2 className="text-2xl font-black">Related Class XII lessons</h2>
-            <div className="mt-5 flex flex-wrap gap-3">
-              {content.related.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                >
-                  {item.label} →
-                </Link>
-              ))}
-            </div>
+            <div className="mt-5 flex flex-wrap gap-3">{content.related.map((item) => <Link key={item.href} href={item.href} className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">{item.label} →</Link>)}</div>
           </section>
         )}
 
@@ -151,18 +121,7 @@ export default async function ISCClassXIITopicPage({ params }) {
           {typeOrder.map((type) => {
             const items = practiceByType[type];
             if (!items || items.length === 0) return null;
-            return (
-              <div key={type} className="mt-6">
-                <h3 className="mb-3 text-lg font-bold text-slate-700 dark:text-slate-300">
-                  {TYPE_LABELS[type] || type}
-                </h3>
-                <div className="grid gap-4">
-                  {items.map((item, index) => (
-                    <PracticeItem key={`${type}-${index}`} item={item} index={index} />
-                  ))}
-                </div>
-              </div>
-            );
+            return <div key={type} className="mt-6"><h3 className="mb-3 text-lg font-bold text-slate-700 dark:text-slate-300">{TYPE_LABELS[type] || type}</h3><div className="grid gap-4">{items.map((item, index) => <PracticeItem key={`${type}-${index}`} item={item} index={index} />)}</div></div>;
           })}
         </section>
       </div>

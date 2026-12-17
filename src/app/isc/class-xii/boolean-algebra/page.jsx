@@ -2,6 +2,8 @@ import Link from "next/link";
 import booleanAlgebra from "@/app/data/iscXIIBooleanAlgebra";
 import kMap from "@/app/data/iscXIIKMap";
 import { BOOLEAN_GATE_TABLE } from "@/app/data/iscXIIBooleanAlgebra";
+import { notFound } from "next/navigation";
+import { isISCChapterVerified } from "@/lib/iscSyllabus";
 
 function Section({ number, title, children }) {
   return (
@@ -28,6 +30,8 @@ function TruthTable({ title, rows, columns = ["A", "B", "Y"] }) {
 }
 
 export default function BooleanAlgebraPage() {
+  if (!isISCChapterVerified("ISC XII", "xii-boolean-algebra")) notFound();
+
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-6xl px-6 py-10">

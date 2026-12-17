@@ -600,7 +600,9 @@ export const ICSE_CLASSIFICATIONS = {
  * @returns {{board:string, class:string, subject:string, syllabusUnit:string, topic:string, difficulty:string}}
  */
 export function resolveChapterMetadata(slug, fallback) {
-  const match = ICSE_CLASSIFICATIONS[slug];
+  const match = Object.hasOwn(ICSE_CLASSIFICATIONS, slug)
+    ? ICSE_CLASSIFICATIONS[slug]
+    : undefined;
   if (match) return { ...match };
   return {
     ...X_BASE,

@@ -53,13 +53,8 @@ const chapter5 = {
       chapterId: 5,
       topic: "Do-While Loop",
       question: "What is the key difference between a while loop and a do-while loop?",
-      options: [
-        "A) while loop is faster",
-        "B) do-while executes at least once, while may execute zero times",
-        "C) while loop can only count upward",
-        "D) There is no difference"
-      ],
-      correctAnswer: "B",
+      options: ["A) while loop is faster", "B) while loop can only count upward", "C) There is no difference", "D) do-while executes at least once, while may execute zero times"],
+      correctAnswer: "D",
       explanation: "A do-while loop checks the condition AFTER executing the body, so it always executes at least once. A while loop checks the condition BEFORE execution, so it may execute zero times if the condition is initially false.",
       hint: "Which one checks the condition before vs after the body?",
       estimatedTime: 20,

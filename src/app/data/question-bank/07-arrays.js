@@ -33,13 +33,8 @@ const chapter7 = {
       chapterId: 7,
       topic: "Array Declaration",
       question: "Which of the following correctly declares and initializes an array?",
-      options: [
-        "A) int arr = new int[5];",
-        "B) int[] arr = new int[5];",
-        "C) int arr[] = int[5];",
-        "D) arr = new int[5];"
-      ],
-      correctAnswer: "B",
+      options: ["A) int[] arr = new int[5];", "B) int arr = new int[5];", "C) int arr[] = int[5];", "D) arr = new int[5];"],
+      correctAnswer: "A",
       explanation: "The correct syntax is int[] arr = new int[5]; or int arr[] = new int[5]; Both declare an array and allocate memory for 5 integers.",
       hint: "Square brackets are needed to indicate an array type.",
       estimatedTime: 15,
@@ -53,13 +48,8 @@ const chapter7 = {
       chapterId: 7,
       topic: "Array Length",
       question: "How do you find the number of elements in an array named 'arr'?",
-      options: [
-        "A) arr.length()",
-        "B) arr.length",
-        "C) arr.size()",
-        "D) sizeof(arr)"
-      ],
-      correctAnswer: "B",
+      options: ["A) arr.length()", "B) arr.size()", "C) sizeof(arr)", "D) arr.length"],
+      correctAnswer: "D",
       explanation: "In Java, length is a property (not a method) of arrays. Use arr.length to get the number of elements. Note: No parentheses — it's a field, not a method.",
       hint: "Is length a method or a property on arrays?",
       estimatedTime: 15,

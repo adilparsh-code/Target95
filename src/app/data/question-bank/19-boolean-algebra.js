@@ -23,7 +23,7 @@ const booleanAlgebraQuestions = [
     topic: "De Morgan's laws",
     question: "The complement of (A + B)' is:",
     options: ["A + B", "A' + B'", "AB", "A'B'"],
-    answer: "A + B",
+    answer: "A",
     explanation: "Double complementation gives ((A + B)')' = A + B."
   },
   {

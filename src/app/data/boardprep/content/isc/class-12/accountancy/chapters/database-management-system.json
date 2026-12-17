@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-accountancy-ch-database-management-system",
+  "title": "Database Management System (DBMS)",
+  "kind": "accountancy",
+  "tagline": "ISC Class XII Accountancy (858): Database Management System (DBMS).",
+  "reviewStatus": "pending",
+  "sourceNote": {
+    "boardprep": "Original BoardPrep study material mapped to CISCE ISC Accountancy Examination Year 2027.",
+    "official": "Use the official CISCE 2027 syllabus as the controlling source. This chapter requires independent line-by-line scope review before publication."
+  },
+  "overview": {
+    "intro": "Teaching draft for Database Management System (DBMS), with explanations, worked questions and practice items.",
+    "facts": [
+      {
+        "label": "Board",
+        "value": "CISCE — ISC"
+      },
+      {
+        "label": "Class",
+        "value": "XII"
+      },
+      {
+        "label": "Subject code",
+        "value": "858"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      },
+      {
+        "label": "Section",
+        "value": "Section C"
+      },
+      {
+        "label": "Weightage",
+        "value": "10 marks"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Concept and features",
+    "Database design",
+    "Forms, reports and indexing",
+    "Business applications",
+    "SQL selection and filtering",
+    "SQL update/delete",
+    "Aggregate functions"
+  ],
+  "sections": [
+    {
+      "id": "database-management-system-notes",
+      "title": "Teaching notes",
+      "content": [
+        {
+          "heading": "Concept and features",
+          "body": "A DBMS stores, updates, retrieves and controls data. It supports organised tables, integrity, reduced duplication, security and efficient queries."
+        },
+        {
+          "heading": "Database design",
+          "body": "Tables contain fields/columns and records/rows. A primary key uniquely identifies a record; a foreign key links related tables. Relationships may be one-to-one, one-to-many or many-to-many."
+        },
+        {
+          "heading": "Forms, reports and indexing",
+          "body": "Forms support data entry/editing; reports present selected data; indexes can improve retrieval speed at the cost of storage and maintenance."
+        },
+        {
+          "heading": "Business applications",
+          "body": "Use databases for accounting information, debtors/creditors, bank reconciliation and asset accounting."
+        },
+        {
+          "heading": "SQL selection and filtering",
+          "body": "SELECT chooses columns; FROM names the table; WHERE filters rows; AND and OR combine conditions."
+        },
+        {
+          "heading": "SQL update/delete",
+          "body": "UPDATE modifies existing rows; DELETE removes rows. Use WHERE to limit affected records. Without WHERE the command may affect all rows."
+        },
+        {
+          "heading": "Aggregate functions",
+          "body": "AVG, COUNT, MAX, MIN and SUM perform basic aggregate calculations."
+        }
+      ]
+    },
+    {
+      "id": "database-management-system-method",
+      "title": "Formulae and answer presentation",
+      "content": [
+        {
+          "heading": "Board answer method",
+          "body": "Identify the requirement, state the formula/rule, show working clearly, label units and present a conclusion. Reconcile totals and round only at the end unless instructed otherwise."
+        }
+      ]
+    },
+    {
+      "id": "database-management-system-checks",
+      "title": "Common errors and checks",
+      "content": [
+        {
+          "heading": "Accuracy checklist",
+          "body": "Use consistent definitions; do not invent missing figures; show working notes; verify arithmetic; distinguish percentage change from amount change and cash flow from profit."
+        }
+      ]
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Concept and features",
+      "definition": "A DBMS stores, updates, retrieves and controls data. It supports organised tables, integrity, reduced duplication, security and efficient queries."
+    },
+    {
+      "term": "Database design",
+      "definition": "Tables contain fields/columns and records/rows. A primary key uniquely identifies a record; a foreign key links related tables. Relationships may be one-to-one, one-to-many or many-to-many."
+    },
+    {
+      "term": "Forms, reports and indexing",
+      "definition": "Forms support data entry/editing; reports present selected data; indexes can improve retrieval speed at the cost of storage and maintenance."
+    },
+    {
+      "term": "Business applications",
+      "definition": "Use databases for accounting information, debtors/creditors, bank reconciliation and asset accounting."
+    },
+    {
+      "term": "SQL selection and filtering",
+      "definition": "SELECT chooses columns; FROM names the table; WHERE filters rows; AND and OR combine conditions."
+    },
+    {
+      "term": "SQL update/delete",
+      "definition": "UPDATE modifies existing rows; DELETE removes rows. Use WHERE to limit affected records. Without WHERE the command may affect all rows."
+    },
+    {
+      "term": "Aggregate functions",
+      "definition": "AVG, COUNT, MAX, MIN and SUM perform basic aggregate calculations."
+    }
+  ],
+  "examples": [
+    {
+      "id": "db-01",
+      "title": "SELECT with WHERE",
+      "difficulty": "worked",
+      "question": "Student table has RollNo, Name and Marks. Show Name and Marks where Marks > 75.",
+      "solution": "SELECT Name, Marks FROM Student WHERE Marks > 75;",
+      "verification": "Selected columns and condition are correctly specified."
+    },
+    {
+      "id": "db-02",
+      "title": "Aggregate functions",
+      "difficulty": "worked",
+      "question": "Sales Amount values 1000, 1500 and 2500. Give SQL for total and average.",
+      "solution": "SELECT SUM(Amount), AVG(Amount) FROM Sales; total 5000; average 1666.67.",
+      "verification": "Sum=5,000; average=5,000/3."
+    }
+  ],
+  "questions": [
+    {
+      "id": "db-q1",
+      "type": "practice",
+      "marks": 2,
+      "question": "Which SQL clause filters rows?",
+      "answer": "WHERE.",
+      "prompt": "Which SQL clause filters rows?",
+      "explanation": "WHERE specifies the row condition."
+    },
+    {
+      "id": "db-q2",
+      "type": "practice",
+      "marks": 3,
+      "question": "Display all Employee rows where Department='Accounts'.",
+      "answer": "SELECT * FROM Employee WHERE Department = 'Accounts';",
+      "prompt": "Display all Employee rows where Department='Accounts'.",
+      "explanation": "SELECT * returns all columns and WHERE filters the rows."
+    }
+  ],
+  "reviewNote": "Unpublished draft. Verify complete scope against official CISCE 2027 syllabus, independently audit all solutions and test schema/rendering. Teacher sign-off required."
+}

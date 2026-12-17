@@ -39,6 +39,10 @@
       {
         "label": "Gauss's theorem",
         "value": "Flux through a closed surface equals charge enclosed divided by epsilon0"
+      },
+      {
+        "label": "Potential–field relation",
+        "value": "The general relation is E = −∇V; in a one-dimensional radial situation, the radial component is Eᵣ = −dV/dr."
       }
     ]
   },
@@ -371,7 +375,7 @@
           "items": [
             {
               "text": "Two charges +2 microcoulomb and -2 microcoulomb are 5 cm apart. Find the potential at the midpoint.",
-              "note": "Potential is scalar and does not cancel for unlike charges. V = (9 x 10^9)(2 x 10^-6)/0.025 + (9 x 10^9)(-2 x 10^-6)/0.025 = 0. Wait — these are equal and opposite, so V = 0. The field at the midpoint is not zero, because the fields add as vectors and point from the positive to the negative charge."
+              "note": "Potential is scalar, so contributions add algebraically. Because the charges are equal and opposite and equidistant from the midpoint, their potentials cancel: V = (9 x 10^9)(2 x 10^-6)/0.025 + (9 x 10^9)(-2 x 10^-6)/0.025 = 0. Wait — these are equal and opposite, so V = 0. The field at the midpoint is not zero, because the fields add as vectors and point from the positive to the negative charge."
             },
             {
               "text": "Three charges each +1 microcoulomb are at the corners of an equilateral triangle of side 1 m. Find the potential energy of the system.",
@@ -431,7 +435,7 @@
         },
         {
           "type": "paragraph",
-          "text": "A dielectric is an insulating material placed in an electric field. The field polarises the dielectric, shifting positive and negative charges slightly in opposite directions and producing an internal field that opposes the applied field. The result is a reduction of the net field inside the dielectric by the factor K, the dielectric constant. In a capacitor, introducing a dielectric increases the capacitance by the same factor."
+          "text": "A dielectric is an insulating material placed in an electric field. The field polarises the dielectric, shifting positive and negative charges slightly in opposite directions and producing an internal field that opposes the applied field. For the same free charge and unchanged geometry, a fully filled linear dielectric reduces the field by the relative permittivity K. In a parallel-plate capacitor kept connected to an ideal fixed-voltage battery, however, the plate field E = V/d remains unchanged when the dielectric is inserted; the capacitance and stored charge increase by K."
         },
         {
           "type": "paragraph",
@@ -504,7 +508,7 @@
             "Define electric field and sketch field lines for point charges and dipoles.",
             "Remember the dipole field falls as 1 / r^3 and the torque is p x E.",
             "Use Gauss's theorem only when symmetry makes E constant over the Gaussian surface.",
-            "Treat potential as a scalar; add it algebraically and remember E = -dV/dr.",
+            "Treat potential as a scalar; add it algebraically and remember the general relation E = -∇V (for a radial one-dimensional case, Eᵣ = -dV/dr).",
             "For a conductor at equilibrium: field inside is zero, charge is on the surface, the conductor is equipotential.",
             "Capacitance increases by the dielectric constant; the stored energy is 1/2 C V^2."
           ]
@@ -604,9 +608,9 @@
     "The electric field is the force per unit positive charge; field lines indicate direction and strength.",
     "A dipole has moment p = Q x 2a, a torque p x E in a uniform field, and potential energy -p.E.",
     "Gauss's theorem relates flux through a closed surface to enclosed charge; use it only with symmetry.",
-    "Electric potential is a scalar; it adds algebraically and is related to field by E = -dV/dr.",
+    "Electric potential is a scalar; it adds algebraically and is related to the field by the general relation E = -∇V (for a radial one-dimensional case, Eᵣ = -dV/dr).",
     "Inside a conductor at equilibrium the field is zero, charge is on the surface, and the conductor is equipotential.",
-    "A dielectric reduces the field by the dielectric constant and increases a capacitor's capacitance by the same factor.",
+    "For the same free charge and unchanged geometry, a fully filled dielectric reduces the field by K; with an ideal fixed-voltage battery connected, the plate field V/d remains unchanged, while capacitance and charge increase by K.",
     "A capacitor stores energy as 1/2 C V^2, equal to the energy stored in the electric field between its plates."
   ],
   "examFocus": [

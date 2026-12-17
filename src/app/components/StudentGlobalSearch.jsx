@@ -3,13 +3,13 @@
 import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getStudyChapters, resolveStudyChapter, searchStudyContent } from "../../lib/studyCenter";
-import { questions as practiceQuestions } from "../data/questions";
+import { getStudyChapterList, searchStudyChapters, getQuestions, getChapterMetadata } from "@/lib/content";
 import { getCBSEChapters } from "../data/cbse/chapters";
 import { getCBSEPracticeQuestions } from "../data/cbse/question-bank-2026-27";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import { searchOfficeContent } from "@/data/office";
+import { normalizeCisceSearchFilters, matchesNormalizedQuestionFilters } from "@/lib/content/searchFilters.mjs";
 
 const typeIcons = {
   topic: "📚",
@@ -32,20 +32,29 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
   const router = useRouter();
-  
+
   const activeBoard = personalization?.board;
   const activeClass = personalization?.class;
   const activeSubject = personalization?.subject;
   const isCBSEContext = String(activeBoard || "").toLowerCase() === "cbse";
   const cbseClassNumber = Number(String(activeClass?.id || activeClass || "").match(/(9|10|11|12)$/)?.[1] || 0);
   const cbseSubjectCode = String(activeSubject || (cbseClassNumber <= 10 ? "402" : "083"));
-  
+
+  const cisceFilters = useMemo(
+    () => normalizeCisceSearchFilters({
+      board: activeBoard,
+      className: activeClass,
+      subject: activeSubject,
+    }),
+    [activeBoard, activeClass, activeSubject],
+  );
+
   const chapters = useMemo(() => {
     if (isCBSEContext && cbseClassNumber && cbseSubjectCode) {
       return getCBSEChapters(cbseClassNumber, cbseSubjectCode);
     }
-    return getStudyChapters({ board: activeBoard, class: activeClass });
-  }, [activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
+    return getStudyChapterList(cisceFilters);
+  }, [cisceFilters, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   useEffect(() => {
     if (isOpen && inputRef.current) {
@@ -80,53 +89,46 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
 
     const term = debouncedQuery.toLowerCase();
     const matched = searchOfficeContent(term);
-    const filters = { board: activeBoard, class: activeClass };
-
     const searchResults = isCBSEContext
       ? { chapters: chapters.filter((chapter) => [chapter.title, chapter.unitTitle, ...(chapter.learningObjectives || [])].join(" ").toLowerCase().includes(term)) }
-      : searchStudyContent(term, filters);
-    
-    // Convert chapter results to search results
+      : { chapters: searchStudyChapters(term, cisceFilters) };
+
     searchResults.chapters.forEach((chapter) => {
+      const chapterHref = isCBSEContext
+        ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
+        : `/Java/${chapter.routeSlug || chapter.canonicalSlug || chapter.slug}`;
       matched.push({
         id: `chapter-${chapter.slug}`,
         title: chapter.title,
-        description: chapter.studyData?.intro || "",
-        href: isCBSEContext
-          ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
-          : `/study/${chapter.slug}`,
+        description: chapter.description || chapter.studyData?.intro || "",
+        href: chapterHref,
         type: "chapter",
         chapter: chapter.slug,
       });
 
-      // Add matching concepts
-      if (chapter.studyData?.concepts) {
-        chapter.studyData.concepts.forEach((concept, idx) => {
-          if (concept.toLowerCase().includes(term)) {
-            matched.push({
-              id: `concept-${chapter.slug}-${idx}`,
-              title: concept,
-              description: `Concept in ${chapter.title}`,
-              href: isCBSEContext
-                ? `/cbse/class/${cbseClassNumber}/subject/${cbseSubjectCode}/unit/${chapter.unitId}`
-                : `/study/${chapter.slug}`,
-              type: "topic",
-              chapter: chapter.slug,
-            });
-          }
-        });
-      }
+      (isCBSEContext ? chapter.learningObjectives || [] : chapter.studyData?.concepts || []).forEach((concept, idx) => {
+        if (String(concept).toLowerCase().includes(term)) {
+          matched.push({
+            id: `concept-${chapter.slug}-${idx}`,
+            title: concept,
+            description: `Concept in ${chapter.title}`,
+            href: chapterHref,
+            type: "topic",
+            chapter: chapter.slug,
+          });
+        }
+      });
     });
 
-    // Search practice questions with board/class filtering
     const searchableQuestions = isCBSEContext
       ? getCBSEPracticeQuestions(cbseClassNumber, cbseSubjectCode)
-      : practiceQuestions;
+      : getQuestions({});
     searchableQuestions.forEach((q, idx) => {
       const searchText = [
         q.title,
         q.question,
-        q.chapter,
+        q.chapterSlug,
+        q.chapterId,
         q.subject,
         ...(q.tags || []),
       ]
@@ -134,26 +136,19 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         .toLowerCase();
 
       if (searchText.includes(term)) {
-        // Filter by board if personalization is active
-        if (activeBoard && !isCBSEContext) {
-          const questionBoard = q.board || (q.subject === 'python' ? 'cbse' : 'cisce');
-          if (questionBoard !== activeBoard) {
-            return;
-          }
+        if (!isCBSEContext && !matchesNormalizedQuestionFilters(q, cisceFilters)) {
+          return;
         }
 
-        const questionChapterSlug = q.chapter
-          ? String(q.chapter).trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-          : "";
-        const resolvedQuestionChapter = questionChapterSlug ? resolveStudyChapter(questionChapterSlug) : null;
+        const resolvedQuestionChapter = q.chapterSlug ? getChapterMetadata(q.chapterSlug) : null;
 
         matched.push({
-          id: `question-${q.slug || idx}`,
-          title: q.title,
-          description: `${q.chapter} · ${q.difficulty} · ${q.type}`,
+          id: `question-${q.id || q.slug || idx}`,
+          title: q.title || q.question,
+          description: `${q.chapterSlug || q.chapterId || "Question"} · ${q.difficulty} · ${q.type}`,
           href: isCBSEContext
             ? `/practice/setup?board=CBSE&class=${cbseClassNumber}&subjectCode=${encodeURIComponent(cbseSubjectCode)}`
-            : resolvedQuestionChapter ? `/Java/${resolvedQuestionChapter.slug}` : "/question-bank",
+            : resolvedQuestionChapter ? `/Java/${resolvedQuestionChapter.canonicalSlug || resolvedQuestionChapter.slug}` : "/question-bank",
           type: "question",
           chapter: q.chapter,
           difficulty: q.difficulty,
@@ -163,7 +158,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
 
     setResults(matched.slice(0, 12));
     setSelectedIndex(-1);
-  }, [debouncedQuery, chapters, activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
+  }, [debouncedQuery, chapters, cisceFilters, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   const handleKeyDown = (e) => {
     if (e.key === "ArrowDown") {

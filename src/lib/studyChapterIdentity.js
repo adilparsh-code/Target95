@@ -102,6 +102,11 @@ export function adaptStudyChapterIdentity(studyChapter) {
   };
 }
 
+/** Canonical Java slug -> legacy study slug. Returns null when no legacy chapter exists. */
+export function getStudySlugForCanonical(slug) {
+  return CANONICAL_TO_STUDY_SLUG[slug] || null;
+}
+
 export function getCanonicalSlugForStudySlug(studySlug) {
   return canonicalSlugFor(studySlug);
 }

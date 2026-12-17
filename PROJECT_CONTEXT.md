@@ -142,3 +142,9 @@ These items are product-direction signals from the README, landing-page copy, an
 - The root layout relies on remote Google Geist fonts during production builds; builds require network access to fetch those fonts unless the font strategy changes.
 
 These observations are documented for planning only; no application code was changed while preparing this file.
+
+## Architecture baseline (2026-12-17)
+
+This file's original feature inventory describes an earlier static-only snapshot and is retained as historical context. It is **not** an authoritative description of the current application. The inspected main baseline is Next.js 16 / React 19 with Firebase Authentication, Firebase Admin, Firestore, server API routes, student/admin/teacher route families, AI Tutor and server-tracked mock tests. See [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) and [the route inventory](docs/architecture/SCREEN_INVENTORY.md) for the source-backed current architecture.
+
+The current source tree contains 131 App Router page/layout files and 24 API route handlers at baseline `b07b01fe36db51f922e7a2f6e12e3962b68c426a`. These are route templates, not proof of 131 individually validated screens. Search-provider readiness, end-to-end role coverage, real mobile-device QA, production secrets, monitoring alerts and release approval remain separate verification items.

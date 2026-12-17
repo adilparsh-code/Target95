@@ -6,6 +6,7 @@ export { TIME_SENSITIVE_CATEGORIES };
 const TOPIC_TERMINAL_STATUSES = ["done", "generating"];
 const MAX_TOPIC_ATTEMPTS = 3;
 import { getAdminDb } from "./firebase-admin";
+import { BLOG_REVIEW_DRAFTS } from "../data/blog-review-drafts";
 
 export const BLOG_CATEGORIES = [
   "ai-technology",
@@ -136,30 +137,55 @@ function withTimeout(promise, ms = FIRESTORE_TIMEOUT_MS) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
+// Only explicitly approved source entries may be exposed as static published fallbacks.
+const STATIC_PUBLISHED_ARTICLES = BLOG_REVIEW_DRAFTS
+  .filter((article) => article.status === "published" && !article.needsHumanReview && !article.needsVerification)
+  .map((article) => ({
+    ...article,
+    id: article.slug,
+    status: "published",
+  }));
+
+function publishedAtMillis(article) {
+  const value = article?.publishedAt;
+  const date = value?.toDate ? value.toDate() : value ? new Date(value) : null;
+  return date && !Number.isNaN(date.getTime()) ? date.getTime() : 0;
+}
+
 async function readPublished(buildQuery, fallback, limit) {
+  let firestoreArticles = [];
   try {
     const snapshot = await withTimeout(buildQuery(getAdminDb().collection("blog_articles")).limit(limit).get());
-    const articles = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
-    if (articles.length) return articles;
+    firestoreArticles = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
   } catch (error) {
     console.error("[blog] Firestore read failed, using fallback:", error?.message || error);
   }
-  return fallback.slice(0, limit);
+
+  // Keep CMS articles authoritative when a slug exists in both sources.
+  const bySlug = new Map();
+  for (const article of fallback) bySlug.set(article.slug, article);
+  for (const article of firestoreArticles) bySlug.set(article.slug, article);
+
+  return [...bySlug.values()]
+    .sort((a, b) => publishedAtMillis(b) - publishedAtMillis(a))
+    .slice(0, limit);
 }
 
 export async function listPublishedArticles(limit = 30) {
   return readPublished(
     (col) => col.where("status", "==", "published").orderBy("publishedAt", "desc"),
-    [DEMO_ARTICLE],
+    [DEMO_ARTICLE, ...STATIC_PUBLISHED_ARTICLES],
     limit
   );
 }
 
 export async function listPublishedArticlesByCategory(category, limit = 30) {
   if (!BLOG_CATEGORIES.includes(category)) return [];
+  const fallback = STATIC_PUBLISHED_ARTICLES.filter((article) => article.category === category);
+  if (category === DEMO_ARTICLE.category) fallback.push(DEMO_ARTICLE);
   return readPublished(
     (col) => col.where("status", "==", "published").where("category", "==", category).orderBy("publishedAt", "desc"),
-    category === DEMO_ARTICLE.category ? [DEMO_ARTICLE] : [],
+    fallback,
     limit
   );
 }

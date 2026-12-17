@@ -103,11 +103,10 @@ function renderContent(content) {
     // A heading directly followed by text is still its own block.
     .replace(/^(#{2,3} [^\n]+)\n(?!\n)/gm, "$1\n\n");
 
-  // Protect fenced code before paragraph splitting so blank lines inside
-  // Java examples remain part of one <pre> block.
+  // Protect fenced code before paragraph splitting so blank lines remain intact.
   const codeBlocks = [];
-  const protectedContent = normalised.replace(/\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\n[\\s\\S]*?\n\x60\x60\x60/g, (match) => {
-    const token = `\\u0000TARGET95_CODE_${codeBlocks.length}\\u0000`;
+  const protectedContent = normalised.replace(/```(?:[a-zA-Z0-9_-]+)?\n[\s\S]*?\n```/g, (match) => {
+    const token = `TARGET95_CODE_BLOCK_${codeBlocks.length}_TOKEN`;
     codeBlocks.push(match);
     return token;
   });
@@ -115,12 +114,12 @@ function renderContent(content) {
   return protectedContent.split(/\n\n+/).map((block, index) => {
     const text = block.trim();
     if (!text) return null;
-    const codeTokenMatch = text.match(/^\\u0000TARGET95_CODE_(\\d+)\\u0000$/);
+    const codeTokenMatch = text.match(/^TARGET95_CODE_BLOCK_(\d+)_TOKEN$/);
     if (codeTokenMatch) {
-      const codeMatch = codeBlocks[Number(codeTokenMatch[1])].match(/^\x60\x60\x60(?:[a-zA-Z0-9_-]+)?\n([\\s\\S]*?)\n\x60\x60\x60$/);
+      const codeMatch = codeBlocks[Number(codeTokenMatch[1])].match(/^```(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)\n```$/);
       return (
         <pre key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
-          <code>{codeMatch?.[1] || ""}</code>
+          <code>{codeMatch ? codeMatch[1] : ""}</code>
         </pre>
       );
     }

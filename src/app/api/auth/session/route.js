@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/app/lib/firebase-admin";
-import { hasActiveProfile, verifyActiveSession } from "@/lib/accountStatus.mjs";
+import { hasActiveProfile, verifyActiveSession, isAuthInfrastructureError } from "@/lib/accountStatus.mjs";
 
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60;
 const SESSION_EXPIRES_IN = SESSION_MAX_AGE * 1000;
@@ -48,8 +48,24 @@ export async function POST(request) {
     response.cookies.set("session", sessionCookie, sessionCookieOptions());
     return response;
   } catch (error) {
-    console.error("Session creation failed:", error);
-    return NextResponse.json({ success: false, error: "Unable to create a secure session." }, { status: 401 });
+    // A verifier/Admin/Firestore outage is not proof that the user's token is
+    // invalid. Return a retryable service failure so the client does not sign
+    // out a valid Firebase user. Unknown errors remain fail-closed.
+    const infrastructureFailure = isAuthInfrastructureError(error);
+    console.error("Session creation failed:", {
+      code: error?.code || null,
+      name: error?.name || "Error",
+      infrastructureFailure,
+    });
+    return NextResponse.json(
+      {
+        success: false,
+        error: infrastructureFailure
+          ? "Session service is temporarily unavailable. Please retry."
+          : "Unable to create a secure session.",
+      },
+      { status: infrastructureFailure ? 503 : 401 }
+    );
   }
 }
 

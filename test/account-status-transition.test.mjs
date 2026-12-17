@@ -1,6 +1,6 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import { isActiveProfile, hasActiveProfile, transitionAccountStatus, verifyActiveSession, decideReconciliation } from "../src/lib/accountStatus.mjs";
+import { isActiveProfile, hasActiveProfile, transitionAccountStatus, verifyActiveSession, decideReconciliation, isAuthInfrastructureError } from "../src/lib/accountStatus.mjs";
 
 /**
  * In-memory Firebase Auth + Firestore profile with injectable failures.
@@ -461,4 +461,38 @@ test("reconcile script entry point runs and refuses to start without credentials
   const result = spawnSync(process.execPath, [script], { env, encoding: "utf8" });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /FIREBASE_SERVICE_ACCOUNT is not set/);
+});
+
+
+describe("isAuthInfrastructureError", () => {
+  test("treats transient Firebase/Auth/Firestore outages as retryable", () => {
+    for (const code of [
+      "auth/too-many-requests",
+      "auth/internal-error",
+      "auth/network-request-failed",
+      "firestore/unavailable",
+      "firestore/deadline-exceeded",
+      "unavailable",
+      "deadline-exceeded",
+      "ECONNRESET",
+      "ETIMEDOUT",
+      "14",
+    ]) {
+      assert.equal(isAuthInfrastructureError({ code }), true, code);
+    }
+  });
+
+  test("does not turn invalid credentials or unknown programming errors into outages", () => {
+    for (const code of [
+      "auth/argument-error",
+      "auth/session-cookie-expired",
+      "auth/session-cookie-revoked",
+      "auth/user-disabled",
+      "auth/user-not-found",
+      "some/unknown-error",
+    ]) {
+      assert.equal(isAuthInfrastructureError({ code }), false, code);
+    }
+    assert.equal(isAuthInfrastructureError(new Error("unexpected bug")), false);
+  });
 });

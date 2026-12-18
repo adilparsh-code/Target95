@@ -1,24 +1,13 @@
 import { NextResponse } from "next/server";
 
 const protectedPrefixes = [
-  "/admin",
-  "/analytics",
-  "/bookmarks",
-  "/dashboard",
-  "/student/dashboard",
-  "/daily-challenge",
-  "/ai-tutor",
-  "/mock-test",
-  "/my-learning",
-  "/practice",
-  "/profile",
-  "/rewards",
-  "/settings",
-  "/teacher",
+  "/admin", "/analytics", "/bookmarks", "/dashboard", "/student/dashboard",
+  "/daily-challenge", "/ai-tutor", "/mock-test", "/my-learning", "/practice",
+  "/profile", "/rewards", "/settings", "/teacher",
 ];
 
 const authPages = new Set(["/login", "/register", "/forgot-password"]);
-const canonicalOrigin = "https://target95.web.app";
+const canonicalOrigin = "https://target95.vercel.app";
 
 function noindex(response) {
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -51,7 +40,7 @@ export function proxy(request) {
   // Public pages receive a query-free HTTP canonical. The lowercase Java
   // aliases redirect before this can be indexed, while their /Java targets
   // retain their explicit route metadata.
-  response.headers.set("Link", `<${canonicalOrigin}${pathname}>; rel=\"canonical\"`);
+  response.headers.set("Link", `<${canonicalOrigin}${pathname}>; rel="canonical"`);
   return response;
 }
 

@@ -7,6 +7,8 @@ import PWAPrompt from "./components/PWAPrompt";
 import OfflineBanner from "./components/OfflineBanner";
 import IOSInstallPrompt from "./components/IOSInstallPrompt";
 
+const canonicalOrigin = "https://target95.vercel.app";
+
 export const metadata = {
   title: {
     default: "Target95+ | ICSE, ISC & CBSE Computer Science Learning",
@@ -15,26 +17,19 @@ export const metadata = {
   description:
     "Master ICSE, ISC & CBSE Computer Science and Information Technology with AI-powered practice, mock tests, study material, and progress tracking.",
   keywords: [
-    "ICSE Computer Science",
-    "ISC Computer Science",
-    "CBSE Computer Science",
-    "CBSE Information Technology",
-    "Java Programming",
-    "Python Programming",
-    "Target95",
-    "ICSE Practice",
-    "ISC Practice",
-    "CBSE Practice",
+    "ICSE Computer Science", "ISC Computer Science", "CBSE Computer Science",
+    "CBSE Information Technology", "Java Programming", "Python Programming",
+    "Target95", "ICSE Practice", "ISC Practice", "CBSE Practice",
   ],
   authors: [{ name: "Target95+" }],
   creator: "Target95+",
   publisher: "Target95+",
-  metadataBase: new URL("https://target95.web.app"),
+  metadataBase: new URL(canonicalOrigin),
   openGraph: {
     title: "Target95+ | ICSE, ISC & CBSE Computer Learning",
     description:
       "Master ICSE, ISC & CBSE with AI-powered practice, mock tests, and progress tracking.",
-    url: "https://target95.web.app",
+    url: canonicalOrigin,
     siteName: "Target95+",
     locale: "en_US",
     type: "website",

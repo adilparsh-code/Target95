@@ -5,7 +5,7 @@ import { getBoards, getPublishedChapters, getSubjects } from "@/lib/boardprepCur
 
 import { officeApps } from "@/data/office";
 
-const siteUrl = "https://target95.web.app";
+const siteUrl = "https://target95.vercel.app";
 const lastModified = "2026-10-15";
 
 // Every routable /Java/[chapter] page (same slugs the route pre-renders),

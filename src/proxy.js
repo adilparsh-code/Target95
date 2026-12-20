@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { canonicalJavaPathname } from "@/lib/javaRouteCanonicalization.mjs";
 
 const protectedPrefixes = [
   "/admin",
@@ -27,6 +28,15 @@ function noindex(response) {
 
 export function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  // Normalize legacy/mixed-case Java URLs before Next.js resolves filesystem
+  // routes. The canonical chapter and question implementations live under /Java.
+  const canonicalPathname = canonicalJavaPathname(pathname);
+  if (canonicalPathname) {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.pathname = canonicalPathname;
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
   const session = request.cookies.get("session")?.value;
   const isProtected = protectedPrefixes.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)

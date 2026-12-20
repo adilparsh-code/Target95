@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { canonicalJavaPathname } from "@/lib/javaRouteCanonicalization.mjs";
 
 const protectedPrefixes = [
   "/admin", "/analytics", "/bookmarks", "/dashboard", "/student/dashboard",
@@ -16,6 +17,16 @@ function noindex(response) {
 
 export function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  // Canonicalize lowercase/mixed-case Java URLs before Next.js resolves a
+  // filesystem route. This avoids competing /java and /Java route handlers.
+  const canonicalPathname = canonicalJavaPathname(pathname);
+  if (canonicalPathname) {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.pathname = canonicalPathname;
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+
   const session = request.cookies.get("session")?.value;
   const isProtected = protectedPrefixes.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
@@ -37,9 +48,6 @@ export function proxy(request) {
   const response = NextResponse.next();
   if (isProtected || authPages.has(pathname)) return noindex(response);
 
-  // Public pages receive a query-free HTTP canonical. The lowercase Java
-  // aliases redirect before this can be indexed, while their /Java targets
-  // retain their explicit route metadata.
   response.headers.set("Link", `<${canonicalOrigin}${pathname}>; rel="canonical"`);
   return response;
 }

@@ -95,8 +95,20 @@ These are internal content corrections only. They do not constitute independent 
 
 ## 8. Latest release-gate status
 
-- The latest successful GitHub Actions validation run is #1396 on the earlier head `6ce44d5c8e5905dd33406e18d9297cbd70d3c7c2`; it is not validation of the current head after the subsequent question-bank and audit edits.
-- The current head's Vercel status is `failure` with `build-rate-limit`; therefore there is no confirmed fresh Preview deployment for the latest corrections. The browser inspection at 942 × 895 CSS px used the last available branch Preview and must not be treated as latest-head QA.
-- The exact 390 × 844 mobile viewport remains untested.
-- The latest exact-head Codex review request and qualified external Physics-teacher sign-off remain pending.
-- No merge or Production deployment has been performed.
+**Status checked:** 20 December 2026  
+**PR:** [#150](https://github.com/adilparsh-code/Target95/pull/150)  
+**Verified PR head:** `45b5f0b0be260e60d9e0986dd25d6e6f557af76e`
+
+- **GitHub Actions:** Target95 Validation run **#1428** (run ID `50007558036`) completed with conclusion `success` on the exact verified PR head `45b5f0b0be260e60d9e0986dd25d6e6f557af76e`. This supersedes the stale reference to run #1396.
+- **Vercel:** the commit status for the same head reports **success** and links to the Vercel deployment record [7KxVW7dG5nMkgDiBxnXihRVA23oZ](https://vercel.com/my-self18/target95/7KxVW7dG5nMkgDiBxnXihRVA23oZ). The earlier `build-rate-limit` failure is no longer the current-head status. A successful status is recorded; this audit does not infer Production publication from it.
+- **Desktop browser QA:** the latest Preview was inspected at desktop widths; the overview and all ten chapter routes, plus core question interactions, passed that inspection. This is not a mobile test.
+- **Mobile QA:** the exact 390 × 844 CSS-pixel viewport remains untested and is an open release gate.
+- **Independent review:** a fresh Codex review anchored to this exact head remains pending because the previous review attempt was blocked by the connector usage limit. The earlier review is not treated as a review of this head.
+- **Academic sign-off:** internal AI teacher-style review and corrections are documented in this audit, but no independent qualified external ISC Physics teacher's chapter-wise approval has been received. This remains an open release gate.
+- **Publication:** PR #150 remains open and unmerged. No Production deployment is claimed or authorised by this audit.
+
+### Release decision
+
+**Content audit: internally reviewed; automated validation: passed on the verified head; release approval: NOT YET GRANTED.**
+
+Do not merge or publish to Production until exact-head independent review, 390 × 844 mobile QA, and qualified external Physics-teacher sign-off are completed and recorded. Re-check CI and Vercel status again if the PR head changes.

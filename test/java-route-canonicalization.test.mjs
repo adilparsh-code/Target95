@@ -43,22 +43,22 @@ test("only uppercase canonical Java route files remain", () => {
     "src/app/java/[chapter]/question/[id]/page.jsx",
   ];
 
-  assert.equal(existsSync(`${root}/${canonicalChapter}`), true);
-  assert.equal(existsSync(`${root}/${canonicalQuestion}`), true);
+  assert.equal(existsSync(root + "/" + canonicalChapter), true);
+  assert.equal(existsSync(root + "/" + canonicalQuestion), true);
   for (const route of lowercaseRoutes) {
-    assert.equal(existsSync(`${root}/${route}`), false, `${route} must be removed`);
+    assert.equal(existsSync(root + "/" + route), false, route + " must be removed");
   }
 });
 
 test("the canonical question route can resolve CH01-MCQ-001 from the Java introduction bank", () => {
-  const bankPath = `${root}/src/app/data/question-bank/01-introduction.js`;
+  const bankPath = root + "/src/app/data/question-bank/01-introduction.js";
   const bankSource = readFileSync(bankPath, "utf8");
   const questionRoute = readFileSync(
-    `${root}/src/app/Java/[chapter]/question/[id]/page.jsx`,
+    root + "/src/app/Java/[chapter]/question/[id]/page.jsx",
     "utf8"
   );
 
-  assert.match(bankSource, /id:\\s*["']CH01-MCQ-001["']/);
-  assert.match(questionRoute, /getQuestionContent\\("java", chapter, id\\)/);
-  assert.match(questionRoute, /chapterQuestionBankBySlug\\[chapter\\]/);
+  assert.match(bankSource, /id:\s*["']CH01-MCQ-001["']/);
+  assert.match(questionRoute, /getQuestionContent\("java", chapter, id\)/);
+  assert.match(questionRoute, /chapterQuestionBankBySlug\[chapter\]/);
 });

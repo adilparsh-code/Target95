@@ -430,3 +430,33 @@ export async function manageStudentAccountStatus({ db, auth, uid, target, actorU
   }
   return { status: 503, body: { success: false, error: "Could not start the status change. No changes were made. Please retry.", outcome: "lease_error", retryable: true } };
 }
+
+
+/**
+ * Firebase Admin/Auth/Firestore failures that mean identity could not be
+ * checked, not that the supplied credential was rejected.
+ */
+const AUTH_INFRASTRUCTURE_ERROR_CODES = new Set([
+  "auth/too-many-requests",
+  "auth/internal-error",
+  "auth/network-request-failed",
+  "app/invalid-credential",
+  "app/no-app",
+  "firestore/unavailable",
+  "firestore/deadline-exceeded",
+  "unavailable",
+  "deadline-exceeded",
+  "ECONNRESET",
+  "ETIMEDOUT",
+  "ENOTFOUND",
+]);
+
+export function isAuthInfrastructureError(error) {
+  const code = String(error?.code || "");
+  if (code.startsWith("FIREBASE_ADMIN_")) return true;
+  if (AUTH_INFRASTRUCTURE_ERROR_CODES.has(code)) return true;
+  // Firebase Admin can expose gRPC status codes as numeric strings.
+  if (["4", "8", "10", "13", "14"].includes(code)) return true;
+  // Unknown failures remain fail-closed rather than becoming retryable.
+  return false;
+}

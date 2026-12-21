@@ -16,12 +16,12 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // The 10 ICSE X Physics chapters (220 questions) are added by PR #142.
 // The ICSE X History, Civics and Geography chapters plus Chemistry practice questions
 // add 35 chapters and 370 questions.
-// The ISC Class XI and XII Accountancy chapters were revised for the ISC 2028 syllabus
-// on 18 December 2026. Class XI adds Computerised Accounting System (12 questions), while
-// Class XII Redemption of Debentures and DBMS are kept as supplementary (planned, not counted).
-// Published Accountancy chapters are now 17 + 13 = 30, with 347 questions, so the running
-// totals are 223 chapters and 3390 questions.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 223, questions: 3390 };
+// ISC Class XII Physics adds nine official theory units in ten learner-facing chapters
+// (220 practice questions); Optics is split into Ray and Wave Optics.
+// ISC Class XI and XII Accountancy are revised for Examination Year 2028: 17 published
+// Class XI chapters and 13 published Class XII chapters, with 347 questions in total.
+// The Class XII Redemption of Debentures and DBMS files remain supplementary/planned.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 233, questions: 3610 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

@@ -2,6 +2,16 @@ const CACHE_NAME = 'target95-v2';
 const DYNAMIC_CACHE = 'target95-dynamic-v2';
 const OFFLINE_URL = '/offline';
 
+const SESSION_BOUND_PREFIXES = [
+  '/admin', '/analytics', '/bookmarks', '/dashboard', '/student/dashboard',
+  '/daily-challenge', '/ai-tutor', '/mock-test', '/my-learning', '/practice',
+  '/profile', '/rewards', '/settings', '/teacher',
+];
+
+function isSessionBoundPath(pathname) {
+  return SESSION_BOUND_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
 // Assets to cache on install
 const STATIC_ASSETS = [
   '/',
@@ -42,9 +52,15 @@ self.addEventListener('activate', (event) => {
             .map((name) => caches.delete(name))
         );
       }),
-      // Enable navigation preload once after activation; browsers without
-      // support must not fail activation.
-      Promise.resolve(self.registration?.navigationPreload?.enable?.()).catch(() => {}),
+      // Purge previously cached session-bound HTML so a logged-out or revoked
+      // user cannot receive protected markup from an offline cache.
+      caches.open(DYNAMIC_CACHE).then(async (cache) => {
+        const keys = await cache.keys();
+        await Promise.all(keys.filter((request) => {
+          const url = new URL(request.url);
+          return url.origin === self.location.origin && isSessionBoundPath(url.pathname);
+        }).map((request) => cache.delete(request)));
+      }),
       // Take control of all clients immediately
       self.clients.claim(),
     ])
@@ -108,6 +124,11 @@ self.addEventListener('fetch', (event) => {
 
   // Handle navigation requests - network first, offline fallback
   if (event.request.mode === 'navigate') {
+    if (isSessionBoundPath(pathname)) {
+      // Never cache or replay HTML protected by a server-side session gate.
+      event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)));
+      return;
+    }
     event.respondWith(networkFirstWithFallback(event.request));
     return;
   }

@@ -34,7 +34,8 @@ Each row includes the question ID, chapter, type, difficulty, marks, prompt, sto
 - Second batch: Constructions 22/22 pass; Coordinate Geometry: Reflection 21/22 pass with one wording clarification pending; Factorisation of Polynomials 22/22 pass.
 - Third batch: GST 22/22 pass; Loci 22/22 pass; Matrices 20/22 pass with two defects (PR #205).
 - Quadratic Equations: 22/22 questions recomputed in the focused review recorded in PR #159.
-- Combined progress: 216 AI-assisted recomputed passes, 3 defects and 1 needs-review out of 220 ICSE X questions. These are not independent teacher approvals.
+- Fourth batch: Probability 22/22 pass; Ratio and Proportion 22/22 pass; Shares and Dividends 22/22 pass.
+- Combined progress: 282 AI-assisted recomputed passes, 3 defects and 1 needs-review out of 286 ICSE X questions. These are not independent teacher approvals.
 
 Detailed notes: `icse-class-x-first-batch-review.md`.
 
@@ -50,7 +51,7 @@ Detailed notes: `icse-class-x-first-batch-review.md`.
 
 ## What these checks do not establish
 
-**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); 940 questions have not yet been recomputed; three questions are recorded as defects and one as needs-review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
+**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); 874 questions have not yet been recomputed; three questions are recorded as defects and one as needs-review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
 
 The next review pass must recompute results independently, check explanations and assumptions (including units, domains, rounding, diagrams and edge cases), and record exact evidence per question. Diagram-dependent or ambiguous items must remain `NEEDS_REVIEW` until reviewed by a qualified human.
 

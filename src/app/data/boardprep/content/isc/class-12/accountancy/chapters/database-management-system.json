@@ -259,7 +259,7 @@
       "type": "short",
       "marks": 3,
       "question": "Distinguish primary key and foreign key in a relational database.",
-      "answer": 3,
+      "answer": "A primary key uniquely identifies every record in a table and must be unique. A foreign key is a field that references a key in another (or the same) table to establish a relationship.",
       "prompt": "Distinguish primary key and foreign key in a relational database.",
       "explanation": "A primary key uniquely identifies a row. A foreign key references a key in another or the same table and establishes a relationship.",
       "difficulty": "hard",
@@ -271,7 +271,7 @@
       "type": "short",
       "marks": 3,
       "question": "State the purpose of SELECT, WHERE and ORDER BY clauses in SQL.",
-      "answer": 3,
+      "answer": "SELECT specifies the columns to retrieve; WHERE filters rows using a condition; ORDER BY sorts the returned rows in ascending or descending order.",
       "prompt": "State the purpose of SELECT, WHERE and ORDER BY clauses in SQL.",
       "explanation": "SELECT specifies output columns; WHERE filters rows; ORDER BY sorts the result set.",
       "difficulty": "easy",
@@ -283,7 +283,7 @@
       "type": "long",
       "marks": 6,
       "question": "Explain the purposes of tables, primary keys, foreign keys, forms, reports and indexes in a DBMS.",
-      "answer": 6,
+      "answer": "Tables store structured records. A primary key uniquely identifies each row. A foreign key links related tables. Forms provide a user-friendly interface for data entry. Reports present selected data in a formatted layout. Indexes improve retrieval speed but require storage and maintenance.",
       "prompt": "Explain the purposes of tables, primary keys, foreign keys, forms, reports and indexes in a DBMS.",
       "explanation": "Tables store structured records; primary keys uniquely identify records; foreign keys connect related tables; forms support data entry; reports produce formatted output; indexes speed retrieval but need storage and maintenance.",
       "difficulty": "medium",
@@ -295,7 +295,7 @@
       "type": "long",
       "marks": 6,
       "question": "Explain the use of SELECT, WHERE, AND, OR, UPDATE, DELETE and aggregate functions in SQL.",
-      "answer": 6,
+      "answer": "SELECT retrieves data; WHERE filters rows; AND requires all combined conditions; OR accepts any stated condition; UPDATE changes existing records; DELETE removes records; AVG, COUNT, MAX, MIN and SUM perform aggregate calculations. UPDATE and DELETE should use carefully checked WHERE conditions.",
       "prompt": "Explain the use of SELECT, WHERE, AND, OR, UPDATE, DELETE and aggregate functions in SQL.",
       "explanation": "SELECT retrieves data; WHERE filters; AND and OR combine conditions; UPDATE changes existing records; DELETE removes records; AVG, COUNT, MAX, MIN and SUM calculate aggregates. Destructive commands should use precise WHERE conditions.",
       "difficulty": "hard",
@@ -307,7 +307,7 @@
       "type": "analytical",
       "marks": 3,
       "question": "In Student(RollNo, Name, Marks), write SQL to display Name and Marks for students with marks at least 75, sorted by Marks descending.",
-      "answer": 3,
+      "answer": "SELECT Name, Marks FROM Student WHERE Marks >= 75 ORDER BY Marks DESC;",
       "prompt": "In Student(RollNo, Name, Marks), write SQL to display Name and Marks for students with marks at least 75, sorted by Marks descending.",
       "explanation": "SELECT Name, Marks FROM Student WHERE Marks >= 75 ORDER BY Marks DESC;",
       "difficulty": "easy",
@@ -319,7 +319,7 @@
       "type": "analytical",
       "marks": 4,
       "question": "The Sales table has Amount values 1200, 1800 and 2000. Write SQL to return SUM, AVG, MAX, MIN and COUNT, and state the results.",
-      "answer": 4,
+      "answer": "SELECT SUM(Amount), AVG(Amount), MAX(Amount), MIN(Amount), COUNT(Amount) FROM Sales; Results: SUM = 5,000; AVG = 1,666.67; MAX = 2,000; MIN = 1,200; COUNT = 3.",
       "prompt": "The Sales table has Amount values 1200, 1800 and 2000. Write SQL to return SUM, AVG, MAX, MIN and COUNT, and state the results.",
       "explanation": "SELECT SUM(Amount), AVG(Amount), MAX(Amount), MIN(Amount), COUNT(Amount) FROM Sales; Output: 5000, 1666.67, 2000, 1200, 3.",
       "difficulty": "medium",
@@ -402,32 +402,32 @@
   ],
   "vocabulary": [
     {
-      "term": "Concept and features",
-      "definition": "A DBMS stores, updates, retrieves and controls data. It supports organised tables, integrity, reduced duplication, security and efficient queries."
+      "word": "Database",
+      "meaning": "An organised collection of related data stored for efficient access and management."
     },
     {
-      "term": "Database design",
-      "definition": "Tables contain fields/columns and records/rows. A primary key uniquely identifies a record; a foreign key links related tables. Relationships may be one-to-one, one-to-many or many-to-many."
+      "word": "Primary Key",
+      "meaning": "A field or set of fields that uniquely identifies each record in a table."
     },
     {
-      "term": "Forms, reports and indexing",
-      "definition": "Forms support data entry/editing; reports present selected data; indexes can improve retrieval speed at the cost of storage and maintenance."
+      "word": "Foreign Key",
+      "meaning": "A field that references a key in a related table to create a relationship."
     },
     {
-      "term": "Business applications",
-      "definition": "Use databases for accounting information, debtors/creditors, bank reconciliation and asset accounting."
+      "word": "Query",
+      "meaning": "A request to retrieve or manipulate selected data in a database."
     },
     {
-      "term": "SQL selection and filtering",
-      "definition": "SELECT chooses columns; FROM names the table; WHERE filters rows; AND and OR combine conditions."
+      "word": "Index",
+      "meaning": "A data structure that improves the speed of record retrieval."
     },
     {
-      "term": "SQL update/delete",
-      "definition": "UPDATE modifies existing rows; DELETE removes rows. Use WHERE to limit affected records. Without WHERE the command may affect all rows."
+      "word": "Aggregate Function",
+      "meaning": "A SQL function such as SUM, AVG, MAX, MIN or COUNT that calculates a summary from multiple rows."
     },
     {
-      "term": "Aggregate functions",
-      "definition": "AVG, COUNT, MAX, MIN and SUM perform basic aggregate calculations."
+      "word": "Referential Integrity",
+      "meaning": "A rule ensuring that references between related tables remain valid."
     }
   ]
 }

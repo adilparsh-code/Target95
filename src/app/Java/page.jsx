@@ -6,7 +6,7 @@ import JavaChapterCatalog from "../components/JavaChapterCatalog";
 import ErrorBoundary from "../components/ui/ErrorBoundary";
 
 export const metadata = {
-  title: "Java Practice | Target95+",
+  title: { absolute: "Java Practice | Target95+" },
   description: "Practice ICSE and ISC Java programming chapters with structured questions and guided preparation.",
 };
 

@@ -67,12 +67,14 @@ function academicFilters(personalization) {
     if (/^\d{3}$/.test(subjectValue)) subject = subjectValue;
     else if (subjectValue.includes("computer application")) subject = "computer-applications";
     else if (subjectValue.includes("computer science")) subject = "computer-science";
+    else if (subjectValue.includes("artificial intelligence") || subjectValue === "ai") subject = "ai";
     else if (subjectValue.includes("java")) subject = "java";
+    else if (subjectValue.match(/(?:^|[^0-9])(402|083|065|802|843)(?:[^0-9]|$)/)) subject = subjectValue.match(/(?:^|[^0-9])(402|083|065|802|843)(?:[^0-9]|$)/)[1];
     else return null;
   }
 
   if (subject && !derivedBoard) return null;
-  if (subject && derivedBoard === "CBSE" && !["402", "083", "065", "802"].includes(subject)) return null;
+  if (subject && derivedBoard === "CBSE" && !["402", "083", "065", "802", "843"].includes(subject)) return null;
   if (subject && derivedBoard !== "CBSE") {
     const valid = derivedBoard === "ICSE"
       ? ["java", "computer-applications"].includes(subject)
@@ -137,7 +139,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const activeSubject = personalization?.subject;
   const isCBSEContext = String(activeBoard || "").toLowerCase() === "cbse";
   const cbseClassNumber = Number(String(activeClass?.id || activeClass || "").match(/(9|10|11|12)$/)?.[1] || 0);
-  const cbseSubjectCode = String(activeSubject || (cbseClassNumber <= 10 ? "402" : "083"));
+  const cbseSubjectCode = String(activeSubject || "").match(/(?:^|[^0-9])(402|083|065|802|843)(?:[^0-9]|$)/)?.[1] || (cbseClassNumber <= 10 ? "402" : "083");
   
   const searchFilters = useMemo(() => academicFilters(personalization), [activeBoard, activeClass, activeSubject]);
 

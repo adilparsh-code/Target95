@@ -3,9 +3,11 @@ import "server-only";
 import { searchOfficeContent } from "@/data/office";
 import { getStudyChapters, searchStudyContent } from "@/lib/studyCenter";
 import { questions } from "@/app/data/questions";
+import { getBoards, getSubjects, getPublishedChapters, getChapter } from "@/lib/boardprepCurriculum.mjs";
 import { getCBSEChapters } from "@/app/data/cbse/chapters";
 import { getCBSEMockQuestions } from "@/app/data/cbse/mock-tests-2026-27";
 import { createInternalSearchAdapter } from "./internalSearch.mjs";
+import { createBoardPrepSearchAdapter } from "./boardprepSearch.mjs";
 
 /**
  * Server-only composition root. The legacy CISCE and CBSE question records
@@ -34,11 +36,14 @@ const searchCisceQuestionProjection = (query) => {
 const searchCbseQuestions = (classNumber, subjectCode) =>
   getCBSEMockQuestions(Number(classNumber), String(subjectCode), 1000);
 
+const searchBoardPrepContent = createBoardPrepSearchAdapter({ getBoards, getSubjects, getPublishedChapters, getChapter });
+
 export const searchTarget95Content = createInternalSearchAdapter({
   searchOfficeContent,
   searchStudyContent,
   getStudyChapters,
   searchQuestions: searchCisceQuestionProjection,
+  searchBoardPrepContent,
   getCBSEChapters,
   getCBSEPracticeQuestions: searchCbseQuestions,
 });

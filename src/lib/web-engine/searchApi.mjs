@@ -28,9 +28,9 @@ const CBSE_SUBJECTS_BY_CLASS = Object.freeze({
 });
 
 const CISCE_SUBJECTS_BY_GROUP = Object.freeze({
-  all: ["java", "computer-applications", "computer-science"],
-  icse: ["java", "computer-applications"],
-  isc: ["java", "computer-science"],
+  all: ["java", "computer-applications", "computer-science", "ai"],
+  icse: ["java", "computer-applications", "ai"],
+  isc: ["java", "computer-science", "ai"],
 });
 
 const invalid = (error, status = "invalid_request") => ({ ok: false, status, error });

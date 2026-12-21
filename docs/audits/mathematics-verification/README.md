@@ -27,6 +27,8 @@ Each row includes the question ID, chapter, type, difficulty, marks, prompt, sto
 
 ## Mathematical recomputation progress
 
+- ICSE IX first batch: Circle 22/24 pass with two defects; Compound Interest 26/28 pass with one defect and one precision clarification; Coordinate Geometry 25/26 pass with one defect. Total: 73 passes, 4 defects, 1 needs-review out of 78. Fixes are in PR #209.
+
 - ICSE X Arithmetic Progression: 22/22 AI-assisted recomputed passes.
 - ICSE X Banking: 22/22 AI-assisted recomputed passes.
 - ICSE X Circles: 21/22 AI-assisted recomputed passes; one angle-label defect found in `icse-10-math-q-circles-07`, corrected in PR #203 (not yet merged).

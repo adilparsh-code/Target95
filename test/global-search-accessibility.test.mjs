@@ -20,7 +20,7 @@ test("keyboard navigation has a focus trap, active descendant and Enter activati
   assert.match(source, /router\.push\(selected\.href\)/);
 });
 
-test("search result links expose selected state and visible keyboard focus", () => {
+test("search result controls expose selected state and visible keyboard focus", () => {
   assert.match(source, /role="option"/);
   assert.match(source, /aria-selected=\{index === selectedIndex\}/);
   assert.match(source, /focus-visible:ring-2/);

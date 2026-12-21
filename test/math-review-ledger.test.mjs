@@ -7,7 +7,7 @@ import { getAllChapterMetadata, getChapterRecord, getSubject } from "../src/lib/
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LEDGER_PATH = path.join(ROOT, "docs/audits/cisce-mathematics-question-verification-ledger.csv");
-const REVIEWED_CONTENT_SHA = "7b62fff3e0c7ff49b8195efc4840e896dc817eab";
+const REVIEWED_CONTENT_SHA = "4432ae02f24e0294762a8b916d301db8512246cb";
 const SUBJECTS = [
   ["icse", "class-9", "ICSE", "IX"],
   ["icse", "class-10", "ICSE", "X"],

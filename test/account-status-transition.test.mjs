@@ -467,6 +467,8 @@ test("reconcile script entry point runs and refuses to start without credentials
 describe("isAuthInfrastructureError", () => {
   test("treats transient Firebase/Auth/Firestore outages as retryable", () => {
     for (const code of [
+      "FIREBASE_ADMIN_MISSING_CONFIG",
+      "FIREBASE_ADMIN_INVALID_JSON",
       "auth/too-many-requests",
       "auth/internal-error",
       "auth/network-request-failed",

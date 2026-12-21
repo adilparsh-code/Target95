@@ -8,7 +8,7 @@ import ShimmerButton from "./components/ShimmerButton";
 
 // absolute: the root layout template ("%s | Target95+") would otherwise add the suffix twice.
 const pageTitle = { absolute: "Blog & Knowledge Hub | Target95+" };
-const pageDescription = "Practical explainers, board updates, coding, AI, development and opportunities for students and learners.";
+const pageDescription = "Practical explainers, Java and Python programming, board learning strategies, AI literacy and student opportunities.";
 
 export const metadata = {
   title: pageTitle,

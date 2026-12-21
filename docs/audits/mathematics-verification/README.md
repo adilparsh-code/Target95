@@ -25,6 +25,15 @@ The planned supplementary ISC XI Mathematical Induction chapter is intentionally
 
 Each row includes the question ID, chapter, type, difficulty, marks, prompt, stored answer, current status, notes and source JSON blob SHA.
 
+## Mathematical recomputation progress
+
+- ICSE X Arithmetic Progression: 22/22 AI-assisted recomputed passes.
+- ICSE X Banking: 22/22 AI-assisted recomputed passes.
+- ICSE X Circles: 21/22 AI-assisted recomputed passes; one angle-label defect found in `icse-10-math-q-circles-07`, corrected in PR #203 (not yet merged).
+- Total recomputed in this first batch: 65 passes / 1 defect out of 66 questions. These are not independent teacher approvals.
+
+Detailed notes: `icse-class-x-first-batch-review.md`.
+
 ## What these checks establish
 
 - Every published chapter JSON was fetched and parsed.
@@ -37,7 +46,7 @@ Each row includes the question ID, chapter, type, difficulty, marks, prompt, sto
 
 ## What these checks do not establish
 
-**None of the 1,160 questions is marked mathematically verified by this inventory step.** Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
+**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); the other 1,094 questions remain pending mathematical review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
 
 The next review pass must recompute results independently, check explanations and assumptions (including units, domains, rounding, diagrams and edge cases), and record exact evidence per question. Diagram-dependent or ambiguous items must remain `NEEDS_REVIEW` until reviewed by a qualified human.
 

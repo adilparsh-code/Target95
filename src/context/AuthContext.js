@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { GoogleAuthProvider, createUserWithEmailAndPassword, onAuthStateChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { getFirebaseInstance, isFirebaseConfigured } from "@/app/lib/firebase";
+import { createSessionError, isRetryableSessionError } from "@/lib/authSessionErrors.mjs";
 
 const AuthContext = createContext(null);
 
@@ -62,7 +63,7 @@ export function AuthProvider({ children }) {
       } catch {
         // Keep the safe generic message when the response is not JSON.
       }
-      throw new Error(message);
+      throw createSessionError(message, response.status);
     }
   };
 
@@ -87,15 +88,18 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
+      if (isRetryableSessionError(authError)) {
+        const message = authError.message;
+        setError(message);
+        return { success: false, message, retryable: true };
+      }
       try {
         const { auth } = getFirebaseInstance();
         if (auth?.currentUser) await signOut(auth);
       } catch {
         // Ignore cleanup failures and return the original safe error.
       }
-      const message = authError?.message?.startsWith("We could not create a secure session") || authError?.message === "Email verification required."
-        ? authError.message
-        : getAuthMessage(authError.code);
+      const message = authError?.isSessionError ? authError.message : getAuthMessage(authError.code);
       setError(message);
       return { success: false, message };
     }
@@ -175,15 +179,18 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
+      if (isRetryableSessionError(authError)) {
+        const message = authError.message;
+        setError(message);
+        return { success: false, message, retryable: true };
+      }
       try {
         const { auth } = getFirebaseInstance();
         if (auth?.currentUser) await signOut(auth);
       } catch {
         // Ignore cleanup failures and return the original safe error.
       }
-      const message = authError?.message?.startsWith("We could not create a secure session")
-        ? authError.message
-        : getAuthMessage(authError.code);
+      const message = authError?.isSessionError ? authError.message : getAuthMessage(authError.code);
       setError(message);
       return { success: false, message };
     }

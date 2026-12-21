@@ -73,7 +73,7 @@ Detailed notes: `icse-class-x-first-batch-review.md`.
 
 ## What these checks do not establish
 
-**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); ICSE X has no unreviewed questions in this first pass; ICSE IX has no unreviewed questions in this first pass. Across all 1,160 questions, 1,128 are AI-assisted recomputed passes, 27 are defects and 5 are needs-review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
+**The structural inventory is not proof of correctness.** The question-level ledgers now record 1,128 AI-assisted recomputed passes, 27 defects and 5 needs-review items across all 1,160 questions. A `RECOMPUTED_PASS` is an AI-assisted internal result, not independent external teacher approval. `DEFECT` and `NEEDS_REVIEW` items must be resolved and rechecked before academic sign-off. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct.
 
 The next review pass must recompute results independently, check explanations and assumptions (including units, domains, rounding, diagrams and edge cases), and record exact evidence per question. Diagram-dependent or ambiguous items must remain `NEEDS_REVIEW` until reviewed by a qualified human.
 

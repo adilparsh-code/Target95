@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server";
+import { NextRequest } from "next/server.js";
 
 /**
  * Build the Next.js request shape expected by server-auth helpers.

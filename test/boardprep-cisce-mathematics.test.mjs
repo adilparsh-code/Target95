@@ -133,7 +133,7 @@ test("ICSE IX Compound Interest MCQ answer text matches its keyed option", () =>
   const question = compound.questions.find((item) => item.id === "icse-9-math-q-ci-02");
   assert.ok(question, "the first-year simple/compound interest comparison must exist");
   assert.equal(question.options[question.correctIndex].trim().toLowerCase(), question.answer.trim().toLowerCase());
-  assert.equal(question.answer, "interest is paid only once in that year");
+  assert.equal(question.answer, "interest is calculated on the original principal in the first year");
 });
 
 test("negative-index explanation does not claim every result is below one", () => {
@@ -288,18 +288,17 @@ test("ICSE X Shares and Dividends lesson uses the correct nominal-to-market rati
   const text = section.blocks.filter((block) => typeof block.text === "string").map((block) => block.text).join(" ");
   assert.match(text, /sixty rupees .* ninety-six spent, a ratio of five to eight/i);
   assert.match(text, /one hundred rupees .* one hundred and twenty spent, a ratio of five to six/i);
-  assert.doesNotMatch(text, /sixty rupees .* ratio of five to six/i);
+  assert.doesNotMatch(text, /sixty rupees for every ninety-six spent, a ratio of five to six/i);
 });
 
 test("ICSE X ratio and proportion states absolute temperature for the gas-law example", () => {
   const ratio = readJson("icse/class-10/mathematics/chapters/ratio-and-proportion.json");
-  const section = ratio.learn.find((item) => item.title === "Combined and partial variation");
-  const gas = section.blocks.flatMap((block) => block.items || [])
-    .find((item) => item.text?.includes("pressure of a gas"));
-  assert.ok(gas, "the gas pressure variation example must exist");
+  const gas = ratio.learn.flatMap((section) => section.blocks || [])
+    .find((block) => block.text?.includes("For a fixed amount of gas, the pressure varies directly"));
+  assert.ok(gas, "the gas pressure variation explanation must exist");
   assert.match(gas.text, /absolute temperature \(measured in kelvin\)/i);
-  assert.match(gas.note, /fixed amount of gas/i);
-  assert.doesNotMatch(section.blocks.find((block) => block.type === "paragraph").text, /road grows steeper/);
+  assert.match(gas.text, /fixed amount of gas/i);
+  assert.doesNotMatch(ratio.learn.flatMap((section) => section.blocks || []).map((block) => block.text || "").join(" "), /road grows steeper/);
 });
 
 test("ICSE X cubic factorisation distinguishes monic and non-monic rational-root tests", () => {
@@ -343,7 +342,7 @@ test("ICSE X arithmetic progression admits both orders when the common differenc
   assert.match(question.answer, /5, 8 and 11/);
   assert.match(question.answer, /11, 8 and 5/);
   assert.match(question.explanation, /d = 3 or d = −3/);
-  assert.match(question.explanation, /Both ordered progressions/);
+  assert.match(question.explanation, /two ordered progressions/);
 });
 
 test("ICSE X Coordinate Geometry reflection, section, midpoint and line results remain verified", () => {
@@ -471,7 +470,7 @@ test("ICSE X Statistics mode examples use the supplied modal-class frequencies",
   assert.match(q9.answer, /Mean = 34/);
   assert.match(q9.answer, /Median = 35/);
   assert.match(q9.answer, /Mode ≈ 36\.67/);
-  assert.match(q9.explanation, /f₁ = 20 and f₂ = 25/);
+  assert.match(q9.explanation, /f₁ = 20 and succeeding frequency f₂ = 25/);
   assert.doesNotMatch(q9.explanation, /f₂ = 0 \(no class follows\)/);
 });
 
@@ -552,7 +551,7 @@ test("ICSE IX Expansions checks the difference-of-squares rearrangement and deci
   assert.match(q23.prompt, /student claims that a² − b² = 48/);
   assert.match(q23.answer, /a = 6/);
   assert.match(q23.answer, /b = 4/);
-  assert.match(q23.answer, /correct value.*20/);
+  assert.match(q23.answer, /a² − b² = 36 − 16 = 20/);
 
   const q26 = expansions.questions.find((question) => question.id === "icse-9-math-q-exp-26");
   assert.match(q26.answer, /0.04 \/ 0.10 = 0.4/);

@@ -30,7 +30,9 @@ Each row includes the question ID, chapter, type, difficulty, marks, prompt, sto
 - ICSE X Arithmetic Progression: 22/22 AI-assisted recomputed passes.
 - ICSE X Banking: 22/22 AI-assisted recomputed passes.
 - ICSE X Circles: 21/22 AI-assisted recomputed passes; one angle-label defect found in `icse-10-math-q-circles-07`, corrected in PR #203 (not yet merged).
-- Total recomputed in this first batch: 65 passes / 1 defect out of 66 questions. These are not independent teacher approvals.
+- First batch: 65 passes / 1 defect out of 66 questions.
+- Second batch: Constructions 22/22 pass; Coordinate Geometry: Reflection 21/22 pass with one wording clarification pending; Factorisation of Polynomials 22/22 pass.
+- Combined progress: 130 AI-assisted recomputed passes, 1 defect and 1 needs-review out of 132 ICSE X questions. These are not independent teacher approvals.
 
 Detailed notes: `icse-class-x-first-batch-review.md`.
 

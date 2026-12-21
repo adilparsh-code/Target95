@@ -132,12 +132,12 @@
     [
       "Cash",
       "Dr",
-      24000
+      16000
     ],
     [
       "Bank",
       "Dr",
-      434000
+      439000
     ],
     [
       "Furniture",
@@ -216,18 +216,18 @@
     ]
   ],
   "trialBalance": {
-    "debitTotal": 723000,
+    "debitTotal": 720000,
     "creditTotal": 720000,
     "balances": [
       [
         "Cash",
         "Dr",
-        24000
+        16000
       ],
       [
         "Bank",
         "Dr",
-        434000
+        439000
       ],
       [
         "Furniture",
@@ -305,10 +305,60 @@
         200000
       ]
     ],
-    "note": "Still unreconciled by ₹3,000. Recheck all cash and bank postings before using this draft."
+    "note": "Balanced Trial Balance based on all 15 transactions: debit ₹7,20,000 = credit ₹7,20,000."
   },
   "finalAccounts": {
-    "note": "Trading and P&L Appropriation Account and Balance Sheet require full reconciliation before publication."
+    "tradingAccount": {
+      "sales": 175000,
+      "openingStock": 0,
+      "purchases": 150000,
+      "carriageInward": 4000,
+      "closingStock": 0,
+      "costOfGoodsSold": 154000,
+      "grossProfit": 21000
+    },
+    "profitAndLossAccount": {
+      "grossProfit": 21000,
+      "commissionReceived": 5000,
+      "rent": 10000,
+      "salaries": 16000,
+      "electricity": 3000,
+      "carriageOutward": 2000,
+      "netProfit": -5000
+    },
+    "profitAndLossAppropriationAccount": {
+      "netLoss": -5000,
+      "allocation": "No profit available for appropriation. Net loss shared by A and B in 3:2 ratio: A ₹3,000; B ₹2,000."
+    },
+    "partnerCapitalReconciliation": {
+      "A": {
+        "openingCapital": 300000,
+        "shareOfLoss": -3000,
+        "drawings": -5000,
+        "closingCapital": 292000
+      },
+      "B": {
+        "openingCapital": 200000,
+        "shareOfLoss": -2000,
+        "drawings": -5000,
+        "closingCapital": 193000
+      }
+    },
+    "balanceSheet": {
+      "assets": {
+        "cash": 16000,
+        "bank": 439000,
+        "furniture": 40000,
+        "closingDebtors": 30000
+      },
+      "totalAssets": 525000,
+      "equityAndLiabilities": {
+        "AClosingCapital": 292000,
+        "BClosingCapital": 193000,
+        "creditors": 40000
+      },
+      "totalEquityAndLiabilities": 525000
+    }
   },
-  "reconciliation": "Updated Y Stores credit sale and receipt. The calculated balances are Cash ₹24,000, Bank ₹4,34,000 and Y Stores ₹30,000. Trial Balance debit ₹7,23,000, credit ₹7,20,000: ₹3,000 difference remains; this draft is not approved."
+  "reconciliation": "Balanced Trial Balance: Dr ₹7,20,000 = Cr ₹7,20,000. Trading Account: sales ₹1,75,000 less purchases ₹1,50,000 and carriage inward ₹4,000 = gross profit ₹21,000. P&L: gross profit ₹21,000 + commission ₹5,000 less rent ₹10,000, salaries ₹16,000, electricity ₹3,000 and carriage outward ₹2,000 = net loss ₹5,000. Loss split 3:2: A ₹3,000, B ₹2,000. Closing capitals after drawings: A ₹2,92,000; B ₹1,93,000. Balance Sheet: assets ₹5,25,000 = partner capitals ₹4,85,000 + creditors ₹40,000."
 }

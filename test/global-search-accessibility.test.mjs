@@ -12,12 +12,12 @@ test("global search exposes a modal dialog and labelled result list", () => {
 });
 
 test("keyboard navigation has a focus trap, active descendant and Enter activation", () => {
-  assert.match(source, /if \(e\.key === "Tab"\)/);
-  assert.match(source, /focusable\?\.\[0\]/);
+  assert.match(source, /if \(event\.key === "Tab"\)/);
+  assert.match(source, /const first = focusable\[0\]/);
   assert.match(source, /last\.focus\(\)/);
   assert.match(source, /aria-activedescendant=/);
-  assert.match(source, /e\.key === "Enter"/);
-  assert.match(source, /router\.push\(selected\.href\)/);
+  assert.match(source, /event\.key === "Enter"/);
+  assert.match(source, /openResult\(activeResult\)/);
 });
 
 test("search result controls expose selected state and visible keyboard focus", () => {

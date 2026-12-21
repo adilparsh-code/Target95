@@ -7,10 +7,10 @@
   "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class X Mathematics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class X Mathematics syllabus (official-verified baseline, examination year 2027). Worked examples and keyed answers have undergone internal checks; this statement is not an independent external teacher sign-off. No board examination paper was consulted, so every question is original practice and not a previous year question."
   },
   "overview": {
-    "intro": "A quadratic equation is one in which the variable appears with power two as its highest power, and its standard form is a x squared plus b x plus c equals zero with a not equal to zero. Unlike a linear equation it generally has two solutions, sometimes the same one twice, and sometimes none at all among the real numbers. This chapter develops two methods of solution that complement each other. Factorisation is fast whenever the roots are simple, and it trains the pattern recognition that later algebra depends on. The quadratic formula works always, and its numerator and denominator encode everything about the roots. Between them sits the discriminant, b squared minus four a c, which predicts the number and type of roots before any solving begins. Word problems close the chapter by showing where quadratics come from in the first place.",
+    "intro": "A quadratic equation is one in which the variable appears with power two as its highest power, and its standard form is a x squared plus b x plus c equals zero with a not equal to zero. Unlike a linear equation it generally has two solutions, sometimes the same one twice, and sometimes none at all among the real numbers. This chapter develops two methods of solution that complement each other. Factorisation is fast whenever the roots are simple, and it trains the pattern recognition that later algebra depends on. The quadratic formula provides a systematic method for finding the roots, while the discriminant tells us whether those roots are real. Between them sits the discriminant, b squared minus four a c, which predicts the number and type of roots before any solving begins. Word problems close the chapter by showing where quadratics come from in the first place.",
     "facts": [
       {
         "label": "Standard form",
@@ -25,7 +25,7 @@
         "value": "b² − 4ac: positive gives two distinct real roots, zero gives equal roots, negative gives no real roots"
       },
       {
-        "label": "Sum and product of roots",
+        "label": "Enrichment: sum and product of roots",
         "value": "Sum = −b/a and product = c/a for ax² + bx + c = 0"
       }
     ]
@@ -35,7 +35,7 @@
     "Solve a quadratic equation by factorisation and verify both roots by substitution.",
     "Apply the quadratic formula, computing the discriminant first and simplifying the radical carefully.",
     "Use the discriminant to state in advance how many real roots an equation has.",
-    "Relate the sum and product of the roots to the coefficients and use them to check a factorisation.",
+    "Optional enrichment: use the sum and product of the roots to check solutions and factorisations.",
     "Translate a word problem into a quadratic equation, solve it, and reject any root that the context does not permit."
   ],
   "learn": [
@@ -215,13 +215,13 @@
           ],
           "rows": [
             [
-              "Positive and a perfect square",
+              "Positive rational square (for rational coefficients)",
               "Two distinct real, rational",
               "Yes, by factorisation",
               "Crosses the x axis twice"
             ],
             [
-              "Positive but not a perfect square",
+              "Positive, not a rational square (for rational coefficients)",
               "Two distinct real, irrational",
               "Not with rational factors",
               "Crosses the x axis twice"
@@ -235,7 +235,7 @@
             [
               "Negative",
               "No real root",
-              "No",
+              "No factorisation into real linear factors",
               "Lies wholly above or below the axis"
             ]
           ]
@@ -253,23 +253,23 @@
             },
             {
               "text": "State the nature of the roots of 4x squared plus kx plus 9 equals zero, and find k for equal roots.",
-              "note": "D = k squared - 144. For equal roots k squared = 144, so k = 12 or k = -12. For any other k the discriminant is positive and the roots are distinct and real."
+              "note": "D = k² − 144 = (k − 12)(k + 12). Equal roots require D = 0, so k = 12 or k = −12. If k > 12 or k < −12, then D > 0 and there are two distinct real roots. If −12 < k < 12, then D < 0 and there are no real roots. This gives all three cases; for example, k = 13 gives D = 25, while k = 0 gives D = −144."
             }
           ]
         },
         {
           "type": "paragraph",
-          "text": "The perfect-square refinement of the positive case is worth carrying, because it tells you which method to reach for. A positive discriminant that happens to be a perfect square, such as one, sixteen or twenty five, yields rational roots and therefore a factorisation exists; a positive non-square such as seven yields irrational roots and only the formula will find them. Candidates who attempt factorisation on an equation with an irrational discriminant waste time hunting for a pair of numbers that does not exist. Compute D first, classify, and only then choose the method."
+          "text": "For a quadratic with rational coefficients, this refinement helps distinguish rational from irrational roots. If D is positive and is the square of a rational number, the formula gives two distinct rational roots and the quadratic can be factorised into rational linear factors. If D is positive but is not a rational square, the roots are irrational and no factorisation into rational linear factors exists. Among the two methods listed in the ICSE syllabus, use the quadratic formula to obtain those exact irrational roots. Compute D first, classify it, and then choose the method."
         }
       ]
     },
     {
       "id": "sum-and-product-of-roots",
-      "title": "Using the sum and product of the roots",
+      "title": "Extension: using the sum and product of the roots",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Substituting the two roots into the quadratic formula and adding them reveals a striking simplification: the radical cancels, leaving the sum of the roots equal to minus b divided by a. Multiplying them likewise gives c divided by a. These two relations hold for every quadratic, regardless of whether the roots are rational, and they provide both a checking device and a route to problems that ask about the roots without requiring them individually. A factorisation can be confirmed in seconds, an equation can be reconstructed from a stated pair of roots, and expressions such as one over alpha plus one over beta can be evaluated without ever finding alpha and beta."
+          "text": "Optional enrichment: the explicit ICSE Class X 2027 quadratic-equation syllabus bullets require nature of roots, solving by factorisation, solving by formula, and simple quadratic-equation problems. The sum-and-product relations below are included as an extra checking tool; learn the core syllabus methods first. Adding the two roots from the quadratic formula cancels the radical and leaves the sum equal to minus b divided by a. Multiplying them gives c divided by a. These relations are useful for checking solutions and exploring expressions involving the roots."
         },
         {
           "type": "examples",
@@ -465,7 +465,7 @@
   ],
   "keyPoints": [
     "A quadratic equation in one variable has the form ax² + bx + c = 0, where a ≠ 0.",
-    "Roots/solutions are values of x satisfying the equation; methods include factorisation, completing the square, and quadratic formula.",
+    "For the ICSE Class X 2027 syllabus, solve quadratic equations by factorisation and by using the quadratic formula. Completing the square is not listed as a required method in this syllabus.",
     "Quadratic formula: x = [−b ± √(b² − 4ac)] / (2a).",
     "Discriminant D = b² − 4ac determines nature of roots: D > 0 two distinct real roots, D = 0 two equal real roots, D < 0 no real roots.",
     "If roots are α and β, then α + β = −b/a and αβ = c/a (for ax² + bx + c = 0).",
@@ -480,8 +480,8 @@
     "Compute D = b² − 4ac accurately; state nature of roots based on its sign/value.",
     "Show full substitution into the quadratic formula and simplify where required.",
     "When factorising, verify by expansion or by checking sum/product of numbers.",
-    "Use sum and product of roots for quick checks or to form equations without solving explicitly.",
-    "In application problems, define the variable, form a correct quadratic, solve, and select valid √(s).",
+    "Optional enrichment: sum-and-product identities can be used to cross-check roots; the listed syllabus methods are factorisation and the quadratic formula.",
+    "In application problems, define the variable, form a correct quadratic, solve, and select only the solution(s) that satisfy the stated context.",
     "For parameter questions (find m, k, c), use conditions like equal roots (D=0) or given root substitution.",
     "Present final roots clearly and in required form."
   ],
@@ -531,8 +531,8 @@
       "word": "Standard form"
     },
     {
-      "meaning": "A mathematically obtained root rejected because it does not fit problem conditions.",
-      "word": "Invalid √(context)"
+      "meaning": "A mathematically obtained root that must be rejected because it does not satisfy the conditions of the word problem.",
+      "word": "Inadmissible root"
     }
   ],
   "questions": [
@@ -756,7 +756,7 @@
       "difficulty": "medium",
       "marks": 2,
       "origin": "practice",
-      "prompt": "A discriminant of 25 tells you that the roots are:",
+      "prompt": "For a quadratic equation with rational coefficients, a discriminant of 25 tells you that the roots are:",
       "options": [
         "Two equal real numbers",
         "Two distinct real and irrational numbers",
@@ -807,7 +807,7 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "Explain how the discriminant predicts whether a quadratic can be factorised over the rationals. Apply your answer to x² − 2x − 4 = 0 and x² − 4x + 4 = 0.",
+      "prompt": "For each of the following quadratic equations with integer coefficients, explain how the discriminant tells you whether it can be factorised into linear factors with rational coefficients: x² − 2x − 4 = 0 and x² − 4x + 4 = 0.",
       "answer": "The first has discriminant 20, positive but not a perfect square, so its roots are irrational and no rational factorisation exists. The second has discriminant 0, so it is a perfect square: (x − 2)² = 0, with the repeated root x = 2.",
       "explanation": "Factorisation over the rationals exists exactly when the discriminant is a perfect square, because the quadratic formula then produces rational roots. For x² − 2x − 4, D = (−2)² − 4(1)(−4) = 4 + 16 = 20, positive but not a perfect square, so the roots 1 ± √5 are irrational and no rational factorisation exists. For x² − 4x + 4, D = (−4)² − 4(1)(4) = 16 − 16 = 0, and the expression is (x − 2)², with the repeated root x = 2.",
       "commonMistake": "Attempting factorisation on the first equation and hunting indefinitely for a pair of numbers that cannot exist."

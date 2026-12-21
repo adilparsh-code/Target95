@@ -120,93 +120,189 @@
     [
       "Cash",
       "Dr",
-      "1,11,000"
+      211000
     ],
     [
       "Bank",
       "Dr",
-      "2,34,000"
+      184000
     ],
     [
       "Furniture",
       "Dr",
-      "60,000"
+      60000
     ],
     [
       "Purchases",
       "Dr",
-      "2,00,000"
+      200000
     ],
     [
       "Carriage Inward",
       "Dr",
-      "5,000"
+      5000
     ],
     [
       "Rent",
       "Dr",
-      "12,000"
-    ],
-    [
-      "Advertising",
-      "Dr",
-      "6,000"
-    ],
-    [
-      "Electricity",
-      "Dr",
-      "4,000"
+      12000
     ],
     [
       "Salaries",
       "Dr",
-      "18,000"
+      18000
+    ],
+    [
+      "Electricity",
+      "Dr",
+      4000
+    ],
+    [
+      "Advertising",
+      "Dr",
+      6000
     ],
     [
       "Drawings",
       "Dr",
-      "10,000"
-    ],
-    [
-      "Capital",
-      "Cr",
-      "5,00,000"
-    ],
-    [
-      "Sales",
-      "Cr",
-      "2,00,000"
-    ],
-    [
-      "Rohan Traders",
-      "Cr",
-      "50,000"
+      10000
     ],
     [
       "Neha Stores",
       "Dr",
-      "40,000"
+      40000
+    ],
+    [
+      "Capital",
+      "Cr",
+      500000
+    ],
+    [
+      "Sales",
+      "Cr",
+      200000
+    ],
+    [
+      "Rohan Traders",
+      "Cr",
+      50000
     ]
   ],
   "trialBalance": {
-    "debitTotal": 601000,
+    "debitTotal": 750000,
     "creditTotal": 750000,
-    "note": "Balances above must be adjusted for debtor/creditor net positions; see final reconciliation. Trial Balance is a skeletal account list, not independently balanced in this simplified illustration."
+    "balances": [
+      [
+        "Cash",
+        "Dr",
+        211000
+      ],
+      [
+        "Bank",
+        "Dr",
+        184000
+      ],
+      [
+        "Furniture",
+        "Dr",
+        60000
+      ],
+      [
+        "Purchases",
+        "Dr",
+        200000
+      ],
+      [
+        "Carriage Inward",
+        "Dr",
+        5000
+      ],
+      [
+        "Rent",
+        "Dr",
+        12000
+      ],
+      [
+        "Salaries",
+        "Dr",
+        18000
+      ],
+      [
+        "Electricity",
+        "Dr",
+        4000
+      ],
+      [
+        "Advertising",
+        "Dr",
+        6000
+      ],
+      [
+        "Drawings",
+        "Dr",
+        10000
+      ],
+      [
+        "Neha Stores",
+        "Dr",
+        40000
+      ],
+      [
+        "Capital",
+        "Cr",
+        500000
+      ],
+      [
+        "Sales",
+        "Cr",
+        200000
+      ],
+      [
+        "Rohan Traders",
+        "Cr",
+        50000
+      ]
+    ],
+    "note": "Balanced Trial Balance prepared from the 15 transactions. Cash ₹2,11,000 and Bank ₹1,84,000 are calculated by account-by-account posting. Debtor ₹40,000 and creditor ₹50,000 are closing balances."
   },
   "finalAccounts": {
-    "grossProfit": -5000,
-    "netProfit": -45000,
-    "closingCapital": 445000,
-    "assets": {
-      "Cash": 111000,
-      "Bank": 234000,
-      "Furniture": 60000,
-      "Debtors": 40000
+    "tradingAccount": {
+      "sales": 200000,
+      "openingStock": 0,
+      "purchases": 200000,
+      "carriageInward": 5000,
+      "closingStock": 0,
+      "costOfGoodsSold": 205000,
+      "grossLoss": 5000
     },
-    "liabilities": {
-      "Creditors": 50000
+    "profitAndLossAccount": {
+      "grossLoss": 5000,
+      "rent": 12000,
+      "salaries": 18000,
+      "electricity": 4000,
+      "advertising": 6000,
+      "netLoss": 45000
     },
-    "balanceSheetTotalAssets": 445000
+    "capitalReconciliation": {
+      "openingCapital": 500000,
+      "addNetLoss": -45000,
+      "lessDrawings": 10000,
+      "closingCapital": 445000
+    },
+    "balanceSheet": {
+      "assets": {
+        "cash": 211000,
+        "bank": 184000,
+        "furniture": 60000,
+        "closingDebtors": 40000
+      },
+      "totalAssets": 495000,
+      "equityAndLiabilities": {
+        "closingCapital": 445000,
+        "creditors": 50000
+      },
+      "totalEquityAndLiabilities": 495000
+    }
   },
-  "reconciliation": "This dataset is provisional and not suitable for publication: the opening capital/bank movements, cash/bank ledger and final accounts need full line-by-line posting before approval."
+  "reconciliation": "Balanced Trial Balance: Dr ₹7,50,000 = Cr ₹7,50,000. Trading Account gives gross loss ₹5,000. Net loss = ₹5,000 + ₹12,000 + ₹18,000 + ₹4,000 + ₹6,000 = ₹45,000. Closing capital ₹4,45,000. Balance Sheet totals ₹4,95,000 on each side. Closing cash ₹2,11,000; bank ₹1,84,000; debtor ₹40,000; creditor ₹50,000."
 }

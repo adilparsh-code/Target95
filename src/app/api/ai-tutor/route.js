@@ -145,8 +145,12 @@ export async function POST(request) {
 
   let input;
   try {
+    const contentLength = request.headers.get("content-length");
+    if (contentLength && Number(contentLength) > AI_TUTOR_LIMITS.bodyBytes) {
+      return NextResponse.json({ ok: false, status: "invalid_request", error: "The request body is too large." }, { status: 413 });
+    }
     const rawBody = await request.text();
-    input = parseAITutorRequest(rawBody, request.headers.get("content-length"));
+    input = parseAITutorRequest(rawBody, contentLength);
   } catch (error) {
     const status = error instanceof SyntaxError ? 400 : error instanceof RangeError ? 413 : 400;
     return NextResponse.json({ ok: false, status: "invalid_request", error: error.message || "Invalid request." }, { status });

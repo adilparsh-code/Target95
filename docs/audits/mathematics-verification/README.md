@@ -31,6 +31,7 @@ Each row includes the question ID, chapter, type, difficulty, marks, prompt, sto
 - ISC XI second batch: Complex Numbers 14/14 pass; Quadratic Equations 14/14 pass; Linear and Quadratic Inequalities 14/14 pass. Total 42 passes, no defects.
 - ISC XI third batch: Permutations and Combinations 14/14 pass; Binomial Theorem 14/14 pass; Sequences and Series 14/14 pass. Total 42 passes, no defects.
 - ISC XI fourth batch: Straight Line 14/14 pass; Circles 14/14 pass; Conic Sections 14/14 pass. Total 42 passes, no defects.
+- ISC XI fifth batch: Introduction to 3D Geometry 14/14 pass; Limits 14/14 pass; Derivatives 14/14 pass. Total 42 passes, no defects.
 
 - ICSE IX first batch: 73 passes, 4 defects and 1 needs-review out of 78 questions.
 - ICSE IX second batch: Rational and Irrational Numbers 25/28 pass with 3 defects; Expansions 30/30 pass; Factorisation 29/30 pass with 1 defect. Total: 84 passes, 4 defects out of 88. Fixes are in PR #210.
@@ -65,7 +66,7 @@ Detailed notes: `icse-class-x-first-batch-review.md`.
 
 ## What these checks do not establish
 
-**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); ICSE X has no unreviewed questions in this first pass; ICSE IX has no unreviewed questions in this first pass. Across the 936 questions examined so far, 907 are passes, 24 are defects and 5 are needs-review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
+**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); ICSE X has no unreviewed questions in this first pass; ICSE IX has no unreviewed questions in this first pass. Across the 978 questions examined so far, 949 are passes, 24 are defects and 5 are needs-review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
 
 The next review pass must recompute results independently, check explanations and assumptions (including units, domains, rounding, diagrams and edge cases), and record exact evidence per question. Diagram-dependent or ambiguous items must remain `NEEDS_REVIEW` until reviewed by a qualified human.
 

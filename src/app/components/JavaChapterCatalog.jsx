@@ -29,8 +29,8 @@ export default function JavaChapterCatalog({ subject, className = null }) {
   const totals = useMemo(() => {
     const completed = progress.reduce((total, item) => total + item.completed, 0);
     const questions = subject.chapters.reduce((total, chapter) => total + (Number.isFinite(chapter.questionCount) ? Math.max(0, chapter.questionCount) : 0), 0);
-    const next = progress.flatMap(({ chapter }) => chapter.questions.map((question) => ({ ...question, chapterSlug: chapter.slug }))).find((question) => !isCompleted({ chapter: question.chapterSlug, questionId: question.id }));
-    return { completed, questions, percentage: questions ? Math.round((completed / questions) * 100) : 0, next };
+    const next = progress.flatMap(({ chapter }) => (Array.isArray(chapter.questions) ? chapter.questions : []).map((question) => ({ ...question, chapterSlug: chapter.slug }))).find((question) => !isCompleted({ chapter: question.chapterSlug, questionId: question.id }));
+    return { completed, questions, percentage: questions > 0 ? Math.min(100, Math.round((completed / questions) * 100)) : 0, next };
   }, [isCompleted, progress, subject.chapters]);
   // When every question is done there is no "next" question. Linking back to this same
   // page made the button look broken, so send the student to the first chapter to revise.

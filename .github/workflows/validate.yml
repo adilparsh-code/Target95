@@ -41,6 +41,9 @@ jobs:
         shell: bash
         run: npm run validate:data
 
+      - name: Validate BoardPrep migration counts and chapter records
+        run: npm run validate:boardprep
+
       - name: Audit chapter content
         shell: bash
         run: npm run audit:chapters

@@ -4,10 +4,10 @@
   "title": "Electromagnetic Induction and Alternating Currents",
   "kind": "physics",
   "tagline": "Faraday's and Lenz's laws, self and mutual induction, eddy currents, the AC generator and transformer, and the steady-state behaviour of resistors, inductors and capacitors in AC circuits.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Physics syllabus, subject code 861, examination year 2027, academic session 2026-27. The topic coverage follows the official CISCE syllabus unit Electromagnetic Induction and Alternating Currents. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "thirdParty": "Mapped directly to the official CISCE ISC Examination Year 2027 Physics syllabus (subject code 861): https://cisce.org/wp-content/uploads/2026/02/ISC-2027-Physics.pdf. The study material and all practice questions are original Target95 content; no past-paper provenance is claimed.",
+    "boardprep": "Internally audited and revised for ISC 2027 scope, SI units, derivation depth, diagram/graph expectations, worked numerical method and board-style assessment. Independent external Physics-teacher sign-off remains separate."
   },
   "overview": {
     "intro": "This unit joins two ideas that are physically continuous but are often examined separately: the generation of an electromotive force by a changing magnetic environment, and the steady behaviour of circuits supplied by an alternating source. The chapter begins with magnetic flux as the quantity that links a circuit to a magnetic field, then states Faraday's laws of electromagnetic induction and Lenz's law, which gives induction its sign and its physical sense as a tendency to oppose the change that produced it. From there the chapter moves to inductance as the circuit's memory of current: self-inductance and mutual inductance, the energy stored in a magnetic field, eddy currents and their uses and losses, the AC generator as a direct application of Faraday's law, and the transformer as the device that transfers energy between circuits by mutual induction. The second half treats alternating currents and AC circuits: the sinusoidal voltage and current, the reactances of an inductor and a capacitor, the phase differences they introduce, the series LCR circuit with its resonance and Q-factor, and the power consumed in an AC circuit with its power factor.",
@@ -17,8 +17,8 @@
         "value": "Electromagnetic Induction and Alternating Currents"
       },
       {
-        "label": "Theory marks in unit",
-        "value": "Included in the 70-mark theory structure; UNVERIFIED against the CISCE PDF"
+        "label": "Official combined theory weightage",
+        "value": "16 marks jointly with Magnetic Effects of Current and Magnetism in the 70-mark theory paper"
       },
       {
         "label": "Magnetic flux",
@@ -425,6 +425,10 @@
               "Current increased"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For an ideal transformer, V_s/V_p = N_s/N_p and I_s/I_p = N_p/N_s. A step-up transformer raises voltage and lowers current; a step-down transformer does the reverse. In a real transformer, copper loss, eddy-current loss, hysteresis loss and flux leakage reduce efficiency. Laminated soft-iron cores reduce eddy currents, low-hysteresis core material reduces hysteresis loss, and thick low-resistance windings reduce copper loss. Transformers enable efficient long-distance transmission by raising voltage and reducing I²R line losses."
         }
       ]
     },
@@ -579,6 +583,14 @@
               "Yes, current maximum at omega_0"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In a pure resistor, V and I are in phase; in a pure inductor, current lags voltage by π/2; in a pure capacitor, current leads voltage by π/2. For a series LCR circuit, Z = √[R² + (X_L − X_C)²], tanφ = (X_L − X_C)/R and I_rms = V_rms/Z. At resonance X_L = X_C, so Z = R, current is maximum and the power factor is 1. The resonance frequency is f₀ = 1/(2π√LC)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The power factor is cosφ = R/Z. Average power is P_avg = V_rms I_rms cosφ = I_rms²R. A pure inductor or pure capacitor has φ = 90° and zero average real power; this is called wattless current. A choke coil is a high-inductance, low-resistance coil used to limit AC current with comparatively small power loss. The quality factor Q of a series LCR circuit measures the sharpness of resonance; Q = ω₀L/R = 1/(ω₀CR). The bandwidth is the separation between the half-power frequencies and, for a series circuit, Δf = f₀/Q. No derivation of Q or bandwidth is required by the syllabus."
         }
       ]
     },
@@ -1120,7 +1132,7 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "The capacitance of a capacitor in AC is most effective at opposing the current at ______ frequencies.",
+      "prompt": "A capacitor's capacitive reactance is largest at ______ frequencies.",
       "answer": "low",
       "explanation": "Capacitive reactance X_C = 1/(omega C) is large at low frequencies and small at high frequencies, so a capacitor opposes low-frequency current more than high-frequency current.",
       "commonMistake": "Confusing the behaviour of a capacitor with that of an inductor, which opposes high frequencies."

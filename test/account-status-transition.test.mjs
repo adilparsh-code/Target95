@@ -472,6 +472,8 @@ describe("isAuthInfrastructureError", () => {
       "auth/too-many-requests",
       "auth/internal-error",
       "auth/network-request-failed",
+      "app/network-error",
+      "app/network-timeout",
       "firestore/unavailable",
       "firestore/deadline-exceeded",
       "unavailable",

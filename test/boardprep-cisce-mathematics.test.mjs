@@ -217,3 +217,33 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+
+test("ICSE IX mensuration q13 explicitly states how door and window openings are treated", () => {
+  const mensuration = readJson("icse/class-9/mathematics/chapters/mensuration.json");
+  const question = mensuration.questions.find((item) => item.id === "icse-9-math-q-men-13");
+  assert.ok(question, "the whitewashing-cost question must exist");
+  assert.match(question.prompt, /Ignore door and window openings/);
+  assert.match(question.explanation, /no door or window area is subtracted/);
+});
+
+test("ICSE IX trigonometry q03 states the acute-angle condition", () => {
+  const trigonometry = readJson("icse/class-9/mathematics/chapters/trigonometry.json");
+  const question = trigonometry.questions.find((item) => item.id === "icse-9-math-q-tan-03");
+  assert.ok(question, "the tangent-to-sine MCQ must exist");
+  assert.match(question.prompt, /θ is acute/);
+});
+
+test("ICSE IX trigonometry q05 states the acute-angle condition for cotangent", () => {
+  const trigonometry = readJson("icse/class-9/mathematics/chapters/trigonometry.json");
+  const question = trigonometry.questions.find((item) => item.id === "icse-9-math-q-tan-05");
+  assert.ok(question, "the cosecant plus cotangent MCQ must exist");
+  assert.match(question.prompt, /θ is acute/);
+});
+
+test("ICSE IX trigonometry q21 states the acute-angle condition for positive cotangent", () => {
+  const trigonometry = readJson("icse/class-9/mathematics/chapters/trigonometry.json");
+  const question = trigonometry.questions.find((item) => item.id === "icse-9-math-q-tan-21");
+  assert.ok(question, "the cosecant-to-cotangent question must exist");
+  assert.match(question.prompt, /θ is acute/);
+});

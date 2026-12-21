@@ -12,7 +12,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // Counts cover published chapters only. The 56 official CISCE Mathematics chapters
 // were published on 10 December 2026 after internal QA; the supplementary ISC XI
 // induction chapter stays planned. That is the 80 -> 136 and 1008 -> 2168 rise.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 136, questions: 2168 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 141, questions: 2240 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

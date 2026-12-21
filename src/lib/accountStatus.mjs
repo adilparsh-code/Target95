@@ -430,3 +430,19 @@ export async function manageStudentAccountStatus({ db, auth, uid, target, actorU
   }
   return { status: 503, body: { success: false, error: "Could not start the status change. No changes were made. Please retry.", outcome: "lease_error", retryable: true } };
 }
+
+
+/** Firebase/Auth/Firestore outages mean identity could not be checked, not that credentials were rejected. */
+const AUTH_INFRASTRUCTURE_ERROR_CODES = new Set([
+  "auth/too-many-requests", "auth/internal-error", "auth/network-request-failed",
+  "app/invalid-credential", "app/no-app", "firestore/unavailable",
+  "firestore/deadline-exceeded", "unavailable", "deadline-exceeded",
+  "ECONNRESET", "ETIMEDOUT", "ENOTFOUND",
+]);
+
+export function isAuthInfrastructureError(error) {
+  const code = String(error?.code || "");
+  if (code.startsWith("FIREBASE_ADMIN_") || AUTH_INFRASTRUCTURE_ERROR_CODES.has(code)) return true;
+  if (["4", "8", "10", "13", "14"].includes(code)) return true;
+  return false;
+}

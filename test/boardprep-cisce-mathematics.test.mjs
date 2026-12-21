@@ -217,3 +217,14 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+
+test("ICSE X statistics q09 explicitly supplies the zero-frequency succeeding class for mode", () => {
+  const statistics = readJson("icse/class-10/mathematics/chapters/statistics.json");
+  const question = statistics.questions.find((item) => item.id === "icse-10-math-q-stats-09");
+  assert.ok(question, "the grouped-data mean/median/mode question must exist");
+  assert.match(question.prompt, /50–60/);
+  assert.match(question.prompt, /\| 0 \|/);
+  assert.match(question.explanation, /succeeding class 50–60 with frequency zero/);
+  assert.match(question.answer, /Mode = 41\.25/);
+});

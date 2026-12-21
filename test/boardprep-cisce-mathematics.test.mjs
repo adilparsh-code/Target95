@@ -133,7 +133,7 @@ test("ICSE IX Compound Interest MCQ answer text matches its keyed option", () =>
   const question = compound.questions.find((item) => item.id === "icse-9-math-q-ci-02");
   assert.ok(question, "the first-year simple/compound interest comparison must exist");
   assert.equal(question.options[question.correctIndex].trim().toLowerCase(), question.answer.trim().toLowerCase());
-  assert.equal(question.answer, "interest is paid only once in that year");
+  assert.equal(question.answer, "interest is calculated on the original principal for the first year");
 });
 
 test("negative-index explanation does not claim every result is below one", () => {

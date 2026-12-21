@@ -23,8 +23,8 @@ const CLASS_FILTERS = Object.freeze({
 const CBSE_SUBJECTS_BY_CLASS = Object.freeze({
   9: ["402"],
   10: ["402"],
-  11: ["083", "065", "802"],
-  12: ["083", "065", "802"],
+  11: ["083", "065", "802", "843"],
+  12: ["083", "065", "802", "843"],
 });
 
 const CISCE_SUBJECTS_BY_GROUP = Object.freeze({
@@ -43,6 +43,8 @@ function normalizeBoard(board, classInfo) {
   if (board === "CBSE" || classInfo?.group === "cbse") return "cbse";
   if (board === "ICSE") return "icse";
   if (board === "ISC") return "isc";
+  if (board === "CISCE" && classInfo?.group === "icse") return "icse";
+  if (board === "CISCE" && classInfo?.group === "isc") return "isc";
   if (board === "CISCE" || classInfo?.group === "icse" || classInfo?.group === "isc") return "cisce";
   return undefined;
 }

@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { GoogleAuthProvider, createUserWithEmailAndPassword, onAuthStateChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { getFirebaseInstance, isFirebaseConfigured } from "@/app/lib/firebase";
+import { createSessionError, isRetryableSessionError } from "@/lib/authSessionErrors.mjs";
 
 const AuthContext = createContext(null);
 
@@ -62,7 +63,7 @@ export function AuthProvider({ children }) {
       } catch {
         // Keep the safe generic message when the response is not JSON.
       }
-      throw new Error(message);
+      throw createSessionError(message, response.status);
     }
   };
 
@@ -87,6 +88,14 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
+      if (isRetryableSessionError(authError)) {
+        // Firebase Auth succeeded; only the server session service is
+        // temporarily unavailable. Keep the client identity and let the user
+        // retry session establishment instead of signing them out.
+        const message = authError.message;
+        setError(message);
+        return { success: false, message, retryable: true };
+      }
       try {
         const { auth } = getFirebaseInstance();
         if (auth?.currentUser) await signOut(auth);
@@ -175,6 +184,11 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
+      if (isRetryableSessionError(authError)) {
+        const message = authError.message;
+        setError(message);
+        return { success: false, message, retryable: true };
+      }
       try {
         const { auth } = getFirebaseInstance();
         if (auth?.currentUser) await signOut(auth);

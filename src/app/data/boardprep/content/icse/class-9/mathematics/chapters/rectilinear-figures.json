@@ -418,8 +418,8 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "Show that the diagonals of a parallelogram bisect each other.",
-      "answer": "Given: ABCD is a parallelogram with diagonals AC and BD. To prove: the diagonals bisect each other at O. Proof: join AC. In triangles ABC and CDA, AB = CD (opposite sides of a parallelogram), BC = AD (opposite sides), and angle ABC = angle CDA (alternate angles, since AB is parallel to DC and AC is a transversal). Therefore triangle ABC is congruent to triangle CDA by SAS. By corresponding parts of congruent triangles, angle BAC = angle DCA and angle BCA = angle DAC, so AC bisects both angles at A and C. Also, the two triangles on diagonal BD, namely ABD and CDB, are congruent by SAS in exactly the same way, so BD bisects both angles at B and D. Since both diagonals cut each other at O and O lies on the angle bisectors, AO = OC and BO = OD, so the diagonals bisect each other.",
-      "explanation": "Joining one diagonal splits the parallelogram into two triangles that are congruent by SAS, because two pairs of opposite sides are equal and the alternate angles from the parallel sides are equal. The corresponding parts then show each diagonal bisects the other.",
+      "answer": "Let O be the intersection of diagonals AC and BD. In triangles AOB and COD, AB = CD because opposite sides of a parallelogram are equal; ∠ABO = ∠CDO by alternate interior angles since AB ∥ CD and BD is a transversal; and ∠BAO = ∠DCO by alternate interior angles since AB ∥ CD and AC is a transversal. Therefore triangles AOB and COD are congruent by ASA. Corresponding parts give AO = OC and BO = OD. Hence the diagonals bisect each other at O.",
+      "explanation": "Use the two triangles formed around the intersection O. The two alternate-angle pairs come from the parallel sides AB and CD with transversals BD and AC, and the opposite sides AB and CD are equal. ASA congruence then gives both midpoint equalities directly.",
       "commonMistake": "Assuming the diagonals bisect each other in order to prove it, which is circular."
     },
     {
@@ -451,8 +451,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "A triangle and a parallelogram have the same base and lie between the same parallels. Show that the area of the triangle is half that of the parallelogram.",
-      "answer": "Draw a diagonal of the parallelogram from the end of the base opposite the third vertex of the triangle. This splits the parallelogram into two triangles with the same base and between the same parallels as the original triangle, so by the equal-area theorem the two triangles have equal area. Since the two together make up the parallelogram, each has half its area.",
-      "explanation": "The construction converts the problem into the equal-area theorem, which is the standard and expected argument.",
+      "answer": "Let the common base be b and the common perpendicular height between the two parallel lines be h. The triangle's area is (1/2)bh, while the parallelogram's area is bh. Therefore the triangle's area is exactly half the parallelogram's area.",
+      "explanation": "Both figures have the same base length and the same perpendicular height because they lie between the same parallels. Applying the two area formulae directly proves the ratio 1:2.",
       "commonMistake": "Saying the triangle has half the area because its height looks smaller, which is not a proof."
     },
     {

@@ -25,6 +25,7 @@ const CISCE_SUBJECT_FILTERS = Object.freeze({
   java: ["computer applications", "computer science"],
   "computer-applications": ["computer applications"],
   "computer-science": ["computer science"],
+  ai: ["artificial intelligence", "ai"],
 });
 
 function matchesCisceMetadata(chapter, filters) {
@@ -70,6 +71,7 @@ export function createInternalSearchAdapter(sources) {
     searchStudyContent,
     getStudyChapters,
     searchQuestions,
+    searchBoardPrepContent,
     getCBSEChapters,
     getCBSEPracticeQuestions,
   } = sources;
@@ -192,6 +194,10 @@ export function createInternalSearchAdapter(sources) {
           score: scoreFor(question.question, term),
         });
       }
+    }
+
+    for (const item of searchBoardPrepContent?.(term, filters) || []) {
+      results.push(item);
     }
 
     return buildSearchResponse({ query: parsed.query, internalResults: results });

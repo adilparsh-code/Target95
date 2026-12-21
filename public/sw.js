@@ -58,7 +58,7 @@ self.addEventListener('activate', (event) => {
         const keys = await cache.keys();
         await Promise.all(keys.filter((request) => {
           const url = new URL(request.url);
-          return url.origin === self.location.origin && isSessionBoundPath(url.pathname);
+          return url.origin === self.location.origin && (isSessionBoundPath(url.pathname) || url.pathname.startsWith("/api/"));
         }).map((request) => cache.delete(request)));
       }),
       // Take control of all clients immediately
@@ -151,12 +151,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // API-like requests / question data - stale while revalidate
-  if (
-    pathname.includes('/api/') ||
-    pathname.includes('/data/') ||
-    pathname.match(/\.json$/)
-  ) {
+  // API responses may contain account-specific data; never cache or replay them.
+  if (pathname.startsWith('/api/')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
+  // Public static data / question JSON may use stale-while-revalidate.
+  if (pathname.includes('/data/') || pathname.match(/\.json$/)) {
     event.respondWith(staleWhileRevalidate(event.request));
     return;
   }

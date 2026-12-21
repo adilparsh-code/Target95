@@ -221,7 +221,14 @@ jobs:
 
             app_pid="$(adb shell pidof com.target95.app 2>/dev/null | tr -d '\r' || true)"
             if [ -z "$app_pid" ]; then
-              echo "Target95 Android process exited after launch. Recent crash/WebView diagnostics:"
+              # Some Android images expose process listings more reliably than pidof.
+              app_pid="$(adb shell ps -A 2>/dev/null | awk '$NF ~ /^com\.target95\.app(:|$)/ { print $2; exit }' | tr -d '\r' || true)"
+            fi
+            if [ -z "$app_pid" ]; then
+              echo "Target95 process was not found after launch. Activity and exit diagnostics:"
+              adb shell dumpsys activity activities | grep -E -A 4 -B 2 "mResumedActivity|topResumedActivity|com.target95.app" || true
+              adb shell dumpsys activity exit-info com.target95.app || true
+              echo "Recent crash/WebView diagnostics:"
               grep -E -A 12 -B 6 "FATAL EXCEPTION|Process: com.target95.app|AndroidRuntime|chromium|Capacitor" artifacts/target95-emulator-logcat.txt | tail -n 240 || true
               exit 1
             fi

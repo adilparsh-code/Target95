@@ -217,3 +217,15 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+
+test("ICSE X coordinate reflection q07 explicitly asks for independent reflections", () => {
+  const coordinate = readJson("icse/class-10/mathematics/chapters/coordinate-geometry-reflection.json");
+  const question = coordinate.questions.find((item) => item.id === "icse-10-math-q-cg-07");
+  assert.ok(question, "the coordinate reflection question must exist");
+  assert.match(question.prompt, /original point/);
+  assert.match(question.prompt, /each of these reflections separately/);
+  assert.match(question.answer, /In the x-axis: minus three, minus four/);
+  assert.match(question.answer, /In the y-axis: three, four/);
+  assert.match(question.answer, /In the origin: three, minus four/);
+});

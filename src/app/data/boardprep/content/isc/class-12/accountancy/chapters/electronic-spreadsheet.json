@@ -10,20 +10,32 @@
     "boardprep": "Original study material written by Target95 for the CISCE ISC Class XII Accountancy syllabus (Unit 6 — Application of Electronic Spreadsheet, examination year 2028). All explanations, examples, questions and answers were written for this chapter. No textbook, guidebook, specimen paper or previous year question was copied."
   },
   "overview": {
-    "intro": "An electronic spreadsheet is a computer program that keeps data in a grid of rows and columns and calculates results with formulas. In the ISC 2028 syllabus this unit is small (3 marks) and focuses on two things: the concept, features, utility, merits and demerits of an electronic spreadsheet, and creating worksheets and charts (bar and pie charts) using Excel. You need to understand the ideas and write the steps clearly. The chapters on payroll, marks and journal worksheets and on DBMS are no longer part of the Class XII syllabus.",
+    "intro": "An electronic spreadsheet is software that organises data in a grid of rows and columns. In the ISC 2028 syllabus this unit carries 3 marks and focuses on the concept, features, utility, merits and demerits of spreadsheets, creating worksheets and entering data, and the basic steps for making bar and pie charts in Excel.",
     "facts": [
-      { "label": "Syllabus unit", "value": "Unit 6 — Application of Electronic Spreadsheet" },
-      { "label": "Marks", "value": "3 marks in Paper I" },
-      { "label": "Topics", "value": "Concept and features of electronic spreadsheet; creating worksheets and entering data; basic steps in creating bar and pie charts using Excel" },
-      { "label": "Examination year", "value": "2028" }
+      {
+        "label": "Syllabus unit",
+        "value": "Unit 6 — Application of Electronic Spreadsheet"
+      },
+      {
+        "label": "Marks",
+        "value": "3 marks in Paper I"
+      },
+      {
+        "label": "Topics",
+        "value": "Concept and features of electronic spreadsheet; creating worksheets and entering data; basic steps in creating bar and pie charts using Excel"
+      },
+      {
+        "label": "Examination year",
+        "value": "2028"
+      }
     ]
   },
   "learningOutcomes": [
     "Explain the meaning and features of an electronic spreadsheet.",
     "State the utility, merits and demerits of an electronic spreadsheet.",
-    "Describe how to create a worksheet and enter data, including simple formulas.",
+    "Describe the steps to create a worksheet and enter data.",
     "List the basic steps to create bar charts and pie charts using Excel.",
-    "Choose between a bar chart and a pie chart for a given accounting data."
+    "Choose an appropriate chart for a given set of accounting data."
   ],
   "learn": [
     {
@@ -32,41 +44,59 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "An electronic spreadsheet is software that shows a sheet of rows and columns on the computer screen. The rows are numbered and the columns are named with letters. The small box formed where a row and a column meet is called a cell. A cell can store a number, text or a formula. A formula is an instruction that starts with an equal sign, such as =B2+C2 or =SUM(B2:B10). When a value in a cell changes, the spreadsheet recalculates all formulas that use it. This makes the spreadsheet a powerful tool for accounting calculations, lists and charts."
+          "text": "An electronic spreadsheet is software that displays data in a grid of rows and columns. Each box where a row and column meet is a cell. A cell can contain a label, a number or calculated information. A workbook is the spreadsheet file and it can contain one or more worksheets. Spreadsheets help organise accounting information, perform calculations and present results clearly."
         },
         {
           "type": "bullets",
           "items": [
-            "A workbook is the file of a spreadsheet program. Each workbook can have several worksheets, and each worksheet is a grid of cells.",
-            "The cell reference gives the position of a cell, such as A1, B5 or C12. A range is a group of cells, such as B2:B10.",
-            "Features of an electronic spreadsheet: grid of rows and columns; storage of numbers, text and formulas; automatic recalculation; built-in functions such as SUM, AVERAGE, IF and COUNT; copying and filling formulas; formatting of cells; sorting and filtering of data; charts and graphs; and printing.",
-            "Utility for accounting: preparing schedules and lists, calculating totals, percentages and depreciation, comparing figures of two years, preparing simple budgets and presenting data with charts. It is also used to check the totals of the trial balance and to make working notes for final accounts.",
-            "Merits: fast and accurate calculations, automatic update when data changes, easy storage and editing, neat presentation, charts for comparison, and what-if analysis (changing a figure to see the effect on the result).",
-            "Demerits: the user must know the correct formulas and cell references; a wrong formula gives a wrong answer everywhere it is copied; data can be changed or deleted by mistake; the sheet can be corrupted or lost if not saved or backed up; it is not a full accounting system with built-in rules; and large workbooks may become slow and hard to check."
+            "A workbook is the file of a spreadsheet program. Each workbook can contain several worksheets.",
+            "A worksheet is a grid of rows and columns. Each box where a row and column meet is called a cell.",
+            "Features include an organised grid, storage of text and numerical data, calculation facilities, editing and formatting, charts and printing.",
+            "Utility in accounting includes preparing schedules and lists, organising financial data, comparing figures and presenting information through charts.",
+            "Merits include speed, easy editing, neat presentation, automatic updating of calculated results and clear charts.",
+            "Demerits include the risk of incorrect results from incorrect input, accidental changes, loss of unsaved data and the need for suitable software and user skill."
           ]
         },
         {
           "type": "table",
           "caption": "Merits and demerits of an electronic spreadsheet",
-          "columns": ["Merits", "Demerits"],
+          "columns": [
+            "Merits",
+            "Demerits"
+          ],
           "rows": [
-            ["Calculates totals and percentages automatically", "A wrong formula or reference gives a wrong result"],
-            ["Recalculates results when a figure changes", "Data can be changed or deleted by mistake"],
-            ["Stores and edits large lists neatly", "Data may be lost if the file is not saved or backed up"],
-            ["Presents data clearly with charts", "Charts can mislead if the wrong range or chart type is chosen"],
-            ["Supports what-if analysis and comparison", "It is not a complete accounting package and has no automatic double entry rules"]
+            [
+              "Organises data in rows and columns",
+              "Incorrect or incomplete data can lead to misleading results"
+            ],
+            [
+              "Makes calculations and updates results efficiently",
+              "Users must check the accuracy of the data entered"
+            ],
+            [
+              "Allows easy editing and formatting",
+              "Accidental changes may affect the worksheet"
+            ],
+            [
+              "Presents information through charts",
+              "A poorly selected chart can make comparisons unclear"
+            ],
+            [
+              "Stores worksheets for later use",
+              "Files can be lost if not saved or backed up"
+            ]
           ]
         },
         {
           "type": "examples",
           "items": [
             {
-              "text": "A student enters total marks in cell B10 with the formula =SUM(B2:B9). Later B3 is corrected from 45 to 55. What happens to B10?",
-              "note": "Cell B10 updates automatically to the new total because the formula is linked to the range B2:B9. This is automatic recalculation, an important feature of a spreadsheet."
+              "text": "A worksheet contains monthly expenses for rent, salaries, electricity and stationery. State one benefit of using a spreadsheet for this information.",
+              "note": "A spreadsheet keeps the figures in an organised table, makes them easy to edit and helps present the expenses clearly."
             },
             {
               "text": "Why should a spreadsheet user save and back up a workbook regularly?",
-              "note": "A spreadsheet file can be lost or damaged due to power failure, a computer fault, a virus or a mistake. Regular saving and a backup copy reduce the risk of losing the work."
+              "note": "A workbook may be lost or damaged because of power failure, a computer fault or accidental deletion. Saving and keeping a backup reduces the risk of losing the work."
             }
           ]
         }
@@ -78,45 +108,86 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Creating a worksheet means opening a blank workbook and filling the cells in a planned way. A good worksheet has a clear title, column headings in the first row, one record in each row below and totals or calculated results at the end. Labels and amounts are entered in separate cells so that the formulas can work on the numbers."
+          "text": "Creating a worksheet means opening a blank workbook and entering data in a planned layout. A good worksheet has a clear title, column headings and records arranged consistently in rows. Text labels and numerical amounts should be placed in suitable columns so that the information is easy to read and use."
         },
         {
           "type": "bullets",
           "items": [
-            "Step 1: open the spreadsheet program and a new blank workbook.",
-            "Step 2: type the title in the first row, such as 'Statement of Expenses for the month of March'.",
-            "Step 3: type the column headings in the next row, such as S. No., Particulars, Amount (Rs) and Remarks.",
-            "Step 4: enter one record in each row below the headings. Type numbers as numbers, not as text, so that they can be calculated.",
-            "Step 5: write the formulas in the result cells. For example, if amounts are in C2 to C6, type =SUM(C2:C6) in C7 to find the total.",
-            "Step 6: copy formulas down or across where the same calculation applies to many rows. A relative reference such as B2 changes when copied; an absolute reference such as $B$1 stays fixed.",
-            "Step 7: format the sheet: bold headings, borders, number format with commas and two decimals for amounts, and column widths wide enough to show the values.",
-            "Step 8: save the workbook with a clear file name. Use Print Preview to check that all columns fit on the page before printing."
+            "Step 1: open the spreadsheet program and create a new blank workbook.",
+            "Step 2: enter a suitable title for the worksheet.",
+            "Step 3: type clear column headings in the next row, such as Date, Particulars and Amount.",
+            "Step 4: enter each record in a separate row under the correct heading.",
+            "Step 5: check the entries for completeness and accuracy.",
+            "Step 6: format the worksheet with suitable headings, borders, number formats and column widths.",
+            "Step 7: save the workbook with a clear file name and use Print Preview before printing."
           ]
         },
         {
           "type": "table",
           "caption": "Simple worksheet of expenses with formulas",
-          "columns": ["Cell", "Particulars", "Amount (Rs)"],
+          "columns": [
+            "Cell",
+            "Particulars",
+            "Amount (Rs)"
+          ],
           "rows": [
-            ["A2 / C2", "Rent", "12,000"],
-            ["A3 / C3", "Salary", "25,000"],
-            ["A4 / C4", "Electricity", "3,000"],
-            ["A5 / C5", "Stationery", "2,000"],
-            ["A6 / C6", "Total", "=SUM(C2:C5)"],
-            ["A7 / C7", "Average", "=AVERAGE(C2:C5)"],
-            ["A8 / C8", "Highest expense", "=MAX(C2:C5)"]
+            [
+              "A1",
+              "Title",
+              "Monthly Expenses"
+            ],
+            [
+              "A2",
+              "Particulars",
+              "Rent"
+            ],
+            [
+              "B2",
+              "Amount (Rs)",
+              "12,000"
+            ],
+            [
+              "A3",
+              "Particulars",
+              "Salary"
+            ],
+            [
+              "B3",
+              "Amount (Rs)",
+              "25,000"
+            ],
+            [
+              "A4",
+              "Particulars",
+              "Electricity"
+            ],
+            [
+              "B4",
+              "Amount (Rs)",
+              "3,000"
+            ],
+            [
+              "A5",
+              "Particulars",
+              "Stationery"
+            ],
+            [
+              "B5",
+              "Amount (Rs)",
+              "2,000"
+            ]
           ]
         },
         {
           "type": "examples",
           "items": [
             {
-              "text": "Write the formula to add the amounts in cells C2 to C6 and the formula to find their average.",
-              "note": "Total: =SUM(C2:C6). Average: =AVERAGE(C2:C6). SUM adds all numbers in the range and AVERAGE divides their total by their count."
+              "text": "A student is asked to create a worksheet for the monthly expenses of a school. State the headings and the way the data should be entered.",
+              "note": "Use a clear title, then headings such as Expense Particulars and Amount. Enter each expense on a separate row under the correct heading."
             },
             {
-              "text": "In cell D2 the commission is 5% of sales in C2. How do you write the formula and copy it to D3, D4 and D5?",
-              "note": "Type =C2*5% in D2. Copy D2 and paste it in D3 to D5. Because C2 is a relative reference, it changes to C3, C4 and C5 in the copied formulas."
+              "text": "State two checks to make before saving a worksheet.",
+              "note": "Check that all records are entered under the correct headings and that the figures are complete and accurate. Also check that the worksheet is readable and properly formatted."
             }
           ]
         }
@@ -128,42 +199,56 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A chart is a picture of the data in a worksheet. Charts make comparison and trends easy to see. A bar chart uses bars of different lengths to compare values of different items. A pie chart divides a circle into slices to show how the whole amount is split among parts. In Excel, a chart is created from a selected range of cells and placed on the same sheet or on a separate chart sheet. In this syllabus you need the basic steps for bar and pie charts only."
+          "text": "A chart is a visual presentation of worksheet data. A bar chart uses bars to compare values for different items or periods. A pie chart divides a circle into slices to show how a total is shared among its parts. The ISC syllabus requires the basic steps for creating bar and pie charts in Excel."
         },
         {
           "type": "table",
           "caption": "Bar chart or pie chart: when to use which",
-          "columns": ["Basis", "Bar chart", "Pie chart"],
+          "columns": [
+            "Basis",
+            "Bar chart",
+            "Pie chart"
+          ],
           "rows": [
-            ["What it shows", "Comparison of values of different items", "Share of each part in the whole"],
-            ["Form", "Bars of different lengths, drawn vertically or horizontally", "A circle cut into slices"],
-            ["Best used when", "Two or more items or periods are compared, such as expenses of different months", "The parts add up to one total and you want to show their share, such as the share of each expense in total expenses"],
-            ["Note", "Can show many categories clearly", "Too many slices make the chart hard to read; useful for five or six parts"]
+            [
+              "What it shows",
+              "Comparison of values for different items or periods",
+              "Share of each part in a whole"
+            ],
+            [
+              "Form",
+              "Bars of different lengths",
+              "A circle divided into slices"
+            ],
+            [
+              "Best used when",
+              "Comparing expenses across months or departments",
+              "Showing each expense as a share of total expenses"
+            ]
           ]
         },
         {
           "type": "bullets",
           "items": [
-            "Step 1: select the data range that you want to show, including the column headings or row labels.",
-            "Step 2: click the Insert tab on the ribbon.",
-            "Step 3: for a bar chart, click the Insert Column Chart or Insert Bar Chart button and choose the type, such as a simple 2-D column chart or 2-D bar chart.",
-            "Step 4: for a pie chart, click the Insert Pie Chart button and choose a simple 2-D pie chart.",
-            "Step 5: check that the chart appears with the selected data. Use Select Data if a series or label is missing.",
-            "Step 6: add a chart title, axis titles for a bar chart, and data labels if needed.",
-            "Step 7: use the Chart Elements button to show or hide the legend and grid lines. A legend names the series or categories in the chart.",
-            "Step 8: change the chart style and colours if needed, move and resize the chart, then save the workbook and print the chart or the worksheet."
+            "Step 1: enter the categories and values in a worksheet with clear headings.",
+            "Step 2: select the data range, including the labels.",
+            "Step 3: click the Insert tab in Excel.",
+            "Step 4: choose a suitable Bar or Column Chart for comparing values, or a Pie Chart for showing parts of a whole.",
+            "Step 5: check that the chart displays the correct labels and values.",
+            "Step 6: add a suitable chart title and, where useful, a legend or data labels.",
+            "Step 7: save the workbook and check the chart in Print Preview."
           ]
         },
         {
           "type": "examples",
           "items": [
             {
-              "text": "A worksheet lists expenses of a month: rent Rs 12,000, salary Rs 25,000, electricity Rs 3,000 and stationery Rs 2,000. Which chart is best to show the share of each expense in total expenses, and which is best to compare expenses of three months?",
-              "note": "To show the share of each expense in total expenses use a pie chart, because the four parts make one whole. To compare each expense across three months use a bar chart, because many values must be compared side by side."
+              "text": "A worksheet lists rent, salary, electricity and stationery. Which chart is suitable for showing each expense as a share of total expenses, and which chart is suitable for comparing expenses across three months?",
+              "note": "Use a pie chart to show each expense as a share of one total. Use a bar chart to compare the expense values across three months."
             },
             {
-              "text": "List the steps to create a pie chart of the expenses given above in Excel.",
-              "note": "Select the range that contains the expense names and amounts with the heading. Click Insert, then the Insert Pie Chart button, and pick a 2-D pie chart. Add the chart title 'Expenses for the month'. Turn on data labels or the legend so that each slice is identified. Save and print the chart."
+              "text": "List the basic steps to create a pie chart of monthly expenses in Excel.",
+              "note": "Enter the expense names and amounts with headings, select the data range, click Insert, choose Pie Chart, check the labels and values, add a chart title, then save the workbook."
             }
           ]
         }
@@ -176,29 +261,28 @@
         {
           "type": "bullets",
           "items": [
-            "Step 1: read the question to see what is asked: meaning, features, merits, demerits, utility, formula, worksheet steps or chart steps.",
-            "Step 2: for theory questions, give one clear definition line and then the points asked. For 2 or 3 marks, two or three explained points are enough.",
-            "Step 3: for formula questions, write the formula exactly with the equal sign and cell references. State what the formula returns in one line.",
-            "Step 4: for worksheet steps, write them in the order you would do them in Excel: open workbook, type headings, enter data, write formula, copy, format, save and print.",
-            "Step 5: for chart questions, first decide the chart type. Use a bar chart for comparison and a pie chart for parts of a whole. Then write the Excel steps from selecting the range to printing the chart.",
-            "Step 6: include one practical detail in chart answers: chart title, legend, data labels or axis titles. These details show that you know the chart tools.",
-            "Step 7: check for the easy slip-ups: forgetting the = sign, selecting numbers without headings, or calling a cell reference a formula."
+            "Step 1: identify whether the question asks for the meaning, features, utility, merits, demerits, worksheet steps or chart steps.",
+            "Step 2: for a theory question, give a clear definition and the number of points required by the marks.",
+            "Step 3: for worksheet questions, write the steps in order: open workbook, add title and headings, enter records, check, format and save.",
+            "Step 4: for chart questions, select the labelled data range, use Insert, choose the suitable chart and check the labels.",
+            "Step 5: use a bar chart for comparison and a pie chart for parts of one whole.",
+            "Step 6: keep chart titles and legends clear so the information can be understood."
           ]
         },
         {
           "type": "examples",
           "items": [
             {
-              "text": "A worksheet has sales in B2 to B4 and costs in C2 to C4. Profit is sales minus cost. Write the formula in D2 and explain what happens when it is copied to D3 and D4.",
-              "note": "Type =B2-C2 in D2. When copied to D3 it becomes =B3-C3 and in D4 it becomes =B4-C4, because B2 and C2 are relative references that change row by row."
+              "text": "A worksheet contains monthly sales and expenses for three months. Describe how you would organise the data before creating a bar chart.",
+              "note": "Create a workbook, add a title, use clear headings for Month, Sales and Expenses, enter one month per row, check the figures and select the labelled data range before inserting a bar chart."
             },
             {
               "text": "Name any two features of an electronic spreadsheet.",
-              "note": "1. Automatic recalculation: results update when a cell value changes. 2. Built-in functions: functions such as SUM, AVERAGE and IF perform calculations without long formulas."
+              "note": "1. Data is organised in rows and columns. 2. Worksheets can be edited and formatted, and the information can be presented through charts."
             },
             {
-              "text": "Which chart would you use to show the breakup of total expenses of a firm into rent, salary, transport and stationery? Give one reason and the first two Excel steps.",
-              "note": "Use a pie chart because the four expenses are parts of one total. Step 1: select the range with the expense names and amounts, including the heading. Step 2: click the Insert tab and then the Insert Pie Chart button, and choose a 2-D pie chart."
+              "text": "Which chart would you use to show the breakup of total expenses into rent, salary, transport and stationery? Give one reason and the first two Excel steps.",
+              "note": "Use a pie chart because the four expenses are parts of one total. First enter the category names and amounts with headings; then select the labelled data range and click Insert to choose a pie chart."
             }
           ]
         }
@@ -206,36 +290,63 @@
     }
   ],
   "keyPoints": [
-    "An electronic spreadsheet is software that stores data in a grid of rows and columns and calculates with formulas.",
-    "A cell is the meeting point of a row and a column, and a range is a group of cells.",
-    "A formula starts with = and can use cell references and functions such as SUM, AVERAGE, IF and COUNT.",
-    "Automatic recalculation is a key feature: results update when the data changes.",
-    "Merits include speed, accuracy, easy editing, neat presentation, charts and what-if analysis.",
-    "Demerits include wrong formulas giving wrong results, accidental changes, risk of data loss and lack of built-in accounting rules.",
-    "A worksheet is created by adding a title and headings, entering one record per row, writing formulas, formatting and saving.",
-    "Relative references change when copied; absolute references with a dollar sign stay fixed.",
-    "A bar chart compares values of different items, while a pie chart shows the share of each part in the whole.",
-    "In Excel, a chart is created by selecting the data and using the chart buttons on the Insert tab, then adding a title, legend and data labels."
+    "An electronic spreadsheet organises data in a grid of rows and columns.",
+    "A workbook is a file that can contain one or more worksheets.",
+    "Features include data organisation, editing, formatting, calculations and chart presentation.",
+    "Utility includes preparing schedules, organising accounting information and comparing figures.",
+    "Merits include speed, easy editing, clear presentation and automatic updating of calculated results.",
+    "Demerits include incorrect input, accidental changes, possible data loss and the need for user skill.",
+    "A worksheet is created by adding a title and headings, entering records, checking, formatting and saving.",
+    "A bar chart compares values across items or periods; a pie chart shows the share of each part in a whole.",
+    "In Excel, select the labelled data range, use Insert, choose the chart and check its title and labels."
   ],
   "examFocus": [
     "Meaning, features and utility of an electronic spreadsheet.",
     "Merits and demerits of an electronic spreadsheet.",
-    "Steps for creating a worksheet, entering data and using simple formulas.",
-    "Basic steps for creating bar charts and pie charts in Excel, and the difference between them."
+    "Steps for creating a worksheet and entering data.",
+    "Basic steps for creating bar charts and pie charts in Excel."
   ],
   "vocabulary": [
-    { "word": "Electronic spreadsheet", "meaning": "Software that stores data in a grid of rows and columns and calculates with formulas." },
-    { "word": "Workbook", "meaning": "The spreadsheet file that contains one or more worksheets." },
-    { "word": "Worksheet", "meaning": "A single sheet of rows and columns inside a workbook." },
-    { "word": "Cell", "meaning": "The small box formed where a row and a column meet." },
-    { "word": "Cell reference", "meaning": "The address of a cell, such as A1 or C5, formed by its column letter and row number." },
-    { "word": "Range", "meaning": "A group of cells, such as B2:B10, used together in a formula or chart." },
-    { "word": "Formula", "meaning": "An instruction starting with = that calculates a value using numbers and cell references." },
-    { "word": "Function", "meaning": "A ready-made formula in a spreadsheet, such as SUM, AVERAGE or IF." },
-    { "word": "Automatic recalculation", "meaning": "The feature that updates formula results whenever the data in the cells changes." },
-    { "word": "What-if analysis", "meaning": "Changing an input value to see the effect on the calculated result." },
-    { "word": "Bar chart", "meaning": "A chart that uses bars of different lengths to compare values of different items." },
-    { "word": "Pie chart", "meaning": "A chart that shows the share of each part in a whole as slices of a circle." }
+    {
+      "word": "Electronic spreadsheet",
+      "meaning": "Software that organises data in a grid of rows and columns and helps calculate and present information."
+    },
+    {
+      "word": "Workbook",
+      "meaning": "The spreadsheet file that can contain one or more worksheets."
+    },
+    {
+      "word": "Worksheet",
+      "meaning": "A single sheet of rows and columns inside a workbook."
+    },
+    {
+      "word": "Row",
+      "meaning": "A horizontal line of cells in a worksheet."
+    },
+    {
+      "word": "Column",
+      "meaning": "A vertical line of cells in a worksheet."
+    },
+    {
+      "word": "Cell",
+      "meaning": "The box formed where a row and a column meet."
+    },
+    {
+      "word": "Data entry",
+      "meaning": "Entering labels and numerical values into the appropriate worksheet cells."
+    },
+    {
+      "word": "Bar chart",
+      "meaning": "A chart that uses bars to compare values for different items or periods."
+    },
+    {
+      "word": "Pie chart",
+      "meaning": "A chart that shows the share of each part in a whole as slices of a circle."
+    },
+    {
+      "word": "Legend",
+      "meaning": "A key that identifies the data series or categories shown in a chart."
+    }
   ],
   "questions": [
     {
@@ -245,7 +356,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "An electronic spreadsheet stores data in the form of:",
-      "options": ["Pages and paragraphs", "Rows and columns", "Slides and shapes", "Records only in a database"],
+      "options": [
+        "Pages and paragraphs",
+        "Rows and columns",
+        "Slides and shapes",
+        "Records only in a database"
+      ],
       "correctIndex": 1,
       "answer": "Rows and columns",
       "explanation": "A spreadsheet is a grid of rows and columns, and each small box where they meet is a cell.",
@@ -257,12 +373,17 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "Which function is used in a spreadsheet to find the average of a range of cells?",
-      "options": ["SUM", "AVERAGE", "COUNT", "MAX"],
+      "prompt": "Which chart is most suitable for comparing the sales of a business across four months?",
+      "options": [
+        "Pie chart",
+        "Bar chart",
+        "Scatter chart",
+        "Doughnut chart"
+      ],
       "correctIndex": 1,
-      "answer": "AVERAGE",
-      "explanation": "AVERAGE returns the mean of the numbers in the given range. SUM adds them and COUNT counts the numeric cells.",
-      "commonMistake": "Using SUM and dividing by hand, or confusing AVERAGE with COUNT."
+      "answer": "Bar chart",
+      "explanation": "A bar chart compares values across different categories or periods, such as monthly sales.",
+      "commonMistake": "Choosing a pie chart when the task is to compare values across separate months."
     },
     {
       "id": "isc-12-acc-xl-q03",
@@ -271,7 +392,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "In a spreadsheet, the box formed where a row and a column meet is called a:",
-      "options": ["Range", "Cell", "Workbook", "Chart"],
+      "options": [
+        "Range",
+        "Cell",
+        "Workbook",
+        "Chart"
+      ],
       "correctIndex": 1,
       "answer": "Cell",
       "explanation": "A cell is the intersection of a row and a column. A range is a group of cells, and a workbook is the whole file.",
@@ -284,11 +410,16 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Which feature of a spreadsheet automatically updates the total when one value in the range changes?",
-      "options": ["Sorting", "Automatic recalculation", "Filtering", "Freezing panes"],
+      "options": [
+        "Manual re-entry",
+        "Automatic recalculation",
+        "Cell formatting",
+        "Printing"
+      ],
       "correctIndex": 1,
       "answer": "Automatic recalculation",
       "explanation": "Formulas are linked to the cells they use. When a value changes, the spreadsheet recalculates the formulas automatically.",
-      "commonMistake": "Choosing sorting. Sorting only arranges records; it does not recalculate formulas."
+      "commonMistake": "Confusing automatic recalculation with the separate tasks of formatting or printing a worksheet."
     },
     {
       "id": "isc-12-acc-xl-q05",
@@ -297,7 +428,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "A firm wants to show the share of rent, salary, transport and stationery in its total expenses. Which chart is most suitable?",
-      "options": ["Pie chart", "Bar chart", "Line chart", "Scatter chart"],
+      "options": [
+        "Pie chart",
+        "Bar chart",
+        "Line chart",
+        "Scatter chart"
+      ],
       "correctIndex": 0,
       "answer": "Pie chart",
       "explanation": "The four expenses are parts of one total, and a pie chart shows the share of each part in the whole as slices.",
@@ -309,9 +445,9 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "Fill in the blank: in a spreadsheet, a formula always starts with the ________ sign.",
-      "answer": "= (equals)",
-      "explanation": "The spreadsheet treats an entry as a formula only when it begins with the equal sign."
+      "prompt": "Fill in the blank: a spreadsheet file that can contain one or more worksheets is called a ________.",
+      "answer": "workbook",
+      "explanation": "A workbook is the spreadsheet file. It may contain one or more worksheets."
     },
     {
       "id": "isc-12-acc-xl-q07",
@@ -349,34 +485,34 @@
       "id": "isc-12-acc-xl-q10",
       "type": "long",
       "difficulty": "medium",
-      "marks": 4,
+      "marks": 3,
       "origin": "practice",
-      "prompt": "Explain any four features of an electronic spreadsheet.",
-      "answer": "1. Grid of cells: the worksheet has rows and columns, and each cell has a reference such as B2 where numbers, text or formulas are stored. 2. Formulas and functions: a formula starting with = calculates results from cell references, and built-in functions such as SUM, AVERAGE and IF do common calculations. 3. Automatic recalculation: when the value in a cell changes, every formula linked to it updates automatically. 4. Charts and formatting: the data can be formatted neatly and shown as bar or pie charts, and lists can be sorted and filtered.",
-      "explanation": "These features together make the spreadsheet useful for accounting calculations, lists and presentation of results.",
-      "commonMistake": "Giving only the names of functions without explaining the feature."
+      "prompt": "Explain any three features of an electronic spreadsheet.",
+      "answer": "1. Grid structure: data is organised in rows and columns, with each entry placed in a cell. 2. Editing and formatting: users can change entries and format headings, numbers and cell layout for clear presentation. 3. Charts and calculations: spreadsheet software can calculate results and present data through charts such as bar and pie charts.",
+      "explanation": "The answer describes three features of spreadsheet software that help users organise, process and present data.",
+      "commonMistake": "Listing unrelated database or word-processing features instead of spreadsheet features."
     },
     {
       "id": "isc-12-acc-xl-q11",
       "type": "long",
       "difficulty": "medium",
-      "marks": 4,
+      "marks": 3,
       "origin": "practice",
-      "prompt": "Describe the steps to create a bar chart of monthly expenses using Excel.",
-      "answer": "1. Enter the months and expense amounts in two columns of a worksheet, with headings in the first row. 2. Select the range that contains the headings and the data. 3. Click the Insert tab on the ribbon. 4. Click the Insert Column Chart or Insert Bar Chart button and choose a simple 2-D column or bar chart. 5. Check the chart and use Select Data if a label is missing. 6. Add a chart title such as 'Monthly Expenses' and axis titles for the months and the amount. 7. Use Chart Elements to turn the legend and grid lines on or off, and add data labels if needed. 8. Move and resize the chart, save the workbook and print it.",
-      "explanation": "A chart is always created from a selected range. The Insert tab holds the chart buttons, and Chart Elements controls the title, legend and grid lines.",
-      "commonMistake": "Selecting only the numbers without the month labels, which leaves the bars without meaningful category names."
+      "prompt": "Describe the basic steps to create a bar chart of monthly expenses using Excel.",
+      "answer": "1. Enter the months and expense amounts in a worksheet with clear headings. 2. Select the labelled data range. 3. Click Insert, choose a Bar or Column Chart, check the labels and values, add a chart title and save the workbook.",
+      "explanation": "A chart is created from a selected data range. The Insert tab provides the chart choices, and a clear title helps explain the result.",
+      "commonMistake": "Selecting only the numbers and leaving out the month labels."
     },
     {
       "id": "isc-12-acc-xl-q12",
       "type": "analytical",
       "difficulty": "hard",
-      "marks": 4,
+      "marks": 3,
       "origin": "practice",
-      "prompt": "A worksheet has rent Rs 12,000, salary Rs 25,000, electricity Rs 3,000 and stationery Rs 2,000. (a) Write formulas to find the total and the average of the four amounts if they are in cells C2 to C5. (b) A clerk types =C2+D2 to find the total in C6 and copies it down. Explain what is wrong and how to correct it. (c) Which chart will show the share of each expense and why?",
-      "answer": "(a) Total in C6: =SUM(C2:C5). Average in C7: =AVERAGE(C2:C5). (b) =C2+D2 adds the rent in C2 to an empty cell D2, so the total shown is only Rs 12,000. Copying the formula down gives other wrong values because the formula adds the wrong cells. Correct it by typing =SUM(C2:C5) in C6. (c) Use a pie chart. The four expenses are parts of one total expense, and a pie chart shows each part as a slice of the whole, which makes the share easy to compare.",
-      "explanation": "The total of a range needs SUM, not the addition of one cell to an empty cell. For parts of a whole, a pie chart is the right choice.",
-      "commonMistake": "Adding blank cells and still reporting the result as the total, or choosing a bar chart when the question asks for the share of each part in the whole."
+      "prompt": "A school records monthly expenses under Rent, Salary, Electricity and Transport. (a) State two steps to organise the data in an Excel worksheet. (b) Which chart should be used to show each expense as a share of total expenses? (c) Which chart should be used to compare expenses across three months?",
+      "answer": "(a) Add a title and clear column headings, then enter each expense and its amount in separate rows under the correct headings. (b) Use a pie chart because the expenses are parts of one total. (c) Use a bar chart because it compares values across different months.",
+      "explanation": "A worksheet organises the source data. A pie chart shows parts of a whole, while a bar chart compares separate values.",
+      "commonMistake": "Using a pie chart for a comparison across several months instead of a bar chart."
     }
   ],
   "reviewNote": "Internal Target95 QA on 18 December 2026: schema, arithmetic and answer keys checked by automated validators; chapter revised for the ISC 2028 syllabus (Unit 6, 3 marks). External subject-expert sign-off has not been recorded."

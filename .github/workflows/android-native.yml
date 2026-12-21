@@ -202,22 +202,18 @@ jobs:
           script: |
             set -eu
             mkdir -p artifacts
-            collect_diagnostics() {
-              adb logcat -d -v threadtime > artifacts/target95-emulator-logcat.txt 2>&1 || true
-              adb shell dumpsys activity activities > artifacts/target95-emulator-activities.txt 2>&1 || true
-              adb shell dumpsys activity exit-info com.target95.app > artifacts/target95-emulator-exit-info.txt 2>&1 || true
-              adb shell pidof com.target95.app > artifacts/target95-emulator-pid.txt 2>&1 || true
-              adb shell screencap -p /sdcard/target95-screen.png >/dev/null 2>&1 || true
-              adb pull /sdcard/target95-screen.png artifacts/target95-screen.png >/dev/null 2>&1 || true
-            }
-            trap collect_diagnostics EXIT
-
             test -s artifacts/app-debug.apk
             adb wait-for-device
             adb install -r artifacts/app-debug.apk
             adb shell am start -W -n com.target95.app/com.target95.app.MainActivity
             sleep 20
-            collect_diagnostics
+            # Capture diagnostics inline: the emulator runner executes script lines in separate shells.
+            adb logcat -d -v threadtime > artifacts/target95-emulator-logcat.txt 2>&1 || true
+            adb shell dumpsys activity activities > artifacts/target95-emulator-activities.txt 2>&1 || true
+            adb shell dumpsys activity exit-info com.target95.app > artifacts/target95-emulator-exit-info.txt 2>&1 || true
+            adb shell pidof com.target95.app > artifacts/target95-emulator-pid.txt 2>&1 || true
+            adb shell screencap -p /sdcard/target95-screen.png >/dev/null 2>&1 || true
+            adb pull /sdcard/target95-screen.png artifacts/target95-screen.png >/dev/null 2>&1 || true
 
             app_pid="$(adb shell pidof com.target95.app 2>/dev/null | tr -d '\r' || true)"
             if [ -z "$app_pid" ]; then

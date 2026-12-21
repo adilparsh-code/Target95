@@ -81,6 +81,9 @@ describe("firestore.rules", { skip }, () => {
     await set(OWNER, `progress/aliceMarker`, { userId: ALICE, chapter: "loops", questionId: "q1", completedAt: "2026-10-28T00:00:00Z" });
     await set(OWNER, `progress/bobMarker`, { userId: BOB, chapter: "loops", questionId: "q1" });
     await set(OWNER, `users/${ALICE}/mockAttempts/att1`, { userId: ALICE, status: "in_progress", questionIds: ["1001"] });
+    await set(OWNER, "subjects/subject1", { name: "Computer Science" });
+    await set(OWNER, "chapters/chapter1", { title: "Introduction", subjectId: "subject1" });
+    await set(OWNER, "topics/topic1", { title: "Basics", chapterId: "chapter1" });
     // Admin-authored question documents include answer keys and explanations.
     await set(OWNER, "questions/answerKey", {
       question: "What is a loop?",
@@ -186,13 +189,25 @@ describe("firestore.rules", { skip }, () => {
   });
 
   describe("teacher content workflows", () => {
-    test("students cannot read answer-bearing question documents; teachers and admins can", async () => {
+    test("students and unassigned teachers cannot read answer-bearing question documents", async () => {
       denied(await get(token(ALICE), "questions/answerKey"));
-      allowed(await get(token(TEACHER), "questions/answerKey"));
+      denied(await get(token(TEACHER), "questions/answerKey"));
       allowed(await get(token(ADMIN), "questions/answerKey"));
     });
-    test("teacher can create questions, student cannot", async () => {
-      allowed(await create(token(TEACHER), "questions", "tq1", { question: "What is a loop?" }));
+    test("unassigned teachers cannot author top-level academic content; admins can", async () => {
+      for (const [collection, id, data] of [
+        ["subjects", "teacherSubject", { name: "Unauthorized subject" }],
+        ["chapters", "teacherChapter", { title: "Unauthorized chapter" }],
+        ["topics", "teacherTopic", { title: "Unauthorized topic" }],
+        ["questions", "teacherQuestion", { question: "Unauthorized question" }],
+      ]) {
+        denied(await create(token(TEACHER), collection, id, data));
+        allowed(await create(token(ADMIN), collection, `admin-${id}`, data));
+      }
+      denied(await patch(token(TEACHER), "subjects/subject1", { name: "Changed by teacher" }));
+      denied(await del(token(TEACHER), "chapters/chapter1"));
+    });
+    test("student cannot author academic content", async () => {
       denied(await create(token(ALICE), "questions", "sq1", { question: "x" }));
     });
   });

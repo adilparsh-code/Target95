@@ -152,7 +152,9 @@ async function readPublished(buildQuery, fallback, limit) {
   let firestoreArticles = [];
   try {
     const snapshot = await withTimeout(buildQuery(getAdminDb().collection("blog_articles")).limit(limit).get());
-    firestoreArticles = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
+    firestoreArticles = snapshot.docs
+      .map((doc) => ({ id: doc.id, ...doc.data() }))
+      .filter((article) => article.status === "published" && !article.needsHumanReview && !article.needsVerification);
   } catch (error) {
     console.error("[blog] Firestore read failed, using fallback:", error?.message || error);
   }

@@ -49,7 +49,7 @@ export default function PrivacyPage() {
               </section>
               <section>
                 <h2 className="text-xl font-bold text-gray-900">8. Children and student information</h2>
-                <p className="mt-2">Target95 is an educational platform that may be used by school students. Age, parental consent, and child-data requirements must be handled according to applicable Indian law and the actual audience and processing practices. Do not enter another person's personal information without appropriate authority. The operator must complete a child-data and consent review before relying on this page as the final production policy.</p>
+                <p className="mt-2">Target95 is an educational platform that may be used by school students. Age, parental consent, and child-data requirements must be handled according to applicable Indian law and the actual audience and processing practices. Do not enter another person&apos;s personal information without appropriate authority. The operator must complete a child-data and consent review before relying on this page as the final production policy.</p>
               </section>
               <section>
                 <h2 className="text-xl font-bold text-gray-900">9. Cookies, analytics and third-party tools</h2>

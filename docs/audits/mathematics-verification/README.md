@@ -62,7 +62,9 @@ An AI-assisted review or an internal content status is not independent teacher a
 
 ## Desktop and mobile QA
 
-Previously recorded desktop interaction sample covers only ICSE X Quadratic Equations. It is not evidence for the other 55 chapters. Mobile 390×844 and 320px QA is still blocked and must be performed with a controllable mobile viewport or physical device. Formula rendering (particularly fractions) also needs a dedicated visual pass.
+A new live production desktop interaction sample covered one representative chapter in each class on 21 Dec 2026. The actual browser viewport was approximately 980–1024px × 768–1000px (not the requested 1440×900). Chapter lists, breadcrumbs, previous/next navigation, MCQ selection, check-answer feedback, explanations and retry worked in the four sampled chapters; no horizontal overflow or failed navigation requests were observed. Details: `four-class-desktop-qa-2026-12-21.md`.
+
+Mobile 390×844 and 320px QA remains blocked because the browser tool has no device/viewport emulation. Direct console inspection is also blocked. Tab focus was exercised but Enter/Space behavior was not conclusively recorded. Formula notation is readable, but fractions remain inline text rather than dedicated KaTeX/MathJax/MathML layout.
 
 ## Release gate
 

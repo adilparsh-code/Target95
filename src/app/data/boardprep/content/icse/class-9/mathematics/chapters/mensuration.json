@@ -403,9 +403,9 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "A room is 15 m long, 10 m broad and 4 m high. Find the total cost of whitewashing its four walls and ceiling at 18 rupees per square metre, leaving the floor and the two doors untouched.",
+      "prompt": "A room is 15 m long, 10 m broad and 4 m high. Find the total cost of whitewashing its four walls and ceiling at 18 rupees per square metre. Ignore door and window openings (do not deduct any area for them).",
       "answer": "The four walls form a rectangle of length 2(15 + 10) = 50 m and height 4 m, so their total area is 50 × 4 = 200 square m. The ceiling has area 15 × 10 = 150 square m. The area to be whitewashed is 200 + 150 = 350 square m. The cost is 350 × 18 = 6300 rupees.",
-      "explanation": "The four walls are unrolled into a single rectangle whose two dimensions are the total of the length and breadth pairs and the height, which is quicker than adding four faces one at a time.",
+      "explanation": "The four walls have total area 2(15 + 10) × 4 = 200 square m and the ceiling has area 15 × 10 = 150 square m. Since the prompt explicitly says to ignore openings, no door or window area is subtracted. Total area is 350 square m and cost is 350 × 18 = 6300 rupees.",
       "commonMistake": "Including the floor, which is not whitewashed, or forgetting the ceiling, which is."
     },
     {

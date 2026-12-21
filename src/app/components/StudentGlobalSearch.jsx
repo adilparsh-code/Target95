@@ -248,7 +248,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="rounded-full p-1 text-gray-400 hover:bg-gray-100"
+              className="rounded-full p-1 text-gray-400 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
               aria-label="Clear search"
             >
               <XMarkIcon className="h-4 w-4" aria-hidden="true" />
@@ -263,6 +263,7 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
           <div id="target95-search-results" aria-label="Search results" aria-live="polite" className="max-h-[60vh] overflow-y-auto p-2">
             {results.map((item, index) => (
               <Link
+                id={`target95-search-result-${index}`}
                 key={item.id}
                 href={item.href}
                 onClick={onClose}

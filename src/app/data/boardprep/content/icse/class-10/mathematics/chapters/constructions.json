@@ -49,7 +49,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "In geometric constructions, we use two tools only: an unmarked ruler (to draw straight lines) and a compass (to draw arcs and circles and to transfer distances). The pencil must remain on the paper during each step — lifting the pencil invalidates the construction. Every construction must be justified: that is, you must give a geometric reason (such as 'triangle congruence', 'properties of isosceles triangles', 'perpendicular bisector theorem', etc.) for why each step works. Constructions are not 'drawings'; they are logically derived positions that must satisfy the stated conditions."
+          "text": "In geometric constructions, the two permitted instruments are an unmarked ruler (to draw straight lines) and a compass (to draw arcs and circles and to transfer distances). A construction is made through separate straight-line and compass-arc steps; the pencil may be lifted between steps. What matters is that each step is accurate and justified by a geometric reason, such as triangle congruence, properties of isosceles triangles, or the perpendicular-bisector theorem. Constructions are not merely drawings: they are logically derived positions that must satisfy the stated conditions."
         },
         {
           "type": "paragraph",
@@ -59,9 +59,9 @@
           "type": "bullets",
           "items": [
             "Only an unmarked ruler and a compass may be used.",
-            "The pencil must not be lifted from the paper during a construction step.",
+            "The pencil may be lifted between separate construction steps; preserve the required compass openings and construction arcs.",
             "Each step must be justified by a geometric reason.",
-            "After completing a construction, verify that it satisfies the required condition.",
+            "After completing a construction, verify the required equal lengths, angles or perpendicularity from the construction itself.",
             "Constructions are assessed on correctness of steps and quality of justifications."
           ]
         }
@@ -294,7 +294,7 @@
             "The radius in step 1 must be chosen so that the circle cuts both arms of the given angle.",
             "The radius in step 3 must equal the chord EF from step 1, not the radius itself.",
             "The justification uses SSS congruence: BE = PQ, BF = PR, EF = QR → ∠EBF = ∠RPQ.",
-            "After construction, verify that the new angle measures the same as the given angle using a protractor (for verification only; constructions are not assessed by measurement)."
+            "Verify the copied angle using the three equal sides in the SSS justification; a protractor is not part of the ruler-and-compass construction."
           ]
         }
       ]
@@ -677,7 +677,7 @@
       ],
       "correctIndex": 1,
       "answer": "the perpendicular bisector of DC",
-      "explanation": "Any point A on the perpendicular bisector of DC satisfies AD = AC. Since BD = AB + AD = AB + AC, choosing A as the intersection of this bisector with the ray gives the required triangle."
+      "explanation": "Any point A on the perpendicular bisector of DC satisfies AD = AC. Choose the intersection A between B and D on the constructed ray. Then BD = AB + AD = AB + AC, so the required sum is obtained."
     },
     {
       "id": "icse-10-math-q-constructions-07",
@@ -800,8 +800,8 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "Explain how to construct a triangle ABC given BC = 7 cm, ∠B = 60° and AB + AC = 10 cm. Include the main justification.",
-      "answer": "Steps: (1) Draw BC = 7 cm. (2) At B construct ∠CBX = 60°. (3) On BX mark D such that BD = 10 cm. (4) Join DC. (5) Construct the perpendicular bisector of DC to meet BX at A. (6) Join AC. Triangle ABC is required. Justification: A lies on the perpendicular bisector of DC, so AD = AC. Thus AB + AC = AB + AD = BD = 10 cm, and ∠B and base BC are as given.",
-      "explanation": "The condition on the sum of two sides is converted into a fixed length BD on the ray of the given angle; equidistance from the perpendicular bisector ensures AD = AC."
+      "answer": "Steps: (1) Draw BC = 7 cm. (2) At B construct ∠CBX = 60°. (3) On BX mark D such that BD = 10 cm. (4) Join DC. (5) Construct the perpendicular bisector of DC and take its intersection A on the segment BD. (6) Join AC. Triangle ABC is required. Justification: A lies on the perpendicular bisector of DC, so AD = AC. Since A lies between B and D, AB + AC = AB + AD = BD = 10 cm, and ∠B and base BC are as given.",
+      "explanation": "The condition on the sum is converted into a fixed length BD on the ray of the given angle. Choose the intersection A of the perpendicular bisector of DC with segment BD, so that AD = AC and AB + AC = AB + AD = BD = 10 cm."
     },
     {
       "id": "icse-10-math-q-constructions-18",
@@ -831,7 +831,7 @@
       "origin": "practice",
       "prompt": "While constructing an angle equal to a given angle, a student transfers the first arc radius correctly but takes a different compass opening (not equal to the chord EF) in the next step. Analyse what goes wrong and identify the correct equalities needed.",
       "answer": "If the second opening is not equal to chord EF, the point R obtained will not make QR = EF, so triangles BEF and PQR will not satisfy SSS congruence and ∠RPQ will not equal ∠EBF. The correct construction requires BE = PQ, BF = PR (same arc radius) and EF = QR (transferred chord length), ensuring ΔBEF ≅ ΔPQR and equality of the angles at B and P.",
-      "explanation": "Copying an angle depends on reproducing the triangle formed by two radii and the included chord; changing the chord length alters the included angle."
+      "explanation": "Copying the opening requires reproducing the triangle formed by the vertex, the two points where the first arc cuts the angle arms, and the chord joining those arc points. The second construction must preserve the three equalities BE = PQ, BF = PR and EF = QR; these give SSS congruence and hence equal included angles."
     },
     {
       "id": "icse-10-math-q-constructions-21",

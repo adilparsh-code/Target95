@@ -31,7 +31,8 @@ Each row includes the question ID, chapter, type, difficulty, marks, prompt, sto
 - ICSE IX second batch: Rational and Irrational Numbers 25/28 pass with 3 defects; Expansions 30/30 pass; Factorisation 29/30 pass with 1 defect. Total: 84 passes, 4 defects out of 88. Fixes are in PR #210.
 - ICSE IX third batch: 76 passes and 4 defects out of 80 questions (PR #211).
 - ICSE IX fourth batch: Triangles 25/26 pass with one defect; Rectilinear Figures 22/24 pass with two defects; Statistics 22/24 pass with one defect and one needs-review. Total: 69 passes, 4 defects, 1 needs-review out of 74 (PR #212).
-- Combined ICSE IX progress: 302 passes, 16 defects and 2 needs-review out of 320 questions.
+- ICSE IX final batch: Mensuration 25/26 pass with one needs-review; Trigonometry 23/26 pass with three domain defects. Total: 48 passes, 3 defects, 1 needs-review out of 52 (PR #213).
+- **ICSE IX first-pass review complete:** all 14 published chapters / 372 questions examined; 350 AI-assisted passes, 19 defects and 3 needs-review items.
 
 - ICSE X Arithmetic Progression: 22/22 AI-assisted recomputed passes.
 - ICSE X Banking: 22/22 AI-assisted recomputed passes.
@@ -59,7 +60,7 @@ Detailed notes: `icse-class-x-first-batch-review.md`.
 
 ## What these checks do not establish
 
-**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); ICSE X has no unreviewed questions in this first pass; ICSE IX has 52 questions not yet recomputed. Across the 716 questions examined so far, 691 are passes, 21 are defects and 4 are needs-review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
+**The inventory step itself did not mark questions verified.** The first 66 ICSE X questions now have a separate AI-assisted recomputation record (65 passes, 1 defect); ICSE X has no unreviewed questions in this first pass; ICSE IX has no unreviewed questions in this first pass. Across the 768 questions examined so far, 739 are passes, 24 are defects and 5 are needs-review. Matching an answer string to an MCQ key does not prove that the keyed answer is mathematically correct. All ledger rows remain `PENDING_MATH_REVIEW` unless a reproducible mathematical recomputation is separately recorded.
 
 The next review pass must recompute results independently, check explanations and assumptions (including units, domains, rounding, diagrams and edge cases), and record exact evidence per question. Diagram-dependent or ambiguous items must remain `NEEDS_REVIEW` until reviewed by a qualified human.
 

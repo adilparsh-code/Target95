@@ -42,10 +42,8 @@ self.addEventListener('activate', (event) => {
             .map((name) => caches.delete(name))
         );
       }),
-      // Navigation preload needs an active worker, so enable it here (not in install)
-      self.registration?.navigationPreload?.enable().catch(() => {}),
-      // Navigation preload is only available after activation. Treat it as
-      // an optional enhancement so unsupported browsers cannot fail activation.
+      // Enable navigation preload once after activation; browsers without
+      // support must not fail activation.
       Promise.resolve(self.registration?.navigationPreload?.enable?.()).catch(() => {}),
       // Take control of all clients immediately
       self.clients.claim(),

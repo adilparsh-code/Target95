@@ -26,7 +26,7 @@ test("mobile navigation is accessible and scrollable within the viewport", async
 
 test("blog landing page has a descriptive H1 and ordered H2 section headings", async () => {
   const source = await read("../src/app/blog/page.jsx");
-  assert.match(source, /<h1 id="blog-page-title"/);
+  assert.match(source, /<h1 id="blog-page-title" className="(?!sr-only)[^"]*">/);
   assert.match(source, /Blog & Knowledge Hub: Learn what matters\./);
   assert.match(source, /id="blog-categories-heading"/);
   assert.match(source, /id="blog-latest-heading"/);

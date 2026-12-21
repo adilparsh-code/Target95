@@ -25,7 +25,12 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // 13 theory chapters (Unit 1 to Unit 5) plus the Paper II Practical and Project chapter,
 // each with 12 questions. That adds 14 chapters and 168 questions, so the running
 // totals are 247 chapters and 3778 questions.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 247, questions: 3778 };
+// ICSE Class X Biology was completed for the ICSE 2028 syllabus on 21 December 2026:
+// all six theory units (adding Structure of Chromosome and Respiratory System) plus the
+// Internal Assessment of Practical Work chapter give 17 chapters, every one with 12
+// questions (204 questions in place of the earlier 145). The totals are now 250 chapters
+// and 3837 questions.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 250, questions: 3837 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

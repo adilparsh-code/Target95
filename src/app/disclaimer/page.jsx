@@ -26,7 +26,7 @@ export default function DisclaimerPage() {
               <section>
                 <h2 className="text-xl font-bold text-gray-900">Educational information</h2>
                 <p className="mt-2">Target95 provides learning resources, explanations, practice questions, worked examples, and other study support. Content is intended for educational assistance and should be checked against the latest official syllabus, circulars, specimen papers, and instructions issued by the relevant board or school.</p>
-                <p className="mt-2">Syllabi, examination formats, and official instructions may change. Target95 does not replace official board publications, classroom teaching, or advice from a student's school.</p>
+                <p className="mt-2">Syllabi, examination formats, and official instructions may change. Target95 does not replace official board publications, classroom teaching, or advice from a student&apos;s school.</p>
               </section>
               <section>
                 <h2 className="text-xl font-bold text-gray-900">Accuracy and outcomes</h2>

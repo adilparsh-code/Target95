@@ -183,6 +183,87 @@
       "answer": "SELECT * FROM Employee WHERE Department = 'Accounts';",
       "prompt": "Display all Employee rows where Department='Accounts'.",
       "explanation": "SELECT * returns all columns and WHERE filters the rows."
+    },
+    {
+      "id": "db-mcq-01",
+      "type": "mcq",
+      "marks": "B. WHERE",
+      "question": "Which SQL clause filters rows? A. GROUP BY B. WHERE C. ORDER BY D. FROM",
+      "answer": "B. WHERE",
+      "prompt": "Which SQL clause filters rows? A. GROUP BY B. WHERE C. ORDER BY D. FROM",
+      "explanation": "WHERE applies row-selection conditions."
+    },
+    {
+      "id": "db-mcq-02",
+      "type": "mcq",
+      "marks": "C. MAX",
+      "question": "Which aggregate returns the largest value? A. MIN B. AVG C. MAX D. COUNT",
+      "answer": "C. MAX",
+      "prompt": "Which aggregate returns the largest value? A. MIN B. AVG C. MAX D. COUNT",
+      "explanation": "MAX returns the maximum value."
+    },
+    {
+      "id": "db-mcq-03",
+      "type": "mcq",
+      "marks": "B. UPDATE",
+      "question": "Which statement modifies existing records? A. SELECT B. UPDATE C. INSERT D. CREATE",
+      "answer": "B. UPDATE",
+      "prompt": "Which statement modifies existing records? A. SELECT B. UPDATE C. INSERT D. CREATE",
+      "explanation": "UPDATE changes data in existing rows."
+    },
+    {
+      "id": "db-sa-04",
+      "type": "short-answer",
+      "marks": 3,
+      "question": "Distinguish primary key and foreign key.",
+      "answer": 3,
+      "prompt": "Distinguish primary key and foreign key.",
+      "explanation": "A primary key uniquely identifies a row. A foreign key references a key in another or the same table and establishes a relationship."
+    },
+    {
+      "id": "db-sa-05",
+      "type": "short-answer",
+      "marks": 3,
+      "question": "State the purpose of SELECT, WHERE and ORDER BY.",
+      "answer": 3,
+      "prompt": "State the purpose of SELECT, WHERE and ORDER BY.",
+      "explanation": "SELECT specifies output columns; WHERE filters rows; ORDER BY sorts the result set."
+    },
+    {
+      "id": "db-la-06",
+      "type": "long-answer",
+      "marks": 6,
+      "question": "Explain tables, keys, forms, reports and indexes in a DBMS.",
+      "answer": 6,
+      "prompt": "Explain tables, keys, forms, reports and indexes in a DBMS.",
+      "explanation": "Tables store structured records; primary keys uniquely identify records; foreign keys connect related tables; forms support data entry; reports produce formatted output; indexes speed retrieval but need storage and maintenance."
+    },
+    {
+      "id": "db-la-07",
+      "type": "long-answer",
+      "marks": 6,
+      "question": "Explain SELECT, WHERE, AND, OR, UPDATE, DELETE and aggregate functions.",
+      "answer": 6,
+      "prompt": "Explain SELECT, WHERE, AND, OR, UPDATE, DELETE and aggregate functions.",
+      "explanation": "SELECT retrieves data; WHERE filters; AND and OR combine conditions; UPDATE changes existing records; DELETE removes records; AVG, COUNT, MAX, MIN and SUM calculate aggregates. Destructive commands should use precise WHERE conditions."
+    },
+    {
+      "id": "db-num-08",
+      "type": "numerical",
+      "marks": 3,
+      "question": "Student(RollNo, Name, Marks). Write SQL to show Name and Marks for students with marks >=75 sorted descending.",
+      "answer": 3,
+      "prompt": "Student(RollNo, Name, Marks). Write SQL to show Name and Marks for students with marks >=75 sorted descending.",
+      "explanation": "SELECT Name, Marks FROM Student WHERE Marks >= 75 ORDER BY Marks DESC;"
+    },
+    {
+      "id": "db-num-09",
+      "type": "numerical",
+      "marks": 4,
+      "question": "Sales amounts are 1200, 1800 and 2000. Write SQL for SUM, AVG, MAX, MIN and COUNT and state outputs.",
+      "answer": 4,
+      "prompt": "Sales amounts are 1200, 1800 and 2000. Write SQL for SUM, AVG, MAX, MIN and COUNT and state outputs.",
+      "explanation": "SELECT SUM(Amount), AVG(Amount), MAX(Amount), MIN(Amount), COUNT(Amount) FROM Sales; Output: 5000, 1666.67, 2000, 1200, 3."
     }
   ],
   "reviewNote": "Unpublished draft. Verify complete scope against official CISCE 2027 syllabus, independently audit all solutions and test schema/rendering. Teacher sign-off required."

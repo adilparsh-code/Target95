@@ -15,6 +15,8 @@ test("Java progress calculations guard empty totals and non-finite study-time in
   assert.match(source, /totals\.questions > 0/);
   assert.match(source, /remainingQuestions = Math\.max\(0,/);
   assert.match(source, /total > 0 \?/);
+  assert.match(source, /Array\.isArray\(chapter\.questions\)/);
+  assert.match(source, /questions > 0 \?/);
 });
 
 test("mobile navigation is accessible and scrollable within the viewport", async () => {

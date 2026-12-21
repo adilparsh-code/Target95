@@ -18,9 +18,11 @@ const resources = [
 const legalLinks = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
-  { label: "Copyright & Content Use", href: "/copyright" },
+  { label: "Copyright Policy", href: "/copyright" },
+  { label: "Disclaimer", href: "/disclaimer" },
+  { label: "Intellectual Property & Brand Protection", href: "/intellectual-property" },
   { label: "About Us", href: "/about" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Contact & Grievance", href: "/contact" },
 ];
 
 const socialLinks = [
@@ -64,13 +66,13 @@ export default function Footer() {
           <div className="max-w-sm">
             <Link href="/" className="inline-flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/70">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-600 text-xl shadow-lg shadow-blue-950/40">🎯</span>
-              <span className="text-2xl font-extrabold tracking-tight">Target95<span className="text-blue-400">+</span></span>
+              <span className="text-2xl font-extrabold tracking-tight">Target95</span>
             </Link>
             <p className="mt-5 text-sm leading-7 text-slate-400">
-              AI-powered learning and exam preparation for ICSE, ISC and CBSE Computer Science students.
+              Independent educational learning resources for students following ICSE, ISC and other curricula.
             </p>
             <p className="mt-4 inline-flex rounded-full border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-400">
-              Built with care from the Heart of the Three Rivers ❤️
+              Independent educational platform
             </p>
           </div>
 
@@ -105,8 +107,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-slate-800 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl">© 2026 Target95+. {CONTENT_SOURCE_NOTICE_SHORT}</p>
-          <p>Learn smarter. Practice better. Target 95+.</p>
+          <p className="max-w-xl">© 2026 Target95. {CONTENT_SOURCE_NOTICE_SHORT}</p>
+          <p>Independent educational platform. Not affiliated with CISCE or ISC.</p>
         </div>
       </div>
     </footer>

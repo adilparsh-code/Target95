@@ -88,7 +88,7 @@ const mobileLinks = [
 export default memo(function Navbar() {
   const { user, logout, loading } = useAuth();
   const { theme, resolvedTheme, setTheme } = useTheme();
-  const { board, class: selectedClassData, isHydrated } = usePersonalization();
+  const { board, class: selectedClassData, subject: selectedSubjectData, isHydrated } = usePersonalization();
   const router = useRouter();
   const pathname = usePathname();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -311,7 +311,7 @@ export default memo(function Navbar() {
           </div>
         )}
       </Container>
-      {searchOpen && <StudentGlobalSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
+      {searchOpen && <StudentGlobalSearch isOpen={searchOpen} onClose={() => setSearchOpen(false)} personalization={{ board, class: selectedClassData, subject: selectedSubjectData }} />}
     </nav>
   );
 });

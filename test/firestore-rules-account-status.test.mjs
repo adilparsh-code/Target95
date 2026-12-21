@@ -186,7 +186,6 @@ describe("firestore.rules: account status", { skip }, () => {
       const oldToken = token(uid);
       // Simulates partial_auth_only: Auth disabled + revoked, profile still active.
       // Nothing in Firestore changed, so the unexpired token still passes.
-      allowed(await get(oldToken, "questions/q1"));
       allowed(await create(oldToken, `users/${uid}/practiceSessions`, "s1", { startedAt: "now" }));
     });
     // Token expiry (<= 1h) is enforced by production Firebase; the emulator

@@ -440,6 +440,8 @@ const AUTH_INFRASTRUCTURE_ERROR_CODES = new Set([
   "auth/too-many-requests",
   "auth/internal-error",
   "auth/network-request-failed",
+  "app/network-error",
+  "app/network-timeout",
   "app/invalid-credential",
   "app/no-app",
   "firestore/unavailable",

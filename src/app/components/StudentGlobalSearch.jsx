@@ -31,6 +31,8 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   const [results, setResults] = useState([]);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const inputRef = useRef(null);
+  const dialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
   const router = useRouter();
   
   const activeBoard = personalization?.board;
@@ -48,8 +50,9 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   }, [activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus();
+    if (isOpen) {
+      previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      inputRef.current?.focus();
     }
     if (!isOpen) {
       setQuery("");
@@ -57,6 +60,10 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       setResults([]);
       setSelectedIndex(-1);
     }
+    return () => {
+      const previous = previousFocusRef.current;
+      if (previous?.isConnected) previous.focus();
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -166,17 +173,39 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
   }, [debouncedQuery, chapters, activeBoard, activeClass, isCBSEContext, cbseClassNumber, cbseSubjectCode]);
 
   const handleKeyDown = (e) => {
-    if (e.key === "ArrowDown") {
+    if (e.key === "Tab") {
+      const focusable = dialogRef.current?.querySelectorAll(
+        'input:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+      );
+      const first = focusable?.[0];
+      const last = focusable?.[focusable.length - 1];
+      if (!first) {
+        e.preventDefault();
+        dialogRef.current?.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+    if (e.key === "ArrowDown" && results.length > 0) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev < results.length - 1 ? prev + 1 : 0));
-    } else if (e.key === "ArrowUp") {
+    } else if (e.key === "ArrowUp" && results.length > 0) {
       e.preventDefault();
       setSelectedIndex((prev) => (prev > 0 ? prev - 1 : results.length - 1));
-    } else if (e.key === "Enter" && selectedIndex >= 0 && results[selectedIndex]) {
-      e.preventDefault();
-      router.push(results[selectedIndex].href);
-      onClose();
+    } else if (e.key === "Enter") {
+      const selected = selectedIndex >= 0 ? results[selectedIndex] : results.length === 1 ? results[0] : null;
+      if (selected) {
+        e.preventDefault();
+        router.push(selected.href);
+        onClose();
+      }
     } else if (e.key === "Escape") {
+      e.preventDefault();
       onClose();
     }
   };
@@ -188,6 +217,12 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} aria-hidden="true" />
 
       <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Target95 search"
+        tabIndex={-1}
+        onKeyDown={handleKeyDown}
         className="relative w-full max-w-2xl mx-4 bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
@@ -198,16 +233,18 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
             placeholder="Search topics, chapters, questions..."
             className="flex-1 text-sm text-gray-900 placeholder:text-gray-400 outline-none bg-transparent"
             aria-label="Search topics, chapters, and questions"
+            aria-controls="target95-search-results"
+            aria-haspopup="listbox"
+            aria-activedescendant={selectedIndex >= 0 ? `target95-search-result-${selectedIndex}` : undefined}
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="rounded-full p-1 text-gray-400 hover:bg-gray-100"
+              className="rounded-full p-1 text-gray-400 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               aria-label="Clear search"
             >
               <XMarkIcon className="h-4 w-4" aria-hidden="true" />
@@ -219,13 +256,16 @@ export default function StudentGlobalSearch({ isOpen, onClose, personalization }
         </div>
 
         {results.length > 0 && (
-          <div className="max-h-[60vh] overflow-y-auto p-2">
+          <div id="target95-search-results" role="listbox" aria-label="Search results" className="max-h-[60vh] overflow-y-auto p-2">
             {results.map((item, index) => (
               <Link
                 key={item.id}
+                id={`target95-search-result-${index}`}
+                role="option"
+                aria-selected={index === selectedIndex}
                 href={item.href}
                 onClick={onClose}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
                   index === selectedIndex
                     ? "bg-blue-50 text-blue-700"
                     : "text-gray-700 hover:bg-gray-50"

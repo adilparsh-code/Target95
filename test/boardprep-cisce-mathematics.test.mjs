@@ -217,3 +217,41 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+
+test("ICSE IX simultaneous equations q14 lists all four valid two-digit numbers", () => {
+  const simultaneous = readJson("icse/class-9/mathematics/chapters/simultaneous-linear-equations.json");
+  const question = simultaneous.questions.find((item) => item.id === "icse-9-math-q-sle-14");
+  assert.ok(question, "the two-digit-number question must exist");
+  for (const number of [12, 24, 36, 48]) {
+    const tens = Math.floor(number / 10);
+    const units = number % 10;
+    assert.equal(number, 4 * (tens + units));
+  }
+  assert.match(question.answer, /12, 24, 36 and 48/);
+});
+
+test("ICSE IX simultaneous equations q15 accepts the consistent fractional-age solution", () => {
+  const simultaneous = readJson("icse/class-9/mathematics/chapters/simultaneous-linear-equations.json");
+  const question = simultaneous.questions.find((item) => item.id === "icse-9-math-q-sle-15");
+  assert.ok(question, "the father-son age question must exist");
+  assert.match(question.answer, /15\.6 years/);
+  assert.match(question.answer, /44\.4 years/);
+  assert.match(question.answer, /38\.4 = 4 × 9\.6/);
+});
+
+test("ICSE IX simultaneous equations q23 uses correct elimination multipliers", () => {
+  const simultaneous = readJson("icse/class-9/mathematics/chapters/simultaneous-linear-equations.json");
+  const question = simultaneous.questions.find((item) => item.id === "icse-9-math-q-sle-23");
+  assert.ok(question, "the elimination-choice question must exist");
+  assert.match(question.answer, /35x \+ 10y = 125 and 6x \+ 10y = 58/);
+  assert.match(question.answer, /21x \+ 6y = 75 and 21x \+ 35y = 203/);
+});
+
+test("ICSE IX logarithms q12 has the correct characteristic for 2500", () => {
+  const logarithms = readJson("icse/class-9/mathematics/chapters/logarithms.json");
+  const question = logarithms.questions.find((item) => item.id === "icse-9-math-q-log-12");
+  assert.ok(question, "the characteristic and mantissa question must exist");
+  assert.match(question.answer, /3\.3979/);
+  assert.match(question.answer, /characteristic is 3/);
+});

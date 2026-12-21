@@ -328,7 +328,7 @@ function resolveAuthMessage(authError) {
   if (authError?.isSessionError === true && authError.message) return authError.message;
   const message = getAuthMessage(authError?.code);
   if (message === GENERIC_AUTH_MESSAGE) {
-    console.error("[auth] Unmapped error:", authError?.code, authError?.message);
+    console.error("[auth] Unmapped Firebase error:", authError?.code || "unknown", authError?.name || "Error");
   }
   return message;
 }

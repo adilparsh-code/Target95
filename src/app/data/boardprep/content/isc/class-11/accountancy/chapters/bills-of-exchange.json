@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-accountancy-bills-of-exchange",
+  "title": "Bills of Exchange",
+  "kind": "accountancy",
+  "tagline": "Bills of exchange, promissory notes and cheques, with entries for discounting, dishonour, renewal and retirement",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the CISCE ISC Class XI Accountancy syllabus (Unit 6 — Bills of Exchange, examination year 2028). All explanations, examples, questions and answers were written for this chapter. No textbook, guidebook, specimen paper or previous year question was copied."
+  },
+  "overview": {
+    "intro": "A trader who sells on credit often wants a written promise of payment. A bill of exchange is that promise: one person orders another to pay a fixed amount on a fixed date. Bills are negotiable, which means they can be endorsed to a third party or discounted with a bank. This chapter covers the parties, the due date, the main terms and the journal entries in the books of the drawer, the drawee and the endorsee.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Unit 6 — Bills of Exchange"
+      },
+      {
+        "label": "Days of grace",
+        "value": "3 days are added to the due date of a bill payable after date or after sight"
+      },
+      {
+        "label": "Excluded",
+        "value": "Accommodation bills and entries in the bank's books"
+      },
+      {
+        "label": "Examination year",
+        "value": "2028"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain the meaning of negotiable instruments.",
+    "Draw a specimen of a bill of exchange and a promissory note and state their differences.",
+    "Explain a cheque and state the advantages and disadvantages of bills of exchange.",
+    "Define the basic terms: drawer, drawee, payee, endorser, endorsee, tenure, days of grace, due date, discounting, collection, dishonour, noting charges, renewal, retirement and insolvency.",
+    "Calculate the due date and discount on a bill.",
+    "Pass journal entries in the books of the drawer, drawee and endorsee for honour, dishonour, renewal, retirement and insolvency."
+  ],
+  "learn": [
+    {
+      "id": "bills-and-parties",
+      "title": "Bills, promissory notes, cheques and basic terms",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A negotiable instrument is a document that gives one person a right to a sum of money and can be transferred from one person to another by endorsement or delivery. A bill of exchange is a written order by one person to another to pay a fixed sum to a named person, on demand or at a fixed date, signed by the person who makes the order. A promissory note is a written promise by one person to pay a fixed sum to another person on demand or at a fixed date, signed by the person who makes the promise. A cheque is a bill of exchange drawn on a bank and payable on demand."
+        },
+        {
+          "type": "table",
+          "caption": "Differences between a bill of exchange and a promissory note",
+          "columns": [
+            "Basis",
+            "Bill of Exchange",
+            "Promissory Note"
+          ],
+          "rows": [
+            [
+              "Parties",
+              "Drawer, drawee and payee",
+              "Maker (promisor) and payee"
+            ],
+            [
+              "Nature",
+              "An order to pay",
+              "A promise to pay"
+            ],
+            [
+              "Acceptance",
+              "Needs acceptance by the drawee",
+              "Needs no acceptance; the maker signs it"
+            ],
+            [
+              "Who pays",
+              "The drawee pays",
+              "The maker pays"
+            ],
+            [
+              "Liability",
+              "Drawer is secondarily liable if the drawee defaults",
+              "Maker is primarily liable"
+            ],
+            [
+              "Legal status",
+              "A bill can be drawn by a creditor on a debtor",
+              "A promissory note can be made to pay a debt"
+            ]
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Drawer",
+              "meaning": "The person who makes the bill, usually the seller or creditor."
+            },
+            {
+              "term": "Drawee",
+              "meaning": "The person on whom the bill is drawn, usually the buyer or debtor, who accepts to pay."
+            },
+            {
+              "term": "Payee",
+              "meaning": "The person to whom the payment is to be made. Usually the drawer is the payee until the bill is endorsed."
+            },
+            {
+              "term": "Endorser",
+              "meaning": "The holder of a bill who signs on its back to transfer it to another person."
+            },
+            {
+              "term": "Endorsee",
+              "meaning": "The person to whom the bill is endorsed and transferred."
+            },
+            {
+              "term": "Tenure",
+              "meaning": "The period of the bill, for example 2 months after date."
+            },
+            {
+              "term": "Days of grace",
+              "meaning": "Three extra days added to the due date of a bill payable after date or after sight."
+            },
+            {
+              "term": "Due date",
+              "meaning": "The date on which the bill becomes payable."
+            },
+            {
+              "term": "Discounting",
+              "meaning": "Selling a bill to a bank before the due date for the cash value less a discount."
+            },
+            {
+              "term": "Collection",
+              "meaning": "Sending the bill to the bank to collect the money on the due date. No discount is charged."
+            },
+            {
+              "term": "Dishonour",
+              "meaning": "Failure of the drawee to pay or accept the bill."
+            },
+            {
+              "term": "Noting charges",
+              "meaning": "The fee paid to a notary public to record the dishonour of the bill."
+            },
+            {
+              "term": "Renewal",
+              "meaning": "Cancelling the old bill and drawing a new bill for a further period, usually with interest."
+            },
+            {
+              "term": "Retirement",
+              "meaning": "Payment of the bill before the due date, for which the holder allows a discount."
+            },
+            {
+              "term": "Insolvency of the drawee",
+              "meaning": "The drawee is unable to pay, and his assets are distributed among creditors."
+            }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Advantages of bills: written proof of debt, easy to discount or endorse, helps credit sales, gives a fixed due date and can be used in legal recovery.",
+            "Disadvantages of bills: loss of discount on discounting, risk of dishonour, problems in court recovery and the cost of noting charges.",
+            "Bill on demand is payable immediately. Bill after date gives the period from the date of drawing. Bill after sight gives the period from the date of acceptance. Bill on sight is payable as soon as it is seen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "due-date-and-discount",
+      "title": "Due date, discounting and collection",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The due date is the day on which the bill must be paid. For a bill payable after date, add the tenure to the date of drawing. For a bill payable after sight, add the tenure to the date of acceptance. Then add three days of grace. If the due date falls on a public holiday, the bill is payable on the next working day. For a bill payable on demand, there are no days of grace."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Example of a due date: a bill dated 1 March 2026 for 2 months after date. 1 March + 2 months = 1 May 2026; plus 3 days of grace = 4 May 2026.",
+            "Bill after sight: if a bill drawn on 1 April is accepted on 5 April and is payable 30 days after sight, the period runs from 5 April, plus 3 days of grace.",
+            "Discounting: the holder receives the present value. Discount = Bill amount × rate × period/12. Entry in the drawer's books: Bank A/c Dr (net), Discount A/c Dr, To Bills Receivable A/c.",
+            "Collection: no discount. Entry: Bills Sent for Collection A/c Dr; To Bills Receivable A/c. On receipt: Bank A/c Dr; To Bills Sent for Collection A/c.",
+            "Endorsement: Bills Receivable transferred to the endorsee. The debtor's entry is unchanged; the endorsee records the receipt."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A bill of Rs 20,000 dated 1 March 2026 is payable 2 months after date. Find the due date and the discount if discounted at 12% per annum on 1 April 2026.",
+              "note": "Due date = 1 May 2026 + 3 days of grace = 4 May 2026. Discounting period from 1 April to 4 May = 33 days or roughly one month. Using months: 20,000 × 12% × 1/12 = Rs 200. A common simple calculation with 33 days: 20,000 × 12% × 33/365 = Rs 216.99, rounded to Rs 217. In exams, count months from the date of discount to the due date."
+            },
+            {
+              "text": "The bill above is dishonoured on the due date. Pass the drawer's entry with noting charges of Rs 100.",
+              "note": "Drawee A/c Dr Rs 20,100; To Bank A/c Rs 20,000 (if discounted) and To Cash A/c Rs 100 for noting charges. The drawee now owes the full amount plus the noting charges."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "renewal-retirement-insolvency",
+      "title": "Honour, dishonour, renewal, retirement and insolvency",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When the bill is honoured on the due date, the drawee pays and the bill is cancelled. When it is dishonoured, the bill returns to the drawer and the amount becomes due again along with noting charges. The drawee may ask for more time, which leads to renewal. The drawee may pay before the due date, which is retirement. If the drawee becomes insolvent, the drawer records the dividend received and writes off the unpaid balance as a bad debt."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Honour of a bill: in the drawee's books, Bills Payable A/c Dr; To Cash or Bank A/c.",
+            "Dishonour: cancel the earlier entries for discounting or collection, and record the amount due from the drawee. In the drawer's books: Drawee A/c Dr; To Bills Receivable (if not discounted), To Bank or Bills Sent for Collection, and To Cash for noting charges.",
+            "Renewal: cancel the old bill. Interest on the extended period is charged by the drawer. If interest is paid in cash, Bank A/c Dr and Interest A/c Cr. The new bill is recorded at the amount due plus interest.",
+            "Retirement: the drawee pays before the due date and receives a discount. In the drawee's books: Bills Payable A/c Dr; To Cash or Bank; To Discount Received A/c.",
+            "Insolvency: amount received as dividend is credited, the first and final dividend is recorded, and the unpaid balance is written off as bad debts in the drawer's books.",
+            "Accommodation bills and entries in the bank's books are not required in this syllabus."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "In the drawee's books, a bill of Rs 15,000 is retired before the due date at a discount of Rs 300. Pass the entry.",
+              "note": "Bills Payable A/c Dr 15,000; To Bank A/c 14,700; To Discount Received A/c 300. The drawee saves Rs 300 by paying early."
+            },
+            {
+              "text": "A bill of Rs 10,000 is dishonoured. The holder had discounted it with the bank for Rs 9,700. Noting charges are Rs 50. Pass the drawer's entry.",
+              "note": "Drawee A/c Dr 10,050; To Bank A/c 10,000; To Cash A/c 50. The bank reverses the discounting by debiting the drawer with the full bill amount. The drawer then recovers Rs 10,050 from the drawee."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-solve-bills",
+      "title": "How to solve bills of exchange questions",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Step 1: identify whose books are asked. Drawer is the seller or creditor; drawee is the buyer or debtor. Write the names clearly at the top.",
+            "Step 2: when a bill is drawn and accepted, the drawer debits Bills Receivable A/c and the drawee credits Bills Payable A/c against the customer's or supplier's account.",
+            "Step 3: find the due date. Add the tenure to the date of drawing for a bill after date, or to the date of acceptance for a bill after sight, and then add 3 days of grace.",
+            "Step 4: for discounting, calculate the discount for the exact period from the date of discounting to the due date. Debit Bank with the net amount and Discount A/c with the discount.",
+            "Step 5: for dishonour, reverse the discounting or collection entry. Add noting charges to the amount recovered from the drawee.",
+            "Step 6: for renewal, cancel the old bill, record interest for the extended period and record the new bill for the full amount due. Interest received is income for the drawer and an expense for the drawee.",
+            "Step 7: for retirement, record the discount allowed by the drawer as an expense (Discount Allowed A/c) and received by the drawee as income (Discount Received A/c).",
+            "Step 8: check the entries from both sides. Every bill amount appears once as Bills Receivable in the drawer's books and once as Bills Payable in the drawee's books."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "On 1 January 2026 Sita sold goods to Rita for Rs 30,000 and drew a bill for 3 months after date. Rita accepted it. On 4 February Sita discounted the bill with the bank at 12% per annum. On the due date Rita honoured the bill. Pass the entries in both books.",
+              "note": "Due date: 1 January + 3 months = 1 April; + 3 days = 4 April 2026. Discounting period: 4 February to 4 April = 2 months. Discount = 30,000 × 12% × 2/12 = Rs 600. Sita's books: (1) Rita Dr 30,000; To Sales 30,000. (2) Bills Receivable A/c Dr 30,000; To Rita 30,000. (3) Bank A/c Dr 29,400; Discount A/c Dr 600; To Bills Receivable 30,000. (4) On due date, Rita pays the bank, so Sita has no entry; she closes Discount A/c to Profit and Loss A/c. Rita's books: (1) Purchases Dr 30,000; To Sita 30,000. (2) Sita Dr 30,000; To Bills Payable 30,000. (3) Bills Payable Dr 30,000; To Bank 30,000 on 4 April."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A bill of exchange is a written order to pay; a promissory note is a written promise to pay.",
+    "The drawer makes the bill; the drawee accepts and pays; the payee receives the money.",
+    "Days of grace are three extra days added to the due date of a bill after date or after sight.",
+    "Discounting sells the bill to a bank at a discount; collection sends the bill to the bank with no discount.",
+    "Endorsement transfers the bill to another person, who becomes the endorsee.",
+    "Dishonour revives the debt and adds noting charges paid to a notary.",
+    "Renewal cancels the old bill and draws a new one, usually with interest for the extra period.",
+    "Retirement is early payment and the drawee gets a discount for it.",
+    "On insolvency, the dividend is recorded and the unpaid balance is written off as bad debts.",
+    "Accommodation bills and the bank's own books are excluded from the syllabus."
+  ],
+  "examFocus": [
+    "Calculating the due date of a bill after date and after sight.",
+    "Journal entries in the drawer's books for drawing, discounting, dishonour, renewal and retirement.",
+    "Journal entries in the drawee's books for acceptance, payment, dishonour and retirement with discount.",
+    "Difference between a bill of exchange and a promissory note, and the basic terms."
+  ],
+  "vocabulary": [
+    {
+      "word": "Bill of exchange",
+      "meaning": "A written order by one person to another to pay a fixed sum to a named person on a fixed date."
+    },
+    {
+      "word": "Promissory note",
+      "meaning": "A written promise by one person to pay a fixed sum to another person."
+    },
+    {
+      "word": "Drawer",
+      "meaning": "The person who writes and signs the bill."
+    },
+    {
+      "word": "Drawee",
+      "meaning": "The person ordered to pay the bill."
+    },
+    {
+      "word": "Payee",
+      "meaning": "The person who receives the payment."
+    },
+    {
+      "word": "Endorsement",
+      "meaning": "Signing on the back of the bill to transfer it to another person."
+    },
+    {
+      "word": "Days of grace",
+      "meaning": "Three extra days allowed before the bill becomes payable."
+    },
+    {
+      "word": "Discounting",
+      "meaning": "Getting money from a bank on a bill before its due date at a discount."
+    },
+    {
+      "word": "Noting charges",
+      "meaning": "The fee paid to a notary public for recording a dishonoured bill."
+    },
+    {
+      "word": "Renewal",
+      "meaning": "Replacing an old bill with a new bill for a fresh period."
+    },
+    {
+      "word": "Retirement",
+      "meaning": "Early payment of a bill before its due date."
+    },
+    {
+      "word": "Bills Receivable",
+      "meaning": "An asset account showing bills that the business will receive."
+    },
+    {
+      "word": "Bills Payable",
+      "meaning": "A liability account showing bills that the business must pay."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-acc-bills-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A bill dated 1 March 2026 is drawn for 2 months after date. Its due date is:",
+      "options": [
+        "1 May 2026",
+        "3 May 2026",
+        "4 May 2026",
+        "28 May 2026"
+      ],
+      "correctIndex": 2,
+      "answer": "4 May 2026",
+      "explanation": "Two months after 1 March is 1 May, and three days of grace are added, giving 4 May 2026. If that day were a public holiday, the bill would be due on the next working day.",
+      "commonMistake": "Forgetting the three days of grace and answering 1 May."
+    },
+    {
+      "id": "isc-11-acc-bills-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The person who writes and signs a bill of exchange is called the:",
+      "options": [
+        "Drawee",
+        "Drawer",
+        "Endorsee",
+        "Notary"
+      ],
+      "correctIndex": 1,
+      "answer": "Drawer",
+      "explanation": "The drawer makes the bill, usually the seller. The drawee is the person who accepts and pays it, and the endorsee is the person to whom an endorsed bill is transferred.",
+      "commonMistake": "Confusing the drawer with the drawee. The drawer draws; the drawee pays."
+    },
+    {
+      "id": "isc-11-acc-bills-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "In the books of the drawer, discounting a bill of Rs 20,000 with the bank at a discount of Rs 400 is recorded as:",
+      "options": [
+        "Bank A/c Dr 20,000; To Bills Receivable A/c 20,000",
+        "Bank A/c Dr 19,600; Discount A/c Dr 400; To Bills Receivable A/c 20,000",
+        "Bills Receivable A/c Dr 20,000; To Bank A/c 19,600; To Discount A/c 400",
+        "Cash A/c Dr 19,600; To Sales A/c 19,600"
+      ],
+      "correctIndex": 1,
+      "answer": "Bank A/c Dr 19,600; Discount A/c Dr 400; To Bills Receivable A/c 20,000",
+      "explanation": "The bank pays the bill amount less its discount, so Bank is debited with Rs 19,600. The discount is an expense and is debited with Rs 400. The bill is cancelled by crediting Bills Receivable with Rs 20,000.",
+      "commonMistake": "Debiting Bank with the full Rs 20,000 and ignoring the discount."
+    },
+    {
+      "id": "isc-11-acc-bills-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which of the following is a difference between a bill of exchange and a promissory note?",
+      "options": [
+        "A bill needs no acceptance but a note needs acceptance",
+        "A bill is an order to pay while a note is a promise to pay",
+        "A bill has only two parties",
+        "A promissory note can be discounted but a bill cannot"
+      ],
+      "correctIndex": 1,
+      "answer": "A bill is an order to pay while a note is a promise to pay",
+      "explanation": "A bill of exchange is drawn by a creditor on a debtor and is an order to pay. A promissory note is made by the debtor and is a promise to pay. A bill also needs acceptance by the drawee.",
+      "commonMistake": "Thinking a promissory note needs acceptance. The maker signs it and is already bound to pay."
+    },
+    {
+      "id": "isc-11-acc-bills-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Noting charges on a dishonoured bill are paid to:",
+      "options": [
+        "The bank",
+        "The drawee",
+        "A notary public",
+        "The endorsee"
+      ],
+      "correctIndex": 2,
+      "answer": "A notary public",
+      "explanation": "A notary public records the fact of dishonour as legal proof. The charge paid is called noting charges and is recovered from the drawee.",
+      "commonMistake": "Calling noting charges a bank charge. The bank discounts or collects bills, while a notary records dishonour."
+    },
+    {
+      "id": "isc-11-acc-bills-q06",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: three extra days added to the due date of a bill are called days of ________.",
+      "answer": "grace",
+      "explanation": "Days of grace are allowed by custom and law before a bill becomes payable. They are not added to bills payable on demand."
+    },
+    {
+      "id": "isc-11-acc-bills-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: payment of a bill before its due date is called ________ of the bill.",
+      "answer": "retirement",
+      "explanation": "When the drawee pays before the due date, the bill is said to be retired. The holder allows a discount to the drawee for early payment."
+    },
+    {
+      "id": "isc-11-acc-bills-q08",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "State the meaning of drawer, drawee and payee.",
+      "answer": "Drawer: the person who makes and signs the bill, usually the seller or creditor. Drawee: the person on whom the bill is drawn and who accepts to pay it, usually the buyer or debtor. Payee: the person to whom the amount is payable, usually the drawer until the bill is endorsed.",
+      "explanation": "These three roles can be held by the same person in part. In a simple bill, the drawer is also the payee until the bill is transferred.",
+      "commonMistake": "Writing that the drawee is the seller. The drawee is the buyer who owes the money."
+    },
+    {
+      "id": "isc-11-acc-bills-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "A bill of Rs 20,000 dated 1 March 2026 is payable 2 months after date. It is discounted on 1 April 2026 at 12% per annum. Find the due date and the discount using months.",
+      "answer": "Due date = 1 March + 2 months = 1 May, plus 3 days of grace = 4 May 2026. Discounting period from 1 April to 4 May is one month. Discount = 20,000 × 12% × 1/12 = Rs 200. The drawer receives Rs 19,800.",
+      "explanation": "The due date includes three days of grace. The discount runs from the date of discounting to the due date, so one month gives Rs 200 on Rs 20,000 at 12% per annum.",
+      "commonMistake": "Calculating the discount for two months instead of the period from the date of discounting to the due date."
+    },
+    {
+      "id": "isc-11-acc-bills-q10",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A bill of Rs 15,000 is retired before the due date at a discount of Rs 300. Pass the entries in the books of the drawee and the drawer.",
+      "answer": "Drawee's books: Bills Payable A/c Dr 15,000; To Bank A/c 14,700; To Discount Received A/c 300. Drawer's books: Bank A/c Dr 14,700; Discount Allowed A/c Dr 300; To Bills Receivable A/c 15,000.",
+      "explanation": "The drawee clears the liability by paying Rs 14,700 and records the Rs 300 saved as discount received, which is income. The drawer receives Rs 14,700 and records the Rs 300 given up as discount allowed, which is an expense.",
+      "commonMistake": "Crediting Bills Receivable in the drawee's books or recording the full Rs 15,000 as bank paid."
+    },
+    {
+      "id": "isc-11-acc-bills-q11",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A bill of Rs 25,000 is dishonoured. The drawer had endorsed it to a creditor. Noting charges are Rs 100. Pass the entries in the drawer's books and state the amount recoverable from the drawee.",
+      "answer": "On endorsement the drawer had debited the creditor and credited Bills Receivable. On dishonour, the endorsement is cancelled: Bills Receivable A/c Dr 25,000; To Creditor 25,000 (restoring the liability). Then the drawee is charged: Drawee A/c Dr 25,100; To Bills Receivable A/c 25,000; To Cash A/c 100. The amount recoverable from the drawee is Rs 25,100.",
+      "explanation": "When the bill was endorsed, the drawer became liable to the endorsee if the bill was dishonoured. On dishonour the drawer restores the creditor's account and claims the full amount plus noting charges from the drawee.",
+      "commonMistake": "Debiting the drawee with only Rs 25,000 and forgetting the noting charges of Rs 100."
+    },
+    {
+      "id": "isc-11-acc-bills-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A bill of Rs 40,000 is dishonoured. The drawee becomes insolvent and pays a final dividend of 40 paise in a rupee. Noting charges are Rs 200. Pass the entries in the drawer's books and state the bad debt.",
+      "answer": "Drawee A/c Dr 40,200; To Bills Receivable A/c 40,000; To Cash A/c 200. Total due = Rs 40,200. Dividend received = 40% of 40,200 = Rs 16,080. Entry: Bank A/c Dr 16,080; To Drawee A/c 16,080. Bad debt = 40,200 - 16,080 = Rs 24,120. Entry: Bad Debts A/c Dr 24,120; To Drawee A/c 24,120.",
+      "explanation": "The dividend is paid on the full amount due, including noting charges. The part not recovered becomes a bad debt and is an expense in the Profit and Loss A/c.",
+      "commonMistake": "Calculating the dividend only on Rs 40,000 and forgetting noting charges, or calculating it as 40 paise on the unpaid part."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 18 December 2026: schema, arithmetic and answer keys checked by automated validators; chapter revised for the ISC 2028 syllabus. External subject-expert sign-off has not been recorded."
+}

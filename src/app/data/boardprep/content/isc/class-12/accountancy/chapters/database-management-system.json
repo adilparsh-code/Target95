@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-accountancy-database-management-system",
+  "title": "Database Management System (DBMS)",
+  "kind": "accountancy",
+  "tagline": "Concept and features of DBMS and its use in accounting, debtors, creditors, bank reconciliation and asset records",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the CISCE ISC Class XII Accountancy syllabus (Section C, Unit 7 — Database Management System, examination year 2027). All explanations, examples, questions and answers were written for this chapter. No textbook, guidebook, specimen paper or previous year question was copied."
+  },
+  "overview": {
+    "intro": "A database is an organised collection of related data. A Database Management System (DBMS) is software that stores, manages and retrieves that data. In accounting, a DBMS keeps records of accounts, debtors, creditors, bank transactions and assets in tables. This chapter explains the concept and features of DBMS, how data is designed, and business examples asked in the syllabus.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Section C, Unit 7 — Database Management System (DBMS)"
+      },
+      {
+        "label": "Marks",
+        "value": "10 marks in Section C of Paper I"
+      },
+      {
+        "label": "Key objects",
+        "value": "Tables, fields, records, relationships, forms, reports and indexes"
+      },
+      {
+        "label": "Business applications",
+        "value": "Accounting information, debtors and creditors, bank reconciliation statement, asset accounting"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain the concept and features of a DBMS.",
+    "Apply DBMS in business situations such as accounting records, debtors and creditors, bank reconciliation and asset accounting.",
+    "Describe database design, tables, fields, relationships, forms, reports and indexing.",
+    "Explain the role of primary keys and relationships in a database."
+  ],
+  "learn": [
+    {
+      "id": "dbms-concept",
+      "title": "Concept and features of DBMS",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Data is a collection of raw facts, such as a customer's name, an invoice amount or a date. Information is data arranged to be useful. A database is a collection of related data organised so that it can be stored, searched and updated easily. A Database Management System, or DBMS, is software such as Microsoft Access, MySQL or Oracle that creates, manages and controls the database. Without a DBMS, accounting data would be stored in separate files with lots of duplication and no links between them."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Features of DBMS: central storage of data, reduced duplication, relationships between tables, easy query and retrieval, data security and access control, backup and recovery, data integrity through constraints and concurrent access by several users.",
+            "Data organisation: a database has tables; a table has rows (records) and columns (fields). Each field has a name and a data type such as text, number, date or currency.",
+            "Primary key: a field that uniquely identifies each record, such as PAN, account number or employee ID. A table must have a primary key to avoid duplicate records.",
+            "Foreign key: a field in one table that refers to the primary key of another table, used to link tables.",
+            "Relationship: a link between two tables through a common field. One-to-many is the most common, for example one debtor has many invoices.",
+            "Query: a question or request used to retrieve data that meets conditions, such as all debtors with outstanding above Rs 10,000.",
+            "Form: a screen used to enter or view data in a friendly layout, one record at a time.",
+            "Report: a formatted output of selected data for printing or sharing, such as an outstanding debtors list.",
+            "Index: a structure that speeds up searching and sorting on a field. It uses extra storage and slows down data entry slightly, so it is used on fields searched often.",
+            "Advantages over a simple file: less repetition, better consistency, sharing among users, strong security and easy reporting."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Key DBMS terms at a glance",
+          "columns": [
+            "Term",
+            "Meaning",
+            "Accounting example"
+          ],
+          "rows": [
+            [
+              "Table",
+              "A collection of related records",
+              "Debtors table with name, account number and balance"
+            ],
+            [
+              "Field",
+              "A column of a table with one attribute",
+              "Invoice date, amount, GST"
+            ],
+            [
+              "Record",
+              "A row of a table with all fields of one item",
+              "One invoice or one debtor"
+            ],
+            [
+              "Primary key",
+              "A field that uniquely identifies each record",
+              "Account number, PAN, asset ID"
+            ],
+            [
+              "Relationship",
+              "A link between two tables through a common field",
+              "Customer table linked to invoice table by account number"
+            ],
+            [
+              "Query",
+              "A request for data meeting conditions",
+              "Debtors with balance above Rs 10,000"
+            ],
+            [
+              "Form",
+              "A data entry and viewing screen",
+              "Journal entry form"
+            ],
+            [
+              "Report",
+              "Formatted output of selected data",
+              "Monthly bank reconciliation report"
+            ],
+            [
+              "Index",
+              "A structure to speed up search",
+              "Index on account number"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dbms-in-business",
+      "title": "DBMS in business applications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Accounting needs quick, accurate and linked records. A DBMS is used to keep the chart of accounts, ledger balances, debtors and creditors, bank transactions, bills and fixed asset records. Because tables are linked, an entry in the invoice table can automatically update the debtor's balance in the ledger."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Accounting information: tables for accounts, transactions, journal lines and balances. Queries produce the trial balance and profit reports.",
+            "Debtors and creditors: a party table stores name, GST number, address and credit limit; a transaction table stores invoices and payments. Outstanding balances come from links between the party and transaction tables.",
+            "Bank reconciliation statement: a bank transactions table stores date, cheque number, amount, type (receipt or payment) and cleared status. Queries list cheques issued but not presented and deposits not credited to build the statement.",
+            "Asset accounting: an asset table stores asset ID, name, cost, purchase date, rate and method of depreciation. A query or report calculates depreciation and shows the written down value each year.",
+            "Forms make data entry simple and reduce errors; validation rules can check that amounts are positive or dates fall in the correct period.",
+            "Reports can be filtered by date and printed for audit, management and tax purposes.",
+            "Security and backup are important because accounting data is confidential and must be preserved."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Design the main tables for a debtors system.",
+              "note": "Table 1 Customer: Customer ID (primary key), Name, Address, GSTIN, Phone, Credit limit. Table 2 Invoice: Invoice No (primary key), Date, Customer ID (foreign key), Amount, GST, Total, Due date. Table 3 Receipt: Receipt No (primary key), Date, Customer ID, Invoice No, Amount received. A query joins the three tables to show outstanding amount per customer."
+            },
+            {
+              "text": "How does a DBMS help prepare a bank reconciliation statement?",
+              "note": "The bank transactions table records every cheque and deposit with a field for 'cleared on date' or 'status'. A query lists cheques issued where status is pending (not presented) and deposits not yet credited. Adding these adjustments to the cash book balance through a report gives the reconciliation statement quickly."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-solve-dbms",
+      "title": "How to solve DBMS questions",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Step 1: identify the entities in the question, such as customers, suppliers, invoices, assets or bank transactions.",
+            "Step 2: define a table for each entity with a primary key. Use meaningful field names and data types.",
+            "Step 3: link tables through a common key field. State whether the relationship is one-to-one, one-to-many or many-to-many.",
+            "Step 4: for a business application question, list the fields and then explain which query or report answers the need.",
+            "Step 5: for a form or report, describe the purpose: forms for entry, reports for output and printing.",
+            "Step 6: for indexing, say that an index is created on fields used often in search or sort. It speeds retrieval but uses storage.",
+            "Step 7: write answers with clear headings: Concept, Features, Application, Advantage. Examiner awards marks for the right technical terms such as table, field, record, primary key and relationship."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "List the fields for an asset accounting table and the query for this year's depreciation.",
+              "note": "Fields: Asset ID (primary key), Name, Cost, Purchase date, Rate of depreciation, Method, Depreciation charged till date, Book value. Query: select Asset ID, Name, Cost, Rate; display depreciation for the year = Book value at start of year × rate (under WDV) and book value at the end. A report groups assets by type."
+            },
+            {
+              "text": "A table has a duplicate record for the same customer account number. Which key concept prevents this?",
+              "note": "A primary key on the account number field prevents duplicate records because no two rows can have the same key value. The DBMS rejects the second entry with the same account number."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A database is an organised collection of related data; a DBMS is software that manages it.",
+    "Tables contain rows called records and columns called fields.",
+    "A primary key uniquely identifies each record; a foreign key links one table to another.",
+    "Relationships connect tables through common fields.",
+    "A query retrieves data that meets conditions, a form is used for entry and a report for printed output.",
+    "An index speeds up searching and sorting on a field.",
+    "DBMS features include security, reduced duplication, data integrity, backup and concurrent access.",
+    "Business uses include accounting records, debtors and creditors, bank reconciliation statements and asset accounting."
+  ],
+  "examFocus": [
+    "Concept and features of DBMS and its advantages over simple files.",
+    "Explaining tables, fields, records, primary keys, relationships, forms, reports and indexing.",
+    "Designing tables and fields for accounting, debtors and creditors, bank reconciliation and asset accounting.",
+    "Explaining the use of queries and reports in a business application."
+  ],
+  "vocabulary": [
+    {
+      "word": "Database",
+      "meaning": "An organised collection of related data."
+    },
+    {
+      "word": "DBMS",
+      "meaning": "Software that stores, manages and retrieves data from a database."
+    },
+    {
+      "word": "Table",
+      "meaning": "A collection of records with the same fields."
+    },
+    {
+      "word": "Field",
+      "meaning": "A column of a table that stores one attribute of a record."
+    },
+    {
+      "word": "Record",
+      "meaning": "A row of a table containing all fields for one item."
+    },
+    {
+      "word": "Primary key",
+      "meaning": "A field that uniquely identifies each record in a table."
+    },
+    {
+      "word": "Foreign key",
+      "meaning": "A field that refers to the primary key of another table and links the tables."
+    },
+    {
+      "word": "Relationship",
+      "meaning": "A link between two tables through a common field."
+    },
+    {
+      "word": "Query",
+      "meaning": "A request to retrieve data that meets specified conditions."
+    },
+    {
+      "word": "Form",
+      "meaning": "A screen for entering or viewing records one at a time."
+    },
+    {
+      "word": "Report",
+      "meaning": "A formatted printed output of selected data."
+    },
+    {
+      "word": "Index",
+      "meaning": "A structure that speeds up searching and sorting on a field."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-12-acc-dbms-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A DBMS is:",
+      "options": [
+        "A collection of data",
+        "Software that manages a database",
+        "A printed report",
+        "A spreadsheet formula"
+      ],
+      "correctIndex": 1,
+      "answer": "Software that manages a database",
+      "explanation": "The database is the collection of data; the Database Management System is the software that creates, stores, searches and controls that data.",
+      "commonMistake": "Confusing the database with the DBMS. The database is the data, the DBMS is the software."
+    },
+    {
+      "id": "isc-12-acc-dbms-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The field that uniquely identifies each record in a table is called the:",
+      "options": [
+        "Foreign key",
+        "Primary key",
+        "Query",
+        "Index"
+      ],
+      "correctIndex": 1,
+      "answer": "Primary key",
+      "explanation": "A primary key is unique for every record, such as PAN or account number, so it prevents duplicate records.",
+      "commonMistake": "Choosing foreign key, which links to another table rather than identifying the record within its own table."
+    },
+    {
+      "id": "isc-12-acc-dbms-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A one-to-many relationship between a Customers table and an Invoices table means:",
+      "options": [
+        "One customer can have many invoices",
+        "One invoice has many customers",
+        "Each customer has only one invoice",
+        "There is no link between the tables"
+      ],
+      "correctIndex": 0,
+      "answer": "One customer can have many invoices",
+      "explanation": "One customer can receive many invoices, so the customer record is one side and the invoice records are the many side. They are linked by the customer ID.",
+      "commonMistake": "Reversing the relationship and saying one invoice has many customers."
+    },
+    {
+      "id": "isc-12-acc-dbms-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which DBMS object is best for printing an outstanding debtors list?",
+      "options": [
+        "Form",
+        "Report",
+        "Index",
+        "Primary key"
+      ],
+      "correctIndex": 1,
+      "answer": "Report",
+      "explanation": "A report presents selected data in a formatted, printable layout. A form is mainly for entering and viewing records on screen.",
+      "commonMistake": "Choosing a query, which retrieves data but does not format it for printing."
+    },
+    {
+      "id": "isc-12-acc-dbms-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The main purpose of an index in a database is to:",
+      "options": [
+        "Increase data security",
+        "Speed up searching and sorting on a field",
+        "Print reports",
+        "Create new tables automatically"
+      ],
+      "correctIndex": 1,
+      "answer": "Speed up searching and sorting on a field",
+      "explanation": "An index helps the DBMS locate records faster, much like the index of a book. It uses extra storage but makes searches on that field quicker.",
+      "commonMistake": "Thinking an index stores the data itself or guarantees no duplicate records."
+    },
+    {
+      "id": "isc-12-acc-dbms-q06",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: a column of a database table is called a ________.",
+      "answer": "field",
+      "explanation": "A field is one attribute of the data, such as name or amount. A row containing all fields for one item is a record."
+    },
+    {
+      "id": "isc-12-acc-dbms-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: a field that refers to the primary key of another table is called a ________ key.",
+      "answer": "foreign",
+      "explanation": "A foreign key links one table to another. For example, Customer ID in the Invoices table is a foreign key pointing to the Customers table."
+    },
+    {
+      "id": "isc-12-acc-dbms-q08",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "State any four features of a DBMS.",
+      "answer": "1. Central storage of data with reduced duplication. 2. Relationships between tables through keys. 3. Data security and access control. 4. Easy query, retrieval and reporting. Other features: backup and recovery, data integrity and concurrent access by multiple users.",
+      "explanation": "These features make a DBMS better than separate files for accounting data, where the same customer details would be repeated in several places."
+    },
+    {
+      "id": "isc-12-acc-dbms-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Design the fields for a Customers table and an Invoices table for a debtors system. State the primary key of each table and the link between them.",
+      "answer": "Customers table: Customer ID (primary key), Name, Address, GSTIN, Phone, Credit limit. Invoices table: Invoice No (primary key), Date, Customer ID (foreign key), Amount, GST, Total, Due date. The link is Customer ID: one customer can have many invoices, so it is a one-to-many relationship.",
+      "explanation": "The primary key uniquely identifies each customer and each invoice. The foreign key in the Invoices table stores the Customer ID and creates the relationship.",
+      "commonMistake": "Using the customer name as the primary key, which can repeat, instead of a unique ID."
+    },
+    {
+      "id": "isc-12-acc-dbms-q10",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Explain how a DBMS is used in preparing a bank reconciliation statement.",
+      "answer": "A bank transactions table is designed with fields: Transaction ID (primary key), Date, Type (cheque issued, deposit, bank charge, interest), Cheque or reference number, Amount, Status (pending, cleared or dishonoured) and Cleared on date. The cash book entries are recorded in the table as they happen. On the reconciliation date, a query lists all cheques issued with status pending (not yet presented for payment) and all deposits with status pending (not yet credited by the bank). Another query lists bank charges and interest not yet recorded in the cash book. A report arranges these items starting from the cash book balance to reach the pass book balance. The reconciliation statement is produced quickly and accurately, and the status is updated when an item is cleared.",
+      "explanation": "The DBMS stores the transactions once and uses queries to select the pending items. The report then formats the reconciliation statement for checking and printing.",
+      "commonMistake": "Describing only the concept of bank reconciliation without explaining the table fields, queries and report that the DBMS uses."
+    },
+    {
+      "id": "isc-12-acc-dbms-q11",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Design the tables and queries for an asset accounting system that calculates depreciation on computers at 20% under the written down value method.",
+      "answer": "Assets table: Asset ID (primary key), Name, Category, Cost, Purchase date, Rate, Method, Accumulated depreciation. Depreciation table: Depreciation ID (primary key), Asset ID (foreign key), Financial year, Opening book value, Depreciation for the year, Closing book value. For a computer bought for Rs 60,000 at 20% WDV, year 1 opening value Rs 60,000, depreciation Rs 12,000, closing Rs 48,000; year 2 opening Rs 48,000, depreciation Rs 9,600, closing Rs 38,400. A query lists each asset with opening value, depreciation and closing value for the selected year. A report gives the fixed asset schedule grouped by category.",
+      "explanation": "Storing each year's depreciation as a record lets the DBMS keep the history and produce any year's schedule. The Asset ID links the asset table to its yearly depreciation rows.",
+      "commonMistake": "Storing only one depreciation amount per asset, which loses the year-by-year working needed for the reduced book value."
+    },
+    {
+      "id": "isc-12-acc-dbms-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A firm keeps customer and invoice data in separate spreadsheets. Give three problems with this method and explain how a DBMS solves them.",
+      "answer": "Problems: (1) Duplication: the customer name and address are typed in both files, so the same customer may appear with different spellings or addresses. (2) Inconsistency: if a customer's address changes, it must be updated in every file, and some copies may be missed. (3) No easy linking: finding total outstanding per customer requires manual matching, which is slow and error-prone. A DBMS solves these by storing customer details once in a Customers table and linking invoices through Customer ID. Updates happen in one place, relationships connect the tables, queries calculate outstanding balances automatically, and security and backup protect the data.",
+      "explanation": "The core advantage of a DBMS is central, linked data. One storage point removes duplication and keeps all related tables consistent.",
+      "commonMistake": "Listing only that the DBMS is faster without explaining duplication, inconsistency or linking."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 18 December 2026: schema, arithmetic and answer keys checked by automated validators. This chapter is kept as supplementary reference material and is NOT part of the ISC 2028 Accountancy syllabus. External subject-expert sign-off has not been recorded."
+}

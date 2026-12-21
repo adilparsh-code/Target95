@@ -103,73 +103,72 @@ function renderContent(content) {
     // A heading directly followed by text is still its own block.
     .replace(/^(#{2,3} [^\n]+)\n(?!\n)/gm, "$1\n\n");
 
-  // Protect fenced code before paragraph splitting so blank lines remain intact.
-  const codeBlocks = [];
-  const protectedContent = normalised.replace(/```(?:[a-zA-Z0-9_-]+)?\n[\s\S]*?\n```/g, (match) => {
-    const token = `TARGET95_CODE_BLOCK_${codeBlocks.length}_TOKEN`;
-    codeBlocks.push(match);
-    return token;
-  });
+  // Split with the fenced block itself as a captured segment. This keeps
+  // blank lines intact and avoids placeholder collisions or adjacency bugs.
+  const segments = normalised.split(/(```(?:[a-zA-Z0-9_-]+)?\n[\s\S]*?\n```)/g);
 
-  return protectedContent.split(/\n\n+/).map((block, index) => {
-    const text = block.trim();
-    if (!text) return null;
-    const codeTokenMatch = text.match(/^TARGET95_CODE_BLOCK_(\d+)_TOKEN$/);
-    if (codeTokenMatch) {
-      const codeMatch = codeBlocks[Number(codeTokenMatch[1])].match(/^```(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)\n```$/);
-      return (
-        <pre key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
-          <code>{codeMatch ? codeMatch[1] : ""}</code>
-        </pre>
-      );
-    }
-    if (text.startsWith("## ")) {
-      return <h2 key={index} className="mt-12 mb-4 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl dark:text-white">{renderInline(text.slice(3), index)}</h2>;
-    }
-    if (text.startsWith("### ")) {
-      return <h3 key={index} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), index)}</h3>;
+  return segments.flatMap((segment, segmentIndex) => {
+    if (!segment.trim()) return [];
+    const codeMatch = segment.match(/^```(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)\n```$/);
+    if (codeMatch) {
+      return [
+        <pre key={`code-${segmentIndex}`} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
+          <code>{codeMatch[1]}</code>
+        </pre>,
+      ];
     }
 
-    const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-    const isMarkdownTable = lines.length >= 3
-      && lines.every((line) => line.startsWith("|") && line.endsWith("|"))
-      && lines[1].split("|").slice(1, -1).every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
-    if (isMarkdownTable) {
-      const cells = (line) => line.split("|").slice(1, -1).map((cell) => cell.trim());
-      return (
-        <div key={index} className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800">
-            <thead className="bg-slate-100 dark:bg-slate-900">
-              <tr>{cells(lines[0]).map((cell, i) => <th key={i} scope="col" className="px-4 py-3 font-extrabold text-slate-900 dark:text-white">{cell}</th>)}</tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {lines.slice(2).map((line, rowIndex) => (
-                <tr key={rowIndex}>{cells(line).map((cell, cellIndex) => <td key={cellIndex} className="px-4 py-3 text-slate-700 dark:text-slate-300">{cell}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
-    }
-    if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
-      return (
-        <ul key={index} className={`mt-5 list-disc space-y-2 pl-6 ${bodyText}`}>
-          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^[-*]\s+/, ""), `${index}-${i}`)}</li>)}
-        </ul>
-      );
-    }
-    if (lines.length && lines.every((line) => /^\d+[.)]\s+/.test(line))) {
-      return (
-        <ol key={index} className={`mt-5 list-decimal space-y-2 pl-6 ${bodyText}`}>
-          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^\d+[.)]\s+/, ""), `${index}-${i}`)}</li>)}
-        </ol>
-      );
-    }
+    return segment.split(/\n\n+/).map((block, blockIndex) => {
+      const text = block.trim();
+      if (!text) return null;
+      const key = `${segmentIndex}-${blockIndex}`;
+      if (text.startsWith("## ")) {
+        return <h2 key={key} className="mt-12 mb-4 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl dark:text-white">{renderInline(text.slice(3), key)}</h2>;
+      }
+      if (text.startsWith("### ")) {
+        return <h3 key={key} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), key)}</h3>;
+      }
 
-    return <p key={index} className={`mt-5 ${bodyText}`}>{renderInline(text, index)}</p>;
+      const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
+      const isMarkdownTable = lines.length >= 3
+        && lines.every((line) => line.startsWith("|") && line.endsWith("|"))
+        && lines[1].split("|").slice(1, -1).every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
+      if (isMarkdownTable) {
+        const cells = (line) => line.split("|").slice(1, -1).map((cell) => cell.trim());
+        return (
+          <div key={key} className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table className="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800">
+              <thead className="bg-slate-100 dark:bg-slate-900">
+                <tr>{cells(lines[0]).map((cell, i) => <th key={i} scope="col" className="px-4 py-3 font-extrabold text-slate-900 dark:text-white">{cell}</th>)}</tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {lines.slice(2).map((line, rowIndex) => (
+                  <tr key={rowIndex}>{cells(line).map((cell, cellIndex) => <td key={cellIndex} className="px-4 py-3 text-slate-700 dark:text-slate-300">{cell}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+      if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
+        return (
+          <ul key={key} className={`mt-5 list-disc space-y-2 pl-6 ${bodyText}`}>
+            {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^[-*]\s+/, ""), `${key}-${i}`)}</li>)}
+          </ul>
+        );
+      }
+      if (lines.length && lines.every((line) => /^\d+[.)]\s+/.test(line))) {
+        return (
+          <ol key={key} className={`mt-5 list-decimal space-y-2 pl-6 ${bodyText}`}>
+            {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^\d+[.)]\s+/, ""), `${key}-${i}`)}</li>)}
+          </ol>
+        );
+      }
+
+      return <p key={key} className={`mt-5 ${bodyText}`}>{renderInline(text, key)}</p>;
+    });
   });
 }
-
 // "<" is escaped so article text can never close the script tag.
 function jsonLd(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c");

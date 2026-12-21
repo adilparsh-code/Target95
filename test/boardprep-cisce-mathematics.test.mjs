@@ -217,3 +217,13 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+
+test("ICSE X trigonometry q07 states the acute-angle domain for a positive sine value", () => {
+  const trigonometry = readJson("icse/class-10/mathematics/chapters/trigonometry.json");
+  const question = trigonometry.questions.find((item) => item.id === "icse-10-math-q-trig-07");
+  assert.ok(question, "the tangent-to-sine question must exist");
+  assert.match(question.prompt, /θ is acute/);
+  assert.match(question.explanation, /Since θ is acute/);
+  assert.equal(question.answer, "sin θ = 4/5.");
+});

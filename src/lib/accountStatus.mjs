@@ -453,6 +453,7 @@ const AUTH_INFRASTRUCTURE_ERROR_CODES = new Set([
 
 export function isAuthInfrastructureError(error) {
   const code = String(error?.code || "");
+  if (code.startsWith("FIREBASE_ADMIN_")) return true;
   if (AUTH_INFRASTRUCTURE_ERROR_CODES.has(code)) return true;
   // Firebase Admin can expose gRPC status codes as numeric strings.
   if (["4", "8", "10", "13", "14"].includes(code)) return true;

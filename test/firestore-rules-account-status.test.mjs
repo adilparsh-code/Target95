@@ -107,9 +107,9 @@ describe("firestore.rules: account status", { skip }, () => {
       allowed(await create(token(ALICE), "progress", "a1", { userId: ALICE, chapter: "loops", questionId: "q2" }));
       allowed(await create(token(ALICE), "bookmarks", "b1", { userId: ALICE, questionId: "q2" }));
     });
-    test("student cannot read answer-bearing question documents; staff can", async () => {
+    test("students and unassigned teachers cannot read answer-bearing question documents", async () => {
       denied(await get(token(ALICE), "questions/q1"));
-      allowed(await get(token(TEACHER), "questions/q1"));
+      denied(await get(token(TEACHER), "questions/q1"));
       allowed(await get(token(ADMIN), "questions/q1"));
     });
     test("cannot change own status, disabled or role", async () => {
@@ -256,9 +256,10 @@ describe("firestore.rules: account status", { skip }, () => {
       denied(await create(token(EXADMIN), "mockTests", "m2", { title: "Test" }));
       denied(await patch(token(EXADMIN), `users/${DAN}`, { status: "active" }));
     });
-    test("active teacher can write content; deactivated teacher cannot", async () => {
-      allowed(await create(token(TEACHER), "questions", "t1", { question: "Q" }));
+    test("active teacher cannot write content until assignment-based rules are implemented", async () => {
+      denied(await create(token(TEACHER), "questions", "t1", { question: "Q" }));
       denied(await create(token(EXTEACHER), "questions", "t2", { question: "Q" }));
+      allowed(await create(token(ADMIN), "questions", "admin-q1", { question: "Q" }));
     });
     test("student cannot write content", async () => {
       denied(await create(token(ALICE), "questions", "s1", { question: "Q" }));

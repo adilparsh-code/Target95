@@ -19,7 +19,7 @@ export default async function DashboardLayout({ children }) {
   );
 
   if (access.status === DASHBOARD_SESSION_STATE.MISSING || access.status === DASHBOARD_SESSION_STATE.INVALID) {
-    redirect("/login?next=/dashboard");
+    redirect("/login?next=/dashboard&reason=session-invalid");
   }
 
   if (access.status === DASHBOARD_SESSION_STATE.UNAVAILABLE) {

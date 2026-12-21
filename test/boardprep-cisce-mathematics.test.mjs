@@ -217,3 +217,14 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+
+test("ICSE X similarity q16 gives a 1:1 scale factor for equal-area triangles", () => {
+  const similarity = readJson("icse/class-10/mathematics/chapters/similarity.json");
+  const question = similarity.questions.find((item) => item.id === "icse-10-math-q-sim-16");
+  assert.ok(question, "the equal-area similar-triangles question must exist");
+  assert.equal(question.correctIndex, 2);
+  assert.equal(question.options[question.correctIndex], "1:1");
+  assert.equal(question.answer, "1:1");
+  assert.match(question.explanation, /positive linear scale factor is √1 = 1/);
+});

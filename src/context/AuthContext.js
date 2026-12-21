@@ -48,12 +48,18 @@ export function AuthProvider({ children }) {
 
   const establishSession = async (firebaseUser) => {
     const idToken = await firebaseUser.getIdToken();
-    const response = await fetch("/api/auth/session", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "same-origin",
-      body: JSON.stringify({ idToken }),
-    });
+    let response;
+    try {
+      response = await fetch("/api/auth/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ idToken }),
+      });
+    } catch {
+      // A transport failure does not invalidate the Firebase identity.
+      throw createSessionError("Session service is temporarily unavailable. Please retry.", 503);
+    }
 
     if (!response.ok) {
       let message = "We could not create a secure session. Please try again.";

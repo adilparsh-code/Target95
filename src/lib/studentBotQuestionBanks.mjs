@@ -25,6 +25,8 @@ export function getStudentBotQuestionPool(context) {
   if (!context) return [];
   const classNumber = CLASS_TO_NUMBER[context.classId];
   if (!classNumber) return [];
+  if (context.board === "cbse" && !context.classId.startsWith("class-")) return [];
+  if (context.board === "cisce" && context.classId.startsWith("class-")) return [];
 
   if (context.board === "cisce" && context.subjectId === "java") {
     const expectedCategory = classNumber <= 10 ? `icse-class-${classNumber}` : `isc-class-${classNumber}`;
@@ -54,6 +56,8 @@ export function getStudentBotPrivateQuestion(context, questionId) {
   if (!context || typeof questionId !== "string") return null;
   const classNumber = CLASS_TO_NUMBER[context.classId];
   if (!classNumber) return null;
+  if (context.board === "cbse" && !context.classId.startsWith("class-")) return null;
+  if (context.board === "cisce" && context.classId.startsWith("class-")) return null;
 
   if (context.board === "cisce" && context.subjectId === "java") {
     const category = classNumber <= 10 ? `icse-class-${classNumber}` : `isc-class-${classNumber}`;

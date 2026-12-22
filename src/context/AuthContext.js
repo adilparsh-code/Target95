@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import { GoogleAuthProvider, createUserWithEmailAndPassword, onAuthStateChanged, reload, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { getFirebaseInstance, isFirebaseConfigured } from "@/app/lib/firebase";
+import { createSessionError, isRetryableSessionError } from "@/lib/authSessionErrors.mjs";
 
 const AuthContext = createContext(null);
 
@@ -62,7 +63,7 @@ export function AuthProvider({ children }) {
       } catch {
         // Keep the safe generic message when the response is not JSON.
       }
-      throw new Error(message);
+      throw createSessionError(message, response.status);
     }
   };
 
@@ -87,15 +88,21 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
+      if (isRetryableSessionError(authError)) {
+        // Firebase Auth succeeded; only the server session service is
+        // temporarily unavailable. Keep the client identity and let the user
+        // retry session establishment instead of signing them out.
+        const message = authError.message;
+        setError(message);
+        return { success: false, message, retryable: true };
+      }
       try {
         const { auth } = getFirebaseInstance();
         if (auth?.currentUser) await signOut(auth);
       } catch {
         // Ignore cleanup failures and return the original safe error.
       }
-      const message = authError?.message?.startsWith("We could not create a secure session") || authError?.message === "Email verification required."
-        ? authError.message
-        : getAuthMessage(authError.code);
+      const message = resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -133,7 +140,7 @@ export function AuthProvider({ children }) {
       }
       return { success: true, user: credential.user, message: "Account created. Please verify your email before signing in." };
     } catch (authError) {
-      const message = getAuthMessage(authError.code);
+      const message = resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -175,15 +182,18 @@ export function AuthProvider({ children }) {
       setUser(profileUser);
       return { success: true, user: profileUser };
     } catch (authError) {
+      if (isRetryableSessionError(authError)) {
+        const message = authError.message;
+        setError(message);
+        return { success: false, message, retryable: true };
+      }
       try {
         const { auth } = getFirebaseInstance();
         if (auth?.currentUser) await signOut(auth);
       } catch {
         // Ignore cleanup failures and return the original safe error.
       }
-      const message = authError?.message?.startsWith("We could not create a secure session")
-        ? authError.message
-        : getAuthMessage(authError.code);
+      const message = resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -201,7 +211,7 @@ export function AuthProvider({ children }) {
       await sendPasswordResetEmail(auth, email.trim().toLowerCase());
       return { success: true, message: "Password reset email sent. Check your inbox." };
     } catch (authError) {
-      const message = getAuthMessage(authError.code);
+      const message = resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -219,7 +229,7 @@ export function AuthProvider({ children }) {
       await sendEmailVerification(auth.currentUser);
       return { success: true, message: "Verification email sent. Check your inbox." };
     } catch (authError) {
-      const message = getAuthMessage(authError.code);
+      const message = resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -238,7 +248,7 @@ export function AuthProvider({ children }) {
     } catch (authError) {
       const message = authError?.message?.startsWith("We could not create a secure session")
         ? authError.message
-        : getAuthMessage(authError.code);
+        : resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -259,7 +269,7 @@ export function AuthProvider({ children }) {
       setUser((current) => ({ ...current, ...safeUpdates }));
       return { success: true };
     } catch (authError) {
-      const message = getAuthMessage(authError.code);
+      const message = resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -291,7 +301,7 @@ export function AuthProvider({ children }) {
       }
       return { success: true };
     } catch (authError) {
-      const message = getAuthMessage(authError.code);
+      const message = resolveAuthMessage(authError);
       setError(message);
       return { success: false, message };
     }
@@ -308,6 +318,19 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   return useContext(AuthContext);
+}
+
+const GENERIC_AUTH_MESSAGE = "We could not complete that request. Please try again.";
+
+// Server-session failures are already safe user-facing messages. Other
+// unmapped Firebase errors are logged so real causes are not hidden.
+function resolveAuthMessage(authError) {
+  if (authError?.isSessionError === true && authError.message) return authError.message;
+  const message = getAuthMessage(authError?.code);
+  if (message === GENERIC_AUTH_MESSAGE) {
+    console.error("[auth] Unmapped Firebase error:", authError?.code || "unknown", authError?.name || "Error");
+  }
+  return message;
 }
 
 function getAuthMessage(code) {
@@ -327,7 +350,7 @@ function getAuthMessage(code) {
     "auth/too-many-requests": "Too many attempts. Please try again later.",
     "auth/user-disabled": "This account has been disabled. Please contact support.",
   };
-  return messages[code] || "We could not complete that request. Please try again.";
+  return messages[code] || GENERIC_AUTH_MESSAGE;
 }
 
 function getFirebaseConfigurationMessage() {

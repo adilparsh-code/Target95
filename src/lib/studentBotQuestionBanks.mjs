@@ -8,6 +8,11 @@ const CLASS_TO_NUMBER = Object.freeze({
   "class-9": 9, "class-10": 10, "class-11": 11, "class-12": 12,
 });
 
+function hasVerifiedAnswerKey(question) {
+  const key = question?.correctAnswer ?? question?.answer;
+  return typeof key === "string" ? key.trim().length > 0 : Number.isFinite(key);
+}
+
 function toPublicQuestion(question) {
   return {
     id: String(question.id),
@@ -31,18 +36,18 @@ export function getStudentBotQuestionPool(context) {
   if (context.board === "cisce" && context.subjectId === "java") {
     const expectedCategory = classNumber <= 10 ? `icse-class-${classNumber}` : `isc-class-${classNumber}`;
     return mockTestQuestions
-      .filter((q) => q.category === expectedCategory && q.subject === "Computer Science" && !/python/i.test(q.question || "") && !/python/i.test(q.topic || ""))
+      .filter((q) => q.category === expectedCategory && q.subject === "Computer Science" && hasVerifiedAnswerKey(q) && !/python/i.test(q.question || "") && !/python/i.test(q.topic || ""))
       .map(toPublicQuestion);
   }
 
   if (context.board === "cisce" && context.subjectId === "ai" && classNumber >= 11) {
     const source = classNumber === 11 ? ISC_AI_883_PRACTICE.classXI : ISC_AI_883_PRACTICE.classXII;
-    return source.map((q) => ({ ...toPublicQuestion(q), topic: q.unit }));
+    return source.filter(hasVerifiedAnswerKey).map((q) => ({ ...toPublicQuestion(q), topic: q.unit }));
   }
 
   if (context.board === "cbse") {
     const subjectCode = String(context.subjectId);
-    return getCBSEMockQuestions(classNumber, subjectCode, 1000).map((q) => ({
+    return getCBSEMockQuestions(classNumber, subjectCode, 1000).filter(hasVerifiedAnswerKey).map((q) => ({
       ...toPublicQuestion(q),
       topic: String(q.topicId || q.chapter || q.topic || ""),
       subjectCode,
@@ -61,15 +66,15 @@ export function getStudentBotPrivateQuestion(context, questionId) {
 
   if (context.board === "cisce" && context.subjectId === "java") {
     const category = classNumber <= 10 ? `icse-class-${classNumber}` : `isc-class-${classNumber}`;
-    return mockTestQuestions.find((q) => q.category === category && q.subject === "Computer Science" && !/python/i.test(q.question || "") && !/python/i.test(q.topic || "") && String(q.id) === questionId) || null;
+    return mockTestQuestions.find((q) => q.category === category && q.subject === "Computer Science" && hasVerifiedAnswerKey(q) && !/python/i.test(q.question || "") && !/python/i.test(q.topic || "") && String(q.id) === questionId) || null;
   }
   if (context.board === "cisce" && context.subjectId === "ai" && classNumber >= 11) {
     const source = classNumber === 11 ? ISC_AI_883_PRACTICE.classXI : ISC_AI_883_PRACTICE.classXII;
-    return source.find((q) => String(q.id) === questionId) || null;
+    return source.find((q) => hasVerifiedAnswerKey(q) && String(q.id) === questionId) || null;
   }
   if (context.board === "cbse") {
     const subjectCode = String(context.subjectId);
-    return getCBSEMockQuestions(classNumber, subjectCode, 1000).find((q) => String(q.id) === questionId) || null;
+    return getCBSEMockQuestions(classNumber, subjectCode, 1000).find((q) => hasVerifiedAnswerKey(q) && String(q.id) === questionId) || null;
   }
   return null;
 }

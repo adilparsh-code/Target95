@@ -1,6 +1,7 @@
 import mockTestQuestions from "../app/data/mock-test/mockTestQuestions.js";
 import { getCBSEMockQuestions } from "../app/data/cbse/mock-tests-2026-27.js";
 import { ISC_AI_883_PRACTICE } from "../app/data/iscArtificialIntelligencePractice.js";
+import { evaluateMockTestAnswer } from "./mocktest.js";
 
 const CLASS_TO_NUMBER = Object.freeze({
   "icse-class-9": 9, "icse-class-10": 10, "isc-class-11": 11, "isc-class-12": 12,
@@ -76,7 +77,7 @@ export function gradeStudentBotAnswers(context, questions, answers) {
     const raw = answers[String(publicQuestion.id)];
     const userAnswer = typeof raw === "string" ? raw.slice(0, 5000).trim() : "";
     const key = source.correctAnswer ?? source.answer;
-    const correct = Boolean(userAnswer) && normalise(userAnswer) === normalise(String(key ?? ""));
+    const correct = Boolean(userAnswer) && evaluateMockTestAnswer({ ...source, answer: key }, userAnswer);
     const marks = Number(source.marks) > 0 ? Number(source.marks) : 1;
     return {
       questionId: String(publicQuestion.id),

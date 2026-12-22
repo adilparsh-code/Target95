@@ -12,21 +12,21 @@ export default function TermsPage() {
         <div className="py-12">
           <div className="mx-auto max-w-4xl">
             <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm sm:p-12">
-              <h1 className="text-4xl font-bold text-gray-900">Terms of Service</h1>
-              <p className="mt-4 text-sm text-gray-600">Last updated: July 31, 2026</p>
+              <h1 className="text-4xl font-bold text-gray-900">Terms &amp; Conditions</h1>
+              <p className="mt-4 text-sm text-gray-600">Last reviewed: December 16, 2026</p>
 
               <div className="mt-8 space-y-8 text-gray-700">
                 <section>
                   <h2 className="text-2xl font-bold text-gray-900">1. Acceptance of Terms</h2>
                   <p className="mt-3">
-                    By accessing or using Target95+ (&quot;the Platform&quot;), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Platform.
+                    By accessing or using Target95 (&quot;the Platform&quot;), you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use the Platform.
                   </p>
                 </section>
 
                 <section>
                   <h2 className="text-2xl font-bold text-gray-900">2. Description of Service</h2>
                   <p className="mt-3">
-                    Target95+ is an AI-powered learning platform designed to help ICSE and ISC Computer Science students prepare for their examinations. The Platform provides study materials, practice questions, mock tests, and performance analytics.
+                    Target95 is an AI-powered learning platform designed to help ICSE and ISC Computer Science students prepare for their examinations. The Platform provides study materials, practice questions, mock tests, and performance analytics.
                   </p>
                 </section>
 
@@ -62,13 +62,13 @@ export default function TermsPage() {
                 <section>
                   <h2 className="text-2xl font-bold text-gray-900">5. Intellectual Property</h2>
                   <p className="mt-3">
-                    Target95+ owns or is authorized to use the original content and software it publishes, including original explanations, practice questions, solutions, examples, learning structures, graphics, and platform code, except where a page or item states otherwise. Such material may be protected by copyright and other intellectual-property laws.
+                    Target95 owns or is authorized to use the original content and software it publishes, including original explanations, practice questions, solutions, examples, learning structures, graphics, and platform code, except where a page or item states otherwise. Such material may be protected by copyright and other intellectual-property laws.
                   </p>
                   <p className="mt-3">
-                    You may use Platform content for your personal learning and exam preparation. Unless permitted by applicable law or expressly authorized by Target95+, you may not reproduce substantial portions, scrape or bulk-download content, republish it on another website or app, sell or license it, or create a competing database or derivative collection from substantial portions of Target95+ content.
+                    You may use Platform content for your personal learning and exam preparation. Unless permitted by applicable law or expressly authorized by Target95, you may not reproduce substantial portions, scrape or bulk-download content, republish it on another website or app, sell or license it, or create a competing database or derivative collection from substantial portions of Target95 content.
                   </p>
                   <p className="mt-3">
-                    Some examination-board, third-party, trademark, or other external material may belong to its respective owner. Target95+ does not claim ownership of material it does not own. See our <a href="/copyright" className="font-semibold text-blue-600 hover:text-blue-700">Copyright & Content Use</a> page for details and reporting instructions.
+                    Some examination-board, third-party, trademark, or other external material may belong to its respective owner. Target95 does not claim ownership of material it does not own. See our <a href="/copyright" className="font-semibold text-blue-600 hover:text-blue-700">Copyright Policy</a> page for details and reporting instructions.
                   </p>
                 </section>
 
@@ -97,7 +97,7 @@ export default function TermsPage() {
                 <section>
                   <h2 className="text-2xl font-bold text-gray-900">9. Limitation of Liability</h2>
                   <p className="mt-3">
-                    To the maximum extent permitted by law, Target95+ shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or goodwill, arising from your use of the Platform.
+                    To the maximum extent permitted by law, Target95 shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, data, or goodwill, arising from your use of the Platform.
                   </p>
                 </section>
 
@@ -116,7 +116,12 @@ export default function TermsPage() {
                 </section>
 
                 <section>
-                  <h2 className="text-2xl font-bold text-gray-900">12. Contact Information</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">12. Independent educational platform</h2>
+                  <p className="mt-3">Target95 is independent and is not affiliated with, endorsed by, sponsored by, or officially associated with CISCE, ICSE, or ISC. Board names and third-party materials remain the property of their respective owners. See the <a href="/disclaimer" className="font-semibold text-blue-600 hover:text-blue-700">Educational Disclaimer</a>.</p>
+                </section>
+
+                <section>
+                  <h2 className="text-2xl font-bold text-gray-900">13. Contact Information</h2>
                   <p className="mt-3">
                     If you have questions about these Terms of Service, please contact us at:
                   </p>

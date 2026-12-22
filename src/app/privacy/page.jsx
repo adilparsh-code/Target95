@@ -2,113 +2,65 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Container from "../components/ui/Container";
 
+export const metadata = {
+  title: "Privacy Policy",
+  description: "How Target95 handles account, learning and platform information.",
+};
+
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-white to-blue-50">
       <Navbar />
-      <div className="h-20 sm:h-24 lg:h-28"></div>
+      <div className="h-20 sm:h-24 lg:h-28" />
       <Container>
-        <div className="py-12">
-          <div className="mx-auto max-w-4xl">
-            <div className="rounded-3xl border border-gray-200 bg-white p-8 shadow-sm sm:p-12">
-              <h1 className="text-4xl font-bold text-gray-900">Privacy Policy</h1>
-              <p className="mt-4 text-sm text-gray-600">Last updated: July 28, 2026</p>
-
-              <div className="mt-8 space-y-8 text-gray-700">
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">1. Introduction</h2>
-                  <p className="mt-3">
-                    Target95+ (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform.
-                  </p>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">2. Information We Collect</h2>
-                  <h3 className="mt-4 text-lg font-semibold text-gray-900">Personal Information</h3>
-                  <ul className="mt-2 list-disc space-y-2 pl-5">
-                    <li>Name and email address (for account creation)</li>
-                    <li>Learning progress and performance data</li>
-                    <li>Practice session history and test results</li>
-                    <li>Bookmarked questions and study materials</li>
-                  </ul>
-                  <h3 className="mt-4 text-lg font-semibold text-gray-900">Usage Information</h3>
-                  <ul className="mt-2 list-disc space-y-2 pl-5">
-                    <li>Pages visited and features used</li>
-                    <li>Time spent on the platform</li>
-                    <li>Device and browser information</li>
-                  </ul>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">3. How We Use Your Information</h2>
-                  <ul className="mt-3 list-disc space-y-2 pl-5">
-                    <li>To provide and improve our educational services</li>
-                    <li>To personalize your learning experience</li>
-                    <li>To track your progress and provide analytics</li>
-                    <li>To communicate important updates and notifications</li>
-                    <li>To ensure platform security and prevent abuse</li>
-                  </ul>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">4. Data Storage and Security</h2>
-                  <p className="mt-3">
-                    We use industry-standard security measures to protect your data. Your information is stored securely using Firebase, a trusted cloud platform. We implement appropriate technical and organizational measures to ensure a level of security appropriate to the risk.
-                  </p>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">5. Data Sharing</h2>
-                  <p className="mt-3">
-                    We do not sell, trade, or rent your personal information to third parties. We may share anonymized, aggregated data for research and improvement purposes. We may disclose information if required by law or to protect our rights and safety.
-                  </p>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">6. Your Rights</h2>
-                  <ul className="mt-3 list-disc space-y-2 pl-5">
-                    <li>Access your personal data</li>
-                    <li>Correct inaccurate data</li>
-                    <li>Request deletion of your data</li>
-                    <li>Export your learning data</li>
-                    <li>Opt out of non-essential communications</li>
-                  </ul>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">7. Cookies and Tracking</h2>
-                  <p className="mt-3">
-                    We use essential cookies to maintain your session and preferences. We may use analytics tools to understand platform usage. You can control cookie settings through your browser preferences.
-                  </p>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">8. Children&apos;s Privacy</h2>
-                  <p className="mt-3">
-                    Our platform is designed for students aged 13 and above. We do not knowingly collect personal information from children under 13. If we become aware of such collection, we will take immediate action to delete it.
-                  </p>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">9. Changes to This Policy</h2>
-                  <p className="mt-3">
-                    We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the &quot;Last updated&quot; date.
-                  </p>
-                </section>
-
-                <section>
-                  <h2 className="text-2xl font-bold text-gray-900">10. Contact Us</h2>
-                  <p className="mt-3">
-                    If you have questions about this Privacy Policy, please contact us at:
-                  </p>
-                  <ul className="mt-2 list-disc space-y-2 pl-5">
-                    <li>Email: support@target95.com</li>
-                    <li>Contact Page: <a href="/contact" className="text-blue-600 hover:text-blue-700">/contact</a></li>
-                  </ul>
-                </section>
-              </div>
+        <div className="py-10 sm:py-14">
+          <article className="mx-auto max-w-4xl rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-10 lg:p-12">
+            <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">Privacy Policy</h1>
+            <p className="mt-3 text-sm text-gray-500">Last reviewed: December 16, 2026</p>
+            <div className="mt-8 space-y-7 leading-7 text-gray-700">
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">1. Who operates Target95</h2>
+                <p className="mt-2">Target95 is an independent educational platform. This policy describes the account and learning information that the platform is designed to handle. The final published policy must be kept aligned with the services, SDKs, vendors and settings actually enabled in production.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">2. Information reflected in the current application</h2>
+                <p className="mt-2">The application includes account registration and authentication, user profiles, learning progress, bookmarks, practice sessions, mock-test attempts and results. Depending on the features you use, records associated with your account may include your name, email address, selected board/class, saved questions, practice activity, progress markers and assessment results.</p>
+                <p className="mt-2">The website may also receive technical information needed to deliver pages, protect accounts, diagnose errors and maintain service security. The exact categories depend on the hosting, authentication, monitoring and other providers enabled for the deployed version.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">3. How information is used</h2>
+                <p className="mt-2">Account and learning records are used to provide sign-in, save learning activity, show progress, support practice and assessment features, and protect the platform against misuse. Do not rely on this list as a complete vendor-specific processing inventory until the production configuration has been audited.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">4. Storage and service providers</h2>
+                <p className="mt-2">The repository includes Firebase client and server dependencies, and Firestore security rules govern several account and learning-data collections. This alone does not establish the production storage region, every enabled Firebase product, retention period, or all subprocessors. Those details must be verified against the live Firebase and hosting configuration before publication.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">5. Sharing and disclosure</h2>
+                <p className="mt-2">Information may be processed by infrastructure or service providers when necessary to operate the platform, and may be disclosed where required by applicable law or to address security, fraud, or legal claims. The final policy should identify the actual providers and purposes used in production. Do not assume that data is never shared with processors merely because it is not sold.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">6. Security</h2>
+                <p className="mt-2">The application uses authentication and access-control rules to restrict access to account-linked learning records. No internet service can be guaranteed completely secure. Users should protect their credentials and report suspected unauthorized access through the Contact page.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">7. Retention, access and deletion requests</h2>
+                <p className="mt-2">You may contact Target95 to ask about personal information associated with your account, request correction, or request deletion where applicable law provides that right. A request may require identity verification and may be subject to legal, security, backup or record-retention requirements. Do not treat this statement as confirmation that self-service export or complete immediate deletion is currently implemented.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">8. Children and student information</h2>
+                <p className="mt-2">Target95 is an educational platform that may be used by school students. Age, parental consent, and child-data requirements must be handled according to applicable Indian law and the actual audience and processing practices. Do not enter another person&apos;s personal information without appropriate authority. The operator must complete a child-data and consent review before relying on this page as the final production policy.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">9. Cookies, analytics and third-party tools</h2>
+                <p className="mt-2">The exact cookies, analytics tools, embedded services and tracking technologies depend on the production deployment. They must be inventoried and described accurately, including how users can manage any non-essential technologies where required. This policy does not assert that a particular analytics vendor is enabled.</p>
+              </section>
+              <section>
+                <h2 className="text-xl font-bold text-gray-900">10. Changes and contact</h2>
+                <p className="mt-2">This policy may be updated when the platform, providers or legal requirements change. For privacy questions or requests, use the <a href="/contact" className="font-semibold text-blue-700 underline">Contact page</a>. Before production publication, the operator must verify the monitored privacy-contact email and any required grievance contact details.</p>
+              </section>
             </div>
-          </div>
+          </article>
         </div>
       </Container>
       <Footer />

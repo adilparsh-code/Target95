@@ -258,4 +258,13 @@ test("ICSE X matrix q22 demonstrates failed cancellation with non-zero singular 
   const C = [[2, 0, 2], [-1, 0, -1]];
   const product = A.map((row) => C[0].map((_, col) => row[0] * C[0][col] + row[1] * C[1][col]));
   assert.deepEqual(product, [[0, 0, 0], [0, 0, 0]]);
+
+test("ICSE X similarity q16 gives a 1:1 scale factor for equal-area triangles", () => {
+  const similarity = readJson("icse/class-10/mathematics/chapters/similarity.json");
+  const question = similarity.questions.find((item) => item.id === "icse-10-math-q-sim-16");
+  assert.ok(question, "the equal-area similar-triangles question must exist");
+  assert.equal(question.correctIndex, 2);
+  assert.equal(question.options[question.correctIndex], "1:1");
+  assert.equal(question.answer, "1:1");
+  assert.match(question.explanation, /positive linear scale factor is √1 = 1/);
 });

@@ -17,7 +17,6 @@ import StatsCards from "@/components/dashboard/StatsCards";
 import UpcomingMockTests from "@/components/dashboard/UpcomingMockTests";
 import StudyPlan from "@/components/dashboard/StudyPlan";
 import PerformancePanel from "@/components/dashboard/PerformancePanel";
-import StudentActivityTracker from "@/app/components/dashboard/StudentActivityTracker";
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -51,7 +50,6 @@ export default function DashboardPage() {
 
   return (
     <ProtectedRoute>
-      <StudentActivityTracker />
       <main className="stitch-page internal-page internal-dashboard min-h-screen">
         <Navbar />
         <div className="mx-auto max-w-7xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8 lg:px-8">

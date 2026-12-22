@@ -461,16 +461,16 @@
       "difficulty": "medium",
       "marks": 1,
       "origin": "practice",
-      "prompt": "The feasible region of a linear programming problem is always a",
+      "prompt": "When non-empty, the feasible region of a two-variable linear programming problem is a",
       "options": [
-        "convex polygonal region",
+        "convex polygonal region (possibly unbounded)",
         "circle",
         "triangle only",
         "region with curved boundary"
       ],
       "correctIndex": 0,
-      "answer": "convex polygonal region",
-      "explanation": "Each linear constraint defines a half-plane, and the intersection of half-planes is a convex set bounded by straight lines, so in two variables it is a convex polygonal region (possibly unbounded or empty). It need not be a triangle, and it cannot have a curved boundary when all constraints are linear.",
+      "answer": "convex polygonal region (possibly unbounded)",
+      "explanation": "Each linear constraint defines a half-plane, and the intersection of half-planes is convex and bounded by straight lines. In two variables, a non-empty feasible region is therefore a convex polygonal region, which may be unbounded. If the constraints are inconsistent, the feasible region is empty rather than a polygon.",
       "commonMistake": "Assuming the region must always be a triangle because many textbook examples use three constraints."
     },
     {
@@ -647,8 +647,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "A firm produces two products, A and B. Each unit of A requires 1 hour on machine M₁ and 3 hours on machine M₂, and each unit of B requires 2 hours on M₁ and 1 hour on M₂. Machine M₁ is available for at most 12 hours and M₂ for at most 15 hours. The profit is ₹40 per unit of A and ₹30 per unit of B. Formulate the problem and determine the number of units of each product that maximises the profit.",
-      "answer": "Let x units of A and y units of B be produced. Maximise Z = 40x + 30y subject to x + 2y ≤ 12, 3x + y ≤ 15, x ≥ 0, y ≥ 0. The corner points are (0, 0), (5, 0), (18/5, 21/5) and (0, 6). The values of Z are 0, 200, 270 and 180. Hence the maximum profit is ₹270 at x = 18/5 and y = 21/5. If only whole units are allowed, the feasible integer points near this vertex must be checked separately; (3, 4) gives Z = 240 and (4, 3) is not feasible because 4 + 6 > 12.",
-      "explanation": "The coefficients in the constraints come directly from the machine-hour rows of the statement. The intersection (18/5, 21/5) is found by solving x + 2y = 12 and 3x + y = 15 simultaneously, giving 5y = 21 and x = 12 − 42/5 = 18/5.",
+      "answer": "Let x units of A and y units of B be produced. Maximise Z = 40x + 30y subject to x + 2y ≤ 12, 3x + y ≤ 15, x ≥ 0, y ≥ 0. The continuous LP corner points are (0, 0), (5, 0), (18/5, 21/5) and (0, 6), with Z values 0, 200, 270 and 180. Thus the continuous optimum is ₹270 at (18/5, 21/5). If whole units are required, the best feasible integer plan is x = 4, y = 3, giving profit ₹250. It satisfies 4 + 2(3) = 10 ≤ 12 and 3(4) + 3 = 15 ≤ 15; the nearby plan (3, 4) gives ₹240.",
+      "explanation": "The continuous LP optimum can be fractional. If production is restricted to whole units, check the feasible integer points near the continuous optimum. In particular, (4, 3) is feasible and yields ₹250, so it beats (3, 4) at ₹240.",
       "commonMistake": "Interchanging the machine constraints and writing 2x + y ≤ 12, which corresponds to reading the table by columns instead of by rows."
     },
     {

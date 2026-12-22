@@ -460,4 +460,29 @@ test("ICSE IX trigonometry q21 states the acute-angle condition for positive cot
   const question = trigonometry.questions.find((item) => item.id === "icse-9-math-q-tan-21");
   assert.ok(question, "the cosecant-to-cotangent question must exist");
   assert.match(question.prompt, /θ is acute/);
+
+test("ISC XII LPP q03 qualifies the feasible-region statement when non-empty", () => {
+  const lpp = readJson("isc/class-12/mathematics/chapters/linear-programming.json");
+  const question = lpp.questions.find((item) => item.id === "isc-12-maths-q-lp-03");
+  assert.ok(question, "the feasible-region MCQ must exist");
+  assert.match(question.prompt, /When non-empty/);
+  assert.match(question.answer, /possibly unbounded/);
+  assert.match(question.explanation, /feasible region is empty/);
+});
+
+test("ISC XII LPP q16 checks the feasible integer plan (4, 3)", () => {
+  const lpp = readJson("isc/class-12/mathematics/chapters/linear-programming.json");
+  const question = lpp.questions.find((item) => item.id === "isc-12-maths-q-lp-16");
+  assert.ok(question, "the machine-hours optimisation question must exist");
+  assert.match(question.answer, /x = 4, y = 3, giving profit ₹250/);
+  assert.match(question.answer, /4 \+ 2\(3\) = 10 ≤ 12/);
+  assert.match(question.explanation, /\(4, 3\) is feasible/);
+});
+
+test("ISC XII probability q19 states the independence assumption", () => {
+  const probability = readJson("isc/class-12/mathematics/chapters/probability.json");
+  const question = probability.questions.find((item) => item.id === "isc-12-maths-q-prob-19");
+  assert.ok(question, "the truth-telling probability question must exist");
+  assert.match(question.prompt, /Assuming their truth-telling events are independent/);
+  assert.match(question.explanation, /Without independence/);
 });

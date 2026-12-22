@@ -197,7 +197,7 @@ function StudentBotContent() {
               </div> : <p className="whitespace-pre-wrap leading-6">{message.content}</p>}
             </div>)}
             {loading && <div className="text-sm text-cyan-300">Student Bot is thinking…</div>}
-            {quiz && <div className="space-y-4 rounded-xl border border-cyan-700/50 bg-slate-950 p-4"><h3 className="font-bold text-cyan-300">Practice questions</h3>
+            {quiz && <div className="space-y-4 rounded-xl border border-cyan-700/50 bg-slate-950 p-4"><h3 className="font-bold text-cyan-300">Practice questions</h3><p className="text-xs text-slate-500">Automated feedback is for self-study only; descriptive answers may need teacher review and are not official board marking.</p>
               {quiz.questions.map((question, index) => <div key={question.id} className="space-y-2"><p className="text-sm font-semibold">{index + 1}. {question.question} <span className="text-xs text-slate-500">({question.marks} marks)</span></p>
                 {question.code && <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs">{question.code}</pre>}
                 {question.passage && <p className="rounded-lg bg-slate-900 p-3 text-xs">{question.passage}</p>}

@@ -15,8 +15,11 @@ function sessionFailure(body, status) {
 async function recordStudentEvent(uid, eventType) {
   const db = getAdminDb();
   const now = new Date();
+  const profileUpdate = eventType === "session_started"
+    ? { lastActiveAt: now, lastLoginAt: now }
+    : { lastActiveAt: now };
   await Promise.all([
-    db.collection("users").doc(uid).set({ lastActiveAt: now }, { merge: true }),
+    db.collection("users").doc(uid).set(profileUpdate, { merge: true }),
     db.collection("studentActivity").add({ uid, eventType, occurredAt: now, source: "server-auth" }),
   ]);
 }
@@ -33,8 +36,13 @@ export async function POST(request) {
     const db = getAdminDb();
     if (!(await hasActiveProfile(db, decodedToken.uid))) return sessionFailure({ success: false, error: "This account is not active." }, 403);
     const sessionCookie = await adminAuth.createSessionCookie(idToken, { expiresIn: SESSION_EXPIRES_IN });
-    const profile = await db.collection("users").doc(decodedToken.uid).get();
-    if ((profile.data()?.role || "student") === "student") await recordStudentEvent(decodedToken.uid, "session_started");
+    try {
+      const profile = await db.collection("users").doc(decodedToken.uid).get();
+      if ((profile.data()?.role || "student") === "student") await recordStudentEvent(decodedToken.uid, "session_started");
+    } catch (trackingError) {
+      // Activity logging is best-effort and must never block a valid login.
+      console.warn("Student session event could not be recorded:", trackingError);
+    }
     const response = NextResponse.json({ success: true });
     response.cookies.set("session", sessionCookie, sessionCookieOptions());
     return response;
@@ -71,9 +79,13 @@ export async function DELETE(request) {
       const auth = getAdminAuth();
       const decodedToken = await auth.verifySessionCookie(session, false);
       const db = getAdminDb();
-      const profile = await db.collection("users").doc(decodedToken.uid).get();
-      if ((profile.data()?.role || "student") === "student") {
-        await db.collection("studentActivity").add({ uid: decodedToken.uid, eventType: "session_ended", occurredAt: new Date(), source: "server-auth" });
+      try {
+        const profile = await db.collection("users").doc(decodedToken.uid).get();
+        if ((profile.data()?.role || "student") === "student") {
+          await db.collection("studentActivity").add({ uid: decodedToken.uid, eventType: "session_ended", occurredAt: new Date(), source: "server-auth" });
+        }
+      } catch (trackingError) {
+        console.warn("Student logout event could not be recorded:", trackingError);
       }
       await auth.revokeRefreshTokens(decodedToken.uid);
     } catch (error) {

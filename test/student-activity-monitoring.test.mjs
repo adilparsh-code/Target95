@@ -26,7 +26,9 @@ test("student activity tracker emits only the approved dashboard heartbeat", asy
   const tracker = await read("../src/app/components/dashboard/StudentActivityTracker.jsx");
   assert.match(tracker, /user\.role !== "student"/);
   assert.match(tracker, /api\/student\/activity/);
-  assert.match(tracker, /page: "dashboard"/);
+  assert.match(tracker, /send\("page_view"\)/);
+  assert.match(tracker, /send\("heartbeat"\)/);
+  assert.match(tracker, /getPageCategory/);
   assert.match(tracker, /5 \* 60 \* 1000/);
 });
 

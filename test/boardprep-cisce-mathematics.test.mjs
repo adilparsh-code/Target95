@@ -285,6 +285,7 @@ test("ICSE X statistics q09 explicitly supplies the zero-frequency succeeding cl
   assert.match(question.explanation, /succeeding class 50–60 with frequency zero/);
   assert.match(question.answer, /Mode = 41\.25/);
 
+
 test("ICSE IX circle q15 explanation does not claim halving a chord doubles its distance", () => {
   const circle = readJson("icse/class-9/mathematics/chapters/circle.json");
   const question = circle.questions.find((item) => item.id === "icse-9-math-q-cir-15");
@@ -325,6 +326,94 @@ test("ICSE IX coordinate geometry q16 classifies distinct parallel lines as inco
   assert.match(question.explanation, /no common point/);
   assert.match(question.commonMistake, /consistent pair has at least one common solution/);
 
+});
+
+
+
+test("ICSE X circles q07 gives the right angle at the circumference subtended by a diameter", () => {
+  const circles = readJson("icse/class-10/mathematics/chapters/circles.json");
+  const question = circles.questions.find((item) => item.id === "icse-10-math-q-circles-07");
+  assert.ok(question, "the diameter-angle question must exist");
+  assert.equal(question.answer, "∠BCA = 90°.");
+  assert.match(question.explanation, /∠BCA = 90°/);
+  assert.match(question.explanation, /∠ABC = 180° − 90° − 30° = 60°/);
+  assert.match(question.explanation, /60° value belongs to angle ABC, not the asked angle BCA/);
+});
+
+
+
+test("ICSE X coordinate reflection q07 explicitly asks for independent reflections", () => {
+  const coordinate = readJson("icse/class-10/mathematics/chapters/coordinate-geometry-reflection.json");
+  const question = coordinate.questions.find((item) => item.id === "icse-10-math-q-cg-07");
+  assert.ok(question, "the coordinate reflection question must exist");
+  assert.match(question.prompt, /original point/);
+  assert.match(question.prompt, /each of these reflections separately/);
+  assert.match(question.answer, /In the x-axis: minus three, minus four/);
+  assert.match(question.answer, /In the y-axis: three, four/);
+  assert.match(question.answer, /In the origin: three, minus four/);
+});
+
+
+
+test("ICSE X matrix q20 uses column sums of A and row sums of B", () => {
+  const matrices = readJson("icse/class-10/mathematics/chapters/matrices.json");
+  const question = matrices.questions.find((item) => item.id === "icse-10-math-q-mat-20");
+  assert.ok(question, "the matrix entry-sum question must exist");
+  assert.match(question.prompt, /column sums of A and the row sums of B/);
+  assert.match(question.answer, /5 × 6 \+ 5 × 8 = 70/);
+  assert.match(question.explanation, /\(a \+ c\)\(e \+ f\) \+ \(b \+ d\)\(g \+ h\)/);
+});
+
+test("ICSE X matrix q22 demonstrates failed cancellation with non-zero singular A and non-zero C", () => {
+  const matrices = readJson("icse/class-10/mathematics/chapters/matrices.json");
+  const question = matrices.questions.find((item) => item.id === "icse-10-math-q-mat-22");
+  assert.ok(question, "the matrix cancellation question must exist");
+  assert.match(question.prompt, /non-zero singular matrix/);
+  assert.match(question.answer, /A C is the 2 by 3 zero matrix/);
+  assert.match(question.explanation, /left cancellation is not valid for arbitrary non-zero matrices/);
+  const A = [[1, 2], [2, 4]];
+  const C = [[2, 0, 2], [-1, 0, -1]];
+  const product = A.map((row) => C[0].map((_, col) => row[0] * C[0][col] + row[1] * C[1][col]));
+  assert.deepEqual(product, [[0, 0, 0], [0, 0, 0]]);
+});
+
+
+
+test("ICSE X similarity q16 gives a 1:1 scale factor for equal-area triangles", () => {
+  const similarity = readJson("icse/class-10/mathematics/chapters/similarity.json");
+  const question = similarity.questions.find((item) => item.id === "icse-10-math-q-sim-16");
+  assert.ok(question, "the equal-area similar-triangles question must exist");
+  assert.equal(question.correctIndex, 2);
+  assert.equal(question.options[question.correctIndex], "1:1");
+  assert.equal(question.answer, "1:1");
+  assert.match(question.explanation, /positive linear scale factor is √1 = 1/);
+});
+
+
+
+test("ICSE X trigonometry q07 states the acute-angle domain for a positive sine value", () => {
+  const trigonometry = readJson("icse/class-10/mathematics/chapters/trigonometry.json");
+  const question = trigonometry.questions.find((item) => item.id === "icse-10-math-q-trig-07");
+  assert.ok(question, "the tangent-to-sine question must exist");
+  assert.match(question.prompt, /θ is acute/);
+  assert.match(question.explanation, /Since θ is acute/);
+  assert.equal(question.answer, "sin θ = 4/5.");
+});
+
+
+
+test("ICSE X statistics q09 explicitly supplies the zero-frequency succeeding class for mode", () => {
+  const statistics = readJson("icse/class-10/mathematics/chapters/statistics.json");
+  const question = statistics.questions.find((item) => item.id === "icse-10-math-q-stats-09");
+  assert.ok(question, "the grouped-data mean/median/mode question must exist");
+  assert.match(question.prompt, /50–60/);
+  assert.match(question.prompt, /\| 0 \|/);
+  assert.match(question.explanation, /succeeding class 50–60 with frequency zero/);
+  assert.match(question.answer, /Mode = 41\.25/);
+});
+
+
+
 test("ICSE IX rational-number q03 has only one necessarily irrational option", () => {
   const rational = readJson("icse/class-9/mathematics/chapters/rational-and-irrational-numbers.json");
   const question = rational.questions.find((item) => item.id === "icse-9-math-q-rin-03");
@@ -356,6 +445,10 @@ test("ICSE IX factorisation q05 has only one option whose product is -12 and sum
   assert.equal(question.correctIndex, 0);
   assert.equal(question.options[0], "4 and -3");
   assert.equal(question.options[3], "−6 and 2");
+
+});
+
+
 
 test("ICSE IX simultaneous equations q14 lists all four valid two-digit numbers", () => {
   const simultaneous = readJson("icse/class-9/mathematics/chapters/simultaneous-linear-equations.json");
@@ -392,6 +485,10 @@ test("ICSE IX logarithms q12 has the correct characteristic for 2500", () => {
   assert.ok(question, "the characteristic and mantissa question must exist");
   assert.match(question.answer, /3\.3979/);
   assert.match(question.answer, /characteristic is 3/);
+
+});
+
+
 
 test("ICSE IX triangles q22 gives a valid SSA ambiguous-case counterexample", () => {
   const triangles = readJson("icse/class-9/mathematics/chapters/triangles.json");
@@ -433,6 +530,10 @@ test("ICSE IX statistics q17 states the quartile convention and applies it", () 
   assert.match(question.answer, /lower quartile is its median: \(52 \+ 60\)\/2 = 56/);
   assert.match(question.answer, /upper quartile is its median: \(71 \+ 78\)\/2 = 74\.5/);
 
+});
+
+
+
 test("ICSE IX mensuration q13 explicitly states how door and window openings are treated", () => {
   const mensuration = readJson("icse/class-9/mathematics/chapters/mensuration.json");
   const question = mensuration.questions.find((item) => item.id === "icse-9-math-q-men-13");
@@ -460,6 +561,10 @@ test("ICSE IX trigonometry q21 states the acute-angle condition for positive cot
   const question = trigonometry.questions.find((item) => item.id === "icse-9-math-q-tan-21");
   assert.ok(question, "the cosecant-to-cotangent question must exist");
   assert.match(question.prompt, /θ is acute/);
+
+});
+
+
 
 test("ISC XII LPP q03 qualifies the feasible-region statement when non-empty", () => {
   const lpp = readJson("isc/class-12/mathematics/chapters/linear-programming.json");

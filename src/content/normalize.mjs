@@ -85,9 +85,15 @@ export function toUnifiedQuestion(raw, { chapterId, chapterIds = [], source = 'u
 
   return {
     id: String(raw.id),
+    title: asText(raw.title) || asText(raw.question) || asText(raw.prompt),
+    slug: asText(raw.slug) || String(raw.id),
+    subject: asText(raw.subject),
+    board: asText(raw.board).toUpperCase() || null,
+    class: asText(raw.class || raw.className || raw.classLevel),
+    chapterTitle: asText(raw.chapterTitle),
+    chapterSlug: asText(raw.chapterSlug) || asText(raw.chapter),
     chapterId: primaryChapterId,
     chapterIds: associatedChapterIds,
-    chapterSlug: asText(raw.chapterSlug) || asText(raw.chapter),
     type,
     difficulty: normalizeDifficulty(raw.difficulty),
     question: asText(raw.question) || asText(raw.prompt),

@@ -99,6 +99,39 @@ function StudentBotContent() {
     }
   }
 
+  async function startPractice(selectedContext) {
+    const response = await fetch("/api/student-bot/attempts", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ context: selectedContext, count: 5 }) });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "Unable to start practice.");
+    setQuiz({ attemptId: payload.attemptId, questions: payload.questions || [], answers: {}, submitting: false });
+    addMessage("assistant", "Your server-scored practice set is ready. Answer each question and submit when finished.");
+  }
+
+  async function submitPractice() {
+    if (!quiz?.attemptId || quiz.submitting) return;
+    setQuiz((previous) => ({ ...previous, submitting: true }));
+    setError("");
+    try {
+      const response = await fetch("/api/student-bot/attempts/" + quiz.attemptId + "/submit", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ answers: quiz.answers }) });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || "Unable to submit practice.");
+      setResult(payload.result); setQuiz(null);
+      addMessage("assistant", "Practice submitted. Your score has been calculated and saved to your account.");
+      await loadProgress();
+    } catch (submitError) {
+      setError(submitError.message || "Unable to submit practice.");
+      setQuiz((previous) => previous ? ({ ...previous, submitting: false }) : null);
+    }
+  }
+
+  async function loadProgress() {
+    const response = await fetch("/api/student-bot/progress", { credentials: "same-origin" });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.error || "Unable to load progress.");
+    setProgress(payload.progress);
+    return payload.progress;
+  }
+
   function selectClass(classId) {
     const classes = board === "cisce"
       ? [{ id: "icse-class-9", label: "IX", title: "ICSE Class 9" }, { id: "icse-class-10", label: "X", title: "ICSE Class 10" }, { id: "isc-class-11", label: "XI", title: "ISC Class 11" }, { id: "isc-class-12", label: "XII", title: "ISC Class 12" }]

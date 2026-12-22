@@ -205,6 +205,23 @@ function StudentBotContent() {
               <button onClick={submitPractice} disabled={quiz.submitting} className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold disabled:opacity-50">{quiz.submitting ? "Submitting…" : "Submit practice"}</button>
             </div>}
           </div>
+          {result && <div className="space-y-3 border-t border-emerald-800 bg-slate-950 p-4">
+            <h3 className="font-bold text-emerald-300">Saved result</h3>
+            <p className="text-2xl font-black">{result.percentage}%</p>
+            <p className="text-sm text-slate-300">{result.correctCount} correct · {result.wrongCount} wrong · {result.unansweredCount} unanswered</p>
+            <p className="text-sm text-slate-400">Marks: {result.marksObtained}/{result.totalMarks}</p>
+            {result.review?.map((item) => <div key={item.questionId} className="rounded-lg border border-slate-800 p-3 text-xs">
+              <p className={item.isCorrect ? "text-emerald-300" : "text-rose-300"}>{item.isCorrect ? "Correct" : "Needs review"} · {item.marksAwarded}/{item.marks}</p>
+              <p className="mt-1 text-slate-400">Your answer: {item.userAnswer}</p>
+              <p className="mt-1 text-slate-300">Correct answer: {item.correctAnswer}</p>
+              <p className="mt-1 text-slate-400">{item.explanation}</p>
+            </div>)}
+          </div>}
+          {progress && <div className="border-t border-slate-800 bg-slate-950 p-4">
+            <h3 className="font-bold text-cyan-300">Your saved progress</h3>
+            <p className="mt-2 text-sm text-slate-300">{progress.attempts} attempts · {progress.questionsAnswered} questions · {progress.accuracy}% accuracy</p>
+            <p className="text-sm text-slate-400">{progress.marksObtained}/{progress.totalMarks} marks · overall {progress.overallPercentage}%</p>
+          </div>}
           {error && <div className="border-t border-red-900 bg-red-950/50 px-4 py-2 text-sm text-red-300">{error}</div>}
           <form onSubmit={(event) => { event.preventDefault(); send(input); }} className="border-t border-slate-800 bg-slate-950 p-3 sm:p-4">
             <div className="mx-auto flex max-w-4xl gap-2"><textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); send(input); } }} rows={1} maxLength={800} placeholder="Ask a doubt or type a command…" disabled={loading} className="max-h-36 min-h-12 flex-1 resize-y rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm outline-none focus:border-cyan-400 disabled:opacity-50" /><button disabled={loading || !input.trim()} className="rounded-xl bg-cyan-600 px-5 font-bold text-white hover:bg-cyan-500 disabled:opacity-40">Send</button></div>

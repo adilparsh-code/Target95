@@ -40,9 +40,9 @@ function StudentBotContent() {
 
   async function askAI(prompt, intent = "explain") {
     const question = intent === "hint"
-      ? "Give a hint only; do not reveal the final answer. " + prompt
+      ? "Give exactly one useful hint only. Do not reveal the answer or full solution. " + prompt
       : intent === "solution"
-        ? "Give a step-by-step worked solution. " + prompt
+        ? "Give a complete worked solution with clear steps and final answer. " + prompt
         : prompt;
     const response = await fetch("/api/ai-tutor", {
       method: "POST",

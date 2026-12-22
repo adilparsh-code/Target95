@@ -57,7 +57,7 @@ export function getStudentBotPrivateQuestion(context, questionId) {
 
   if (context.board === "cisce" && context.subjectId === "java") {
     const category = classNumber <= 10 ? `icse-class-${classNumber}` : `isc-class-${classNumber}`;
-    return mockTestQuestions.find((q) => q.category === category && String(q.id) === questionId) || null;
+    return mockTestQuestions.find((q) => q.category === category && q.subject === "Computer Science" && !/python/i.test(q.question || "") && !/python/i.test(q.topic || "") && String(q.id) === questionId) || null;
   }
   if (context.board === "cisce" && context.subjectId === "ai" && classNumber >= 11) {
     const source = classNumber === 11 ? ISC_AI_883_PRACTICE.classXI : ISC_AI_883_PRACTICE.classXII;

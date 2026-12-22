@@ -15,8 +15,8 @@ const contexts = [
   { board:"cbse", classId:"class-11", subjectId:"065" },
   { board:"cbse", classId:"class-12", subjectId:"083" },
   { board:"cbse", classId:"class-12", subjectId:"065" },
-  { board:"cbse", classId:"class-11", subjectId:"843" },
-  { board:"cbse", classId:"class-12", subjectId:"843" },
+  { board:"cbse", classId:"class-11", subjectId:"802" },
+  { board:"cbse", classId:"class-12", subjectId:"802" },
 ];
 
 test("each configured curriculum resolves only its tagged question source",()=>{

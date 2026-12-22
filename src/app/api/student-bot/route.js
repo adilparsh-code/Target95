@@ -5,6 +5,7 @@ import { parseStudentBotCommand } from "@/lib/studentBotCommands.mjs";
 import { normalizeStudentBotContext, getStudentBotSubjects, getStudentBotClassLabel } from "@/lib/studentBotCurriculum.mjs";
 import { ISC_AI_2027 } from "@/app/data/iscArtificialIntelligence";
 import { ISC_AI_883_PRACTICE } from "@/app/data/iscArtificialIntelligencePractice";
+import { getStudentBotQuestionPool } from "@/lib/studentBotQuestionBanks.mjs";
 
 export const runtime = "nodejs";
 const MAX_BODY_BYTES = 4096;
@@ -52,12 +53,8 @@ function getChapters(context) {
 }
 
 function getPracticeBank(context) {
-  if(context.board==="cisce" && context.subjectId==="ai" && context.classId.startsWith("isc-class-")) {
-    return context.classId.endsWith("11")?ISC_AI_883_PRACTICE.classXI:ISC_AI_883_PRACTICE.classXII;
-  }
-  return [];
+  return getStudentBotQuestionPool(context);
 }
-
 function getStudentProfileContext(session) {
   const board=String(session.board||"").toLowerCase();
   const studentClass=String(session.studentClass||session.class||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -82,10 +79,8 @@ async function buildResponse({command,argument,context,session}) {
   }
   if(command==="QUIZ"||command==="PRACTICE") {
     if(!context)return {reply:"Select your board, class and subject in your learning profile first.",mode:"command"};
-    const bank=getPracticeBank(context);
-    if(!bank.length)return {reply:"A verified question bank is not connected to this selected subject/class yet. I won't show questions from another curriculum.",mode:"command"};
-    const questions=bank.slice(0,5).map(q=>({id:q.id,unit:q.unit,question:q.question,options:q.options||null,marks:q.marks,type:q.type}));
-    return {reply:"Here is a 5-question practice set. Submit answers in the practice experience; answer keys are not included in this response.",mode:"practice",questions};
+    if(!getPracticeBank(context).length)return {reply:"A verified question bank is not connected to this selected subject/class yet. I will not show questions from another curriculum.",mode:"command"};
+    return {reply:"Starting a server-scored practice set…",mode:"start_practice"};
   }
   if(command==="MY PROGRESS") {
     const db=getAdminDb();
@@ -131,10 +126,10 @@ export async function POST(request) {
   const parsed=parseStudentBotCommand(body.message);
   const requested=parseContext(body.context);
   const profile=getStudentProfileContext(auth.session);
-  const context=requested || (profile.classId ? null : null);
-  if(requested && (!profile.classId || profile.board!==requested.board || profile.classId!==requested.classId)) {
+  if(!requested || !profile.classId || profile.board!==requested.board || profile.classId!==requested.classId) {
     return NextResponse.json({ok:false,error:"The selected board/class does not match your verified student profile."},{status:403});
   }
+  const context=requested;
   const command=parsed.kind==="command"?parsed.command:null;
   const result=parsed.kind==="unknown_command"||parsed.kind==="missing_argument"
     ? {reply:parsed.text,mode:"command"}
@@ -144,5 +139,6 @@ export async function POST(request) {
     const {reply,intent}=result;
     return NextResponse.json({ok:true,mode:"ai",intent,prompt:intent==="hint"?`Give a hint only; do not reveal the final answer. Topic/question: ${reply}`:intent==="solution"?`Give a clear, step-by-step worked solution for this question: ${reply}`:`Explain this topic in simple, exam-oriented language: ${reply}`,context});
   }
+  if(result.mode==="start_practice") return NextResponse.json({ok:true,mode:"start_practice",context});
   return NextResponse.json({ok:true,mode:result.mode,reply:result.reply,questions:result.questions||[]});
 }

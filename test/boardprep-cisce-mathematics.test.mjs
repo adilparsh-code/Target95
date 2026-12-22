@@ -237,4 +237,25 @@ test("ICSE X coordinate reflection q07 explicitly asks for independent reflectio
   assert.match(question.answer, /In the x-axis: minus three, minus four/);
   assert.match(question.answer, /In the y-axis: three, four/);
   assert.match(question.answer, /In the origin: three, minus four/);
+
+test("ICSE X matrix q20 uses column sums of A and row sums of B", () => {
+  const matrices = readJson("icse/class-10/mathematics/chapters/matrices.json");
+  const question = matrices.questions.find((item) => item.id === "icse-10-math-q-mat-20");
+  assert.ok(question, "the matrix entry-sum question must exist");
+  assert.match(question.prompt, /column sums of A and the row sums of B/);
+  assert.match(question.answer, /5 × 6 \+ 5 × 8 = 70/);
+  assert.match(question.explanation, /\(a \+ c\)\(e \+ f\) \+ \(b \+ d\)\(g \+ h\)/);
+});
+
+test("ICSE X matrix q22 demonstrates failed cancellation with non-zero singular A and non-zero C", () => {
+  const matrices = readJson("icse/class-10/mathematics/chapters/matrices.json");
+  const question = matrices.questions.find((item) => item.id === "icse-10-math-q-mat-22");
+  assert.ok(question, "the matrix cancellation question must exist");
+  assert.match(question.prompt, /non-zero singular matrix/);
+  assert.match(question.answer, /A C is the 2 by 3 zero matrix/);
+  assert.match(question.explanation, /left cancellation is not valid for arbitrary non-zero matrices/);
+  const A = [[1, 2], [2, 4]];
+  const C = [[2, 0, 2], [-1, 0, -1]];
+  const product = A.map((row) => C[0].map((_, col) => row[0] * C[0][col] + row[1] * C[1][col]));
+  assert.deepEqual(product, [[0, 0, 0], [0, 0, 0]]);
 });

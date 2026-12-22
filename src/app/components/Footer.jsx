@@ -19,6 +19,8 @@ const legalLinks = [
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Terms of Service", href: "/terms" },
   { label: "Copyright & Content Use", href: "/copyright" },
+  { label: "Educational Disclaimer", href: "/disclaimer" },
+  { label: "Intellectual Property & Brand Protection", href: "/intellectual-property" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

@@ -9,3 +9,8 @@ test("service worker does not cache or replay API responses", () => {
   assert.match(source, /event\.respondWith\(fetch\(event\.request\)\)/);
   assert.match(source, /url\.pathname\.startsWith\("\/api\/"\)/);
 });
+
+test("Student Bot is treated as a session-bound route and is never served from offline cache", () => {
+  assert.match(source, /SESSION_BOUND_PREFIXES[\s\S]*[\x27\x22]\/student-bot[\x27\x22]/);
+  assert.match(source, /if \(isSessionBoundPath\(pathname\)\)[\s\S]*?event\.respondWith\(fetch\(event\.request\)/);
+});

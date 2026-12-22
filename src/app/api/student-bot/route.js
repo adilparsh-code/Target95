@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { getAdminDb } from "@/app/lib/firebase-admin";
 import { parseStudentBotCommand } from "@/lib/studentBotCommands.mjs";
-import { normalizeStudentBotContext, getStudentBotSubjects, getStudentBotClassLabel } from "@/lib/studentBotCurriculum.mjs";
+import { getStudentBotSubjects, getStudentBotClassLabel } from "@/lib/studentBotCurriculum.mjs";
 import { ISC_AI_2027 } from "@/app/data/iscArtificialIntelligence";
-import { ISC_AI_883_PRACTICE } from "@/app/data/iscArtificialIntelligencePractice";
 import { getStudentBotQuestionPool } from "@/lib/studentBotQuestionBanks.mjs";
 import { getVerifiedStudent, resolveVerifiedStudentContext } from "./_helpers";
 

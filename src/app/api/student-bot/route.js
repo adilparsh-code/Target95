@@ -71,7 +71,7 @@ async function buildResponse({command,argument,context,session}) {
   const classLabel=getStudentBotClassLabel(context?.board,context?.classId);
   const subjects=getStudentBotSubjects(context?.board,context?.classId);
 
-  if(command==="HELP") return {reply:parseStudentBotCommand("HELP").text,mode:"command"};
+  if(command==="HELP") return {reply:parseStudentBotCommand("HELP").help || "Use HELP, SUBJECTS, CHAPTERS, EXPLAIN, QUIZ, PRACTICE, HINT, SOLUTION, MY PROGRESS or REVISION.",mode:"command"};
   if(command==="SUBJECTS") {
     if(!subjects.length)return {reply:"Your board/class is not selected or is not yet mapped. Please set your learning profile first.",mode:"command"};
     return {reply:`Subjects for ${classLabel}:\n${subjects.map(s=>`• ${s.label}`).join("\n")}`,mode:"command"};

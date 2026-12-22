@@ -46,7 +46,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The common factor is the least common multiple, not the greatest. Taking a factor larger than the true common factor leaves a fraction, and fractions inside brackets make a later step harder, not easier."
+          "text": "The common factor to take out is the highest common factor (HCF), also called the greatest common factor. It is the greatest expression that divides every term exactly. Taking out a smaller common factor is valid but leaves more work; taking out something larger than the true common factor would introduce fractions and is not a common factor."
         },
         {
           "type": "examples",
@@ -188,7 +188,7 @@
           "items": [
             "3xy² + 6x²y becomes 3xy(y + 2x) after taking out 3xy; every term must contain the factor, so a constant term such as 4 would block this step.",
             "x³ + x² - x - 1 becomes (x + 1)(x² - 1) = (x + 1)²(x - 1).",
-            "For expressions such as (x² + y³)/(x + y), look for a sum of cubes: x² + y³ is not one, but x³ + y³ is, giving (x + y)(x² - xy + y²), which cancels to x² - xy + y²."
+            "For a quotient such as (x³ + y³)/(x + y), factor the numerator using the sum-of-cubes identity: x³ + y³ = (x + y)(x² − xy + y²). The common factor x + y then cancels, provided x + y ≠ 0."
           ]
         },
         {
@@ -347,14 +347,14 @@
       "origin": "practice",
       "prompt": "Which pair of numbers multiplies to -12 and adds to 1?",
       "options": [
-        "4 and -3",
-        "-4 and 3",
-        "3 and -4",
-        "-3 and 4"
+        "4 and −3",
+        "−4 and 3",
+        "3 and −4",
+        "−2 and 6"
       ],
       "correctIndex": 0,
-      "answer": "4 and -3",
-      "explanation": "The two numbers must multiply to -12, so one is positive and one negative; and their sum must be 1, so the positive one is larger. 4 and -3 satisfy both, since 4 x -3 = -12 and 4 - 3 = 1.",
+      "answer": "4 and −3",
+      "explanation": "The two numbers must multiply to −12 and add to 1. The pair 4 and −3 works because 4 × (−3) = −12 and 4 + (−3) = 1. The other listed pairs fail at least one condition.",
       "commonMistake": "Testing only the product and not checking the sum; several pairs multiply to -12."
     },
     {
@@ -394,7 +394,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Factorise 12x² - 18xy.",
-      "answer": "12x² - 18xy = 6x(2x - 3y). The common factor is 6x.",
+      "answer": "12x² − 18xy = 6x(2x − 3y). The highest common factor is 6x.",
       "explanation": "The highest common factor of 12x and 18x is 6x, since 12/6 = 2 and 18/6 = 3.",
       "commonMistake": "Taking 3x, which is a common factor but not the largest, leaving unnecessary fractions."
     },
@@ -543,9 +543,9 @@
       "difficulty": "medium",
       "marks": 3,
       "origin": "practice",
-      "prompt": "Factorise 4x² - 12x + 9 and comment on the number of real roots of the equation 4x² - 12x + 9 = 0.",
-      "answer": "4x² - 12x + 9 = (2x - 3)² = (2x - 3)(2x - 3). The equation therefore becomes (2x - 3)² = 0, so 2x - 3 = 0 and x = 3/2. There is exactly one real root, a repeated root, because a perfect square can only vanish when its base vanishes.",
-      "explanation": "A repeated factor gives a repeated root. This is the geometric meaning of the tangent of a parabola being a double root.",
+      "prompt": "A student claims that x = 3 and x = 1.5 are two distinct roots of 4x² − 12x + 9 = 0. Factorise the expression and analyse the student's claim.",
+      "answer": "4x² − 12x + 9 = (2x − 3)². Setting it equal to zero gives 2x − 3 = 0, so x = 3/2 = 1.5. This is one repeated real root, not two distinct roots; x = 3 is not a root.",
+      "explanation": "Recognise 4x² − 12x + 9 as a perfect square: (2x)² − 2(2x)(3) + 3² = (2x − 3)². Thus the equation becomes (2x − 3)² = 0 and has the single repeated root x = 3/2. Substitution confirms x = 1.5 gives zero, while x = 3 gives 36 − 36 + 9 = 9, not zero.",
       "commonMistake": "Writing x = 3 and x = 1.5 as two separate solutions."
     },
     {

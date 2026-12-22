@@ -109,7 +109,7 @@ export async function GET(request, { params }) {
         status: userData.status || "active",
         disabled: userData.disabled === true,
         createdAt: toMillis(userData.createdAt),
-        lastActiveAt: toMillis(userData.lastActiveAt) || toMillis(userData.updatedAt),
+        lastActiveAt: toMillis(userData.lastActiveAt),
       },
       progress: {
         chaptersVisited,

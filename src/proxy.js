@@ -51,7 +51,9 @@ export function proxy(request) {
   // A valid session cookie is not treated as proof of a role here. Role
   // authorization remains enforced by Firebase/ProtectedRoute until the
   // server-side role-claims migration is completed.
-  if (authPages.has(pathname) && session) {
+  const recoveryReason = request.nextUrl.searchParams.get("reason");
+  const isSessionRecovery = recoveryReason === "session-invalid" || recoveryReason === "session-unavailable";
+  if (authPages.has(pathname) && session && !isSessionRecovery) {
     return noindex(NextResponse.redirect(new URL("/dashboard", request.url)));
   }
 

@@ -44,11 +44,18 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [sessionNotice, setSessionNotice] = useState("");
   const { login, loginWithGoogle, error, clearError } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     clearError();
+    const reason = new URLSearchParams(window.location.search).get("reason");
+    if (reason === "session-invalid") {
+      setSessionNotice("Your previous session could not be verified. Please sign in again.");
+    } else if (reason === "session-unavailable") {
+      setSessionNotice("The session service is temporarily unavailable. Your session has been preserved; please retry shortly.");
+    }
   }, [clearError]);
 
   const redirectAfterLogin = (signedInUser) => {
@@ -158,6 +165,12 @@ export default function Login() {
                     Sign in to continue your Target95 journey.
                   </p>
                 </div>
+
+                {sessionNotice && (
+                  <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-5 text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-200" role="status">
+                    {sessionNotice}
+                  </div>
+                )}
 
                 {error && (
                   <div

@@ -133,7 +133,7 @@ test("ICSE IX Compound Interest MCQ answer text matches its keyed option", () =>
   const question = compound.questions.find((item) => item.id === "icse-9-math-q-ci-02");
   assert.ok(question, "the first-year simple/compound interest comparison must exist");
   assert.equal(question.options[question.correctIndex].trim().toLowerCase(), question.answer.trim().toLowerCase());
-  assert.equal(question.answer, "interest is paid only once in that year");
+  assert.equal(question.answer, "interest is calculated on the original principal for the first year");
 });
 
 test("negative-index explanation does not claim every result is below one", () => {
@@ -284,4 +284,44 @@ test("ICSE X statistics q09 explicitly supplies the zero-frequency succeeding cl
   assert.match(question.prompt, /\| 0 \|/);
   assert.match(question.explanation, /succeeding class 50–60 with frequency zero/);
   assert.match(question.answer, /Mode = 41\.25/);
+
+test("ICSE IX circle q15 explanation does not claim halving a chord doubles its distance", () => {
+  const circle = readJson("icse/class-9/mathematics/chapters/circle.json");
+  const question = circle.questions.find((item) => item.id === "icse-9-math-q-cir-15");
+  assert.ok(question, "the chord-halving question must exist");
+  assert.match(question.explanation, /distance therefore remains 7 cm/);
+  assert.doesNotMatch(question.explanation, /halving a chord doubles the perpendicular distance/);
+});
+
+test("ICSE IX circle q16 uses the correct converse cyclic-quadrilateral angle", () => {
+  const circle = readJson("icse/class-9/mathematics/chapters/circle.json");
+  const question = circle.questions.find((item) => item.id === "icse-9-math-q-cir-16");
+  assert.ok(question, "the cyclic-quadrilateral converse proof must exist");
+  assert.match(question.answer, /∠BCD′ = ∠BCD/);
+  assert.match(question.answer, /D′ = D/);
+});
+
+test("ICSE IX compound interest q02 explains first-year equality by unchanged principal", () => {
+  const compoundInterest = readJson("icse/class-9/mathematics/chapters/compound-interest.json");
+  const question = compoundInterest.questions.find((item) => item.id === "icse-9-math-q-ci-02");
+  assert.ok(question, "the first-year comparison question must exist");
+  assert.match(question.answer, /original principal for the first year/);
+  assert.match(question.explanation, /same original principal/);
+});
+
+test("ICSE IX compound interest q12 reports a whole-person population estimate", () => {
+  const compoundInterest = readJson("icse/class-9/mathematics/chapters/compound-interest.json");
+  const question = compoundInterest.questions.find((item) => item.id === "icse-9-math-q-ci-12");
+  assert.ok(question, "the population-growth question must exist");
+  assert.match(question.answer, /28,122 people/);
+  assert.match(question.explanation, /nearest whole person/);
+});
+
+test("ICSE IX coordinate geometry q16 classifies distinct parallel lines as inconsistent", () => {
+  const coordinate = readJson("icse/class-9/mathematics/chapters/coordinate-geometry.json");
+  const question = coordinate.questions.find((item) => item.id === "icse-9-math-q-coo-16");
+  assert.ok(question, "the parallel-lines system question must exist");
+  assert.match(question.answer, /inconsistent pair/);
+  assert.match(question.explanation, /no common point/);
+  assert.match(question.commonMistake, /consistent pair has at least one common solution/);
 });

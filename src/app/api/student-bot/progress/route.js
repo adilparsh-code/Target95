@@ -19,7 +19,7 @@ export async function GET(request){
       db.collection("users").doc(uid).collection("studentBotAttempts").where("status","==","in_progress").limit(10).get()
     ]);
     const totals=summary.exists?summary.data():{
-      attempts:0,questionsAnswered:0,correctAnswers:0,totalMarks:0,marksObtained:0
+      attempts:0,questionsPresented:0,questionsAnswered:0,unansweredQuestions:0,correctAnswers:0,totalMarks:0,marksObtained:0
     };
     const recent=results.docs.map(doc=>{
       const data=doc.data();
@@ -27,6 +27,6 @@ export async function GET(request){
     });
     const accuracy=Number(totals.questionsAnswered)>0?Math.round((Number(totals.correctAnswers||0)/Number(totals.questionsAnswered))*100):0;
     const percentage=Number(totals.totalMarks)>0?Math.round((Number(totals.marksObtained||0)/Number(totals.totalMarks))*100):0;
-    return NextResponse.json({ok:true,progress:{attempts:Number(totals.attempts||0),questionsAnswered:Number(totals.questionsAnswered||0),correctAnswers:Number(totals.correctAnswers||0),accuracy,marksObtained:Number(totals.marksObtained||0),totalMarks:Number(totals.totalMarks||0),overallPercentage:percentage,pendingAttempts:attempts.size,recent}});
+    return NextResponse.json({ok:true,progress:{attempts:Number(totals.attempts||0),questionsAnswered:Number(totals.questionsAnswered||0),questionsPresented:Number(totals.questionsPresented||0),unansweredQuestions:Number(totals.unansweredQuestions||0),correctAnswers:Number(totals.correctAnswers||0),accuracy,marksObtained:Number(totals.marksObtained||0),totalMarks:Number(totals.totalMarks||0),overallPercentage:percentage,pendingAttempts:attempts.size,recent}});
   }catch(error){console.error("Bot progress read failed:",{code:error?.code||null,name:error?.name||"Error"});return NextResponse.json({ok:false,error:"Unable to read progress right now."},{status:500});}
 }

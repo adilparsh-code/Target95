@@ -66,12 +66,9 @@ async function buildResponse({command,argument,context,session}) {
   }
   if(command==="MY PROGRESS") {
     const db=getAdminDb();
-    const [summary,attempts]=await Promise.all([
-      db.collection("users").doc(session.uid).collection("studentBotProgress").doc("summary").get(),
-      db.collection("users").doc(session.uid).collection("studentBotAttempts").where("status","==","submitted").limit(100).get()
-    ]);
+    const summary=await db.collection("users").doc(session.uid).collection("studentBotProgress").doc("summary").get();
     const data=summary.exists?summary.data():{};
-    return {reply:`Your Student Bot progress:\nCompleted practice attempts: ${Number(data.attempts||0)}\nQuestions answered: ${Number(data.questionsAnswered||0)}\nCorrect answers: ${Number(data.correctAnswers||0)}\nMarks: ${Number(data.marksObtained||0)}/${Number(data.totalMarks||0)}\nSaved attempts: ${attempts.size}`,mode:"command"};
+    return {reply:`Your Student Bot progress:\nCompleted practice attempts: ${Number(data.attempts||0)}\nQuestions answered: ${Number(data.questionsAnswered||0)}\nCorrect answers: ${Number(data.correctAnswers||0)}\nMarks: ${Number(data.marksObtained||0)}/${Number(data.totalMarks||0)}`,mode:"command"};
   }
   if(command==="REVISION") {
     const chapters=context?getChapters(context):[];

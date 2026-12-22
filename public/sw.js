@@ -4,7 +4,7 @@ const OFFLINE_URL = '/offline';
 
 const SESSION_BOUND_PREFIXES = [
   '/admin', '/analytics', '/bookmarks', '/dashboard', '/student/dashboard',
-  '/daily-challenge', '/ai-tutor', '/mock-test', '/my-learning', '/practice',
+  '/daily-challenge', '/ai-tutor', '/student-bot', '/mock-test', '/my-learning', '/practice',
   '/profile', '/rewards', '/settings', '/teacher',
 ];
 

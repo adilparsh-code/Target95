@@ -101,9 +101,10 @@ export async function POST(request) {
   catch(error){console.error("Student Bot rate limit failed:",{code:error?.code||null});return NextResponse.json({ok:false,error:"Student Bot is temporarily unavailable."},{status:503});}
 
   const parsed=parseStudentBotCommand(body.message);
-  const context=resolveVerifiedStudentContext(auth.profile,body.context);
-  if(!context) return NextResponse.json({ok:false,error:"The selected board/class/subject does not match your verified student profile."},{status:403});
   const command=parsed.kind==="command"?parsed.command:null;
+  const context=resolveVerifiedStudentContext(auth.profile,body.context);
+  const contextOptional=parsed.kind==="unknown_command"||parsed.kind==="missing_argument"||command==="HELP"||command==="MY PROGRESS";
+  if(!context&&!contextOptional) return NextResponse.json({ok:false,error:"The selected board/class/subject does not match your verified student profile."},{status:403});
   const result=parsed.kind==="unknown_command"||parsed.kind==="missing_argument"
     ? {reply:parsed.text,mode:"command"}
     : await buildResponse({command,argument:parsed.argument||parsed.text||"",context,session:auth.session});

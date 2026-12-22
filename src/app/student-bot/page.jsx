@@ -177,6 +177,7 @@ function StudentBotContent() {
             </select>
           </label>
           <p className="rounded-lg bg-slate-950 p-3 text-xs text-slate-400">{isHydrated ? (activeSubject?.label || "Set your board, class and subject") : "Loading profile…"}{user?.fullName ? " · " + user.fullName : ""}</p>
+          <button onClick={() => loadProgress().catch((progressError) => setError(progressError.message))} className="w-full rounded-lg border border-cyan-700 px-3 py-2 text-sm text-cyan-300">Load my progress</button>
           <h3 className="text-sm font-bold">Quick commands</h3>
           <div className="flex flex-wrap gap-2">{COMMANDS.map((command) => <button key={command} onClick={() => send(command)} disabled={loading} className="rounded-full border border-slate-700 px-3 py-1.5 text-xs hover:border-cyan-400 disabled:opacity-50">{command}</button>)}</div>
           <button onClick={() => { setMessages([]); setQuiz(null); setError(""); }} className="w-full rounded-lg border border-slate-700 px-3 py-2 text-sm">New conversation</button>

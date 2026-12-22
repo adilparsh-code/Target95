@@ -7,7 +7,7 @@ const quickActions = [
   { id: 1, title: "Practice questions", description: "Solve targeted questions", icon: FileQuestion, href: "/question-bank", color: "bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300" },
   { id: 2, title: "Mock tests", description: "Take a timed board-style exam", icon: BookOpen, href: "/mock-test", color: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300" },
   { id: 3, title: "Bookmarks", description: "Review saved questions", icon: Bookmark, href: "/bookmarks", color: "bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300" },
-  { id: 4, title: "Ask AI tutor", description: "Get explanations and hints", icon: Bot, href: "/ai-tutor", color: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" },
+  { id: 4, title: "Student Bot", description: "Ask questions, practise and track progress", icon: Bot, href: "/student-bot", color: "bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300" },
   { id: 5, title: "Progress", description: "See your performance analytics", icon: Target, href: "/analytics", color: "bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300" },
 ];
 

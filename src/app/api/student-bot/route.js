@@ -60,9 +60,9 @@ function getPracticeBank(context) {
 
 function getStudentProfileContext(session) {
   const board=String(session.board||"").toLowerCase();
-  const studentClass=String(session.studentClass||session.class||"");
+  const studentClass=String(session.studentClass||session.class||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   const classId=board==="cisce"
-    ? (studentClass==="11"||studentClass==="XI"?"isc-class-11":studentClass==="12"||studentClass==="XII"?"isc-class-12":studentClass==="9"||studentClass==="IX"?"icse-class-9":studentClass==="10"||studentClass==="X"?"icse-class-10":"")
+    ? (["11","XI","CLASS11","CLASSXI"].includes(studentClass)?"isc-class-11":["12","XII","CLASS12","CLASSXII"].includes(studentClass)?"isc-class-12":["9","IX","CLASS9","CLASSIX"].includes(studentClass)?"icse-class-9":["10","X","CLASS10","CLASSX"].includes(studentClass)?"icse-class-10":"")
     : "";
   return {board,classId};
 }
@@ -131,8 +131,8 @@ export async function POST(request) {
   const parsed=parseStudentBotCommand(body.message);
   const requested=parseContext(body.context);
   const profile=getStudentProfileContext(auth.session);
-  const context=requested || null;
-  if(requested && (profile.board!==requested.board || profile.classId!==requested.classId)) {
+  const context=requested || (profile.classId ? null : null);
+  if(requested && (!profile.classId || profile.board!==requested.board || profile.classId!==requested.classId)) {
     return NextResponse.json({ok:false,error:"The selected board/class does not match your verified student profile."},{status:403});
   }
   const command=parsed.kind==="command"?parsed.command:null;

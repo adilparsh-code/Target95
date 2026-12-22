@@ -214,7 +214,8 @@ export default function StudentProfilePage() {
         ) : (
           <ol className="mt-4 space-y-3">
             {activityData.events.map((event) => {
-              const labels = { session_started: "Signed in", session_ended: "Signed out", activity: "Active on student dashboard" };
+              const pageLabels = { dashboard: "dashboard", learning: "learning content", practice: "practice", "mock-test": "mock tests", "student-area": "student area" };
+              const labels = { session_started: "Signed in", session_ended: "Signed out", activity: `Active in ${pageLabels[event.page] || "Target95"}`, page_view: `Opened ${pageLabels[event.page] || "a Target95 page"}` };
               return (
                 <li key={event.id} className="flex flex-col gap-1 border-b border-gray-100 pb-3 last:border-0 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between">
                   <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{labels[event.eventType] || "Student activity"}</span>

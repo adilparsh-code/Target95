@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import ProtectedRoute from "@/app/components/ProtectedRoute";
 import { useAuth } from "@/context/AuthContext";
 import { usePersonalization } from "@/app/hooks/usePersonalization";
-import { getSubjectsForBoardClass } from "@/app/lib/curriculumLauncher";
+import { getStudentBotSubjects } from "@/lib/studentBotCurriculum.mjs";
 
 const COMMANDS = ["HELP", "SUBJECTS", "CHAPTERS", "QUIZ", "PRACTICE", "MY PROGRESS", "REVISION"];
 const COMMAND_PATTERN = /^(?:\/)?(EXPLAIN|HINT|SOLUTION)\b\s+(.+)$/i;
@@ -24,7 +24,7 @@ function StudentBotContent() {
   const [progress, setProgress] = useState(null);
 
   const subjects = useMemo(
-    () => board && selectedClass?.id ? getSubjectsForBoardClass(board, selectedClass.id) : [],
+    () => board && selectedClass?.id ? getStudentBotSubjects(board, selectedClass.id) : [],
     [board, selectedClass]
   );
   const activeSubject = subjects.find((item) => item.id === subject);

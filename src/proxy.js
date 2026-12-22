@@ -9,6 +9,7 @@ const protectedPrefixes = [
   "/student/dashboard",
   "/daily-challenge",
   "/ai-tutor",
+  "/student-bot",
   "/mock-test",
   "/my-learning",
   "/practice",

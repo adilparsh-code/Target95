@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
 import { getAdminDb } from "@/app/lib/firebase-admin";
-import { getVerifiedStudent } from "../../_helpers";
+import { getVerifiedStudent } from "../../../_helpers";
 import { gradeStudentBotAnswers, getStudentBotPrivateQuestion } from "@/lib/studentBotQuestionBanks.mjs";
 
 export const runtime = "nodejs";

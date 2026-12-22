@@ -227,6 +227,7 @@ test("ICSE X circles q07 gives the right angle at the circumference subtended by
   assert.match(question.explanation, /∠BCA = 90°/);
   assert.match(question.explanation, /∠ABC = 180° − 90° − 30° = 60°/);
   assert.match(question.explanation, /60° value belongs to angle ABC, not the asked angle BCA/);
+});
 
 test("ICSE X coordinate reflection q07 explicitly asks for independent reflections", () => {
   const coordinate = readJson("icse/class-10/mathematics/chapters/coordinate-geometry-reflection.json");
@@ -237,6 +238,7 @@ test("ICSE X coordinate reflection q07 explicitly asks for independent reflectio
   assert.match(question.answer, /In the x-axis: minus three, minus four/);
   assert.match(question.answer, /In the y-axis: three, four/);
   assert.match(question.answer, /In the origin: three, minus four/);
+});
 
 test("ICSE X matrix q20 uses column sums of A and row sums of B", () => {
   const matrices = readJson("icse/class-10/mathematics/chapters/matrices.json");
@@ -258,6 +260,7 @@ test("ICSE X matrix q22 demonstrates failed cancellation with non-zero singular 
   const C = [[2, 0, 2], [-1, 0, -1]];
   const product = A.map((row) => C[0].map((_, col) => row[0] * C[0][col] + row[1] * C[1][col]));
   assert.deepEqual(product, [[0, 0, 0], [0, 0, 0]]);
+});
 
 test("ICSE X similarity q16 gives a 1:1 scale factor for equal-area triangles", () => {
   const similarity = readJson("icse/class-10/mathematics/chapters/similarity.json");
@@ -267,6 +270,7 @@ test("ICSE X similarity q16 gives a 1:1 scale factor for equal-area triangles", 
   assert.equal(question.options[question.correctIndex], "1:1");
   assert.equal(question.answer, "1:1");
   assert.match(question.explanation, /positive linear scale factor is √1 = 1/);
+});
 
 test("ICSE X trigonometry q07 states the acute-angle domain for a positive sine value", () => {
   const trigonometry = readJson("icse/class-10/mathematics/chapters/trigonometry.json");
@@ -275,6 +279,7 @@ test("ICSE X trigonometry q07 states the acute-angle domain for a positive sine 
   assert.match(question.prompt, /θ is acute/);
   assert.match(question.explanation, /Since θ is acute/);
   assert.equal(question.answer, "sin θ = 4/5.");
+});
 
 test("ICSE X statistics q09 explicitly supplies the zero-frequency succeeding class for mode", () => {
   const statistics = readJson("icse/class-10/mathematics/chapters/statistics.json");
@@ -284,7 +289,7 @@ test("ICSE X statistics q09 explicitly supplies the zero-frequency succeeding cl
   assert.match(question.prompt, /\| 0 \|/);
   assert.match(question.explanation, /succeeding class 50–60 with frequency zero/);
   assert.match(question.answer, /Mode = 41\.25/);
-
+});
 
 test("ICSE IX circle q15 explanation does not claim halving a chord doubles its distance", () => {
   const circle = readJson("icse/class-9/mathematics/chapters/circle.json");

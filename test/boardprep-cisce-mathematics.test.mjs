@@ -227,4 +227,14 @@ test("ICSE X circles q07 gives the right angle at the circumference subtended by
   assert.match(question.explanation, /∠BCA = 90°/);
   assert.match(question.explanation, /∠ABC = 180° − 90° − 30° = 60°/);
   assert.match(question.explanation, /60° value belongs to angle ABC, not the asked angle BCA/);
+
+test("ICSE X coordinate reflection q07 explicitly asks for independent reflections", () => {
+  const coordinate = readJson("icse/class-10/mathematics/chapters/coordinate-geometry-reflection.json");
+  const question = coordinate.questions.find((item) => item.id === "icse-10-math-q-cg-07");
+  assert.ok(question, "the coordinate reflection question must exist");
+  assert.match(question.prompt, /original point/);
+  assert.match(question.prompt, /each of these reflections separately/);
+  assert.match(question.answer, /In the x-axis: minus three, minus four/);
+  assert.match(question.answer, /In the y-axis: three, four/);
+  assert.match(question.answer, /In the origin: three, minus four/);
 });

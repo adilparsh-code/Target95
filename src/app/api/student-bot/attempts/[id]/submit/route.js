@@ -61,7 +61,9 @@ export async function POST(request,{params}){
       tx.update(attemptRef,{status:"submitted",submittedAt:FieldValue.serverTimestamp(),resultId:id});
       tx.set(historyRef,{
         userId:session.uid,attempts:Number(old.attempts||0)+1,
-        questionsAnswered:Number(old.questionsAnswered||0)+graded.totalQuestions,
+        questionsPresented:Number(old.questionsPresented||0)+graded.totalQuestions,
+        questionsAnswered:Number(old.questionsAnswered||0)+(graded.totalQuestions-graded.unansweredCount),
+        unansweredQuestions:Number(old.unansweredQuestions||0)+graded.unansweredCount,
         correctAnswers:Number(old.correctAnswers||0)+graded.correctCount,
         totalMarks:Number(old.totalMarks||0)+graded.totalMarks,
         marksObtained:Number(old.marksObtained||0)+graded.marksObtained,

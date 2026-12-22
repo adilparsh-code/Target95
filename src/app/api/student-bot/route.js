@@ -30,15 +30,7 @@ function getChapters(context) {
     const classNo=context.classId.endsWith("11")?11:12;
     return ISC_AI_2027.classes[classNo].theoryUnits.map(unit=>unit.title);
   }
-  if(context.board==="cisce" && context.subjectId==="java" && context.classId.startsWith("icse-class-")) {
-    return [
-      "Introduction to Java","Variables and Data Types","Operators","Conditional Statements",
-      "Loops","Methods","Arrays","Strings","Constructors","Encapsulation","Inheritance",
-      "Polymorphism","Library Classes","Recursion","Searching and Sorting","Exception Handling",
-      "Input and Output","Packages and Access Modifiers","Object-Oriented Programming","Disruptive Technologies"
-    ];
-  }
-  const topics=[...new Set(getStudentBotQuestionPool(context).map((question)=>String(question.topic||"").trim()).filter(Boolean))];
+  const topics=[...new Set(getStudentBotQuestionPool(context).map((question)=>String(question.chapter||question.topic||"").trim()).filter(Boolean))];
   return topics.map((topic)=>topic.split(/[-_\s]+/).map((word)=>word.charAt(0).toUpperCase()+word.slice(1)).join(" "));
 }
 function getPracticeBank(context) {
@@ -56,7 +48,7 @@ async function buildResponse({command,argument,context,session}) {
   }
   if(command==="CHAPTERS") {
     const chapters=context?getChapters(context):[];
-    return {reply:chapters.length?`Verified chapters/topics for ${classLabel}:\n${chapters.map((c,i)=>`${i+1}. ${c}`).join("\n")}`:"No verified chapter list is connected to this subject/class yet.",mode:"command"};
+    return {reply:chapters.length?`Verified practice-bank chapters/topics for ${classLabel}:\n${chapters.map((c,i)=>`${i+1}. ${c}`).join("\n")}`:"No verified chapter list is connected to this subject/class yet.",mode:"command"};
   }
   if(command==="QUIZ"||command==="PRACTICE") {
     if(!context)return {reply:"Select your board, class and subject in your learning profile first.",mode:"command"};

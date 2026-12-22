@@ -84,13 +84,12 @@ async function buildResponse({command,argument,context,session}) {
   }
   if(command==="MY PROGRESS") {
     const db=getAdminDb();
-    const [results,attempts]=await Promise.all([
-      db.collection("results").where("userId","==",session.uid).limit(100).get(),
-      db.collection("users").doc(session.uid).collection("mockAttempts").where("status","==","submitted").limit(100).get()
+    const [summary,attempts]=await Promise.all([
+      db.collection("users").doc(session.uid).collection("studentBotProgress").doc("summary").get(),
+      db.collection("users").doc(session.uid).collection("studentBotAttempts").where("status","==","submitted").limit(100).get()
     ]);
-    const scored=results.docs.map(d=>d.data()).filter(d=>typeof d.percentage==="number");
-    const avg=scored.length?Math.round(scored.reduce((s,d)=>s+d.percentage,0)/scored.length):0;
-    return {reply:`Your saved progress:\nCompleted mock attempts: ${attempts.size}\nRecorded scored results: ${scored.length}\nAverage score: ${avg}%\nThis summary uses your own account records only.`,mode:"command"};
+    const data=summary.exists?summary.data():{};
+    return {reply:`Your Student Bot progress:\nCompleted practice attempts: ${Number(data.attempts||0)}\nQuestions answered: ${Number(data.questionsAnswered||0)}\nCorrect answers: ${Number(data.correctAnswers||0)}\nMarks: ${Number(data.marksObtained||0)}/${Number(data.totalMarks||0)}\nSaved attempts: ${attempts.size}`,mode:"command"};
   }
   if(command==="REVISION") {
     const chapters=context?getChapters(context):[];

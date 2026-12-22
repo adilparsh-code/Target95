@@ -48,7 +48,7 @@ export async function GET(request) {
     const students = users.filter((u) => (u.role || "student") === "student");
     const now = Date.now();
     const activeStudents = students.filter((s) => {
-      const last = toMillis(s.lastActiveAt) || toMillis(s.updatedAt) || toMillis(s.createdAt);
+      const last = toMillis(s.lastActiveAt);
       return last && now - last <= ACTIVE_WINDOW_MS;
     }).length;
 

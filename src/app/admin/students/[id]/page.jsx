@@ -42,7 +42,8 @@ function barTone(score) {
 
 export default function StudentProfilePage() {
   const { id } = useParams();
-  const { data, loading, error, refresh } = useAdminData(`/api/admin/students/${id}`);
+  const { data, loading, error } = useAdminData(`/api/admin/students/${id}`);
+  const { data: activityData, loading: activityLoading } = useAdminData(`/api/admin/students/${id}/activity`);
   const student = data?.student;
   const progress = data?.progress;
 
@@ -107,6 +108,7 @@ export default function StudentProfilePage() {
             <div className="mt-2 flex flex-wrap gap-4 text-sm text-gray-500 dark:text-gray-400">
               <span>Joined {formatDate(student.createdAt)}</span>
               <span>Last active {formatRelative(student.lastActiveAt)}</span>
+              <span>Last login {formatRelative(activityData?.lastLoginAt)}</span>
             </div>
           </div>
         </div>
@@ -200,6 +202,28 @@ export default function StudentProfilePage() {
               </tbody>
             </table>
           </div>
+        )}
+      </AdminCard>
+
+      <AdminCard>
+        <SectionTitle title="Login & Activity History" subtitle="Recent verified sessions and dashboard activity" />
+        {activityLoading ? (
+          <p className="mt-4 text-sm text-gray-500">Loading activity history…</p>
+        ) : !activityData?.events?.length ? (
+          <EmptyState icon="🕒" title="No recorded activity yet" description="New session and activity events will appear here after this update is deployed." />
+        ) : (
+          <ol className="mt-4 space-y-3">
+            {activityData.events.map((event) => {
+              const pageLabels = { dashboard: "dashboard", learning: "learning content", practice: "practice", "mock-test": "mock tests", "student-area": "student area" };
+              const labels = { session_started: "Signed in", session_ended: "Signed out", activity: `Active in ${pageLabels[event.page] || "Target95"}`, page_view: `Opened ${pageLabels[event.page] || "a Target95 page"}` };
+              return (
+                <li key={event.id} className="flex flex-col gap-1 border-b border-gray-100 pb-3 last:border-0 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{labels[event.eventType] || "Student activity"}</span>
+                  <time className="text-xs text-gray-500 dark:text-gray-400" dateTime={event.occurredAt ? new Date(event.occurredAt).toISOString() : undefined}>{event.occurredAt ? new Date(event.occurredAt).toLocaleString() : "Time unavailable"}</time>
+                </li>
+              );
+            })}
+          </ol>
         )}
       </AdminCard>
     </div>

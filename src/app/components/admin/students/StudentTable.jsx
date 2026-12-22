@@ -85,13 +85,14 @@ export default function StudentTable({ students = [], onViewProfile, onToggleSta
               <SortHeader label="Solved" sortKey="questionsSolved" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
               <SortHeader label="Avg. Score" sortKey="averageScore" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
               <SortHeader label="Last Active" sortKey="lastActiveAt" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
+              <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">Online</th>
               <SortHeader label="Status" sortKey="status" activeSortKey={sortKey} sortDir={sortDir} onSort={handleSort} />
               <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
             {paged.length === 0 ? (
-              <tr><td colSpan={10} className="px-4 py-12 text-center text-gray-400">No students found.</td></tr>
+              <tr><td colSpan={11} className="px-4 py-12 text-center text-gray-400">No students found.</td></tr>
             ) : (
               paged.map((student) => (
                 <tr key={student.id} className="hover:bg-gray-50 transition-colors">
@@ -109,6 +110,7 @@ export default function StudentTable({ students = [], onViewProfile, onToggleSta
                     <span className={`font-medium ${getScoreColor(student.averageScore ?? 0)}`}>{student.averageScore ?? 0}%</span>
                   </td>
                   <td className="px-4 py-3 text-gray-600">{formatDate(student.lastActiveAt)}</td>
+                  <td className="px-4 py-3">{student.isOnlineStudent ? <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600"><span className="h-2 w-2 rounded-full bg-emerald-500" />Online</span> : <span className="text-xs text-gray-400">Offline</span>}</td>
                   <td className="px-4 py-3"><StatusBadge status={isInactive(student) ? "inactive" : student.status || "active"} size="sm" /></td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-1">

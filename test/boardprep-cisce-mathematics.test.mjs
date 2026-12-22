@@ -324,4 +324,36 @@ test("ICSE IX coordinate geometry q16 classifies distinct parallel lines as inco
   assert.match(question.answer, /inconsistent pair/);
   assert.match(question.explanation, /no common point/);
   assert.match(question.commonMistake, /consistent pair has at least one common solution/);
+
+test("ICSE IX rational-number q03 has only one necessarily irrational option", () => {
+  const rational = readJson("icse/class-9/mathematics/chapters/rational-and-irrational-numbers.json");
+  const question = rational.questions.find((item) => item.id === "icse-9-math-q-rin-03");
+  assert.ok(question, "the irrational-expression MCQ must exist");
+  assert.equal(question.options[question.correctIndex], question.answer);
+  assert.match(question.explanation, /√2 × √8 = √16 = 4/);
+});
+
+test("ICSE IX rational-number q19 proof addresses the asked sum √2 + √3", () => {
+  const rational = readJson("icse/class-9/mathematics/chapters/rational-and-irrational-numbers.json");
+  const question = rational.questions.find((item) => item.id === "icse-9-math-q-rin-19");
+  assert.ok(question, "the irrational-sum proof must exist");
+  assert.match(question.answer, /√2 \+ √3/);
+  assert.match(question.answer, /√6/);
+});
+
+test("ICSE IX rational-number q20 proves the required irrationality of √15", () => {
+  const rational = readJson("icse/class-9/mathematics/chapters/rational-and-irrational-numbers.json");
+  const question = rational.questions.find((item) => item.id === "icse-9-math-q-rin-20");
+  assert.ok(question, "the surd-sum proof must exist");
+  assert.match(question.answer, /p² = 15q²/);
+  assert.match(question.answer, /relatively prime/);
+});
+
+test("ICSE IX factorisation q05 has only one option whose product is -12 and sum is 1", () => {
+  const factorisation = readJson("icse/class-9/mathematics/chapters/factorisation.json");
+  const question = factorisation.questions.find((item) => item.id === "icse-9-math-q-fac-05");
+  assert.ok(question, "the factor-pair MCQ must exist");
+  assert.equal(question.correctIndex, 0);
+  assert.equal(question.options[0], "4 and -3");
+  assert.equal(question.options[3], "−6 and 2");
 });

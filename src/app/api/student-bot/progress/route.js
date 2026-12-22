@@ -1,16 +1,15 @@
 import { NextResponse } from "next/server";
-import { getVerifiedSession } from "@/app/lib/server-auth";
 import { getAdminDb } from "@/app/lib/firebase-admin";
+import { getVerifiedStudent } from "../_helpers";
 
 export const runtime = "nodejs";
 
 export async function GET(request){
-  let session;
-  try{session=await getVerifiedSession(request);}
+  let auth;
+  try{auth=await getVerifiedStudent(request);}
   catch(error){console.error("Bot progress session failure:",error?.code||error?.name);return NextResponse.json({ok:false,error:"Session validation unavailable."},{status:503});}
-  if(!session)return NextResponse.json({ok:false,error:"Sign in to view progress."},{status:401});
-  const role=session.admin===true?"admin":session.role||"student";
-  if(role!=="student")return NextResponse.json({ok:false,error:"Student access only."},{status:403});
+  if(auth.response)return auth.response;
+  const session=auth.session;
 
   const db=getAdminDb(),uid=session.uid;
   try{

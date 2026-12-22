@@ -19,3 +19,22 @@ export async function getVerifiedStudent(request) {
 export function resolveVerifiedStudentContext(profile, rawContext) {
   return normalizeVerifiedStudentBotContext(profile, rawContext);
 }
+
+export async function isStudentBotAttemptRateLimited(uid) {
+  const db = getAdminDb();
+  const ref = db.collection("users").doc(uid).collection("usage").doc("studentBotAttempts");
+  return db.runTransaction(async (tx) => {
+    const now = Date.now();
+    const snapshot = await tx.get(ref);
+    const data = snapshot.exists ? snapshot.data() : null;
+    const windowMs = 60_000;
+    const limit = 5;
+    if (!data || now - Number(data.windowStart || 0) >= windowMs) {
+      tx.set(ref, { count: 1, windowStart: now });
+      return false;
+    }
+    if (Number(data.count || 0) >= limit) return true;
+    tx.update(ref, { count: Number(data.count || 0) + 1 });
+    return false;
+  });
+}

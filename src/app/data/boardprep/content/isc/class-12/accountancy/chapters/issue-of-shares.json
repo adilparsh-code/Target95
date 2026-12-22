@@ -142,7 +142,7 @@
           "type": "bullets",
           "items": [
             "Forfeiture entry: Share Capital A/c Dr (called-up amount on the shares forfeited); To Shares Forfeited A/c (amount already received); To Calls in Arrears A/c (amount unpaid).",
-            "If shares were issued at a premium and the premium was already received, Securities Premium A/c is also debited on forfeiture. If the premium was not received, it is not debited because it was never credited.",
+            "If shares were issued at a premium and the premium was already received, it stays in Securities Premium A/c and is not touched on forfeiture. Only if the premium was not received (it was credited but never collected) is Securities Premium A/c debited on forfeiture, to cancel the amount that was never paid.",
             "Reissue at par: Bank A/c Dr (amount received); Shares Forfeited A/c Dr (discount allowed on reissue); To Share Capital A/c (paid-up value of shares reissued).",
             "Reissue at premium: Bank A/c Dr; To Share Capital A/c; To Securities Premium A/c. The balance in Shares Forfeited A/c related to the reissued shares is transferred to Capital Reserve A/c.",
             "The profit on forfeiture and reissue belongs to the company and is a capital profit. It is transferred to Capital Reserve and cannot be used for dividend.",
@@ -159,7 +159,7 @@
             },
             {
               "text": "A company forfeited 200 shares of Rs 10 each issued at a premium of Rs 2, on which application Rs 4 (including premium Rs 2) and allotment Rs 3 were received; the first and final call of Rs 5 was unpaid. Pass the forfeiture entry.",
-              "note": "Called-up capital excluding premium = 200 × Rs 10 = Rs 2,000. Premium received = 200 × Rs 2 = Rs 400. Amount received in total = application (200 × 4) Rs 800 + allotment (200 × 3) Rs 600 = Rs 1,400. Unpaid call = 200 × 5 = Rs 1,000. Since the premium was already received, it is cancelled on forfeiture: Share Capital A/c Dr 2,000; Securities Premium A/c Dr 400; To Shares Forfeited A/c 1,400; To Calls in Arrears A/c 1,000. Check: debits Rs 2,400 equal credits Rs 1,400 + Rs 1,000."
+              "note": "Called-up capital excluding premium = 200 × Rs 10 = Rs 2,000. Premium received = 200 × Rs 2 = Rs 400. Amount received in total = application (200 × 4) Rs 800 + allotment (200 × 3) Rs 600 = Rs 1,400, of which Rs 400 is premium and Rs 1,000 is share capital. Unpaid call = 200 × 5 = Rs 1,000. Since the premium was already received, it stays in Securities Premium A/c. Entry: Share Capital A/c Dr 2,000; To Shares Forfeited A/c 1,000; To Calls in Arrears A/c 1,000. Check: debits Rs 2,000 equal credits Rs 1,000 + Rs 1,000."
             }
           ]
         }
@@ -399,9 +399,9 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "From the previous question, 200 shares on which the call was unpaid were forfeited. Pass the forfeiture entry and state the amount transferred to Shares Forfeited A/c. The shares were issued at a premium of Rs 2 included in allotment.",
-      "answer": "Called-up capital on 200 shares = 200 × Rs 10 = Rs 2,000. Premium received = 200 × Rs 2 = Rs 400. Amount received: application 200 × 3 = Rs 600; allotment 200 × 5 = Rs 1,000; total Rs 1,600. Unpaid call = 200 × 4 = Rs 800. Entry: Share Capital A/c Dr 2,000; Securities Premium A/c Dr 400; To Shares Forfeited A/c 1,600; To Calls in Arrears A/c 800. Check: debits Rs 2,400 equal credits Rs 2,400.",
+      "answer": "Called-up capital on 200 shares = 200 × Rs 10 = Rs 2,000. Premium received = 200 × Rs 2 = Rs 400, which stays in Securities Premium A/c. Amount received: application 200 × 3 = Rs 600; allotment 200 × 5 = Rs 1,000 (Rs 600 capital + Rs 400 premium). Capital received = Rs 600 + Rs 600 = Rs 1,200. Unpaid call = 200 × 4 = Rs 800. Entry: Share Capital A/c Dr 2,000; To Shares Forfeited A/c 1,200; To Calls in Arrears A/c 800. Check: debits Rs 2,000 equal credits Rs 1,200 + Rs 800.",
       "explanation": "On forfeiture, share capital is removed with the called-up amount on those shares, the amount actually received is credited to Shares Forfeited A/c and the unpaid call is removed from Calls in Arrears.",
-      "commonMistake": "Crediting Shares Forfeited with Rs 2,000 (including the unpaid call) or forgetting to credit the premium part correctly."
+      "commonMistake": "Crediting Shares Forfeited with Rs 2,000 (including the unpaid call), or including the premium already received in Shares Forfeited or debiting it from Securities Premium."
     },
     {
       "id": "isc-12-acc-shares-q11",

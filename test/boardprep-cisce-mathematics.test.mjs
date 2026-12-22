@@ -217,3 +217,14 @@ test("published mathematics has 56 chapters, 1160 questions and one unpublished 
   assert.equal(questions, 1160);
   assert.equal(isc11Chapters.find((chapter) => chapter.slug === "mathematical-induction").status, "planned");
 });
+
+
+test("ICSE X circles q07 gives the right angle at the circumference subtended by a diameter", () => {
+  const circles = readJson("icse/class-10/mathematics/chapters/circles.json");
+  const question = circles.questions.find((item) => item.id === "icse-10-math-q-circles-07");
+  assert.ok(question, "the diameter-angle question must exist");
+  assert.equal(question.answer, "∠BCA = 90°.");
+  assert.match(question.explanation, /∠BCA = 90°/);
+  assert.match(question.explanation, /∠ABC = 180° − 90° − 30° = 60°/);
+  assert.match(question.explanation, /60° value belongs to angle ABC, not the asked angle BCA/);
+});

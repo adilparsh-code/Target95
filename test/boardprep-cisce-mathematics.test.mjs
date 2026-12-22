@@ -267,4 +267,12 @@ test("ICSE X similarity q16 gives a 1:1 scale factor for equal-area triangles", 
   assert.equal(question.options[question.correctIndex], "1:1");
   assert.equal(question.answer, "1:1");
   assert.match(question.explanation, /positive linear scale factor is √1 = 1/);
+
+test("ICSE X trigonometry q07 states the acute-angle domain for a positive sine value", () => {
+  const trigonometry = readJson("icse/class-10/mathematics/chapters/trigonometry.json");
+  const question = trigonometry.questions.find((item) => item.id === "icse-10-math-q-trig-07");
+  assert.ok(question, "the tangent-to-sine question must exist");
+  assert.match(question.prompt, /θ is acute/);
+  assert.match(question.explanation, /Since θ is acute/);
+  assert.equal(question.answer, "sin θ = 4/5.");
 });

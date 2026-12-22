@@ -178,5 +178,11 @@ service cloud.firestore {
       allow read: if isActiveUser();
       allow write: if isAdmin();
     }
+
+    // Login and learning-activity events are written/read only by trusted
+    // server routes using the Admin SDK. Clients cannot query or forge events.
+    match /studentActivity/{eventId} {
+      allow read, write: if false;
+    }
   }
 }

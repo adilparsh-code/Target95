@@ -44,12 +44,28 @@ function StudentBotContent() {
       : intent === "solution"
         ? "Give a complete worked solution with clear steps and final answer. " + prompt
         : prompt;
+    const history = messages.slice(-6).map((message) => {
+      const content = typeof message.content === "string"
+        ? message.content
+        : String(message.content?.explanation || "");
+      return `${message.role === "user" ? "Student" : "Tutor"}: ${content.slice(0, 300)}`;
+    }).join("\n");
+    const learningContext = [
+      board ? `Board: ${board}` : "",
+      selectedClass?.title ? `Class: ${selectedClass.title}` : "",
+      activeSubject?.label ? `Subject: ${activeSubject.label}` : "",
+    ].filter(Boolean).join("; ");
+    const contextualQuestion = [
+      learningContext ? `Learning context (unverified labels): ${learningContext}` : "",
+      history ? `Recent conversation (for continuity only):\n${history}` : "",
+      question,
+    ].filter(Boolean).join("\n\n").slice(-1900);
     const response = await fetch("/api/ai-tutor", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "same-origin",
       body: JSON.stringify({
-        question,
+        question: contextualQuestion,
         subject: activeSubject?.label || "Computer Science",
         chapter: "",
         difficulty: "",

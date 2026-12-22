@@ -39,6 +39,7 @@ test("scoring returns marks-based results and never accepts client score fields"
 });
 
 test("wrong board/class combinations return no question pool",()=>{
+ assert.deepEqual(getStudentBotQuestionPool({board:"cbse",classId:"isc-class-11",subjectId:"843"}),[]);
  assert.deepEqual(getStudentBotQuestionPool({board:"cbse",classId:"isc-class-11",subjectId:"083"}),[]);
  assert.deepEqual(getStudentBotQuestionPool({board:"cisce",classId:"icse-class-9",subjectId:"843"}),[]);
 });

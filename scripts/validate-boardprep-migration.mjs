@@ -9,16 +9,10 @@ import {
 } from '../src/lib/boardprepCurriculum.mjs';
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
-// Counts cover published chapters only. The 56 official CISCE Mathematics chapters
-// were published on 10 December 2026 after internal QA; the supplementary ISC XI
-// induction chapter stays planned. That is the 80 -> 136 and 1008 -> 2168 rise.
-// The 12 ICSE X Chemistry chapters (273 questions) followed on 13 December 2026.
-// The 10 ICSE X Physics chapters (220 questions) are added by PR #142.
-// The ICSE X History, Civics and Geography chapters plus Chemistry practice questions
-// add 35 chapters and 370 questions.
-// ISC Class XII Physics adds nine official theory units in ten learner-facing chapters
-// (220 practice questions); Optics is split into Ray and Wave Optics.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 208, questions: 3335 };
+// Counts cover published chapters only. The ISC XI and XII English literature
+// chapters (22 chapters, 264 questions) and language chapters (8 chapters, 96
+// questions) were published for the 2028 syllabus.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 238, questions: 3695 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

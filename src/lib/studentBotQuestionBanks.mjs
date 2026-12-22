@@ -29,7 +29,7 @@ export function getStudentBotQuestionPool(context) {
   if (context.board === "cisce" && context.subjectId === "java") {
     const expectedCategory = classNumber <= 10 ? `icse-class-${classNumber}` : `isc-class-${classNumber}`;
     return mockTestQuestions
-      .filter((q) => q.category === expectedCategory && q.subject === "Computer Science" && (classNumber <= 10 ? q.type !== "programming" || !q.question.toLowerCase().includes("write a python") : q.type === "mcq" || q.type === "theory" || q.type === "output" || q.type === "programming"))
+      .filter((q) => q.category === expectedCategory && q.subject === "Computer Science" && !/python/i.test(q.question || "") && !/python/i.test(q.topic || ""))
       .map(toPublicQuestion);
   }
 

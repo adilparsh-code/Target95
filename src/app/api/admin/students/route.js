@@ -44,6 +44,7 @@ export async function GET(request) {
           createdAt: toMillis(data.createdAt),
           lastActiveAt: lastActive,
           isActiveStudent: role === "student" && !data.disabled && lastActive && now - lastActive <= ACTIVE_WINDOW_MS,
+          isOnlineStudent: role === "student" && !data.disabled && lastActive && now - lastActive <= 5 * 60 * 1000,
           // Aggregated progress pulled from per-user counters when present.
           questionsSolved: Number(data.questionsSolved) || 0,
           averageScore: Number(data.averageScore) || 0,

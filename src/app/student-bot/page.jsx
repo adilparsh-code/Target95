@@ -20,6 +20,8 @@ function StudentBotContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [quiz, setQuiz] = useState(null);
+  const [result, setResult] = useState(null);
+  const [progress, setProgress] = useState(null);
 
   const subjects = useMemo(
     () => board && selectedClass?.id ? getSubjectsForBoardClass(board, selectedClass.id) : [],

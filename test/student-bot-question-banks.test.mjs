@@ -25,6 +25,11 @@ test("each configured curriculum resolves only its tagged question source",()=>{
     assert.ok(bank.length>0, JSON.stringify(context));
     assert.ok(bank.every(q=>q.id&&q.question), JSON.stringify(context));
     assert.ok(bank.every(q=>!Object.hasOwn(q,"answer")&&!Object.hasOwn(q,"correctAnswer")&&!Object.hasOwn(q,"explanation")), "public projection must omit keys");
+    assert.ok(bank.every(q => {
+      const privateQuestion = getStudentBotPrivateQuestion(context, String(q.id));
+      const key = privateQuestion?.correctAnswer ?? privateQuestion?.answer;
+      return typeof key === "string" ? key.trim().length > 0 : Number.isFinite(key);
+    }), "every delivered question must have a non-empty server-side grading key");
   }
 });
 
@@ -62,4 +67,13 @@ test("server grading awards the stored key and records wrong and unanswered answ
   const blank = gradeStudentBotAnswers(context, [question], {});
   assert.equal(blank.unansweredCount, 1);
   assert.equal(blank.accuracy, 0);
+});
+
+test("questions without a grading key are not exposed for auto-scored practice", () => {
+  for (const context of contexts) {
+    const bank = getStudentBotQuestionPool(context);
+    for (const question of bank) {
+      assert.ok(getStudentBotPrivateQuestion(context, String(question.id)), "every public question must resolve to a gradable private question");
+    }
+  }
 });

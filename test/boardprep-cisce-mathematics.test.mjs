@@ -392,4 +392,44 @@ test("ICSE IX logarithms q12 has the correct characteristic for 2500", () => {
   assert.ok(question, "the characteristic and mantissa question must exist");
   assert.match(question.answer, /3\.3979/);
   assert.match(question.answer, /characteristic is 3/);
+
+test("ICSE IX triangles q22 gives a valid SSA ambiguous-case counterexample", () => {
+  const triangles = readJson("icse/class-9/mathematics/chapters/triangles.json");
+  const question = triangles.questions.find((item) => item.id === "icse-9-math-q-tri-22");
+  assert.ok(question, "the SSA ambiguity question must exist");
+  assert.match(question.answer, /sin B = .*0\.7/);
+  assert.match(question.answer, /two different triangles/);
+  assert.match(question.explanation, /previous example incorrectly used the angle between the two equal sides/);
+});
+
+test("ICSE IX rectilinear q12 proves diagonal bisection using triangles around the intersection", () => {
+  const rectilinear = readJson("icse/class-9/mathematics/chapters/rectilinear-figures.json");
+  const question = rectilinear.questions.find((item) => item.id === "icse-9-math-q-rec-12");
+  assert.ok(question, "the parallelogram diagonal proof must exist");
+  assert.match(question.answer, /triangles AOB and COD/);
+  assert.match(question.answer, /AO = OC and BO = OD/);
+});
+
+test("ICSE IX rectilinear q15 uses the correct area formulae for same base and parallels", () => {
+  const rectilinear = readJson("icse/class-9/mathematics/chapters/rectilinear-figures.json");
+  const question = rectilinear.questions.find((item) => item.id === "icse-9-math-q-rec-15");
+  assert.ok(question, "the triangle-parallelogram area theorem must exist");
+  assert.match(question.answer, /triangle's area is \(1\/2\)bh/);
+  assert.match(question.answer, /parallelogram's area is bh/);
+});
+
+test("ICSE IX statistics q09 records both modes in a bimodal data set", () => {
+  const statistics = readJson("icse/class-9/mathematics/chapters/statistics.json");
+  const question = statistics.questions.find((item) => item.id === "icse-9-math-q-sta-09");
+  assert.ok(question, "the median and mode question must exist");
+  assert.match(question.answer, /two modes are 4 and 7/);
+});
+
+test("ICSE IX statistics q17 states the quartile convention and applies it", () => {
+  const statistics = readJson("icse/class-9/mathematics/chapters/statistics.json");
+  const question = statistics.questions.find((item) => item.id === "icse-9-math-q-sta-17");
+  assert.ok(question, "the quartile question must exist");
+  assert.match(question.prompt, /median-of-halves method/);
+  assert.match(question.answer, /lower quartile is its median: \(52 \+ 60\)\/2 = 56/);
+  assert.match(question.answer, /upper quartile is its median: \(71 \+ 78\)\/2 = 74\.5/);
 });

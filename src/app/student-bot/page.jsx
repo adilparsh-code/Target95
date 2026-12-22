@@ -85,7 +85,9 @@ function StudentBotContent() {
         });
         const payload = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(payload.error || "Student Bot request failed.");
-        if (payload.mode === "ai") {
+        if (payload.mode === "start_practice") {
+          await startPractice(payload.context || context);
+        } else if (payload.mode === "ai") {
           addMessage("assistant", await askAI(payload.prompt, payload.intent || "explain"));
         } else {
           addMessage("assistant", payload.reply || "Done.");

@@ -15,7 +15,7 @@ export async function GET(request, { params }) {
       const data = doc.data();
       return { id: doc.id, eventType: data.eventType || "activity", page: data.page || null, occurredAt: toMillis(data.occurredAt) };
     });
-    return Response.json({ success: true, events, lastActiveAt: toMillis(user.data()?.lastActiveAt), lastLoginAt: events.find((event) => event.eventType === "session_started")?.occurredAt || null });
+    return Response.json({ success: true, events, lastActiveAt: toMillis(user.data()?.lastActiveAt), lastLoginAt: toMillis(user.data()?.lastLoginAt) });
   } catch (error) {
     console.error("Admin student activity error:", error);
     return serverError();

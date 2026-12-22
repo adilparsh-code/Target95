@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizeAttemptConfig, buildMockTestPool, selectAttemptQuestionIds, gradeAttempt, sanitizeAnswers } from "../src/lib/mocktestAttempts.js";
-import { normalizeStudentBotContext } from "../src/lib/studentBotCurriculum.mjs";
+import { normalizeStudentBotContext, getStudentBotBoardClassFromProfile, normalizeVerifiedStudentBotContext } from "../src/lib/studentBotCurriculum.mjs";
 
 function makeConfig(board, classNumber, subjectCode, category) {
   return normalizeAttemptConfig({ board, classNumber, subjectCode, category, difficulty:"all", type:"mixed", count:5, duration:30, mode:"practice" });
@@ -39,5 +39,19 @@ test("server grade ignores injected identity and score properties",()=>{
 test("student curriculum context rejects unknown board/class/subject combinations",()=>{
  assert.equal(normalizeStudentBotContext({board:"cisce",classId:"isc-class-11",subjectId:"ai"}).subjectId,"ai");
  assert.equal(normalizeStudentBotContext({board:"cbse",classId:"class-11",subjectId:"065"}),null);
- assert.equal(normalizeStudentBotContext({board:"cisce",classId:"icse-class-9",subjectId:"ai"}).subjectId,"ai");
+ assert.equal(normalizeStudentBotContext({board:"cisce",classId:"icse-class-9",subjectId:"ai"}),null);
+});
+
+test("stored ICSE, ISC and CBSE profiles normalize to their own board and class", () => {
+  assert.deepEqual(getStudentBotBoardClassFromProfile({board:"ICSE",studentClass:"Class 10"}), {board:"cisce",classId:"icse-class-10"});
+  assert.deepEqual(getStudentBotBoardClassFromProfile({board:"ISC",studentClass:"XI"}), {board:"cisce",classId:"isc-class-11"});
+  assert.deepEqual(getStudentBotBoardClassFromProfile({board:"CBSE",class:"Class 12"}), {board:"cbse",classId:"class-12"});
+  assert.equal(getStudentBotBoardClassFromProfile({board:"ICSE",studentClass:"XI"}), null);
+});
+
+test("verified student context rejects a client-selected different class or unsupported subject", () => {
+  const profile = {board:"ICSE",studentClass:"Class 10"};
+  assert.deepEqual(normalizeVerifiedStudentBotContext(profile,{board:"cisce",classId:"icse-class-10",subjectId:"java"}), {board:"cisce",classId:"icse-class-10",subjectId:"java"});
+  assert.equal(normalizeVerifiedStudentBotContext(profile,{board:"cisce",classId:"icse-class-9",subjectId:"java"}),null);
+  assert.equal(normalizeVerifiedStudentBotContext(profile,{board:"cisce",classId:"icse-class-10",subjectId:"ai"}),null);
 });

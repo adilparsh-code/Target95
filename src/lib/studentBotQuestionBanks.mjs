@@ -21,6 +21,7 @@ function toPublicQuestion(question) {
     marks: Number(question.marks) > 0 ? Number(question.marks) : 1,
     type: String(question.type || question.questionType || "short-answer"),
     topic: String(question.topic || question.unit || question.chapter || ""),
+    chapter: String(question.chapter || question.topicId || question.unitId || ""),
     ...(typeof question.code === "string" ? { code: question.code } : {}),
     ...(typeof question.passage === "string" ? { passage: question.passage } : {}),
   };

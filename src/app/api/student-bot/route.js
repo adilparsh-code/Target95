@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getVerifiedSession } from "@/app/lib/server-auth";
 import { getAdminDb } from "@/app/lib/firebase-admin";
 import { parseStudentBotCommand } from "@/lib/studentBotCommands.mjs";
 import { normalizeStudentBotContext, getStudentBotSubjects, getStudentBotClassLabel } from "@/lib/studentBotCurriculum.mjs";
 import { ISC_AI_2027 } from "@/app/data/iscArtificialIntelligence";
 import { ISC_AI_883_PRACTICE } from "@/app/data/iscArtificialIntelligencePractice";
 import { getStudentBotQuestionPool } from "@/lib/studentBotQuestionBanks.mjs";
+import { getVerifiedStudent, resolveVerifiedStudentContext } from "./_helpers";
 
 export const runtime = "nodejs";
 const MAX_BODY_BYTES = 4096;
@@ -13,13 +13,6 @@ const MAX_MESSAGE_CHARS = 800;
 const RATE_WINDOW_MS = 60_000;
 const RATE_LIMIT = 20;
 
-async function requireStudent(request) {
-  const session = await getVerifiedSession(request);
-  if (!session) return { error: NextResponse.json({ ok:false, error:"Sign in to use Student Bot." }, {status:401}) };
-  const role = session.admin === true ? "admin" : session.role || "student";
-  if (role !== "student") return { error: NextResponse.json({ok:false,error:"Student Bot is available to student accounts only."},{status:403}) };
-  return { session };
-}
 
 async function rateLimited(uid) {
   const db=getAdminDb();
@@ -32,9 +25,6 @@ async function rateLimited(uid) {
   });
 }
 
-function parseContext(raw) {
-  return normalizeStudentBotContext(raw);
-}
 
 function getChapters(context) {
   if(context.board==="cisce" && context.subjectId==="ai" && context.classId.startsWith("isc-class-")) {
@@ -54,14 +44,6 @@ function getChapters(context) {
 
 function getPracticeBank(context) {
   return getStudentBotQuestionPool(context);
-}
-function getStudentProfileContext(session) {
-  const board=String(session.board||"").toLowerCase();
-  const studentClass=String(session.studentClass||session.class||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
-  const classId=board==="cisce"
-    ? (["11","XI","CLASS11","CLASSXI"].includes(studentClass)?"isc-class-11":["12","XII","CLASS12","CLASSXII"].includes(studentClass)?"isc-class-12":["9","IX","CLASS9","CLASSIX"].includes(studentClass)?"icse-class-9":["10","X","CLASS10","CLASSX"].includes(studentClass)?"icse-class-10":"")
-    : "";
-  return {board,classId};
 }
 
 async function buildResponse({command,argument,context,session}) {
@@ -104,7 +86,7 @@ async function buildResponse({command,argument,context,session}) {
 
 export async function POST(request) {
   let auth;
-  try { auth=await requireStudent(request); }
+  try { auth=await getVerifiedStudent(request); }
   catch(error) {
     console.error("Student Bot session validation failed:",{name:error?.name||"Error",code:error?.code||null});
     return NextResponse.json({ok:false,error:"Session validation is temporarily unavailable."},{status:503});
@@ -123,12 +105,8 @@ export async function POST(request) {
   catch(error){console.error("Student Bot rate limit failed:",{code:error?.code||null});return NextResponse.json({ok:false,error:"Student Bot is temporarily unavailable."},{status:503});}
 
   const parsed=parseStudentBotCommand(body.message);
-  const requested=parseContext(body.context);
-  const profile=getStudentProfileContext(auth.session);
-  if(!requested || !profile.classId || profile.board!==requested.board || profile.classId!==requested.classId) {
-    return NextResponse.json({ok:false,error:"The selected board/class does not match your verified student profile."},{status:403});
-  }
-  const context=requested;
+  const context=resolveVerifiedStudentContext(auth.profile,body.context);
+  if(!context) return NextResponse.json({ok:false,error:"The selected board/class/subject does not match your verified student profile."},{status:403});
   const command=parsed.kind==="command"?parsed.command:null;
   const result=parsed.kind==="unknown_command"||parsed.kind==="missing_argument"
     ? {reply:parsed.text,mode:"command"}

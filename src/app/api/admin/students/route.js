@@ -28,7 +28,7 @@ export async function GET(request) {
       .map((docSnap) => {
         const data = docSnap.data();
         const role = data.role || "student";
-        const lastActive = toMillis(data.lastActiveAt) || toMillis(data.updatedAt) || toMillis(data.createdAt);
+        const lastActive = toMillis(data.lastActiveAt);
         return {
           id: docSnap.id,
           uid: docSnap.id,

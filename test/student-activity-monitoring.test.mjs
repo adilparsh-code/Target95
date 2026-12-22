@@ -48,3 +48,8 @@ test("legacy inferred last-active timestamps are not used as student activity", 
   assert.doesNotMatch(directory, /toMillis\(data\.updatedAt\).*toMillis\(data\.createdAt\)/);
   assert.match(overview, /const last = toMillis\(s\.lastActiveAt\);/);
 });
+
+test("student directory online status uses a five-minute activity window", async () => {
+  const directory = await read("../src/app/api/admin/students/route.js");
+  assert.match(directory, /isOnlineStudent:.*5 \* 60 \* 1000/);
+});

@@ -38,9 +38,9 @@ function getChapters(context) {
       "Input and Output","Packages and Access Modifiers","Object-Oriented Programming","Disruptive Technologies"
     ];
   }
-  return [];
+  const topics=[...new Set(getStudentBotQuestionPool(context).map((question)=>String(question.topic||"").trim()).filter(Boolean))];
+  return topics.map((topic)=>topic.split(/[-_\\s]+/).map((word)=>word.charAt(0).toUpperCase()+word.slice(1)).join(" "));
 }
-
 function getPracticeBank(context) {
   return getStudentBotQuestionPool(context);
 }
@@ -56,7 +56,7 @@ async function buildResponse({command,argument,context,session}) {
   }
   if(command==="CHAPTERS") {
     const chapters=context?getChapters(context):[];
-    return {reply:chapters.length?`Chapters for ${classLabel}:\n${chapters.map((c,i)=>`${i+1}. ${c}`).join("\n")}`:"No verified chapter list is connected to this subject/class yet.",mode:"command"};
+    return {reply:chapters.length?`Verified chapters/topics for ${classLabel}:\n${chapters.map((c,i)=>`${i+1}. ${c}`).join("\n")}`:"No verified chapter list is connected to this subject/class yet.",mode:"command"};
   }
   if(command==="QUIZ"||command==="PRACTICE") {
     if(!context)return {reply:"Select your board, class and subject in your learning profile first.",mode:"command"};

@@ -20,9 +20,12 @@ test("unknown slash commands return help and required arguments are enforced", (
   assert.equal(parseStudentBotCommand("SOLUTION loops").argument, "loops");
 });
 
-test("curriculum mapping does not silently accept CBSE or unknown classes", () => {
+test("curriculum mapping includes canonical CBSE subject tracks and rejects unknown subjects", () => {
   assert.equal(getStudentBotSubjects("cisce", "isc-class-12").length, 2);
-  assert.deepEqual(getStudentBotSubjects("cbse", "class-12"), []);
+  const cbseSubjects = getStudentBotSubjects("cbse", "class-12");
+  assert.ok(cbseSubjects.some((subject) => subject.id === "083"));
+  assert.ok(cbseSubjects.some((subject) => subject.id === "065"));
+  assert.ok(cbseSubjects.some((subject) => subject.id === "843"));
   assert.equal(normalizeStudentBotContext({ board: "cisce", classId: "isc-class-12", subjectId: "ai" }).subjectId, "ai");
   assert.equal(normalizeStudentBotContext({ board: "cbse", classId: "class-12", subjectId: "ai" }), null);
 });

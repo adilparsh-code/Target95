@@ -91,7 +91,7 @@ export async function POST(request) {
     console.error("Student Bot session validation failed:",{name:error?.name||"Error",code:error?.code||null});
     return NextResponse.json({ok:false,error:"Session validation is temporarily unavailable."},{status:503});
   }
-  if(auth.error)return auth.error;
+  if(auth.response)return auth.response;
 
   const length=Number(request.headers.get("content-length")||0);
   if(length>MAX_BODY_BYTES)return NextResponse.json({ok:false,error:"Request is too large."},{status:413});

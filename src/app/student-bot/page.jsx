@@ -45,7 +45,7 @@ function StudentBotContent(){
   const cls=choices.find(x=>x.id===id);if(cls)personalization.setClass(cls);
  }
  const submit=async e=>{e.preventDefault();await send(input);};
- const updateAnswer=(id,value)=>setQuiz(q=>({...q,answers:{...q.answers,[id]:value}));
+ const updateAnswer=(id,value)=>setQuiz(q=>({...q,answers:{...q.answers,[id]:value}}));
  return <main className="min-h-screen bg-slate-950 text-white">
   <header className="border-b border-slate-800 bg-slate-900 px-4 py-4"><div className="mx-auto flex max-w-6xl items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-cyan-300">Target95</p><h1 className="text-xl font-black sm:text-2xl">Student Bot</h1><p className="text-xs text-slate-400">Commands + AI conversational tutor</p></div><button onClick={()=>router.push("/dashboard")} className="rounded-lg border border-slate-700 px-3 py-2 text-sm">Dashboard</button></div></header>
   <div className="mx-auto grid max-w-6xl gap-4 p-4 lg:grid-cols-[280px_1fr]">

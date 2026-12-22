@@ -26,3 +26,9 @@ test("curriculum mapping does not silently accept CBSE or unknown classes", () =
   assert.equal(normalizeStudentBotContext({ board: "cisce", classId: "isc-class-12", subjectId: "ai" }).subjectId, "ai");
   assert.equal(normalizeStudentBotContext({ board: "cbse", classId: "class-12", subjectId: "ai" }), null);
 });
+
+test("slash-prefixed command help is available", () => {
+  const help = parseStudentBotCommand("HELP");
+  assert.equal(help.kind, "command");
+  assert.match(help.help, /MY PROGRESS/);
+});

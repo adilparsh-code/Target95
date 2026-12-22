@@ -38,7 +38,7 @@ test("server grade ignores injected identity and score properties",()=>{
 
 test("student curriculum context rejects unknown board/class/subject combinations",()=>{
  assert.equal(normalizeStudentBotContext({board:"cisce",classId:"isc-class-11",subjectId:"ai"}).subjectId,"ai");
- assert.equal(normalizeStudentBotContext({board:"cbse",classId:"class-11",subjectId:"065"}),null);
+ assert.equal(normalizeStudentBotContext({board:"cbse",classId:"class-11",subjectId:"065"}).subjectId,"065");
  assert.equal(normalizeStudentBotContext({board:"cisce",classId:"icse-class-9",subjectId:"ai"}),null);
 });
 

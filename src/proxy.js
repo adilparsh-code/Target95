@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { canonicalJavaPathname } from "@/lib/javaRouteCanonicalization.mjs";
 
 const protectedPrefixes = [
   "/admin",
@@ -18,7 +19,7 @@ const protectedPrefixes = [
 ];
 
 const authPages = new Set(["/login", "/register", "/forgot-password"]);
-const canonicalOrigin = "https://target95.web.app";
+const canonicalOrigin = "https://target95.vercel.app";
 
 function noindex(response) {
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -27,6 +28,15 @@ function noindex(response) {
 
 export function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  // Normalize legacy/mixed-case Java URLs before Next.js resolves filesystem
+  // routes. The canonical chapter and question implementations live under /Java.
+  const canonicalPathname = canonicalJavaPathname(pathname);
+  if (canonicalPathname) {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.pathname = canonicalPathname;
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
   const session = request.cookies.get("session")?.value;
   const isProtected = protectedPrefixes.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
@@ -41,7 +51,9 @@ export function proxy(request) {
   // A valid session cookie is not treated as proof of a role here. Role
   // authorization remains enforced by Firebase/ProtectedRoute until the
   // server-side role-claims migration is completed.
-  if (authPages.has(pathname) && session) {
+  const recoveryReason = request.nextUrl.searchParams.get("reason");
+  const isSessionRecovery = recoveryReason === "session-invalid" || recoveryReason === "session-unavailable";
+  if (authPages.has(pathname) && session && !isSessionRecovery) {
     return noindex(NextResponse.redirect(new URL("/dashboard", request.url)));
   }
 

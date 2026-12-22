@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import MathText from './MathText';
 
 const TYPE_LABELS = {
   mcq: 'Multiple choice',
@@ -44,7 +45,7 @@ export default function PracticeCard({ question, number }) {
         <span className={`rounded-full px-2.5 py-1 ring-1 ${difficultyStyle}`}>{question.difficulty}</span>
         <span className="rounded-full bg-blue-50 px-2.5 py-1 text-blue-800">{question.marks} mark{question.marks === 1 ? '' : 's'}</span>
       </div>
-      <p className="mt-3 font-semibold">{question.prompt}</p>
+      <p className="mt-3 font-semibold"><MathText>{question.prompt}</MathText></p>
 
       {isMcq ? (
         <div className="mt-3">
@@ -75,11 +76,11 @@ export default function PracticeCard({ question, number }) {
                       checked={isChosen}
                       disabled={checked}
                       onChange={() => setSelected(index)}
-                      className="mt-0.5 h-4 w-4 accent-blue-700"
+                      className="mt-0.5 h-4 w-4 accent-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 disabled:cursor-not-allowed"
                     />
                     <span>
                       <span className="mr-2 font-semibold text-slate-500">{OPTION_LABELS[index] || index + 1}.</span>
-                      {option}
+                      <MathText>{option}</MathText>
                     </span>
                   </label>
                 );
@@ -93,7 +94,7 @@ export default function PracticeCard({ question, number }) {
                 type="button"
                 onClick={() => setChecked(true)}
                 disabled={selected === null}
-                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-300"
+                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
               >
                 Check answer
               </button>
@@ -104,7 +105,7 @@ export default function PracticeCard({ question, number }) {
                   setChecked(false);
                   setSelected(null);
                 }}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
                 Try again
               </button>
@@ -118,12 +119,12 @@ export default function PracticeCard({ question, number }) {
 
           {checked && (
             <div className="mt-3 rounded-lg bg-slate-50 p-3">
-              <p className="font-medium">{question.answer}</p>
-              <p className="mt-2 text-sm text-slate-600">{question.explanation}</p>
+              <p className="font-medium"><MathText>{question.answer}</MathText></p>
+              <p className="mt-2 text-sm text-slate-600"><MathText>{question.explanation}</MathText></p>
               {question.commonMistake && (
                 <p className="mt-2 text-sm text-amber-800">
                   <span className="font-semibold">Common mistake: </span>
-                  {question.commonMistake}
+                  <MathText>{question.commonMistake}</MathText>
                 </p>
               )}
             </div>
@@ -132,12 +133,12 @@ export default function PracticeCard({ question, number }) {
       ) : (
         <details className="mt-3">
           <summary className="cursor-pointer font-medium text-blue-700">Show answer</summary>
-          <p className="mt-2">{question.answer}</p>
-          <p className="mt-2 text-sm text-slate-600">{question.explanation}</p>
+          <p className="mt-2"><MathText>{question.answer}</MathText></p>
+          <p className="mt-2 text-sm text-slate-600"><MathText>{question.explanation}</MathText></p>
           {question.commonMistake && (
             <p className="mt-2 text-sm text-amber-800">
               <span className="font-semibold">Common mistake: </span>
-              {question.commonMistake}
+              <MathText>{question.commonMistake}</MathText>
             </p>
           )}
         </details>

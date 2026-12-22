@@ -417,7 +417,7 @@
       "origin": "practice",
       "prompt": "A chord of a circle of radius 25 cm is at a distance of 7 cm from the centre. Find the length of the chord and the distance of the chord from the centre when the chord is halved in length.",
       "answer": "Half the chord is √(25² - 7²) = √(625 - 49) = √576 = 24 cm, so the chord itself is 48 cm. If the chord is halved, its half length is 24 cm. Let the new distance from the centre be d. Then d = √(25² - 24²) = √(625 - 576) = √49 = 7 cm. This is not a coincidence: the original numbers 7, 24, 25 are a Pythagorean triple, and the chord and its half swap the leg roles.",
-      "explanation": "Halving a chord doubles the perpendicular distance only in this special 7-24-25 case; the calculation above confirms it here rather than assuming a general rule.",
+      "explanation": "The calculation gives 7 cm again: the original right triangle has legs 7 and 24 with hypotenuse 25, and after halving the chord the new half-chord is 24 cm, so the new perpendicular distance is √(25² − 24²) = 7 cm. The distance therefore remains 7 cm in this particular 7-24-25 configuration; halving a chord does not generally double the perpendicular distance.",
       "commonMistake": "Assuming the distance always doubles when the chord is halved, which is false in general."
     },
     {
@@ -427,8 +427,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Show that a quadrilateral is cyclic if a pair of its opposite angles sums to 180 degrees.",
-      "answer": "Let ABCD be a quadrilateral with angle A + angle C = 180 degrees. Draw the circle through A, B and C, and let it meet the ray CD again at D prime. Since ABCD prime is cyclic, angle A + angle CD prime B = 180 degrees. But angle CD prime B = angle C, since D, C and D prime are on the same line and the angles are corresponding. Therefore angle A + angle C = 180 degrees as given. Also B and D prime lie on the same side of AC and subtend the same angle relationship, so the ray from D through A and C meets the circle at B. Since D and D prime lie on the same ray from C and on the same line, and the angle at D equals the angle at D prime by corresponding angles, D coincides with D prime. Hence D lies on the circle and ABCD is cyclic.",
-      "explanation": "The standard proof constructs the circle through three vertices and shows the fourth vertex must land on it, using corresponding angles along one straight line.",
+      "answer": "Let the circle through A, B and C meet line AD again at D′. Since A, B, C and D′ are concyclic, opposite angles give ∠DAB + ∠BCD′ = 180°. Because A, D and D′ are collinear, ∠DAB is the given angle A. The hypothesis gives ∠DAB + ∠BCD = 180°, so ∠BCD′ = ∠BCD. These angles share the arm CB, so the rays CD′ and CD coincide. Thus D′ lies on CD as well as AD, which forces D′ = D. Therefore D lies on the circle through A, B and C, and ABCD is cyclic.",
+      "explanation": "The standard converse proof constructs the circle through three vertices and shows the fourth vertex must be its second intersection with the two sides meeting at that vertex. The key equal angles are ∠BCD′ and ∠BCD, not an angle at D′.",
       "commonMistake": "Simply asserting that supplementary opposite angles make a quadrilateral cyclic without constructing the circle through three of the vertices."
     },
     {

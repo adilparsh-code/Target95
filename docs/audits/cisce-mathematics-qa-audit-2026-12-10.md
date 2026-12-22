@@ -1,5 +1,11 @@
 # CISCE Mathematics: independent QA and publication-readiness audit
 
+> **Publication state superseded (11 December 2026).** The bank was published on
+> 10 December 2026. This audit's draft-state statements are historical. See
+> `docs/audits/cisce-mathematics-production-release-2026-12-10.md` and
+> `docs/audits/cisce-mathematics-stabilization-2026-12-11.md` for the current
+> state and the post-launch corrections.
+
 **Date:** 10 December 2026
 **Branch:** `feat/boardprep-cisce-mathematics-completion`
 **Base commit:** `80b0ba83`

@@ -4,10 +4,10 @@
   "title": "Current Electricity",
   "kind": "physics",
   "tagline": "Drift velocity and mobility, Ohm's law and its microscopic basis, resistance and resistivity, Kirchhoff's laws, and the potentiometer as a precise measuring device.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Physics syllabus, subject code 861, examination year 2027, academic session 2026-27. The topic coverage follows the official CISCE syllabus unit Current Electricity. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "thirdParty": "Mapped directly to the official CISCE ISC Examination Year 2027 Physics syllabus (subject code 861): https://cisce.org/wp-content/uploads/2026/02/ISC-2027-Physics.pdf. The study material and all practice questions are original Target95 content; no past-paper provenance is claimed.",
+    "boardprep": "Internally audited and revised for ISC 2027 scope, SI units, derivation depth, diagram/graph expectations, worked numerical method and board-style assessment. Independent external Physics-teacher sign-off remains separate."
   },
   "overview": {
     "intro": "Current electricity is the study of charges in motion through conductors and the laws that govern that motion. The chapter begins with the microscopic picture: a conductor carries charge because free electrons drift under an applied field, so a current is not a flow of some new fluid but the net motion of the electrons already present in the metal. From drift velocity and mobility the macroscopic Ohm's law emerges, along with the definitions of resistance, resistivity and conductivity. The chapter then treats the practical behaviour of real conductors — the V-I characteristic, the temperature dependence of resistance, and the distinction between ohmic and non-ohmic behaviour — before moving to the two general laws that solve any circuit, Kirchhoff's current and voltage laws, and the potentiometer, which is the most accurate way to compare EMFs and internal resistances in this unit.",
@@ -17,8 +17,8 @@
         "value": "Current Electricity"
       },
       {
-        "label": "Theory marks in unit",
-        "value": "Included in the 70-mark theory structure; UNVERIFIED against the CISCE PDF"
+        "label": "Official combined theory weightage",
+        "value": "14 marks jointly with Electrostatics in the 70-mark theory paper"
       },
       {
         "label": "Electric current",
@@ -181,6 +181,19 @@
               "note": "R = rho L / A = (1.7 x 10^-8) x 2 / (0.5 x 10^-6) = 3.4 x 10^-2 / 10^-6 x 0.5 = 0.068 ohm. The very low resistance is typical of a copper wire; large resistance requires either a long thin wire or a poor conductor."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The free-electron model links microscopic motion to conductivity. If n is the number of free electrons per unit volume, e the magnitude of electronic charge, τ the mean relaxation time and m the electron mass, the drift model gives σ = ne²τ/m and ρ = 1/σ = m/(ne²τ). Hence conductivity rises when the carrier density or relaxation time rises. In metals, resistance/resistivity generally increases with temperature over the ordinary range because lattice vibrations increase scattering; in semiconductors, increasing temperature can increase carrier concentration and lower resistivity. Know the qualitative R–T or ρ–T trend and the distinction between ohmic linear V–I graphs and non-ohmic curves."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Current density J = I/A and microscopic relation J = ne v_d (magnitudes).",
+            "Conductivity σ = ne²τ/m; resistivity ρ = m/(ne²τ).",
+            "For a conductor R = ρl/A; resistivity is a material property at a stated temperature, not a geometrical property.",
+            "Use SI units: ρ in Ω m and σ in S m⁻¹."
+          ]
         }
       ]
     },
@@ -266,6 +279,10 @@
               "meaning": "The voltage drop I r inside the cell when current is drawn."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For n identical cells each of emf E and internal resistance r, series combination gives total emf nE and internal resistance nr; parallel combination gives emf E and internal resistance r/n. For cells of unequal emf in series, add emfs algebraically with sign according to polarity and add internal resistances. For two unequal cells in parallel (ideal connecting wires), the equivalent emf is (E₁/r₁ + E₂/r₂)/(1/r₁ + 1/r₂), and the equivalent internal resistance is r₁r₂/(r₁+r₂). The polarity and current direction must be shown before combining cells."
         }
       ]
     },
@@ -360,6 +377,10 @@
               "Comparing resistances"
             ]
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Wheatstone bridge is balanced when no current flows through the galvanometer; then P/Q = R/S for the usual four-arm arrangement. A metre bridge is a practical form of the Wheatstone bridge. If an unknown resistance X is in the left gap and a known resistance R is in the right gap, and the balance point is l cm from the left end of a uniform 100 cm wire, X/R = l/(100−l). Interchange the resistances and repeat readings when required to reduce end error."
         }
       ]
     },
@@ -408,6 +429,10 @@
               "meaning": "The potential drop per unit length along the potentiometer wire."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The potential gradient k is the potential drop per unit length of the potentiometer wire. A smaller k gives a longer balancing length for the same emf and therefore greater sensitivity. To compare two emfs with the same current, E₁/E₂ = l₁/l₂. To find internal resistance, use r = R(l₁/l₂ − 1), where l₁ is the balance length for the cell's emf without the external load and l₂ is the length when a known resistance R is connected across the cell."
         }
       ]
     },
@@ -880,17 +905,17 @@
       "difficulty": "easy",
       "marks": 1,
       "origin": "practice",
-      "prompt": "The resistance of a conductor does not depend on:",
+      "prompt": "In a metre bridge, an unknown resistance X is in the left gap and a known resistance R is in the right gap. If the balance point is l cm from the left end of a uniform 100 cm wire, the balance condition is:",
       "options": [
-        "The length",
-        "The cross-sectional area",
-        "The material",
-        "The potential difference applied"
+        "X/R = l/(100 − l)",
+        "X/R = (100 − l)/l",
+        "XR = l(100 − l)",
+        "X + R = 100 Ω"
       ],
-      "correctIndex": 3,
-      "answer": "The potential difference applied",
-      "explanation": "Resistance is a property of the conductor determined by its length, area, material and temperature, not by the applied voltage. If the material is ohmic, the ratio V/I is constant, but the resistance itself does not depend on V.",
-      "commonMistake": "Thinking that a larger voltage causes a larger resistance, when in fact it causes a larger current."
+      "correctIndex": 0,
+      "answer": "X/R = l/(100 − l)",
+      "explanation": "At balance, the metre bridge behaves as a Wheatstone bridge. The ratio of the resistances in the two gaps equals the ratio of the resistances of the two wire segments. Since the wire is uniform, resistance is proportional to length, giving X/R = l/(100 − l).",
+      "commonMistake": "Reversing the ratio because the unknown resistance is in the left gap: the left wire segment l corresponds to X, and the right segment 100 − l corresponds to R."
     },
     {
       "id": "isc-12-physics-q-current-electricity-21",

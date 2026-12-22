@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getStudentBotQuestionPool, gradeStudentBotAnswers } from "../src/lib/studentBotQuestionBanks.mjs";
+import { getStudentBotQuestionPool, getStudentBotPrivateQuestion, gradeStudentBotAnswers } from "../src/lib/studentBotQuestionBanks.mjs";
 
 const contexts = [
   { board:"cisce", classId:"icse-class-9", subjectId:"java" },
@@ -42,4 +42,24 @@ test("wrong board/class combinations return no question pool",()=>{
  assert.deepEqual(getStudentBotQuestionPool({board:"cbse",classId:"isc-class-11",subjectId:"843"}),[]);
  assert.deepEqual(getStudentBotQuestionPool({board:"cbse",classId:"isc-class-11",subjectId:"083"}),[]);
  assert.deepEqual(getStudentBotQuestionPool({board:"cisce",classId:"icse-class-9",subjectId:"843"}),[]);
+});
+
+test("server grading awards the stored key and records wrong and unanswered answers", () => {
+  const context = contexts.find((item) => item.board === "cbse" && item.classId === "class-11" && item.subjectId === "083");
+  const question = getStudentBotQuestionPool(context).find((item) => {
+    const source = getStudentBotPrivateQuestion(context, String(item.id));
+    return source && (source.answer || source.correctAnswer);
+  });
+  assert.ok(question, "expected at least one CBSE CS question with a stored answer key");
+  const source = getStudentBotPrivateQuestion(context, String(question.id));
+  const key = String(source.correctAnswer ?? source.answer);
+  const correct = gradeStudentBotAnswers(context, [question], { [question.id]: key });
+  assert.equal(correct.correctCount, 1);
+  assert.equal(correct.percentage, 100);
+  const wrong = gradeStudentBotAnswers(context, [question], { [question.id]: "definitely-not-the-answer" });
+  assert.equal(wrong.wrongCount, 1);
+  assert.equal(wrong.marksObtained, 0);
+  const blank = gradeStudentBotAnswers(context, [question], {});
+  assert.equal(blank.unansweredCount, 1);
+  assert.equal(blank.accuracy, 0);
 });

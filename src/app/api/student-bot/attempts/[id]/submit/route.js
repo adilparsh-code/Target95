@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { FieldValue } from "firebase-admin/firestore";
-import { getVerifiedSession } from "@/app/lib/server-auth";
 import { getAdminDb } from "@/app/lib/firebase-admin";
+import { getVerifiedStudent } from "../_helpers";
 import { gradeStudentBotAnswers, getStudentBotPrivateQuestion } from "@/lib/studentBotQuestionBanks.mjs";
 
 export const runtime = "nodejs";
@@ -9,12 +9,11 @@ const ATTEMPT_ID=/^[A-Za-z0-9]{10,40}$/;
 const MAX_BODY_BYTES=16_384;
 
 export async function POST(request,{params}){
-  let session;
-  try{session=await getVerifiedSession(request);}
+  let auth;
+  try{auth=await getVerifiedStudent(request);}
   catch(error){console.error("Bot submit session failure:",error?.code||error?.name);return NextResponse.json({ok:false,error:"Session validation unavailable."},{status:503});}
-  if(!session)return NextResponse.json({ok:false,error:"Sign in to submit practice."},{status:401});
-  const role=session.admin===true?"admin":session.role||"student";
-  if(role!=="student")return NextResponse.json({ok:false,error:"Student access only."},{status:403});
+  if(auth.response)return auth.response;
+  const session=auth.session;
 
   const {id}=await params;
   if(!ATTEMPT_ID.test(String(id||"")))return NextResponse.json({ok:false,error:"Invalid attempt id."},{status:400});

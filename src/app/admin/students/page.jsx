@@ -81,6 +81,7 @@ export default function AdminStudentsPage() {
   const stats = useMemo(() => ({
     totalStudents: students.length,
     activeStudents: students.filter((s) => s.isActiveStudent).length,
+    onlineStudents: students.filter((s) => s.isOnlineStudent).length,
     totalQuestionsSolved: students.reduce((sum, s) => sum + (Number(s.questionsSolved) || 0), 0),
     averageScore: students.length
       ? Math.round(students.reduce((sum, s) => sum + (Number(s.averageScore) || 0), 0) / students.length)
@@ -123,8 +124,9 @@ export default function AdminStudentsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         <DashboardCard title="Total Students" value={stats.totalStudents} icon="👨‍🎓" color="violet" />
+        <DashboardCard title="Online Now" value={stats.onlineStudents} icon="🟢" color="emerald" />
         <DashboardCard title="Active (7d)" value={stats.activeStudents} icon="✅" color="emerald" />
         <DashboardCard title="Questions Solved" value={stats.totalQuestionsSolved} icon="❓" color="blue" />
         <DashboardCard title="Average Score" value={`${stats.averageScore}%`} icon="📊" color="amber" />

@@ -42,7 +42,7 @@ const primaryLinks = [
     ],
   },
   { href: "/dashboard", label: "Dashboard" },
-  { href: "/ai-tutor", label: "AI Tutor" },
+  { href: "/student-bot", label: "Student Bot" },
   { href: "/analytics", label: "Analytics" },
   { href: "/blog", label: "Blog" },
   {
@@ -76,7 +76,7 @@ const mobileLinks = [
   { href: "/question-bank", label: "Practice", description: "Questions", icon: "📘" },
   { href: "/mock-test", label: "Mock Tests", description: "Timed", icon: "📝" },
   { href: "/analytics", label: "Analytics", description: "Stats", icon: "📈" },
-  { href: "/ai-tutor", label: "AI Tutor", description: "Help", icon: "🤖" },
+  { href: "/student-bot", label: "Student Bot", description: "Tutor & practice", icon: "🤖" },
   { href: "/blog", label: "Blog", description: "News & Insights", icon: "📰" },
   { href: "/rewards", label: "Rewards", description: "Badges", icon: "🏆" },
   { href: "/daily-challenge", label: "Daily Challenge", description: "Earn XP", icon: "⚡" },

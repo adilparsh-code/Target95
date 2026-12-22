@@ -197,10 +197,12 @@ function StudentBotContent() {
             </div>)}
             {loading && <div className="text-sm text-cyan-300">Student Bot is thinking…</div>}
             {quiz && <div className="space-y-4 rounded-xl border border-cyan-700/50 bg-slate-950 p-4"><h3 className="font-bold text-cyan-300">Practice questions</h3>
-              {quiz.questions.map((question, index) => <div key={question.id} className="space-y-2"><p className="text-sm font-semibold">{index + 1}. {question.question}</p>
-                {question.options?.map((option) => <label key={option} className="flex cursor-pointer items-center gap-2 text-sm text-slate-300"><input type="radio" name={question.id} checked={quiz.answers[question.id] === option} onChange={() => updateAnswer(question.id, option)} />{option}</label>)}
+              {quiz.questions.map((question, index) => <div key={question.id} className="space-y-2"><p className="text-sm font-semibold">{index + 1}. {question.question} <span className="text-xs text-slate-500">({question.marks} marks)</span></p>
+                {question.code && <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs">{question.code}</pre>}
+                {question.passage && <p className="rounded-lg bg-slate-900 p-3 text-xs">{question.passage}</p>}
+                {question.options?.length ? question.options.map((option) => <label key={option} className="flex cursor-pointer items-center gap-2 text-sm text-slate-300"><input type="radio" name={question.id} checked={quiz.answers[question.id] === option} onChange={() => updateAnswer(question.id, option)} />{option}</label>) : <textarea value={quiz.answers[question.id] || ""} onChange={(event) => updateAnswer(question.id, event.target.value)} rows={3} className="w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm" placeholder="Write your answer…" />}
               </div>)}
-              <p className="text-xs text-slate-500">Practice preview only; server-scored submission is not yet enabled for bot quizzes.</p>
+              <button onClick={submitPractice} disabled={quiz.submitting} className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold disabled:opacity-50">{quiz.submitting ? "Submitting…" : "Submit practice"}</button>
             </div>}
           </div>
           {error && <div className="border-t border-red-900 bg-red-950/50 px-4 py-2 text-sm text-red-300">{error}</div>}

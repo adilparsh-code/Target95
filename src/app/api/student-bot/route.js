@@ -39,7 +39,7 @@ function getChapters(context) {
     ];
   }
   const topics=[...new Set(getStudentBotQuestionPool(context).map((question)=>String(question.topic||"").trim()).filter(Boolean))];
-  return topics.map((topic)=>topic.split(/[-_\\s]+/).map((word)=>word.charAt(0).toUpperCase()+word.slice(1)).join(" "));
+  return topics.map((topic)=>topic.split(/[-_\s]+/).map((word)=>word.charAt(0).toUpperCase()+word.slice(1)).join(" "));
 }
 function getPracticeBank(context) {
   return getStudentBotQuestionPool(context);

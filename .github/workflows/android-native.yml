@@ -1,0 +1,215 @@
+name: Target95 Android Native Validation
+
+on:
+  push:
+    branches: [feat/target95-android-app-foundation]
+    paths:
+      - ".github/workflows/android-native.yml"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "android/**"
+  pull_request:
+    branches: [main, development]
+    paths:
+      - ".github/workflows/android-native.yml"
+      - "capacitor.config.ts"
+      - "package.json"
+      - "package-lock.json"
+      - "android/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: target95-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android-native:
+    name: Generate and validate Android project
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java for Capacitor 8 / Android Gradle
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify Capacitor CLI package
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ls --depth=0 @capacitor/cli @capacitor/core @capacitor/android
+          test -f node_modules/@capacitor/cli/bin/capacitor
+          node node_modules/@capacitor/cli/bin/capacitor --version
+
+      - name: Generate Android project when absent
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f android/gradlew ] || { [ ! -f android/app/build.gradle ] && [ ! -f android/app/build.gradle.kts ]; }; then
+            if [ -f android/.gitignore ]; then
+              cp android/.gitignore "$RUNNER_TEMP/target95-android.gitignore"
+            fi
+            rm -rf android
+            npm run android:generate
+            if [ -f "$RUNNER_TEMP/target95-android.gitignore" ]; then
+              cat "$RUNNER_TEMP/target95-android.gitignore" >> android/.gitignore
+            fi
+          fi
+          test -f android/gradlew
+          test -f android/app/build.gradle || test -f android/app/build.gradle.kts
+
+      - name: Synchronize Capacitor plugins and configuration
+        run: npm run android:sync
+
+      - name: Check Capacitor configuration
+        run: npm run android:check
+
+      - name: Run Android lint, unit tests and debug APK build
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon lintDebug testDebugUnitTest assembleDebug
+
+      - name: Verify debug APK exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s android/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Package generated Android Gradle project
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -czf "$RUNNER_TEMP/target95-android-project.tar.gz" \
+            --exclude='android/.gradle' \
+            --exclude='android/**/build' \
+            --exclude='android/local.properties' \
+            --exclude='android/**/*.jks' \
+            --exclude='android/**/*.keystore' \
+            -C "$GITHUB_WORKSPACE" android
+
+      - name: Upload generated Android project
+        uses: actions/upload-artifact@v4
+        with:
+          name: target95-android-project-${{ github.sha }}
+          path: ${{ runner.temp }}/target95-android-project.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: target95-android-debug-${{ github.sha }}
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  commit-android-project:
+    name: Commit validated native Android project
+    if: github.event_name == 'push' && github.ref == 'refs/heads/feat/target95-android-app-foundation'
+    needs: android-native
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/target95-android-app-foundation
+
+      - name: Download validated Android project
+        uses: actions/download-artifact@v4
+        with:
+          name: target95-android-project-${{ github.sha }}
+          path: .artifacts/android-project
+
+      - name: Restore generated native project and commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s .artifacts/android-project/target95-android-project.tar.gz
+          tar -xzf .artifacts/android-project/target95-android-project.tar.gz
+          test -f android/gradlew
+          test -f android/app/build.gradle || test -f android/app/build.gradle.kts
+          chmod +x android/gradlew
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android
+          if git diff --cached --quiet; then
+            echo "Generated Android project is already committed."
+            exit 0
+          fi
+          git commit -m "build(android): commit validated Capacitor Gradle project"
+          git push origin HEAD:feat/target95-android-app-foundation
+
+  android-emulator-smoke:
+    name: Install and launch on Android 16 emulator
+    needs: android-native
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout smoke-test script
+        uses: actions/checkout@v4
+
+      - name: Download debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: target95-android-debug-${{ github.sha }}
+          path: artifacts
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Install and launch app on Android 16 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none -camera-front none
+          disable-animations: true
+          script: |
+            sh scripts/android-emulator-smoke.sh
+
+      - name: Upload emulator smoke diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: target95-android-emulator-smoke-${{ github.sha }}
+          path: artifacts
+          if-no-files-found: warn
+          retention-days: 7

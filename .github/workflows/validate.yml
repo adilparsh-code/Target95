@@ -2,9 +2,9 @@ name: Target95 Validation
 
 on:
   push:
-    branches: [main, development]
+    branches: [main, development, feat/target95-android-app-foundation]
   pull_request:
-    branches: [main, development]
+    branches: [main, development, feat/target95-android-app-foundation]
 
 jobs:
   validate:
@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Verify lockfile matches package manifest
@@ -73,7 +73,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup Java (Firestore emulator)
         uses: actions/setup-java@v4

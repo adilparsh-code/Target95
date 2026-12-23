@@ -11,6 +11,7 @@ import {
   parseAITutorRequest,
   resolveAITutorModel,
 } from "@/lib/aiTutorSafety.mjs";
+import { consumeGlobalBudget, resolveGlobalDailyLimit } from "@/lib/aiTutorGlobalBudget.mjs";
 
 export const runtime = "nodejs";
 
@@ -170,6 +171,26 @@ export async function POST(request) {
     return NextResponse.json(
       { ok: false, status: "rate_limited", error: "You have used your AI Tutor limit for this hour. Please try again later." },
       { status: 429 }
+    );
+  }
+
+  let withinBudget;
+  try {
+    withinBudget = await consumeGlobalBudget({
+      db: getAdminDb(),
+      limit: resolveGlobalDailyLimit(process.env),
+    });
+  } catch (error) {
+    console.error("AI Tutor budget check failed:", { code: error?.code || null, name: error?.name || "Error" });
+    return NextResponse.json(
+      { ok: false, status: "unavailable", error: "The AI Tutor is temporarily unavailable. Please try again." },
+      { status: 503 }
+    );
+  }
+  if (!withinBudget) {
+    return NextResponse.json(
+      { ok: false, status: "capacity_reached", error: "The AI Tutor has reached its daily capacity. Please try again tomorrow." },
+      { status: 503 }
     );
   }
 

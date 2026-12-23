@@ -124,6 +124,41 @@ describe("firestore.rules", { skip }, () => {
     });
   });
 
+  describe("Student Bot server-owned collections", () => {
+    test("student may read only their own bot attempts and cannot write attempts", async () => {
+      await set(OWNER, `users/${ALICE}/studentBotAttempts/att1`, { userId: ALICE, status: "in_progress", questionIds: ["q1"] });
+      await set(OWNER, `users/${BOB}/studentBotAttempts/att1`, { userId: BOB, status: "in_progress", questionIds: ["q2"] });
+      allowed(await get(token(ALICE), `users/${ALICE}/studentBotAttempts/att1`));
+      denied(await get(token(ALICE), `users/${BOB}/studentBotAttempts/att1`));
+      denied(await create(token(ALICE), `users/${ALICE}/studentBotAttempts`, "forged", { userId: ALICE, status: "submitted", score: 100 }));
+      denied(await patch(token(ALICE), `users/${ALICE}/studentBotAttempts/att1`, { status: "submitted" }));
+    });
+
+    test("student may read only own bot results and cannot create or change scores", async () => {
+      await set(OWNER, `users/${ALICE}/studentBotResults/res1`, { userId: ALICE, percentage: 80 });
+      await set(OWNER, `users/${BOB}/studentBotResults/res1`, { userId: BOB, percentage: 90 });
+      allowed(await get(token(ALICE), `users/${ALICE}/studentBotResults/res1`));
+      denied(await get(token(ALICE), `users/${BOB}/studentBotResults/res1`));
+      denied(await create(token(ALICE), `users/${ALICE}/studentBotResults`, "forged", { userId: ALICE, percentage: 100 }));
+      denied(await patch(token(ALICE), `users/${ALICE}/studentBotResults/res1`, { percentage: 100 }));
+    });
+
+    test("student may read only own bot progress and cannot forge summary", async () => {
+      await set(OWNER, `users/${ALICE}/studentBotProgress/summary`, { userId: ALICE, attempts: 2, marksObtained: 4 });
+      await set(OWNER, `users/${BOB}/studentBotProgress/summary`, { userId: BOB, attempts: 9, marksObtained: 90 });
+      allowed(await get(token(ALICE), `users/${ALICE}/studentBotProgress/summary`));
+      denied(await get(token(ALICE), `users/${BOB}/studentBotProgress/summary`));
+      denied(await create(token(ALICE), `users/${ALICE}/studentBotProgress`, "forged", { userId: ALICE, attempts: 100, marksObtained: 1000 }));
+      denied(await patch(token(ALICE), `users/${ALICE}/studentBotProgress/summary`, { attempts: 100 }));
+    });
+
+    test("student cannot read or mutate server usage counters", async () => {
+      await set(OWNER, `users/${ALICE}/usage/studentBot`, { count: 2, windowStart: Date.now() });
+      denied(await get(token(ALICE), `users/${ALICE}/usage/studentBot`));
+      denied(await create(token(ALICE), `users/${ALICE}/usage`, "forged", { count: 999 }));
+    });
+  });
+
   describe("mock attempts", () => {
     test("student can read own attempt", async () => {
       allowed(await get(token(ALICE), `users/${ALICE}/mockAttempts/att1`));

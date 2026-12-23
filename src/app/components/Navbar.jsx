@@ -283,14 +283,14 @@ export default memo(function Navbar() {
               </div>
             )}
 
-            <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm lg:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-expanded={mobileMenuOpen}>
+            <button type="button" onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm lg:hidden dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800" aria-label={mobileMenuOpen ? "Close menu" : "Open menu"} aria-controls="target95-mobile-navigation" aria-expanded={mobileMenuOpen}>
               {mobileMenuOpen ? <XMarkIcon className="h-5 w-5" /> : <Bars3Icon className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-slate-200/80 py-4 lg:hidden dark:border-slate-800/80">
+          <div id="target95-mobile-navigation" role="region" aria-label="Mobile navigation" className="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-slate-200/80 py-4 lg:hidden dark:border-slate-800/80">
             <div className="grid gap-1.5 pb-2">
               {mobileLinks.map((link) => {
                 const active = isLinkActive(link.href);

@@ -74,13 +74,17 @@ export default async function ChapterPage({ params }) {
           <section className="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
             <h2 className="text-2xl font-bold">Figures to know</h2>
             <p className="mt-2 text-sm text-slate-600">
-              Study each labelled structure. Draw and label these diagrams from memory for revision.
+              Practise drawing and labelling these from memory. Where a diagram is not shown here, use your textbook.
             </p>
             <div className="mt-5 space-y-4">
               {chapter.figures.map((figure) => (
                 <figure key={figure.caption} className="rounded-xl border border-slate-200 p-4">
                   <figcaption className="font-semibold text-slate-800"><MathText>{figure.caption}</MathText></figcaption>
                   {figure.description && <p className="mt-2 text-sm text-slate-600"><MathText>{figure.description}</MathText></p>}
+                  {figure.src && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={figure.src} alt={figure.caption} className="mx-auto mt-3 h-auto w-full max-w-md rounded-lg" />
+                  )}
                   {figure.labels?.length > 0 && (
                     <ul className="mt-3 flex flex-wrap gap-2">
                       {figure.labels.map((label) => (

@@ -400,8 +400,8 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A two-digit number is 4 times the sum of its digits. Find the number.",
-      "answer": "Let the tens digit be a and the units digit be b. The number is 10a + b and the sum of the digits is a + b, so 10a + b = 4(a + b) = 4a + 4b. Therefore 6a = 3b, giving b = 2a. Since a is at least 1 and b is at most 9, a can only be 1, 2, 3 or 4; substituting b = 2a gives 24, 48, 6 and 84 respectively, but each must satisfy the original equation, and only a = 1 works: 12 = 4 × 3 = 12. Checking a = 2 gives b = 4 and 24 = 4 × 6 = 24, which also holds, so both 12 and 24 are solutions.",
-      "explanation": "The equation b = 2a admits two valid digit pairs, 1 and 2 and 2 and 4, giving the two-digit numbers 12 and 24. A careful solver checks every admissible digit rather than stopping at the first.",
+      "answer": "Let the tens digit be a and the units digit be b. The number is 10a + b, and the condition gives 10a + b = 4(a + b). Thus 6a = 3b, so b = 2a. Since a is a non-zero digit and b is at most 9, a can be 1, 2, 3 or 4. The corresponding numbers are 12, 24, 36 and 48. Each satisfies the condition: 12 = 4 × 3, 24 = 4 × 6, 36 = 4 × 9 and 48 = 4 × 12. There are four solutions.",
+      "explanation": "The equation b = 2a allows four valid tens digits, not just the first two. Check the full digit range a = 1 to 4 before listing all solutions.",
       "commonMistake": "Finding 12, stopping, and missing the second solution 24."
     },
     {
@@ -411,8 +411,8 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "The ages of a father and his son add to 60. Six years ago the father was four times as old as the son. Find their present ages.",
-      "answer": "Let the present ages be x and y. Then x + y = 60. Six years ago the ages were x - 6 and y - 6, and x - 6 = 4(y - 6). Substituting x = 60 - y gives 60 - y - 6 = 4y - 24, so 54 - y = 4y - 24 and 78 = 5y, hence y = 78/5. The data as given do not yield whole-number ages; this indicates the problem has been transcribed incorrectly and should be checked rather than forced to an answer.",
-      "explanation": "The correct first step is unambiguous: define the unknowns and write the age difference as constant, so father minus son is fixed. When the algebra produces a non-integer age for a word problem about people, the figures should be reported as inconsistent.",
+      "answer": "Let the present ages be F (father) and S (son). F + S = 60 and F − 6 = 4(S − 6). Substituting F = 60 − S gives 54 − S = 4S − 24, so 78 = 5S and S = 15.6 years. Hence F = 60 − 15.6 = 44.4 years. Check: six years ago their ages were 38.4 and 9.6, and 38.4 = 4 × 9.6. The fractional ages are valid when ages are measured in years.",
+      "explanation": "The equations are consistent and give fractional ages. A word problem about age does not require whole-number ages unless that restriction is stated; the six-years-ago condition checks exactly.",
       "commonMistake": "Writing x - 6 = 4y instead of x - 6 = 4(y - 6), which forgets that the son also aged."
     },
     {
@@ -499,8 +499,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Explain how you would decide whether to eliminate x or y in the equations 7x + 2y = 25 and 3x + 5y = 29.",
-      "answer": "Eliminating y needs multipliers that make 2 and 5 equal or opposite, which requires multiplying the first by 5 and the second by 2. Eliminating x needs multipliers 2 and 7, multiplying the first by 2 and the second by 7. The y route uses smaller multipliers and produces smaller products (35x + 10y = 125 against 35x + 10y = 125 from the other route), so eliminating y involves less arithmetic overall.",
-      "explanation": "The choice rests on which unknown has the smaller coefficients, since those need smaller multipliers. In this example the y coefficients are 2 and 5 against 7 and 3 for x, so y is the cheaper to remove.",
+      "answer": "To eliminate y, multiply the first equation by 5 and the second by 2: 35x + 10y = 125 and 6x + 10y = 58. To eliminate x, multiply the first by 3 and the second by 7: 21x + 6y = 75 and 21x + 35y = 203. The y route uses multipliers 5 and 2 (sum 7), while the x route uses 3 and 7 (sum 10). The y route therefore uses the smaller combined multipliers and is the more economical choice here.",
+      "explanation": "Compare the multipliers required for each variable. The y coefficients 2 and 5 need multipliers 5 and 2; the x coefficients 7 and 3 need multipliers 3 and 7. The first pair is smaller overall, so eliminating y is a reasonable choice.",
       "commonMistake": "Always eliminating y out of habit without checking which multipliers are smaller."
     },
     {

@@ -76,7 +76,7 @@ export default function PracticeCard({ question, number }) {
                       checked={isChosen}
                       disabled={checked}
                       onChange={() => setSelected(index)}
-                      className="mt-0.5 h-4 w-4 accent-blue-700"
+                      className="mt-0.5 h-4 w-4 accent-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 disabled:cursor-not-allowed"
                     />
                     <span>
                       <span className="mr-2 font-semibold text-slate-500">{OPTION_LABELS[index] || index + 1}.</span>
@@ -94,7 +94,7 @@ export default function PracticeCard({ question, number }) {
                 type="button"
                 onClick={() => setChecked(true)}
                 disabled={selected === null}
-                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:bg-slate-300"
+                className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
               >
                 Check answer
               </button>
@@ -105,7 +105,7 @@ export default function PracticeCard({ question, number }) {
                   setChecked(false);
                   setSelected(null);
                 }}
-                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700"
+                className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
               >
                 Try again
               </button>

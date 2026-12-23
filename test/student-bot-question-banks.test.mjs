@@ -30,6 +30,11 @@ test("each configured curriculum resolves only its tagged question source",()=>{
       const key = privateQuestion?.correctAnswer ?? privateQuestion?.answer;
       return typeof key === "string" ? key.trim().length > 0 : Number.isFinite(key);
     }), "every delivered question must have a non-empty server-side grading key");
+    assert.ok(bank.every(q => {
+      const privateQuestion = getStudentBotPrivateQuestion(context, String(q.id));
+      const type = String(privateQuestion?.type || privateQuestion?.questionType || "").toLowerCase();
+      return ["mcq", "output", "true-false", "assertion-reason"].includes(type);
+    }), "only objectively scorable question types may be delivered as auto-graded practice");
   }
 });
 

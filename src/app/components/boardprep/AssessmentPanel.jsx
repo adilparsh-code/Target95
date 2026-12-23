@@ -1,4 +1,5 @@
 import ChapterBlock from './ChapterBlock';
+import MathText from './MathText';
 
 // A dedicated assessment section inside a chapter.
 //
@@ -28,7 +29,7 @@ export default function AssessmentPanel({ assessment }) {
           <h3 className="text-sm font-bold uppercase tracking-wide text-indigo-200">Instructions</h3>
           <ol className="mt-2 list-decimal space-y-2 pl-5 text-sm text-indigo-50">
             {assessment.instructions.map((instruction) => (
-              <li key={instruction}>{instruction}</li>
+              <li key={instruction}><MathText>{instruction}</MathText></li>
             ))}
           </ol>
         </div>
@@ -47,14 +48,14 @@ export default function AssessmentPanel({ assessment }) {
                 </span>
               ) : null}
             </div>
-            <p className="mt-3 font-semibold">{exercise.prompt}</p>
+            <p className="mt-3 font-semibold"><MathText>{exercise.prompt}</MathText></p>
 
             {exercise.data?.length > 0 && (
               <dl className="mt-3 grid gap-2 sm:grid-cols-2">
                 {exercise.data.map((item) => (
                   <div key={item.label} className="rounded-lg bg-slate-50 p-3">
                     <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">{item.label}</dt>
-                    <dd className="mt-1 text-sm text-slate-800">{item.value}</dd>
+                    <dd className="mt-1 text-sm text-slate-800"><MathText>{item.value}</MathText></dd>
                   </div>
                 ))}
               </dl>
@@ -68,8 +69,8 @@ export default function AssessmentPanel({ assessment }) {
 
             <details className="mt-4">
               <summary className="cursor-pointer font-medium text-indigo-700">Show answer key</summary>
-              <p className="mt-2">{exercise.answer}</p>
-              <p className="mt-2 text-sm text-slate-600">{exercise.explanation}</p>
+              <p className="mt-2"><MathText>{exercise.answer}</MathText></p>
+              <p className="mt-2 text-sm text-slate-600"><MathText>{exercise.explanation}</MathText></p>
             </details>
           </article>
         ))}

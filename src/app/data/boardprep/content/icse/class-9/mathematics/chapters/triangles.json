@@ -566,10 +566,10 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "Show that the triangle inequality a + b > c is a consequence of the triangle angle sum.",
-      "answer": "Consider a triangle with sides a, b and c, and let the angle opposite c be gamma. Compare a and b. If a is greater than b then the angle opposite a, alpha, is greater than beta, so alpha > beta, which gives 180 - alpha < 180 - beta and therefore beta + gamma < alpha + beta = 180, so 180 - (alpha + beta) ... more directly, since the angles sum to 180, the largest angle exceeds 60 degrees. By the sine rule, c is proportional to sin gamma, and for angles whose sum is 180 one has sin alpha + sin beta > sin gamma, which after removing the common factor gives a + b > c. Equivalently, drop a perpendicular from a vertex: the base of a right triangle is always shorter than the hypotenuse, so one leg plus part of the other is greater than the whole base, giving the inequality.",
-      "explanation": "The perpendicular argument is the standard proof; the sine-rule version is stated here to show the equivalence with the angle sum.",
-      "commonMistake": "Assuming a and b are both legs of a right triangle, which they are not in general."
+      "prompt": "Show that the triangle inequality a + b > c follows from the triangle angle sum.",
+      "answer": "Let the angles opposite sides a, b and c be α, β and γ. The angle sum gives α + β + γ = π, so γ = π − (α + β) and sin γ = sin(α + β). By the sine rule, a = 2R sin α, b = 2R sin β and c = 2R sin γ. Now sin α + sin β = 2 sin((α + β)/2) cos((α − β)/2). Because 0 ≤ |α − β| < α + β < π and cosine decreases on [0, π], cos((α − β)/2) > cos((α + β)/2). Hence sin α + sin β > 2 sin((α + β)/2) cos((α + β)/2) = sin(α + β) = sin γ. Multiplying by 2R gives a + b > c.",
+      "explanation": "The angle sum supplies γ = π − (α + β); the sine rule turns the comparison of sines into the comparison of sides. The proof uses only the angle sum, the sine rule and the fact that cosine decreases on [0, π].",
+      "commonMistake": "Assuming the angle sum alone gives the inequality. It gives the relation between the angles; the sine rule and a sine comparison are also needed."
     },
     {
       "id": "icse-9-math-q-tri-26",

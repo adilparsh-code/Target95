@@ -4,7 +4,7 @@
   "title": "Periodic Properties and Variations of Properties – Physical and Chemical",
   "kind": "chemistry",
   "tagline": "Understand periodic trends and how atomic structure governs element behaviour.",
-  "reviewStatus": "draft",
+  "reviewStatus": "ai-reviewed",
   "sourceNote": {
     "thirdParty": "ICSE Class 10 Chemistry syllabus scope (board-prescribed topics for the named chapter); content independently authored for Target95 BoardPrep.",
     "boardprep": "Original explanations, examples, figure descriptions and practice questions drafted for revision; not copied from textbooks or question banks."
@@ -120,6 +120,71 @@
       ]
     },
     {
+      "id": "valency-configuration-and-exceptions",
+      "title": "Valency, Electronic Configuration and Exceptions",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Third period",
+          "columns": [
+            "Element",
+            "Configuration",
+            "Valency"
+          ],
+          "rows": [
+            [
+              "Na",
+              "2,8,1",
+              "1"
+            ],
+            [
+              "Mg",
+              "2,8,2",
+              "2"
+            ],
+            [
+              "Al",
+              "2,8,3",
+              "3"
+            ],
+            [
+              "Si",
+              "2,8,4",
+              "4"
+            ],
+            [
+              "P",
+              "2,8,5",
+              "3"
+            ],
+            [
+              "S",
+              "2,8,6",
+              "2"
+            ],
+            [
+              "Cl",
+              "2,8,7",
+              "1"
+            ],
+            [
+              "Ar",
+              "2,8,8",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Across a period valency with respect to hydrogen rises from 1 to 4 and falls to 0. Down a group it stays the same.",
+            "Electron affinity is the energy released when a neutral gaseous atom gains an electron.",
+            "Exception: chlorine has a higher electron affinity than fluorine, because the very small fluorine atom repels the incoming electron more strongly."
+          ]
+        }
+      ]
+    },
+    {
       "id": "metallic-character-and-reactivity",
       "title": "Metallic and Non-metallic Character",
       "blocks": [
@@ -195,7 +260,8 @@
     },
     {
       "caption": "Trend arrows for atomic radius and ionisation potential.",
-      "description": "Arrows across a period indicating decreasing atomic radius and increasing ionisation potential, and arrows down a group showing opposite variations."
+      "description": "Arrows across a period indicating decreasing atomic radius and increasing ionisation potential, and arrows down a group showing opposite variations.",
+      "src": "/visuals/icse-x/periodic-trends.svg"
     },
     {
       "caption": "Comparison of atomic sizes in a group.",
@@ -299,11 +365,11 @@
       "prompt": "Across a period from left to right, atomic radius generally:",
       "options": [
         "increases",
-        "decreases",
         "remains constant",
-        "first increases then decreases"
+        "first increases then decreases",
+        "decreases"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "answer": "decreases",
       "explanation": "Increasing nuclear charge in the same shell pulls electrons closer, reducing atomic size.",
       "commonMistake": "Remember shells remain the same across a period while nuclear charge increases."
@@ -316,11 +382,11 @@
       "prompt": "Which factor mainly causes atomic radius to increase down a group?",
       "options": [
         "Decrease in atomic number",
-        "Decrease in shielding",
         "Increase in number of electron shells",
-        "Increase in ionisation potential"
+        "Increase in ionisation potential",
+        "Decrease in shielding"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "answer": "Increase in number of electron shells",
       "explanation": "Each step down a group adds a new shell, increasing atomic size despite higher nuclear charge.",
       "commonMistake": "Do not attribute the increase down a group to nuclear charge alone."
@@ -333,8 +399,8 @@
       "prompt": "Ionisation potential generally increases across a period because:",
       "options": [
         "atomic size increases",
-        "number of shells increases",
         "metallic character increases",
+        "number of shells increases",
         "nuclear attraction for valence electrons increases"
       ],
       "correctIndex": 3,
@@ -349,12 +415,12 @@
       "marks": 1,
       "prompt": "The tendency of an atom in a covalent bond to attract shared electrons is called:",
       "options": [
-        "electronegativity",
+        "valency",
         "electron affinity",
-        "ionisation potential",
-        "valency"
+        "electronegativity",
+        "ionisation potential"
       ],
-      "correctIndex": 0,
+      "correctIndex": 2,
       "answer": "electronegativity",
       "explanation": "Electronegativity measures attraction for shared electrons within a bond.",
       "commonMistake": "Electron affinity refers to gaining an electron by an isolated gaseous atom."
@@ -366,12 +432,12 @@
       "marks": 1,
       "prompt": "Down a group, metallic character generally:",
       "options": [
-        "decreases",
-        "increases",
         "becomes zero",
-        "remains unchanged"
+        "remains unchanged",
+        "decreases",
+        "increases"
       ],
-      "correctIndex": 1,
+      "correctIndex": 3,
       "answer": "increases",
       "explanation": "Valence electrons are farther from the nucleus and more easily lost down a group.",
       "commonMistake": "Metallic character is linked to ease of electron loss."
@@ -383,12 +449,12 @@
       "marks": 1,
       "prompt": "Which property generally decreases down a group?",
       "options": [
-        "Atomic radius",
         "Number of shells",
         "Electronegativity",
-        "Metallic character"
+        "Metallic character",
+        "Atomic radius"
       ],
-      "correctIndex": 2,
+      "correctIndex": 1,
       "answer": "Electronegativity",
       "explanation": "Attraction for bonding electrons decreases as atomic size increases down a group.",
       "commonMistake": "Atomic radius and shells increase down a group."
@@ -401,11 +467,11 @@
       "prompt": "For elements in the same period, the most important reason for decreasing size is:",
       "options": [
         "increase in shielding by inner shells",
-        "decrease in atomic number",
         "increase in number of shells",
-        "increase in nuclear charge with same number of shells"
+        "increase in nuclear charge with same number of shells",
+        "decrease in atomic number"
       ],
-      "correctIndex": 3,
+      "correctIndex": 2,
       "answer": "increase in nuclear charge with same number of shells",
       "explanation": "Greater nuclear charge pulls the same electron shell inward across a period.",
       "commonMistake": "Shielding changes little across a period because inner shells remain the same."
@@ -549,6 +615,47 @@
       "answer": "Elements with low ionisation potential and larger atomic size, usually metals on the left or lower part of the table, tend to lose electrons and form positive ions. Elements with high electronegativity and strong attraction for electrons, usually non-metals on the right and upper part, tend to gain or share electrons and may form negative ions in ionic compounds. Thus periodic trends provide a basis for predicting likely ion formation.",
       "explanation": "Ion formation is linked to ease of electron loss or gain indicated by periodic properties.",
       "commonMistake": "Relate the prediction to specific properties rather than memorised charges alone."
+    },
+    {
+      "id": "icse-10-chem-q-periodic-23",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Why is the electron affinity of fluorine lower than that of chlorine?",
+      "answer": "Fluorine is very small, so its electrons are crowded and repel the incoming electron more than in chlorine.",
+      "explanation": "Link small size to repulsion."
+    },
+    {
+      "id": "icse-10-chem-ar-periodic-properties-1",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "prompt": "Assertion (A): Atomic size decreases across a period. Reason (R): The number of electron shells increases across a period.",
+      "options": [
+        "Both A and R are true, and R is the correct explanation of A.",
+        "Both A and R are true, but R is not the correct explanation of A.",
+        "A is true, but R is false.",
+        "A is false, but R is true."
+      ],
+      "correctIndex": 2,
+      "answer": "A is true, but R is false.",
+      "explanation": "Explanation: A is true. R is false because the number of shells stays the same across a period."
+    },
+    {
+      "id": "icse-10-chem-ar-periodic-properties-2",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "An element X has the configuration 2,8,2 and Y has 2,8,7. The likely formula of their compound is",
+      "options": [
+        "XY₂",
+        "X₂Y₇",
+        "X₂Y",
+        "XY"
+      ],
+      "correctIndex": 0,
+      "answer": "XY₂",
+      "explanation": "Explanation: X forms X²⁺ and Y forms Y⁻."
     }
   ]
 }

@@ -40,9 +40,6 @@ service cloud.firestore {
       return isActiveUser() && get(profilePath()).data.role == 'admin';
     }
 
-    function isTeacher() {
-      return isActiveUser() && get(profilePath()).data.role in ['admin', 'teacher'];
-    }
 
     match /users/{userId} {
       // New users may create only their own student profile before
@@ -110,24 +107,29 @@ service cloud.firestore {
       }
     }
 
+    // Teacher assignment records and provisioning UI are not implemented yet.
+    // Until assignments can be checked, deny all direct teacher authoring.
+    // Admin SDK/server routes remain the controlled content-management path.
     match /subjects/{subjectId} {
       allow read: if isActiveUser();
-      allow create, update, delete: if isTeacher();
+      allow create, update, delete: if isAdmin();
     }
 
     match /chapters/{chapterId} {
       allow read: if isActiveUser();
-      allow create, update, delete: if isTeacher();
+      allow create, update, delete: if isAdmin();
     }
 
     match /topics/{topicId} {
       allow read: if isActiveUser();
-      allow create, update, delete: if isTeacher();
+      allow create, update, delete: if isAdmin();
     }
 
+    // Question documents may contain answer keys and explanations. Until
+    // teacher assignment checks exist, only admins may read/write full records.
+    // Student delivery must use an answer-free projection or server grading.
     match /questions/{questionId} {
-      allow read: if isActiveUser();
-      allow create, update, delete: if isTeacher();
+      allow read, create, update, delete: if isAdmin();
     }
 
     match /bookmarks/{bookmarkId} {

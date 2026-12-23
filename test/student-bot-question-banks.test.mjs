@@ -49,6 +49,22 @@ test("wrong board/class combinations return no question pool",()=>{
  assert.deepEqual(getStudentBotQuestionPool({board:"cisce",classId:"icse-class-9",subjectId:"843"}),[]);
 });
 
+test("descriptive answers require teacher review and do not receive heuristic marks", () => {
+  const context = contexts.find((item) => item.board === "cisce" && item.classId === "isc-class-11" && item.subjectId === "ai");
+  const question = getStudentBotQuestionPool(context).find((item) => {
+    const source = getStudentBotPrivateQuestion(context, String(item.id));
+    return source && !["mcq", "output", "true-false", "assertion-reason"].includes(String(source.type || source.questionType || "").toLowerCase());
+  });
+  assert.ok(question, "expected a descriptive ISC AI question");
+  const source = getStudentBotPrivateQuestion(context, String(question.id));
+  const grade = gradeStudentBotAnswers(context, [question], { [question.id]: String(source.answer) });
+  assert.equal(grade.teacherReviewCount, 1);
+  assert.equal(grade.autoScoredCount, 0);
+  assert.equal(grade.review[0].scoringStatus, "teacher_review_required");
+  assert.equal(grade.review[0].isCorrect, null);
+  assert.equal(grade.marksObtained, 0);
+});
+
 test("server grading awards the stored key and records wrong and unanswered answers", () => {
   const context = contexts.find((item) => item.board === "cbse" && item.classId === "class-11" && item.subjectId === "083");
   const question = getStudentBotQuestionPool(context).find((item) => {

@@ -27,7 +27,7 @@ student-facing tree on any one branch was incomplete:
   Chemistry, Biology and Accountancy had no chapter content on any branch.
 
 All of the above was consolidated on `content-2028-reconcile`. The migration
-validator now passes with **428 published chapters and 5,917 questions**.
+validator now passes with **428 published chapters and 5,965 questions**.
 
 ## 2. Subject status after reconciliation
 
@@ -55,7 +55,7 @@ verified.
 
 | Subject | Baseline | Registered | Published | Questions | Status |
 |---|---|---:|---:|---:|---|
-| English | 2028 official-verified | 18 | 18 | 189 | Complete (some chapters need more questions) |
+| English | 2028 official-verified | 18 | 18 | 237 | Complete |
 | History & Civics | 2027 pending | 20 | 20 | 202 | Complete (baseline pending) |
 | Mathematics | 2027 official-reported | 18 | 18 | 396 | Complete |
 | Physics | 2027 official-verified | 10 | 10 | 220 | Complete |
@@ -118,10 +118,13 @@ verified.
 5. Published ICSE X English (18 chapters, 189 questions) from
    `fix/icse-english-pr131-scope`, updated its baseline to ICSE 2028 and set
    `examYears` to 2028.
-6. Fixed one duplicate question prompt in ISC XII Chemistry
+6. Added 48 original questions to the 11 ICSE X English literature chapters
+   that had fewer than 12 questions. Every literature chapter now has at least
+   12 questions; the subject total is 237 (language and literature).
+7. Fixed one duplicate question prompt in ISC XII Chemistry
    (`isc-12-chem-q-haloalkanes-01`).
-7. Updated the migration validator expected totals to
-   `{ boards: 3, classes: 6, subjects: 75, chapters: 428, questions: 5917 }`.
+8. Updated the migration validator expected totals to
+   `{ boards: 3, classes: 6, subjects: 75, chapters: 428, questions: 5965 }`.
 
 ## 4. Remaining gaps (next authoring batches)
 
@@ -145,10 +148,7 @@ verified.
 7. **2028 baseline check** — all published subjects whose baseline is still
    2027 need a 2028 syllabus comparison and baseline update where the syllabus
    changed.
-8. **Question depth** — ICSE X English has chapters with fewer than 12
-   questions (minimum 4). The project standard is 12 questions per new chapter;
-   add questions before treating those chapters as fully polished.
-9. **Legacy review state** — many ported 2027 chapters carry
+8. **Legacy review state** — many ported 2027 chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.
@@ -162,4 +162,5 @@ verified.
 - `scripts/validate-boardprep-migration.mjs` expected counts now match the
   reconciled totals.
 - Checks run: migration validator PASSED (428 published + 3 planned file-backed
-  chapters, 8 unregistered files); focused BoardPrep tests 9/9 PASSED.
+  chapters, 8 unregistered files, 5,965 questions); focused BoardPrep tests
+  9/9 PASSED.

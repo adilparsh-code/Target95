@@ -22,6 +22,9 @@ export async function POST(request,{params}){
   catch{return NextResponse.json({ok:false,error:"Invalid request body."},{status:400});}
   if(!body||typeof body!=="object"||Array.isArray(body)||!body.answers||typeof body.answers!=="object"||Array.isArray(body.answers))
     return NextResponse.json({ok:false,error:"Answers must be an object."},{status:400});
+  const answerEntries=Object.entries(body.answers);
+  if(answerEntries.length>20 || answerEntries.some(([,value])=>typeof value!=="string" || value.length>5000))
+    return NextResponse.json({ok:false,error:"Answers exceed the permitted count or field length."},{status:400});
 
   const db=getAdminDb();
   const attemptRef=db.collection("users").doc(session.uid).collection("studentBotAttempts").doc(id);
@@ -37,9 +40,9 @@ export async function POST(request,{params}){
 
       const allowed=new Set(attempt.questionIds.map(String));
       const answers={};
-      for(const [questionId,value] of Object.entries(body.answers)){
-        if(!allowed.has(questionId)||typeof value!=="string")continue;
-        answers[questionId]=value.slice(0,5000);
+      for(const [questionId,value] of answerEntries){
+        if(!allowed.has(questionId)) return {status:400,error:"An answer references a question outside this attempt."};
+        answers[questionId]=value;
       }
       const questions=attempt.questionIds.map(questionId=>getStudentBotPrivateQuestion(attempt.context,String(questionId)));
       if(questions.some(q=>!q))return {status:409,error:"A question in this attempt is no longer available."};

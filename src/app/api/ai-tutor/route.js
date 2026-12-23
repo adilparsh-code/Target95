@@ -135,6 +135,19 @@ export async function POST(request) {
     );
   }
 
+  // Student Bot must also have a verified Firestore student role.
+  if (request.headers.get("x-target95-student-bot") === "1") {
+    try {
+      const profile = await getAdminDb().collection("users").doc(session.uid).get();
+      if (!profile.exists || profile.data()?.role !== "student") {
+        return NextResponse.json({ ok:false,status:"forbidden",error:"Student access only." },{status:403});
+      }
+    } catch (error) {
+      console.error("AI Tutor student profile validation failed:", { code:error?.code||null,name:error?.name||"Error" });
+      return NextResponse.json({ok:false,status:"unavailable",error:"Student validation is temporarily unavailable."},{status:503});
+    }
+  }
+
   const access = checkAITutorAccess(session);
   if (!access.allowed) {
     return NextResponse.json(

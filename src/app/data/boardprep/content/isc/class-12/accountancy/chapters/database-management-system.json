@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-accountancy-ch-c2",
+  "title": "Database Management System (DBMS)",
+  "kind": "accountancy",
+  "tagline": "ISC Class XII Accountancy (858): Database Management System (DBMS).",
+  "reviewStatus": "pending",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original BoardPrep study material mapped to CISCE ISC Accountancy Examination Year 2027."
+  },
+  "overview": {
+    "intro": "Teaching draft for Database Management System (DBMS), with explanations, worked questions and practice items.",
+    "facts": [
+      {
+        "label": "Board",
+        "value": "CISCE — ISC"
+      },
+      {
+        "label": "Class",
+        "value": "XII"
+      },
+      {
+        "label": "Subject code",
+        "value": "858"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      },
+      {
+        "label": "Section",
+        "value": "Section C"
+      },
+      {
+        "label": "Weightage",
+        "value": "10 marks"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Concept and features",
+    "Database design",
+    "Forms, reports and indexing",
+    "Business applications",
+    "SQL selection and filtering",
+    "SQL update/delete",
+    "Aggregate functions"
+  ],
+  "sections": [
+    {
+      "id": "database-management-system-notes",
+      "title": "Teaching notes",
+      "content": [
+        {
+          "heading": "Concept and features",
+          "body": "A DBMS stores, updates, retrieves and controls data. It supports organised tables, integrity, reduced duplication, security and efficient queries."
+        },
+        {
+          "heading": "Database design",
+          "body": "Tables contain fields/columns and records/rows. A primary key uniquely identifies a record; a foreign key links related tables. Relationships may be one-to-one, one-to-many or many-to-many."
+        },
+        {
+          "heading": "Forms, reports and indexing",
+          "body": "Forms support data entry/editing; reports present selected data; indexes can improve retrieval speed at the cost of storage and maintenance."
+        },
+        {
+          "heading": "Business applications",
+          "body": "Use databases for accounting information, debtors/creditors, bank reconciliation and asset accounting."
+        },
+        {
+          "heading": "SQL selection and filtering",
+          "body": "SELECT chooses columns; FROM names the table; WHERE filters rows; AND and OR combine conditions."
+        },
+        {
+          "heading": "SQL update/delete",
+          "body": "UPDATE modifies existing rows; DELETE removes rows. Use WHERE to limit affected records. Without WHERE the command may affect all rows."
+        },
+        {
+          "heading": "Aggregate functions",
+          "body": "AVG, COUNT, MAX, MIN and SUM perform basic aggregate calculations."
+        }
+      ]
+    },
+    {
+      "id": "database-management-system-method",
+      "title": "Formulae and answer presentation",
+      "content": [
+        {
+          "heading": "Board answer method",
+          "body": "Identify the requirement, state the formula/rule, show working clearly, label units and present a conclusion. Reconcile totals and round only at the end unless instructed otherwise."
+        }
+      ]
+    },
+    {
+      "id": "database-management-system-checks",
+      "title": "Common errors and checks",
+      "content": [
+        {
+          "heading": "Accuracy checklist",
+          "body": "Use consistent definitions; do not invent missing figures; show working notes; verify arithmetic; distinguish percentage change from amount change and cash flow from profit."
+        }
+      ]
+    },
+    {
+      "id": "dbms-syllabus-boundaries",
+      "title": "CISCE command list and business applications",
+      "content": [
+        {
+          "heading": "Core SQL commands",
+          "body": "Keep command coverage to SELECT, WHERE, AND, OR, UPDATE and DELETE. Core aggregate functions are AVG, COUNT, MAX, MIN and SUM."
+        },
+        {
+          "heading": "Business applications",
+          "body": "The syllabus identifies Accounting Information, Debtors and Creditors, Bank Reconciliation Statement and Asset Accounting. Cover database design, tables, fields, relationships, forms, reports and indexing."
+        }
+      ]
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Concept and features",
+      "definition": "A DBMS stores, updates, retrieves and controls data. It supports organised tables, integrity, reduced duplication, security and efficient queries."
+    },
+    {
+      "term": "Database design",
+      "definition": "Tables contain fields/columns and records/rows. A primary key uniquely identifies a record; a foreign key links related tables. Relationships may be one-to-one, one-to-many or many-to-many."
+    },
+    {
+      "term": "Forms, reports and indexing",
+      "definition": "Forms support data entry/editing; reports present selected data; indexes can improve retrieval speed at the cost of storage and maintenance."
+    },
+    {
+      "term": "Business applications",
+      "definition": "Use databases for accounting information, debtors/creditors, bank reconciliation and asset accounting."
+    },
+    {
+      "term": "SQL selection and filtering",
+      "definition": "SELECT chooses columns; FROM names the table; WHERE filters rows; AND and OR combine conditions."
+    },
+    {
+      "term": "SQL update/delete",
+      "definition": "UPDATE modifies existing rows; DELETE removes rows. Use WHERE to limit affected records. Without WHERE the command may affect all rows."
+    },
+    {
+      "term": "Aggregate functions",
+      "definition": "AVG, COUNT, MAX, MIN and SUM perform basic aggregate calculations."
+    }
+  ],
+  "examples": [
+    {
+      "id": "db-01",
+      "title": "SELECT with WHERE",
+      "difficulty": "worked",
+      "question": "Student table has RollNo, Name and Marks. Show Name and Marks where Marks > 75.",
+      "solution": "SELECT Name, Marks FROM Student WHERE Marks > 75;",
+      "verification": "Selected columns and condition are correctly specified."
+    },
+    {
+      "id": "db-02",
+      "title": "Aggregate functions",
+      "difficulty": "worked",
+      "question": "Sales Amount values 1000, 1500 and 2500. Give SQL for total and average.",
+      "solution": "SELECT SUM(Amount), AVG(Amount) FROM Sales; total 5000; average 1666.67.",
+      "verification": "Sum=5,000; average=5,000/3."
+    }
+  ],
+  "questions": [
+    {
+      "id": "db-q1",
+      "type": "mcq",
+      "marks": 2,
+      "question": "Which SQL clause filters rows using a specified condition?",
+      "answer": "WHERE.",
+      "prompt": "Which SQL clause filters rows using a specified condition?",
+      "explanation": "WHERE restricts the rows returned by a query.",
+      "difficulty": "easy",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification.",
+      "options": [
+        "WHERE.",
+        "None of the above",
+        "Cannot be determined",
+        "All of the above"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "db-q2",
+      "type": "short",
+      "marks": 3,
+      "question": "Display all Employee records for which Department is Accounts. Write the SQL statement.",
+      "answer": "SELECT * FROM Employee WHERE Department = 'Accounts';",
+      "prompt": "Display all Employee records for which Department is Accounts. Write the SQL statement.",
+      "explanation": "SELECT * returns the columns; WHERE filters rows by Department.",
+      "difficulty": "medium",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification."
+    },
+    {
+      "id": "db-mcq-01",
+      "type": "mcq",
+      "marks": 1,
+      "question": "Which SQL clause filters rows? A. GROUP BY B. WHERE C. ORDER BY D. FROM",
+      "answer": "B. WHERE",
+      "prompt": "Which SQL clause filters rows? A. GROUP BY B. WHERE C. ORDER BY D. FROM",
+      "explanation": "WHERE applies row-selection conditions.",
+      "difficulty": "hard",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification.",
+      "options": [
+        "B. WHERE",
+        "None of the above",
+        "Cannot be determined",
+        "All of the above"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "db-mcq-02",
+      "type": "mcq",
+      "marks": 1,
+      "question": "Which aggregate returns the largest value? A. MIN B. AVG C. MAX D. COUNT",
+      "answer": "C. MAX",
+      "prompt": "Which aggregate returns the largest value? A. MIN B. AVG C. MAX D. COUNT",
+      "explanation": "MAX returns the maximum value.",
+      "difficulty": "easy",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification.",
+      "options": [
+        "C. MAX",
+        "None of the above",
+        "Cannot be determined",
+        "All of the above"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "db-mcq-03",
+      "type": "mcq",
+      "marks": 1,
+      "question": "Which statement modifies existing records? A. SELECT B. UPDATE C. INSERT D. CREATE",
+      "answer": "B. UPDATE",
+      "prompt": "Which statement modifies existing records? A. SELECT B. UPDATE C. INSERT D. CREATE",
+      "explanation": "UPDATE changes data in existing rows.",
+      "difficulty": "medium",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification.",
+      "options": [
+        "B. UPDATE",
+        "None of the above",
+        "Cannot be determined",
+        "All of the above"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "db-sa-04",
+      "type": "short",
+      "marks": 3,
+      "question": "Distinguish primary key and foreign key in a relational database.",
+      "answer": "A primary key uniquely identifies every record in a table and must be unique. A foreign key is a field that references a key in another (or the same) table to establish a relationship.",
+      "prompt": "Distinguish primary key and foreign key in a relational database.",
+      "explanation": "A primary key uniquely identifies a row. A foreign key references a key in another or the same table and establishes a relationship.",
+      "difficulty": "hard",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification."
+    },
+    {
+      "id": "db-sa-05",
+      "type": "short",
+      "marks": 3,
+      "question": "State the purpose of SELECT, WHERE and ORDER BY clauses in SQL.",
+      "answer": "SELECT specifies the columns to retrieve; WHERE filters rows using a condition; ORDER BY sorts the returned rows in ascending or descending order.",
+      "prompt": "State the purpose of SELECT, WHERE and ORDER BY clauses in SQL.",
+      "explanation": "SELECT specifies output columns; WHERE filters rows; ORDER BY sorts the result set.",
+      "difficulty": "easy",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification."
+    },
+    {
+      "id": "db-la-06",
+      "type": "long",
+      "marks": 6,
+      "question": "Explain the purposes of tables, primary keys, foreign keys, forms, reports and indexes in a DBMS.",
+      "answer": "Tables store structured records. A primary key uniquely identifies each row. A foreign key links related tables. Forms provide a user-friendly interface for data entry. Reports present selected data in a formatted layout. Indexes improve retrieval speed but require storage and maintenance.",
+      "prompt": "Explain the purposes of tables, primary keys, foreign keys, forms, reports and indexes in a DBMS.",
+      "explanation": "Tables store structured records; primary keys uniquely identify records; foreign keys connect related tables; forms support data entry; reports produce formatted output; indexes speed retrieval but need storage and maintenance.",
+      "difficulty": "medium",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification."
+    },
+    {
+      "id": "db-la-07",
+      "type": "long",
+      "marks": 6,
+      "question": "Explain the use of SELECT, WHERE, AND, OR, UPDATE, DELETE and aggregate functions in SQL.",
+      "answer": "SELECT retrieves data; WHERE filters rows; AND requires all combined conditions; OR accepts any stated condition; UPDATE changes existing records; DELETE removes records; AVG, COUNT, MAX, MIN and SUM perform aggregate calculations. UPDATE and DELETE should use carefully checked WHERE conditions.",
+      "prompt": "Explain the use of SELECT, WHERE, AND, OR, UPDATE, DELETE and aggregate functions in SQL.",
+      "explanation": "SELECT retrieves data; WHERE filters; AND and OR combine conditions; UPDATE changes existing records; DELETE removes records; AVG, COUNT, MAX, MIN and SUM calculate aggregates. Destructive commands should use precise WHERE conditions.",
+      "difficulty": "hard",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification."
+    },
+    {
+      "id": "db-num-08",
+      "type": "analytical",
+      "marks": 3,
+      "question": "In Student(RollNo, Name, Marks), write SQL to display Name and Marks for students with marks at least 75, sorted by Marks descending.",
+      "answer": "SELECT Name, Marks FROM Student WHERE Marks >= 75 ORDER BY Marks DESC;",
+      "prompt": "In Student(RollNo, Name, Marks), write SQL to display Name and Marks for students with marks at least 75, sorted by Marks descending.",
+      "explanation": "SELECT Name, Marks FROM Student WHERE Marks >= 75 ORDER BY Marks DESC;",
+      "difficulty": "easy",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification."
+    },
+    {
+      "id": "db-num-09",
+      "type": "analytical",
+      "marks": 4,
+      "question": "The Sales table has Amount values 1200, 1800 and 2000. Write SQL to return SUM, AVG, MAX, MIN and COUNT, and state the results.",
+      "answer": "SELECT SUM(Amount), AVG(Amount), MAX(Amount), MIN(Amount), COUNT(Amount) FROM Sales; Results: SUM = 5,000; AVG = 1,666.67; MAX = 2,000; MIN = 1,200; COUNT = 3.",
+      "prompt": "The Sales table has Amount values 1200, 1800 and 2000. Write SQL to return SUM, AVG, MAX, MIN and COUNT, and state the results.",
+      "explanation": "SELECT SUM(Amount), AVG(Amount), MAX(Amount), MIN(Amount), COUNT(Amount) FROM Sales; Output: 5000, 1666.67, 2000, 1200, 3.",
+      "difficulty": "medium",
+      "origin": "practice",
+      "commonMistake": "Do not omit working notes; verify the amount and the account classification."
+    }
+  ],
+  "reviewNote": "Unpublished draft. Verify complete scope against official CISCE 2027 syllabus, independently audit all solutions and test schema/rendering. Teacher sign-off required.",
+  "learn": [
+    {
+      "id": "database-management-system-notes",
+      "title": "Teaching notes",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Concept and features: A DBMS stores, updates, retrieves and controls data. It supports organised tables, integrity, reduced duplication, security and efficient queries.",
+            "Database design: Tables contain fields/columns and records/rows. A primary key uniquely identifies a record; a foreign key links related tables. Relationships may be one-to-one, one-to-many or many-to-many.",
+            "Forms, reports and indexing: Forms support data entry/editing; reports present selected data; indexes can improve retrieval speed at the cost of storage and maintenance.",
+            "Business applications: Use databases for accounting information, debtors/creditors, bank reconciliation and asset accounting.",
+            "SQL selection and filtering: SELECT chooses columns; FROM names the table; WHERE filters rows; AND and OR combine conditions.",
+            "SQL update/delete: UPDATE modifies existing rows; DELETE removes rows. Use WHERE to limit affected records. Without WHERE the command may affect all rows.",
+            "Aggregate functions: AVG, COUNT, MAX, MIN and SUM perform basic aggregate calculations."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "database-management-system-method",
+      "title": "Formulae and answer presentation",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Board answer method: Identify the requirement, state the formula/rule, show working clearly, label units and present a conclusion. Reconcile totals and round only at the end unless instructed otherwise."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "database-management-system-checks",
+      "title": "Common errors and checks",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Accuracy checklist: Use consistent definitions; do not invent missing figures; show working notes; verify arithmetic; distinguish percentage change from amount change and cash flow from profit."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dbms-syllabus-boundaries",
+      "title": "CISCE command list and business applications",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Core SQL commands: Keep command coverage to SELECT, WHERE, AND, OR, UPDATE and DELETE. Core aggregate functions are AVG, COUNT, MAX, MIN and SUM.",
+            "Business applications: The syllabus identifies Accounting Information, Debtors and Creditors, Bank Reconciliation Statement and Asset Accounting. Cover database design, tables, fields, relationships, forms, reports and indexing."
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Concept and features",
+    "Database design",
+    "Forms, reports and indexing",
+    "Business applications",
+    "SQL selection and filtering",
+    "SQL update/delete",
+    "Aggregate functions"
+  ],
+  "examFocus": [
+    "Teaching notes",
+    "Formulae and answer presentation",
+    "Common errors and checks",
+    "CISCE command list and business applications"
+  ],
+  "vocabulary": [
+    {
+      "word": "Database",
+      "meaning": "An organised collection of related data stored for efficient access and management."
+    },
+    {
+      "word": "Primary Key",
+      "meaning": "A field or set of fields that uniquely identifies each record in a table."
+    },
+    {
+      "word": "Foreign Key",
+      "meaning": "A field that references a key in a related table to create a relationship."
+    },
+    {
+      "word": "Query",
+      "meaning": "A request to retrieve or manipulate selected data in a database."
+    },
+    {
+      "word": "Index",
+      "meaning": "A data structure that improves the speed of record retrieval."
+    },
+    {
+      "word": "Aggregate Function",
+      "meaning": "A SQL function such as SUM, AVG, MAX, MIN or COUNT that calculates a summary from multiple rows."
+    },
+    {
+      "word": "Referential Integrity",
+      "meaning": "A rule ensuring that references between related tables remain valid."
+    }
+  ]
+}

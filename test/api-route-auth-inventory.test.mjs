@@ -26,6 +26,11 @@ function collectRoutes(dir) {
   });
 }
 
+// Routes that are public on purpose. Each entry needs a written reason.
+const PUBLIC_ROUTES = new Map([
+  ["src/app/api/health/route.js", "uptime probe; returns a constant, no data"],
+]);
+
 const routes = collectRoutes(API_ROOT);
 
 test("API route inventory is not empty", () => {
@@ -34,7 +39,12 @@ test("API route inventory is not empty", () => {
 
 for (const file of routes) {
   const rel = path.relative(process.cwd(), file);
-  test(`${rel} performs a server-side auth check`, () => {
+  test(`${rel} performs a server-side auth check`, (t) => {
+    if (PUBLIC_ROUTES.has(rel)) {
+      const source = fs.readFileSync(file, "utf8");
+      assert.ok(!/getAdminDb|getAdminAuth|process\.env/.test(source), `${rel} is public and must not touch data or env`);
+      return;
+    }
     const source = fs.readFileSync(file, "utf8");
     assert.ok(
       GUARD_PATTERNS.some((pattern) => pattern.test(source)),

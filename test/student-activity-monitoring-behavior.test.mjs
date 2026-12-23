@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createActivityHandler } from "../src/app/api/student/activity/route.js";
 
 function makeDb({ profile = { role: "student", status: "active", disabled: false }, initialThrottle = {} } = {}) {
+  let transactionTail = Promise.resolve();
   const state = {
     profile: { ...profile },
     throttle: { ...initialThrottle },
@@ -16,6 +17,7 @@ function makeDb({ profile = { role: "student", status: "active", disabled: false
         return {
           doc() {
             return {
+              path: "users/test-student",
               async get() {
                 return { exists: Boolean(state.profile), data: () => state.profile };
               },
@@ -41,7 +43,11 @@ function makeDb({ profile = { role: "student", status: "active", disabled: false
       throw new Error(`Unexpected collection: ${name}`);
     },
     async runTransaction(callback) {
-      // Serialize transactions like Firestore's transaction retry behavior.
+      // Serialize transactions to model Firestore conflict retry semantics.
+      const previous = transactionTail;
+      let release;
+      transactionTail = new Promise((resolve) => { release = resolve; });
+      await previous;
       const tx = {
         async get() {
           const exists = Object.keys(state.throttle).length > 0;
@@ -57,7 +63,11 @@ function makeDb({ profile = { role: "student", status: "active", disabled: false
           }
         },
       };
-      return callback(tx);
+      try {
+        return await callback(tx);
+      } finally {
+        release();
+      }
     },
   };
   return { db, state };
@@ -178,4 +188,13 @@ test("firestore configuration contains private activity rules, timeline index an
   assert.ok(config.fieldOverrides.some((entry) =>
     entry.collectionGroup === "studentActivity" && entry.fieldPath === "expiresAt" && entry.ttl === true
   ));
+});
+
+test("parallel duplicate page views serialize to one event", async () => {
+  const { handler, state } = handlerFor();
+  const responses = await Promise.all([handler(request()), handler(request()), handler(request())]);
+  const bodies = await Promise.all(responses.map((response) => response.json()));
+  assert.equal(bodies.filter((body) => body.recorded).length, 1);
+  assert.equal(bodies.filter((body) => body.throttled).length, 2);
+  assert.equal(state.events.length, 1);
 });

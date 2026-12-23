@@ -12,7 +12,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // Counts cover published chapters only. The ISC XI and XII English literature
 // chapters (22 chapters, 264 questions) and language chapters (8 chapters, 96
 // questions) were published for the 2028 syllabus.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 238, questions: 3695 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 244, questions: 3755 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { checkAITutorAccess } from "../src/lib/entitlements.js";
 import {
   AI_TUTOR_LIMITS,
   AITutorConfigError,
@@ -41,4 +42,17 @@ test("AI Tutor system instructions treat prompt context as untrusted and prohibi
   assert.match(instructions, /untrusted data/i);
   assert.match(instructions, /Never invent exam dates/i);
   assert.match(instructions, /official syllabus/i);
+});
+
+test("AI Tutor entitlements preserve existing free and premium prompt limits", () => {
+  assert.deepEqual(checkAITutorAccess({ plan: "free" }), { allowed: true, limit: 20 });
+  assert.deepEqual(checkAITutorAccess({ plan: "premium" }), { allowed: true, limit: 60 });
+});
+
+test("Student Bot uses a dedicated request marker for server-side student role enforcement", () => {
+  const fs = require("node:fs");
+  const page = fs.readFileSync(new URL("../src/app/student-bot/page.jsx", import.meta.url), "utf8");
+  const route = fs.readFileSync(new URL("../src/app/api/ai-tutor/route.js", import.meta.url), "utf8");
+  assert.match(page, /x-target95-student-bot/);
+  assert.match(route, /profile\.data\(\)\?\.role !== "student"/);
 });

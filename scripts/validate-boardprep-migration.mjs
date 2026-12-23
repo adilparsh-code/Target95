@@ -18,7 +18,26 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // add 35 chapters and 370 questions.
 // ISC Class XII Physics adds nine official theory units in ten learner-facing chapters
 // (220 practice questions); Optics is split into Ray and Wave Optics.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 203, questions: 3263 };
+// ISC Class XI and XII Accountancy are revised for Examination Year 2028: 17 published
+// Class XI chapters and 13 published Class XII chapters, with 347 questions in total.
+// The Class XII Redemption of Debentures and DBMS files remain supplementary/planned.
+// ISC Class XII Biology was completed for the ISC 2028 syllabus on 21 December 2026:
+// 13 theory chapters (Unit 1 to Unit 5) plus the Paper II Practical and Project chapter,
+// each with 12 questions. That adds 14 chapters and 168 questions, so the running
+// totals are 247 chapters and 3778 questions.
+// ICSE Class X Biology was completed for the ICSE 2028 syllabus on 21 December 2026:
+// all six theory units (adding Structure of Chromosome and Respiratory System) plus the
+// Internal Assessment of Practical Work chapter give 17 chapters, every one with 12
+// questions (204 questions in place of the earlier 145). The totals are now 250 chapters
+// and 3837 questions.
+// ICSE Class IX Biology was completed for the ICSE 2028 syllabus on 21 December 2026:
+// 9 existing chapters reviewed and 4 new chapters added (skeleton and locomotion,
+// skin, health and hygiene, practical work and internal assessment), giving 13
+// chapters. ISC Class XI Biology was completed for the ISC 2028 syllabus on
+// 21 December 2026: 19 theory chapters plus the Paper 2 practical, project and
+// practical file chapter, each with 12 questions, giving 20 chapters. The running
+// totals are now 283 chapters and 4233 questions.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 283, questions: 4233 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

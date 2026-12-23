@@ -61,8 +61,8 @@ export function createActivityHandler({
         if (!permitted) return { recorded: false, throttled: true };
 
         const throttleUpdate = requestedType === "page_view"
-          ? { lastPageViewAt: current, updatedAt: current }
-          : { lastHeartbeatAt: current, updatedAt: current };
+          ? { lastPageViewAt: current, updatedAt: current, expiresAt }
+          : { lastHeartbeatAt: current, updatedAt: current, expiresAt };
         transaction.set(throttleRef, throttleUpdate, { merge: true });
         transaction.set(profileRef, { lastActiveAt: current }, { merge: true });
         transaction.set(eventRef, {

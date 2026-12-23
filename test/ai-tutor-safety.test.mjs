@@ -53,7 +53,7 @@ test("AI Tutor entitlements preserve existing free and premium prompt limits", (
 test("Student Bot uses a dedicated request marker for server-side student role enforcement", () => {
 
   const page = readFileSync(new URL("../src/app/student-bot/page.jsx", import.meta.url), "utf8");
-  const route = fs.readFileSync(new URL("../src/app/api/ai-tutor/route.js", import.meta.url), "utf8");
+  const route = readFileSync(new URL("../src/app/api/ai-tutor/route.js", import.meta.url), "utf8");
   assert.match(page, /x-target95-student-bot/);
   assert.match(route, /profile\.data\(\)\?\.role !== "student"/);
 });

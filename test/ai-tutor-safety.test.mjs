@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkAITutorAccess } from "../src/lib/entitlements.js";
 import {
@@ -50,8 +51,8 @@ test("AI Tutor entitlements preserve existing free and premium prompt limits", (
 });
 
 test("Student Bot uses a dedicated request marker for server-side student role enforcement", () => {
-  const fs = require("node:fs");
-  const page = fs.readFileSync(new URL("../src/app/student-bot/page.jsx", import.meta.url), "utf8");
+
+  const page = readFileSync(new URL("../src/app/student-bot/page.jsx", import.meta.url), "utf8");
   const route = fs.readFileSync(new URL("../src/app/api/ai-tutor/route.js", import.meta.url), "utf8");
   assert.match(page, /x-target95-student-bot/);
   assert.match(route, /profile\.data\(\)\?\.role !== "student"/);

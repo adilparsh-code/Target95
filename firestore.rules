@@ -105,6 +105,27 @@ service cloud.firestore {
         allow read: if isOwner(userId) || isAdmin();
         allow write: if false;
       }
+
+      // Student Bot attempts and scores are server-owned. Students may read
+      // only their own records; all writes must pass through Admin SDK routes.
+      match /studentBotAttempts/{attemptId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      match /studentBotResults/{resultId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      match /studentBotProgress/{summaryId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if false;
+      }
+
+      match /usage/{usageId} {
+        allow read, write: if false;
+      }
     }
 
     // Teacher assignment records and provisioning UI are not implemented yet.

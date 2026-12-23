@@ -213,7 +213,7 @@ function StudentBotContent() {
               </div> : <p className="whitespace-pre-wrap leading-6">{message.content}</p>}
             </div>)}
             {loading && <div className="text-sm text-cyan-300">Student Bot is thinking…</div>}
-            {quiz && <div className="space-y-4 rounded-xl border border-cyan-700/50 bg-slate-950 p-4"><h3 className="font-bold text-cyan-300">Practice questions</h3><p className="text-xs text-slate-500">Automated feedback is for self-study only; descriptive answers may need teacher review and are not official board marking.</p>
+            {quiz && <div className="space-y-4 rounded-xl border border-cyan-700/50 bg-slate-950 p-4"><h3 className="font-bold text-cyan-300">Practice questions</h3><p className="text-xs text-slate-500">Objective items may be auto-scored. Descriptive responses are saved for teacher review and are not included in automatic marks or accuracy.</p>
               {quiz.questions.map((question, index) => <div key={question.id} className="space-y-2"><p className="text-sm font-semibold">{index + 1}. {question.question} <span className="text-xs text-slate-500">({question.marks} marks)</span></p>
                 {question.code && <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 text-xs">{question.code}</pre>}
                 {question.passage && <p className="rounded-lg bg-slate-900 p-3 text-xs">{question.passage}</p>}
@@ -228,9 +228,9 @@ function StudentBotContent() {
             <p className="text-sm text-slate-300">{result.correctCount} correct · {result.wrongCount} wrong · {result.unansweredCount} unanswered</p>
             <p className="text-sm text-slate-400">Marks: {result.marksObtained}/{result.totalMarks}</p>
             {result.review?.map((item) => <div key={item.questionId} className="rounded-lg border border-slate-800 p-3 text-xs">
-              <p className={item.isCorrect ? "text-emerald-300" : "text-rose-300"}>{item.isCorrect ? "Correct" : "Needs review"} · {item.marksAwarded}/{item.marks}</p>
+              <p className={item.isCorrect === true ? "text-emerald-300" : item.scoringStatus === "teacher_review_required" ? "text-amber-300" : "text-rose-300"}>{item.scoringStatus === "teacher_review_required" ? "Teacher review required" : item.isCorrect ? "Correct" : item.userAnswer === "No answer" ? "Unanswered" : "Incorrect"} · {item.scoringStatus === "auto_scored" ? `${item.marksAwarded}/${item.marks}` : "Not auto-marked"}</p>
               <p className="mt-1 text-slate-400">Your answer: {item.userAnswer}</p>
-              <p className="mt-1 text-slate-300">Correct answer: {item.correctAnswer}</p>
+              {item.scoringStatus === "auto_scored" && <p className="mt-1 text-slate-300">Correct answer: {item.correctAnswer}</p>}
               <p className="mt-1 text-slate-400">{item.explanation}</p>
             </div>)}
           </div>}

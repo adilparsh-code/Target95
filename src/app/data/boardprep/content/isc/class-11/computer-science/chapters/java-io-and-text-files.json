@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-cs-java-io-and-text-files",
+  "title": "Java Input/Output and Text File Handling",
+  "kind": "computer-science",
+  "tagline": "Scanner input, tokens and StringTokenizer, FileReader and FileWriter for text files",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the ISC Class XI Computer Science (868) 2028 syllabus, Unit 11 (Basic input/output and text file handling). All explanations, examples, questions and answers were written for this chapter. No textbook, guide or examination paper was copied."
+  },
+  "overview": {
+    "intro": "Programs need data from users and must save results for later use. In Java, the Scanner class reads keyboard input, and FileReader and FileWriter read and write text files. This chapter also explains tokens and StringTokenizer.",
+    "facts": [
+      {
+        "label": "Section marks",
+        "value": "Part of Section B Java (30 marks) in the 70-mark Paper I."
+      },
+      {
+        "label": "Input",
+        "value": "Scanner is in java.util; FileReader and FileWriter are in java.io."
+      },
+      {
+        "label": "Text only",
+        "value": "The 2028 syllabus covers text file handling only, with Character Streams."
+      },
+      {
+        "label": "Always close",
+        "value": "Call close() after file operations to save and release the file."
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Read keyboard input using Scanner for words, lines and numbers.",
+    "Explain tokens and use StringTokenizer.",
+    "Create, read, write and append text files using FileReader and FileWriter.",
+    "Search for a word or line in a text file and handle file exceptions."
+  ],
+  "learn": [
+    {
+      "id": "scanner-and-tokens",
+      "title": "Scanner input, tokens and StringTokenizer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Scanner class reads input from System.in, a file or a string. It breaks the input into tokens separated by whitespace by default. Useful methods are nextLine() for a full line, next() for one word, nextInt() for an integer and nextDouble() for a decimal number. A common trap is calling nextInt() and then nextLine(): nextInt() leaves the newline character in the buffer, so nextLine() reads an empty string. Call an extra nextLine() to clear it."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Token: a small part of text separated by delimiters. In \"I love Java\", there are three tokens if space is the delimiter.",
+            "StringTokenizer from java.util splits a string into parts: StringTokenizer st = new StringTokenizer(\"I love Java\"); then st.countTokens() gives 3 and st.nextToken() returns \"I\", then \"love\", then \"Java\".",
+            "StringTokenizer can take a custom delimiter, such as new StringTokenizer(\"a,b,c\", \",\").",
+            "String.split(\",\") is another way to split text into an array of parts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text-files",
+      "title": "Text file handling with FileReader and FileWriter",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Input and output streams move data. A character stream reads and writes text as 16-bit Unicode characters, which suits text files. FileReader is used to read a text file character by character, and FileWriter is used to write or append text. Both can throw IOException, so the code must use try-catch or declare throws IOException."
+        },
+        {
+          "type": "table",
+          "caption": "Common classes and methods",
+          "columns": ["Class", "Method", "Use"],
+          "rows": [
+            ["FileReader", "read()", "Reads one character as an int, returns -1 at end of file"],
+            ["FileWriter", "write(String or char)", "Writes text to a file"],
+            ["FileWriter", "new FileWriter(\"file.txt\", true)", "Opens the file in append mode"],
+            ["FileReader / FileWriter", "close()", "Closes the file and releases resources"]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Reading a file: FileReader fr = new FileReader(\"data.txt\"); int ch; while ((ch = fr.read()) != -1) System.out.print((char) ch); fr.close(); The loop reads each character until end of file (-1) and prints it as a character.",
+              "note": "read() returns an int, so cast it to char to print or compare."
+            },
+            {
+              "text": "Writing and appending: FileWriter fw = new FileWriter(\"notes.txt\"); fw.write(\"Hello\\n\"); fw.close(); FileWriter fa = new FileWriter(\"notes.txt\", true); fa.write(\"World\\n\"); fa.close(); The first writer creates or replaces the file; the second, with true, adds text at the end.",
+              "note": "Without true, FileWriter overwrites the existing file."
+            },
+            {
+              "text": "Counting lines or searching: read the file and add each character to a String or StringBuilder; count '\\n' for lines, or use word = text.indexOf(target) to check whether a word exists.",
+              "note": "Text file search is done on the characters or lines read from the file."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Scanner reads tokens from System.in; nextLine reads a whole line and nextInt reads an integer.",
+    "Call an extra nextLine after nextInt to clear the leftover newline.",
+    "Tokens are parts of text separated by delimiters; StringTokenizer has countTokens and nextToken methods.",
+    "FileReader and FileWriter are character streams for text files and can throw IOException.",
+    "FileReader read() returns -1 at end of file; cast the int to char.",
+    "FileWriter without true overwrites a file; with true it appends.",
+    "Always close files with close() to save data and release resources.",
+    "Use try-catch or throws IOException for file operations."
+  ],
+  "examFocus": [
+    "Scanner program reading name and marks, including the nextInt/nextLine issue.",
+    "StringTokenizer program counting words or printing each token.",
+    "Program to create, write and append a text file.",
+    "Program to read a file and count characters, vowels, words or lines.",
+    "Searching for a word or line in a text file.",
+    "When to use append mode and why close() is needed."
+  ],
+  "vocabulary": [
+    { "word": "Scanner", "meaning": "A Java class in java.util used to read input from the keyboard, files or strings." },
+    { "word": "Token", "meaning": "A part of text separated from other parts by delimiters such as spaces." },
+    { "word": "Delimiter", "meaning": "A character or string that separates tokens, such as space, comma or full stop." },
+    { "word": "Stream", "meaning": "A path through which data flows between a program and a source or destination." },
+    { "word": "Character stream", "meaning": "A stream that reads or writes text as Unicode characters." },
+    { "word": "FileWriter", "meaning": "A Java class used to write text to a file, with an option to append." },
+    { "word": "IOException", "meaning": "A checked exception indicating an input/output operation failed." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-cs-io-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which class is used to read input from the keyboard in Java?",
+      "options": ["FileReader", "Scanner", "FileWriter", "StringTokenizer"],
+      "correctIndex": 1,
+      "answer": "Scanner",
+      "explanation": "Scanner reads input from System.in, files or strings; FileReader reads a file and FileWriter writes to a file.",
+      "commonMistake": "Selecting FileReader, which reads character data from a file, not the keyboard."
+    },
+    {
+      "id": "isc-11-cs-io-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The read() method of FileReader returns what value at the end of a file?",
+      "options": ["0", "-1", "null", "EOF"],
+      "correctIndex": 1,
+      "answer": "-1",
+      "explanation": "read() returns the next character as an int, or -1 when the end of the file is reached.",
+      "commonMistake": "Answering 0, which is the code of the character with value zero."
+    },
+    {
+      "id": "isc-11-cs-io-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "How many tokens does StringTokenizer return for \"Java is fun\" with default delimiters?",
+      "options": ["1", "2", "3", "13"],
+      "correctIndex": 2,
+      "answer": "3",
+      "explanation": "The default delimiter is whitespace, so \"Java\", \"is\" and \"fun\" are three tokens. countTokens() returns 3.",
+      "commonMistake": "Counting characters instead of tokens."
+    },
+    {
+      "id": "isc-11-cs-io-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "How do you open a file for appending text in Java?",
+      "options": ["new FileWriter(\"a.txt\")", "new FileWriter(\"a.txt\", true)", "new FileReader(\"a.txt\")", "new FileWriter(\"a.txt\", false)"],
+      "correctIndex": 1,
+      "answer": "new FileWriter(\"a.txt\", true)",
+      "explanation": "The second boolean argument true puts FileWriter in append mode. Without it or with false, the file is overwritten.",
+      "commonMistake": "Using the single-argument constructor, which replaces the existing contents."
+    },
+    {
+      "id": "isc-11-cs-io-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Why should close() be called after writing to a file with FileWriter?",
+      "options": ["To delete the file", "To save the data and release the file", "To read the file again", "To change the delimiter"],
+      "correctIndex": 1,
+      "answer": "To save the data and release the file",
+      "explanation": "close() flushes the written data to the file and releases the file so other programs can use it.",
+      "commonMistake": "Thinking close() is only needed for reading; it matters for writing too."
+    },
+    {
+      "id": "isc-11-cs-io-q06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A user enters 5 and then a full name after calling sc.nextInt(). The nextLine() reads an empty string. Why?",
+      "options": ["nextLine() cannot read spaces", "nextInt() leaves the newline character in the input buffer", "Scanner does not read names", "nextLine() is not in Scanner"],
+      "correctIndex": 1,
+      "answer": "nextInt() leaves the newline character in the input buffer",
+      "explanation": "nextInt() reads only the number and leaves the Enter key (newline) in the buffer. The next call to nextLine() reads that leftover newline as an empty line. Add an extra sc.nextLine() to clear it.",
+      "commonMistake": "Writing nextLine() twice or using next() for the name; next() stops at whitespace, so it reads only the first word."
+    },
+    {
+      "id": "isc-11-cs-io-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: file operations in Java may throw the exception ________.",
+      "answer": "IOException",
+      "explanation": "IOException is a checked exception for input and output failures, so it must be caught or declared with throws.",
+      "commonMistake": "Writing FileException, which is not a Java class."
+    },
+    {
+      "id": "isc-11-cs-io-q08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: FileReader and FileWriter are examples of ________ streams that handle text characters.",
+      "answer": "character",
+      "explanation": "Character streams read and write text as characters, unlike byte streams such as FileInputStream.",
+      "commonMistake": "Writing 'byte', which is for binary data."
+    },
+    {
+      "id": "isc-11-cs-io-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Write a Java program using Scanner to read an integer and a line of text correctly.",
+      "answer": "import java.util.Scanner; class InputDemo { public static void main(String args[]) { Scanner sc = new Scanner(System.in); System.out.print(\"Enter number: \"); int n = sc.nextInt(); sc.nextLine(); System.out.print(\"Enter name: \"); String name = sc.nextLine(); System.out.println(\"Number = \" + n + \", Name = \" + name); } } The extra sc.nextLine() consumes the newline left by nextInt(), so the following nextLine() reads the full name including spaces.",
+      "explanation": "Show the import, the extra nextLine to clear the buffer and use nextLine for the full text.",
+      "commonMistake": "Using next() for the name, which reads only the first word, or omitting the extra nextLine()."
+    },
+    {
+      "id": "isc-11-cs-io-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Write a Java program to write two lines to a file \"student.txt\" and then append a third line.",
+      "answer": "import java.io.*; class WriteFile { public static void main(String args[]) { try { FileWriter fw = new FileWriter(\"student.txt\"); fw.write(\"Rahul\\n\"); fw.write(\"Class XI\\n\"); fw.close(); FileWriter fa = new FileWriter(\"student.txt\", true); fa.write(\"Roll 12\\n\"); fa.close(); System.out.println(\"Done\"); } catch (IOException e) { System.out.println(\"File error: \" + e.getMessage()); } } } The first writer creates or replaces the file and writes two lines. The second uses true so the new text is added at the end.",
+      "explanation": "Use FileWriter without true to create, then with true to append; catch IOException and close both writers.",
+      "commonMistake": "Opening with true both times when the file should be fresh at the start, or forgetting close()."
+    },
+    {
+      "id": "isc-11-cs-io-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Write a Java program to read a text file \"data.txt\" and count the number of characters, lines and words.",
+      "answer": "import java.io.*; class FileStats { public static void main(String args[]) { int chars = 0, lines = 0, words = 0; boolean inWord = false; try { FileReader fr = new FileReader(\"data.txt\"); int ch; while ((ch = fr.read()) != -1) { chars++; char c = (char) ch; if (c == '\\n') lines++; if (c == ' ' || c == '\\n' || c == '\\t' || c == '\\r') { inWord = false; } else if (!inWord) { inWord = true; words++; } } fr.close(); System.out.println(\"Characters = \" + chars); System.out.println(\"Words = \" + words); System.out.println(\"Lines = \" + lines); } catch (IOException e) { System.out.println(\"Error: \" + e.getMessage()); } } } Each character is read until -1; newline characters count lines, and a new word is counted when a non-space character follows a space or the start.",
+      "explanation": "Use FileReader read() in a loop; handle word boundaries with a flag and count newline characters for lines.",
+      "commonMistake": "Counting every space as a word or forgetting the last line without a newline."
+    },
+    {
+      "id": "isc-11-cs-io-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Write a Java program that searches for a word in \"notes.txt\" and prints whether it was found. Explain one limitation of your method.",
+      "answer": "Program idea: read the entire file into a String using FileReader and a StringBuilder, then use indexOf. import java.io.*; class SearchFile { public static void main(String args[]) { String target = \"exam\"; StringBuilder sb = new StringBuilder(); try { FileReader fr = new FileReader(\"notes.txt\"); int ch; while ((ch = fr.read()) != -1) sb.append((char) ch); fr.close(); String text = sb.toString(); if (text.indexOf(target) != -1) System.out.println(\"Found\"); else System.out.println(\"Not found\"); } catch (IOException e) { System.out.println(\"File error\"); } } } Limitation: indexOf finds the word even inside a larger word, such as \"exam\" inside \"example\". Also it is case-sensitive, so \"Exam\" would not match \"exam\". To search for a whole word, split the text into words with StringTokenizer or split() and compare each word using equalsIgnoreCase(), or search line by line.",
+      "explanation": "Describe reading the file and searching; state the substring and case limitation and how to fix it.",
+      "commonMistake": "Saying indexOf checks whole words; it only checks whether the characters appear anywhere."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 23 December 2026: chapter written for the ISC 2028 Computer Science (868) syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

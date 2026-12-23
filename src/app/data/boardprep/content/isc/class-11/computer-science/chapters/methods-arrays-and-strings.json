@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-cs-methods-arrays-and-strings",
+  "title": "Methods, Constructors, Arrays and Strings",
+  "kind": "computer-science",
+  "tagline": "Methods and constructors, static members, single and double dimensional arrays, searching and sorting, and the String class",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the ISC Class XI Computer Science (868) 2028 syllabus, Units 9 and 10. All explanations, examples, questions and answers were written for this chapter. No textbook, guide or examination paper was copied."
+  },
+  "overview": {
+    "intro": "Methods break a program into small tasks, and constructors set up new objects. Arrays store many values of the same type under one name, and the String class handles text. This chapter covers these tools, including searching and sorting in arrays.",
+    "facts": [
+      {
+        "label": "Section marks",
+        "value": "Part of Section B Java (30 marks) in the 70-mark Paper I."
+      },
+      {
+        "label": "Arrays",
+        "value": "An array index starts at 0 and ends at length - 1."
+      },
+      {
+        "label": "Sorting",
+        "value": "Bubble, selection and insertion sort compare and swap elements; bubble sort compares adjacent pairs."
+      },
+      {
+        "label": "Strings",
+        "value": "String objects are immutable: methods like toUpperCase return a new string and do not change the original."
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Define methods and constructors and explain arguments, static and this.",
+    "Create and traverse single and double dimensional arrays.",
+    "Write linear and binary search, and bubble, selection and insertion sort.",
+    "Use common String methods in programs."
+  ],
+  "learn": [
+    {
+      "id": "methods-constructors-arrays",
+      "title": "Methods, constructors and arrays",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A method is a named block of code that performs a task. Its header gives the return type, name and parameter list, such as int add(int a, int b). The values passed in a call are actual arguments; the variables that receive them are formal arguments. Java passes primitives by value, so changing a parameter inside the method does not change the caller's variable. A static method belongs to the class and can be called without creating an object, such as Math.max(3, 5). A static variable has one copy shared by all objects. The this keyword refers to the current object and is used to tell a data member from a parameter with the same name."
+        },
+        {
+          "type": "paragraph",
+          "text": "A constructor is a special method with the same name as the class and no return type. It runs automatically when an object is created with new and is used to initialise data members. A class can have several constructors with different parameter lists (constructor overloading). A default constructor with no parameters is provided by Java only when no constructor is written."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Single dimensional array: int a[] = new int[5]; or int a[] = {4, 7, 2, 9, 1};. Index runs from 0 to a.length - 1. Accessing a[5] on this array causes ArrayIndexOutOfBoundsException.",
+            "Traversing: for (int i = 0; i < a.length; i++) { sum += a[i]; } adds all elements.",
+            "Double dimensional array: int m[][] = new int[2][3]; has 2 rows and 3 columns. Use nested loops: m[i][j] for row i and column j.",
+            "Linear search: compare the key with each element from index 0. It works on any array and takes up to n comparisons.",
+            "Binary search: works only on a sorted array. Compare the key with the middle element and discard half each time. It takes at most log2(n) comparisons.",
+            "Bubble sort: compare adjacent elements and swap if out of order; after each pass the largest remaining element settles at the end.",
+            "Selection sort: find the smallest element in the remaining unsorted part and swap it with the first unsorted position.",
+            "Insertion sort: take each element and insert it into its correct place in the already sorted part on its left."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Example of bubble sort on {5, 3, 8, 1}: Pass 1: compare 5 and 3, swap -> {3, 5, 8, 1}; compare 5 and 8, no swap; compare 8 and 1, swap -> {3, 5, 1, 8}. Pass 2: 3 and 5 no swap; 5 and 1 swap -> {3, 1, 5, 8}. Pass 3: 3 and 1 swap -> {1, 3, 5, 8}. Sorted."
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "title": "String handling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A String is an object that holds a sequence of characters. Strings can be created as String s = \"Hello\"; or with new String(\"Hello\"). Index positions start at 0. Strings are immutable: once created, the characters cannot be changed, and methods return new strings."
+        },
+        {
+          "type": "table",
+          "caption": "Common String methods",
+          "columns": ["Method", "What it returns", "Example"],
+          "rows": [
+            ["length()", "Number of characters", "\"Hello\".length() = 5"],
+            ["charAt(i)", "Character at index i", "\"Hello\".charAt(1) = 'e'"],
+            ["substring(a, b)", "Characters from a to b-1", "\"Hello\".substring(1, 3) = \"el\""],
+            ["indexOf(ch)", "First index of the character or -1", "\"Hello\".indexOf('l') = 2"],
+            ["compareTo(s2)", "0 if equal, negative or positive by dictionary order", "\"apple\".compareTo(\"banana\") is negative"],
+            ["equals(s2)", "true if contents are exactly equal", "\"Hi\".equals(\"Hi\") = true"],
+            ["toUpperCase() / toLowerCase()", "New string in upper or lower case", "\"Hi\".toUpperCase() = \"HI\""],
+            ["concat(s2) or +", "Joined string", "\"Hi\" + \" there\" = \"Hi there\""],
+            ["trim()", "String without leading and trailing spaces", "\"  hi \".trim() = \"hi\""]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Compare strings with equals(), not with ==. == checks whether two references point to the same object; equals() checks the characters.",
+            "To loop over a string: for (int i = 0; i < s.length(); i++) { char c = s.charAt(i); }.",
+            "Counting vowels: check if c is 'a', 'e', 'i', 'o', 'u' (in both cases) and increase a counter.",
+            "Reversing a string: start from s.length() - 1 down to 0 and add each character to a new string.",
+            "Palindrome check: compare characters from both ends moving inward; if all match, the string is a palindrome."
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Methods have a return type, name and parameters; formal arguments receive actual arguments.",
+    "static methods and variables belong to the class; this refers to the current object.",
+    "A constructor has the class name, no return type and initialises objects; constructors can be overloaded.",
+    "Array index runs from 0 to length - 1; single and double dimensional arrays are created with new.",
+    "Linear search works on any array; binary search needs a sorted array.",
+    "Bubble sort compares adjacent pairs; selection sort picks the smallest; insertion sort builds a sorted part.",
+    "String is immutable; compare contents with equals(), not ==.",
+    "Useful String methods: length, charAt, substring, indexOf, compareTo, toUpperCase, toLowerCase, trim, concat."
+  ],
+  "examFocus": [
+    "Constructor overloading and the this keyword.",
+    "Output and error questions on arrays and index limits.",
+    "Binary search and linear search with a given sorted array.",
+    "Bubble, selection and insertion sort dry runs.",
+    "String method outputs and programs for vowels, reverse, palindrome and word count.",
+    "Difference between == and equals()."
+  ],
+  "vocabulary": [
+    { "word": "Method", "meaning": "A named block of code that performs a task and may return a value." },
+    { "word": "Constructor", "meaning": "A special method that initialises an object when it is created." },
+    { "word": "Constructor overloading", "meaning": "Having multiple constructors with different parameter lists." },
+    { "word": "this", "meaning": "A reference to the current object, used to distinguish members from parameters." },
+    { "word": "Array", "meaning": "A fixed-size collection of elements of the same data type stored under one name." },
+    { "word": "Binary search", "meaning": "A fast search that repeatedly halves a sorted array to find a key." },
+    { "word": "Bubble sort", "meaning": "A sort that repeatedly compares and swaps adjacent elements." },
+    { "word": "Immutable", "meaning": "Cannot be changed after creation; String objects are immutable." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-cs-meth-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The index of the last element of an array a of length 8 is:",
+      "options": ["8", "7", "9", "0"],
+      "correctIndex": 1,
+      "answer": "7",
+      "explanation": "Array indexing starts at 0, so an array of length 8 has indices 0 to 7.",
+      "commonMistake": "Answering 8, which is the length, not a valid index."
+    },
+    {
+      "id": "isc-11-cs-meth-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A constructor in Java:",
+      "options": ["Has a return type int", "Has the same name as the class and no return type", "Must be static", "Cannot take parameters"],
+      "correctIndex": 1,
+      "answer": "Has the same name as the class and no return type",
+      "explanation": "A constructor is called with the class name, has no return type (not even void) and may take parameters.",
+      "commonMistake": "Adding void to a constructor; that turns it into an ordinary method."
+    },
+    {
+      "id": "isc-11-cs-meth-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which search requires the array to be sorted?",
+      "options": ["Linear search", "Binary search", "Sequential search", "Unsorted search"],
+      "correctIndex": 1,
+      "answer": "Binary search",
+      "explanation": "Binary search discards half the array by comparing the key with the middle element, which works only when the array is sorted.",
+      "commonMistake": "Choosing linear search, which works on both sorted and unsorted arrays."
+    },
+    {
+      "id": "isc-11-cs-meth-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What is the output of \"Computer\".substring(2, 5)?",
+      "options": ["mpu", "mput", "put", "ompu"],
+      "correctIndex": 0,
+      "answer": "mpu",
+      "explanation": "substring(2, 5) takes characters at indices 2, 3 and 4: C(0) o(1) m(2) p(3) u(4) t(5), giving \"mpu\". The end index 5 is not included.",
+      "commonMistake": "Including the character at the end index, which gives \"mput\"."
+    },
+    {
+      "id": "isc-11-cs-meth-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which statement correctly compares the contents of two String objects s1 and s2?",
+      "options": ["s1 == s2", "s1.equals(s2)", "s1.compare(s2)", "s1 = s2"],
+      "correctIndex": 1,
+      "answer": "s1.equals(s2)",
+      "explanation": "equals() compares the characters of two strings. == checks whether both references point to the same object.",
+      "commonMistake": "Using ==, which may give false for two different objects with the same text."
+    },
+    {
+      "id": "isc-11-cs-meth-q06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which sorting algorithm repeatedly compares adjacent pairs and swaps them if they are out of order?",
+      "options": ["Selection sort", "Insertion sort", "Bubble sort", "Binary sort"],
+      "correctIndex": 2,
+      "answer": "Bubble sort",
+      "explanation": "Bubble sort moves through the array comparing adjacent elements and swapping them, so large elements 'bubble' to the end.",
+      "commonMistake": "Choosing selection sort, which searches for the smallest element and swaps it into place."
+    },
+    {
+      "id": "isc-11-cs-meth-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the keyword used to refer to the current object in a Java method is ________.",
+      "answer": "this",
+      "explanation": "this refers to the current object and helps tell a data member from a parameter with the same name.",
+      "commonMistake": "Writing 'self', which is used in Python, not Java."
+    },
+    {
+      "id": "isc-11-cs-meth-q08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the array index that is out of range for an array of length n is ________.",
+      "answer": "n",
+      "explanation": "Valid indices are 0 to n - 1. Accessing index n causes an ArrayIndexOutOfBoundsException.",
+      "commonMistake": "Writing n - 1, which is the last valid index."
+    },
+    {
+      "id": "isc-11-cs-meth-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Write a Java method to find the largest element in a single dimensional array of integers.",
+      "answer": "static int largest(int a[]) { int max = a[0]; for (int i = 1; i < a.length; i++) { if (a[i] > max) max = a[i]; } return max; } The method starts with the first element as max, then compares each remaining element. If an element is larger, it becomes the new max. At the end, max holds the largest value. Example: for {4, 9, 2, 7}, max starts at 4, changes to 9 and stays 9.",
+      "explanation": "Initialise max to the first element, loop from index 1 and update when a larger value is found.",
+      "commonMistake": "Starting max at 0, which gives a wrong answer for an array of all negative numbers."
+    },
+    {
+      "id": "isc-11-cs-meth-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain how binary search works on a sorted array with a small example. State how many comparisons it takes for an array of 16 elements in the worst case.",
+      "answer": "Binary search finds the middle index (low + high) / 2 and compares the key with the middle element. If equal, it returns the index. If the key is smaller, it searches the left half (high = mid - 1); if larger, it searches the right half (low = mid + 1). Example: in {2, 4, 6, 8, 10, 12, 14}, searching for 12: mid is index 3 (value 8); 12 is larger, so search indices 4 to 6; mid is index 5 (value 12), found in 2 comparisons. For 16 elements, the worst case is log2(16) = 4 comparisons.",
+      "explanation": "Explain halving the search range and state the logarithmic worst case.",
+      "commonMistake": "Saying binary search works on an unsorted array or that it takes 16 comparisons."
+    },
+    {
+      "id": "isc-11-cs-meth-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Write a Java program to count the number of vowels and consonants in a String entered by the user.",
+      "answer": "Program (using Scanner): import java.util.Scanner; class VowelCount { public static void main(String args[]) { Scanner sc = new Scanner(System.in); System.out.print(\"Enter a word: \"); String s = sc.nextLine().toLowerCase(); int v = 0, c = 0; for (int i = 0; i < s.length(); i++) { char ch = s.charAt(i); if (ch >= 'a' && ch <= 'z') { if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') v++; else c++; } } System.out.println(\"Vowels = \" + v + \", Consonants = \" + c); } } The loop checks each character. First it ignores spaces and other symbols by checking the letter range. Then it tests whether the letter is one of a, e, i, o, u and increases v, otherwise increases c. Example: \"Hello World\" gives vowels = 3 and consonants = 7.",
+      "explanation": "Use toLowerCase, loop over indices, check the letter range and test each vowel.",
+      "commonMistake": "Counting spaces and punctuation as consonants, or using = instead of == in comparisons."
+    },
+    {
+      "id": "isc-11-cs-meth-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A 3 x 3 matrix is stored in a double dimensional array m. Explain how you would find the sum of its diagonal elements and the sum of each row.",
+      "answer": "The main diagonal elements are m[0][0], m[1][1] and m[2][2], so the diagonal sum uses one loop: int d = 0; for (int i = 0; i < 3; i++) d += m[i][i];. In a 3 x 3 matrix, row i and column i give the main diagonal; the other diagonal is m[i][2 - i]. For row sums, use nested loops: for each row i, set rowSum = 0 and add m[i][j] for j = 0 to 2, then print rowSum. Example: rows {1,2,3}, {4,5,6}, {7,8,9} give row sums 6, 15 and 24, and the diagonal sum is 1 + 5 + 9 = 15. The same pattern works for any square matrix of size n by replacing 3 with n and 2 with n - 1.",
+      "explanation": "Use m[i][i] for the main diagonal and a nested loop with a fresh rowSum for each row.",
+      "commonMistake": "Writing m[i][j] with i + j for the main diagonal; the main diagonal has row index equal to column index."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 23 December 2026: chapter written for the ISC 2028 Computer Science (868) syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

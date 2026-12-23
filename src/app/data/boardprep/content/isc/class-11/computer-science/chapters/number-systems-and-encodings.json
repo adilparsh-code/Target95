@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-cs-number-systems-and-encodings",
+  "title": "Number Systems and Character Encodings",
+  "kind": "computer-science",
+  "tagline": "Binary, octal, decimal and hexadecimal numbers, their arithmetic, and ASCII, ISCII and Unicode",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the ISC Class XI Computer Science (868) 2028 syllabus, Units 1 and 2. All explanations, examples, questions and answers were written for this chapter. No textbook, guide or examination paper was copied."
+  },
+  "overview": {
+    "intro": "A computer stores all data as binary digits. To read and work with machine data, we convert between binary, octal, decimal and hexadecimal. We also need encodings such as ASCII, ISCII and Unicode to give every character a number.",
+    "facts": [
+      {
+        "label": "Section marks",
+        "value": "Part of Section A Hardware (25 marks) in the 70-mark Paper I."
+      },
+      {
+        "label": "Bases",
+        "value": "Binary base 2, octal base 8, decimal base 10, hexadecimal base 16."
+      },
+      {
+        "label": "Grouping rule",
+        "value": "Three binary bits make one octal digit; four binary bits make one hexadecimal digit."
+      },
+      {
+        "label": "Encodings",
+        "value": "ASCII uses 7 bits (0-127). ISCII is an 8-bit Indian language encoding. Unicode supports almost all world scripts."
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Convert numbers between binary, octal, decimal and hexadecimal.",
+    "Add, subtract and multiply numbers in different bases.",
+    "Explain 1's and 2's complement subtraction.",
+    "Explain ASCII, ISCII and Unicode and why Unicode is needed."
+  ],
+  "learn": [
+    {
+      "id": "conversions-and-arithmetic",
+      "title": "Number systems, conversions and arithmetic",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A positional number system gives each digit a place value that is a power of the base. In decimal, 425 = 4 x 10^2 + 2 x 10^1 + 5 x 10^0. In binary, 1011 = 1 x 8 + 0 x 4 + 1 x 2 + 1 x 1 = 11 in decimal. Hexadecimal uses digits 0-9 and letters A-F for 10 to 15."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Decimal to binary: divide repeatedly by 2 and read the remainders from bottom to top. Example: 13 / 2 gives remainders 1, 0, 1, 1, so 13 = 1101 in binary.",
+            "Binary to octal: group bits in 3s from the right and convert each group. Example: 110101 = 110 101 = 65 in octal.",
+            "Binary to hexadecimal: group bits in 4s from the right. Example: 11011010 = 1101 1010 = DA in hexadecimal.",
+            "Decimal fraction to binary: multiply the fraction by 2 repeatedly and take the integer part each time. Example: 0.625 x 2 = 1.25 (1), 0.25 x 2 = 0.5 (0), 0.5 x 2 = 1.0 (1), so 0.625 = 0.101 in binary.",
+            "Shortcut through binary: octal and hexadecimal are easy to convert by converting to binary first and then grouping."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Arithmetic rules in different bases",
+          "columns": ["Operation", "Rule", "Example"],
+          "rows": [
+            ["Addition", "Add place by place; carry 1 when a column reaches the base", "Binary: 1011 + 0110 = 10001 (11 + 6 = 17)"],
+            ["Subtraction", "Borrow the base from the next column when a digit is smaller", "Octal: 52 - 17 = 33 (42 - 15 = 27 in decimal)"],
+            ["Multiplication", "Multiply digit by digit and reduce carries in the given base", "Binary: 101 x 11 = 1111 (5 x 3 = 15)"],
+            ["2's complement", "Find 1's complement (flip bits), then add 1; subtract by adding the 2's complement", "+5 in 4 bits = 0101; -5 = 1010 + 1 = 1011"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Computers subtract using complements instead of a separate subtraction circuit. For an n-bit number, 1's complement flips every bit, and 2's complement is 1's complement plus 1. To compute A - B, take the 2's complement of B and add it to A. If the result has an extra carry out of n bits, it is ignored; if the result is negative, it is in 2's complement form and must be converted back."
+        }
+      ]
+    },
+    {
+      "id": "character-encodings",
+      "title": "Character encodings: ASCII, ISCII and Unicode",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A character encoding maps each character to a number that the computer can store. ASCII (American Standard Code for Information Interchange) is a 7-bit code for 128 characters: control characters, English letters, digits and punctuation. For example, 'A' is 65, 'a' is 97, '0' is 48 and a space is 32. Extended ASCII uses 8 bits for 256 characters. ASCII works for English but cannot represent the many characters of Indian and other languages, so different countries made their own codes, causing confusion across systems."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "ISCII (Indian Standard Code for Information Interchange): an 8-bit encoding for Indian scripts. It keeps ASCII for English in the lower part and uses the upper part for Indian language characters, so it can show only a limited range of scripts together.",
+            "Unicode: a universal character set that gives a unique code point to every character in almost all written languages, symbols and emoji. It removes the need for separate encodings and lets one document display many scripts together.",
+            "Java uses Unicode (UTF-16 internally) for its char data type, so Java programs can handle text in many languages. UTF-8 is a common Unicode encoding used on the web.",
+            "More bits per character mean larger storage; Unicode needs more space than ASCII but supports far more characters."
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Base of a number system is the number of digits it uses: binary 2, octal 8, decimal 10, hexadecimal 16.",
+    "Converting decimal to another base uses repeated division; converting to decimal uses place values.",
+    "Group 3 bits for octal and 4 bits for hexadecimal.",
+    "Arithmetic in any base follows the same rules as decimal with carries and borrows of the base value.",
+    "1's complement flips bits; 2's complement adds 1 to the 1's complement.",
+    "To subtract using 2's complement, add the 2's complement of the subtrahend.",
+    "ASCII is 7-bit (128 characters): 'A' = 65, 'a' = 97, '0' = 48.",
+    "ISCII is an 8-bit Indian language standard; Unicode covers almost all scripts and is used by Java."
+  ],
+  "examFocus": [
+    "Convert numbers between bases, including fractional numbers.",
+    "Perform addition, subtraction and multiplication in binary, octal and hexadecimal.",
+    "2's complement subtraction with full working.",
+    "ASCII codes of common characters and bit requirements.",
+    "Difference between ASCII, ISCII and Unicode and the need for Unicode."
+  ],
+  "vocabulary": [
+    { "word": "Base", "meaning": "The number of distinct digits used in a number system." },
+    { "word": "Bit", "meaning": "A binary digit, either 0 or 1." },
+    { "word": "Positional value", "meaning": "The value of a digit based on its position as a power of the base." },
+    { "word": "1's complement", "meaning": "The result of changing every 0 to 1 and every 1 to 0 in a binary number." },
+    { "word": "2's complement", "meaning": "The 1's complement plus 1; used to represent negative numbers and perform subtraction." },
+    { "word": "ASCII", "meaning": "A 7-bit code for English letters, digits, punctuation and control characters." },
+    { "word": "ISCII", "meaning": "An 8-bit standard for encoding Indian language characters." },
+    { "word": "Unicode", "meaning": "A universal character set covering almost all world scripts and symbols." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-cs-num-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The binary number 1110 equals which decimal number?",
+      "options": ["12", "13", "14", "15"],
+      "correctIndex": 2,
+      "answer": "14",
+      "explanation": "1110 = 1 x 8 + 1 x 4 + 1 x 2 + 0 x 1 = 8 + 4 + 2 = 14.",
+      "commonMistake": "Adding 16 for the first bit; the bits from the right are 1, 2, 4 and 8."
+    },
+    {
+      "id": "isc-11-cs-num-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The ASCII code of the character 'A' is:",
+      "options": ["48", "65", "97", "120"],
+      "correctIndex": 1,
+      "answer": "65",
+      "explanation": "In ASCII, capital 'A' is 65, lower-case 'a' is 97 and digit '0' is 48.",
+      "commonMistake": "Selecting 97, which is lower-case 'a'."
+    },
+    {
+      "id": "isc-11-cs-num-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The hexadecimal number 2F equals which decimal number?",
+      "options": ["31", "45", "47", "49"],
+      "correctIndex": 2,
+      "answer": "47",
+      "explanation": "2F = 2 x 16 + F x 1 = 32 + 15 = 47.",
+      "commonMistake": "Reading F as 16 instead of 15."
+    },
+    {
+      "id": "isc-11-cs-num-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "How many binary bits are needed to make one hexadecimal digit?",
+      "options": ["2", "3", "4", "8"],
+      "correctIndex": 2,
+      "answer": "4",
+      "explanation": "One hexadecimal digit represents values 0 to 15, which need 4 bits. One octal digit needs 3 bits.",
+      "commonMistake": "Confusing with octal, where 3 bits make one digit."
+    },
+    {
+      "id": "isc-11-cs-num-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The 2's complement of the 4-bit number 0110 is:",
+      "options": ["1001", "1010", "1011", "1111"],
+      "correctIndex": 1,
+      "answer": "1010",
+      "explanation": "1's complement of 0110 is 1001. Add 1 to get 2's complement: 1010.",
+      "commonMistake": "Giving the 1's complement 1001 and forgetting to add 1."
+    },
+    {
+      "id": "isc-11-cs-num-q06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Why does Java store characters in Unicode instead of ASCII?",
+      "options": ["Unicode uses fewer bits than ASCII", "Unicode can represent characters of most world languages", "Unicode numbers are easier to add", "ASCII is not a standard code"],
+      "correctIndex": 1,
+      "answer": "Unicode can represent characters of most world languages",
+      "explanation": "ASCII handles mainly English, while Unicode gives a code point to characters of almost all scripts, which suits Java's global use.",
+      "commonMistake": "Saying Unicode uses fewer bits; Unicode generally needs more bits than ASCII."
+    },
+    {
+      "id": "isc-11-cs-num-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the decimal number 13 is ________ in binary.",
+      "answer": "1101",
+      "explanation": "13 = 8 + 4 + 1, so in binary it is 1101.",
+      "commonMistake": "Writing 1011, which equals 11."
+    },
+    {
+      "id": "isc-11-cs-num-q08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: an 8-bit encoding created for Indian languages is called ________.",
+      "answer": "ISCII",
+      "explanation": "ISCII stands for Indian Standard Code for Information Interchange and supports Indian scripts in 8 bits.",
+      "commonMistake": "Writing ASCII, which is mainly for English characters."
+    },
+    {
+      "id": "isc-11-cs-num-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Convert the decimal number 45 to binary and then to octal and hexadecimal.",
+      "answer": "45 / 2 = 22 remainder 1; 22 / 2 = 11 remainder 0; 11 / 2 = 5 remainder 1; 5 / 2 = 2 remainder 1; 2 / 2 = 1 remainder 0; 1 / 2 = 0 remainder 1. Reading from bottom to top: 101101 in binary. Grouping bits in 3s from the right: 101 101 = 55 in octal. Grouping bits in 4s: 0010 1101 = 2D in hexadecimal.",
+      "explanation": "Show the division steps and then group bits by 3 for octal and by 4 for hexadecimal.",
+      "commonMistake": "Reading the remainders from top to bottom, which reverses the bits."
+    },
+    {
+      "id": "isc-11-cs-num-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain why ASCII is not enough for Indian languages and how ISCII and Unicode solve the problem.",
+      "answer": "ASCII is a 7-bit code for only 128 characters, mostly English letters, digits and punctuation, so it cannot represent the many characters of Indian scripts. ISCII was created as an 8-bit Indian standard that keeps ASCII for English and uses the upper part for Indian language characters, but it can show only limited scripts at a time. Unicode gives a unique code point to almost every character in all major languages and symbols, so one document can show English and Indian scripts together. Java uses Unicode for its char type.",
+      "explanation": "Mention the 7-bit limit of ASCII, the 8-bit Indian scope of ISCII and the universal coverage of Unicode.",
+      "commonMistake": "Saying ISCII is Unicode; they are different standards."
+    },
+    {
+      "id": "isc-11-cs-num-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Perform binary addition, subtraction and multiplication for 1011 and 0110, showing the working.",
+      "answer": "Addition: 1011 (11) + 0110 (6). Bit by bit from the right: 1+0=1; 1+1=0 carry 1; 0+1+1=0 carry 1; 1+0+1=0 carry 1; carry 1 gives 10001 (17). Subtraction: 1011 - 0110. From the right, 1-0=1; 1-1=0; 0-1 needs a borrow, so 10-1=1 and the next column becomes 0; 0-0=0. Result: 0101 (5). Multiplication: 1011 x 0110 = 1011 x (100 + 10) = 101100 + 10110. Adding: 101100 + 10110 = 1000010 (66 = 11 x 6).",
+      "explanation": "Align digits on the right, show carries and borrows in base 2 and check the answer in decimal.",
+      "commonMistake": "Using decimal carry values such as 2 or 3 instead of carrying 1 in base 2."
+    },
+    {
+      "id": "isc-11-cs-num-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Subtract 7 from 5 using 4-bit 2's complement arithmetic. Show the steps and state whether the result is negative.",
+      "answer": "5 in 4-bit binary is 0101. 7 is 0111. 1's complement of 7 = 1000. 2's complement of 7 = 1000 + 1 = 1001. Add 0101 + 1001 = 1110. There is no carry out of the 4th bit, which means the result is negative and is in 2's complement form. To find the magnitude, take the 2's complement of 1110: 1's complement = 0001, add 1 = 0010, which is 2. So the result is -2, and indeed 5 - 7 = -2. If there had been a carry out, the result would be positive and the carry would be ignored.",
+      "explanation": "Add the 2's complement of the subtrahend; no carry out means a negative result, which must be converted back to magnitude.",
+      "commonMistake": "Treating 1110 as +14 in decimal instead of a negative 2's complement number."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 23 December 2026: chapter written for the ISC 2028 Computer Science (868) syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

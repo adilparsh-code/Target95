@@ -87,35 +87,43 @@ export function gradeStudentBotAnswers(context, questions, answers) {
     const raw = answers[String(publicQuestion.id)];
     const userAnswer = typeof raw === "string" ? raw.slice(0, 5000).trim() : "";
     const key = source.correctAnswer ?? source.answer;
-    const correct = Boolean(userAnswer) && evaluateMockTestAnswer({ ...source, answer: key }, userAnswer);
+    const type = String(source.type || source.questionType || "").toLowerCase();
+    const objectivelyScorable = ["mcq", "output", "true-false", "assertion-reason"].includes(type);
+    const correct = objectivelyScorable && Boolean(userAnswer) && evaluateMockTestAnswer({ ...source, answer: key }, userAnswer);
     const marks = Number(source.marks) > 0 ? Number(source.marks) : 1;
     return {
       questionId: String(publicQuestion.id),
       userAnswer: userAnswer || "No answer",
-      isCorrect: correct,
+      isCorrect: objectivelyScorable ? correct : null,
+      scoringStatus: objectivelyScorable ? "auto_scored" : userAnswer ? "teacher_review_required" : "unanswered",
       marks,
-      marksAwarded: correct ? marks : 0,
+      marksAwarded: objectivelyScorable && correct ? marks : 0,
       explanation: String(source.explanation || ""),
-      correctAnswer: String(key ?? ""),
+      correctAnswer: objectivelyScorable ? String(key ?? "") : "",
     };
   });
 
   const totalMarks = review.reduce((sum, item) => sum + item.marks, 0);
   const marksObtained = review.reduce((sum, item) => sum + item.marksAwarded, 0);
-  const correctCount = review.filter((item) => item.isCorrect).length;
+  const correctCount = review.filter((item) => item.isCorrect === true).length;
   const unansweredCount = review.filter((item) => item.userAnswer === "No answer").length;
+  const teacherReviewCount = review.filter((item) => item.scoringStatus === "teacher_review_required").length;
+  const autoScoredCount = review.filter((item) => item.scoringStatus === "auto_scored").length;
+  const wrongCount = review.filter((item) => item.isCorrect === false).length;
   const totalQuestions = review.length;
   return {
     review,
     totalQuestions,
+    autoScoredCount,
+    teacherReviewCount,
     correctCount,
-    wrongCount: totalQuestions - correctCount - unansweredCount,
+    wrongCount,
     unansweredCount,
     marksObtained,
     totalMarks,
     percentage: totalMarks ? Math.round((marksObtained / totalMarks) * 100) : 0,
-    accuracy: totalQuestions - unansweredCount
-      ? Math.round((correctCount / (totalQuestions - unansweredCount)) * 100)
+    accuracy: autoScoredCount
+      ? Math.round((correctCount / autoScoredCount) * 100)
       : 0,
   };
 }

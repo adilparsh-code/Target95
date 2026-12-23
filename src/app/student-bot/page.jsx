@@ -62,7 +62,7 @@ function StudentBotContent() {
     ].filter(Boolean).join("\n\n").slice(-1900);
     const response = await fetch("/api/ai-tutor", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "x-target95-student-bot": "1" },
       credentials: "same-origin",
       body: JSON.stringify({
         question: contextualQuestion,

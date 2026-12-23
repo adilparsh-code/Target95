@@ -11,11 +11,13 @@ import {
   parseAITutorRequest,
   resolveAITutorModel,
 } from "@/lib/aiTutorSafety.mjs";
+import { createCircuitBreaker } from "@/lib/aiTutorCircuitBreaker.mjs";
 import { consumeGlobalBudget, resolveGlobalDailyLimit } from "@/lib/aiTutorGlobalBudget.mjs";
 
 export const runtime = "nodejs";
 
 const RATE_WINDOW_MS = 60 * 60 * 1000;
+const providerBreaker = createCircuitBreaker();
 
 async function isRateLimited(uid, limit) {
   const db = getAdminDb();
@@ -174,6 +176,13 @@ export async function POST(request) {
     );
   }
 
+  if (providerBreaker.isOpen()) {
+    return NextResponse.json(
+      { ok: false, status: "ai_error", error: "The AI Tutor is recovering from a provider problem. Please try again in a moment." },
+      { status: 503 }
+    );
+  }
+
   let withinBudget;
   try {
     withinBudget = await consumeGlobalBudget({
@@ -196,6 +205,7 @@ export async function POST(request) {
 
   try {
     const aiResponse = await callOpenAI(buildPrompt(input));
+    providerBreaker.recordSuccess();
     return NextResponse.json({ ok: true, status: "ok", response: aiResponse });
   } catch (error) {
     if (error instanceof AITutorConfigError) {
@@ -208,6 +218,7 @@ export async function POST(request) {
     const providerError = error instanceof AITutorProviderError
       ? error
       : new AITutorProviderError("AI Tutor provider failed.", 502);
+    providerBreaker.recordFailure();
     console.error("AI Tutor provider failure:", { code: providerError.code, status: providerError.status });
     return NextResponse.json(
       { ok: false, status: "ai_error", error: "The AI Tutor could not answer right now. Please try again in a moment." },

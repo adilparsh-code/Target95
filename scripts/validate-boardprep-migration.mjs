@@ -16,7 +16,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // Political Science), ISC XII Chemistry, and the Mathematics, Physics and
 // Chemistry updates from main, and ICSE X English (18 chapters, 189 questions)
 // published for the 2028 syllabus.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 466, questions: 6421 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 506, questions: 6901 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

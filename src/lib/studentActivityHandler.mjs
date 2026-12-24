@@ -11,11 +11,12 @@ const jsonResponse = (body, status = 200) => new Response(JSON.stringify(body), 
 });
 
 export function createActivityHandler({
-  getDb = getAdminDb,
-  getAuth = getAdminAuth,
-  verifySession = verifyActiveSession,
+  getDb,
+  getAuth,
+  verifySession,
   now = () => Date.now(),
   retentionMs = ACTIVITY_RETENTION_MS,
+  jsonResponse = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }),
 } = {}) {
   return async function POST(request) {
     try {

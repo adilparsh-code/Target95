@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-revision-control-and-input",
+  "slug": "revision-control-and-input",
+  "title": "Revision: Data Processing, Math Methods and Control Flow",
+  "kind": "computer-applications",
+  "tagline": "Scanner input, the Math class, branching and loops revised for Class X",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 1: Revision of Class IX Syllabus, items on data processing, Mathematical Library Methods, conditional and looping statements)."
+  },
+  "overview": {
+    "intro": "A program becomes useful when it takes input, takes decisions and repeats work. This revision chapter covers reading values with Scanner, using the Math class, choosing between if-else and switch, and selecting the right loop. These same tools appear inside every Class X array, string and class program.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 1: Revision of Class IX Syllabus (data processing, Math library methods, conditional statements, loops, nested loops)" },
+      { "label": "Input", "value": "Scanner sc = new Scanner(System.in); read with nextInt(), nextDouble(), nextLine()" },
+      { "label": "Math methods", "value": "Math.sqrt, Math.pow, Math.abs, Math.ceil, Math.floor, Math.round, Math.random" },
+      { "label": "Loop choice", "value": "for when the count is known; while when it is not; do-while runs at least once" },
+      { "label": "switch rule", "value": "Each case needs break to stop fall-through; default handles the rest" }
+    ]
+  },
+  "learningOutcomes": [
+    "Read numbers, words and lines from the keyboard with the Scanner class.",
+    "Use the common Math library methods and state the return type of each.",
+    "Choose between if-else, else-if ladder and switch for a decision problem.",
+    "Write count-controlled and condition-controlled loops, including nested for loops."
+  ],
+  "learn": [
+    {
+      "id": "input-and-math",
+      "title": "Input with Scanner and the Math class",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Scanner class reads keyboard input. It is created as Scanner sc = new Scanner(System.in); and needs import java.util.Scanner; at the top of the file. The method nextInt() reads a whole number, nextDouble() reads a decimal value, next() reads one word and nextLine() reads the rest of the line. A common trap is mixing nextInt() and nextLine(): nextInt() leaves the Enter key in the buffer, so a following nextLine() may return an empty string unless the leftover newline is cleared with an extra nextLine() call."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Math class supplies ready-made mathematical methods, called as Math.methodName(arguments). Math.sqrt(x) returns a double square root, Math.pow(a, b) returns a double, Math.abs(x) returns the same type's absolute value, Math.ceil(x) rounds up to the next whole double, Math.floor(x) rounds down and Math.round(x) rounds to the nearest whole number. Math.random() returns a double between 0.0 and less than 1.0. For an integer from 1 to n, use (int)(Math.random() * n) + 1."
+        },
+        {
+          "type": "table",
+          "caption": "Common Math methods and results",
+          "columns": ["Call", "Result", "Return type"],
+          "rows": [
+            ["Math.sqrt(81)", "9.0", "double"],
+            ["Math.pow(2, 5)", "32.0", "double"],
+            ["Math.ceil(4.2)", "5.0", "double"],
+            ["Math.floor(4.8)", "4.0", "double"],
+            ["Math.round(4.5)", "5", "long"],
+            ["Math.abs(-7)", "7", "int"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decisions-and-loops",
+      "title": "Decisions, loops and nested loops",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An if statement runs a block only when a boolean condition is true. An if-else chooses between two paths, and an else-if ladder checks conditions from top to bottom and stops at the first true one. A switch statement compares one integer, char or String value against case labels; break stops execution from falling into the next case, and default runs when no case matches. For a range test such as marks between 60 and 74, use if-else, because switch matches single exact values."
+        },
+        {
+          "type": "paragraph",
+          "text": "A for loop is best when the number of repetitions is known: for (int i = 1; i <= 5; i++). A while loop tests the condition before each turn and may run zero times. A do-while loop tests after the body and therefore runs at least once. A nested loop places one loop inside another; the inner loop finishes completely for each single turn of the outer loop. This is how row-and-column patterns and multiplication tables are printed."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "import java.util.Scanner;", "note": "Import statement needed before using Scanner." },
+            { "text": "Scanner sc = new Scanner(System.in); int age = sc.nextInt();", "note": "Reads one whole number typed by the user." },
+            { "text": "for (int i = 1; i <= 3; i++) { for (int j = 1; j <= 2; j++) System.out.print(\"* \"); System.out.println(); }", "note": "Prints three rows, each with two stars, because the inner loop runs fully for each outer turn." }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Scanner reads input; import java.util.Scanner; is required.",
+    "nextInt() leaves a newline, so an extra nextLine() may be needed after it.",
+    "Math.sqrt and Math.pow return double; Math.round returns long.",
+    "An else-if ladder stops at the first true condition.",
+    "switch works on exact values and needs break; default is optional but useful.",
+    "do-while always runs at least once; while may run zero times.",
+    "A nested loop runs the inner loop fully for every turn of the outer loop."
+  ],
+  "examFocus": [
+    "Output of short loop and nested-loop programs.",
+    "Difference between while and do-while.",
+    "Choosing if-else or switch for a given problem.",
+    "Return types of Math methods.",
+    "Scanner input and the newline buffer problem."
+  ],
+  "vocabulary": [
+    { "word": "Scanner", "meaning": "A library class in java.util used to read keyboard input." },
+    { "word": "Buffered input", "meaning": "Input that waits in memory until a program reads it." },
+    { "word": "Entry-controlled loop", "meaning": "A loop whose condition is checked before the body; for and while." },
+    { "word": "Exit-controlled loop", "meaning": "A loop whose condition is checked after the body; do-while." },
+    { "word": "Fall-through", "meaning": "Execution continuing into the next switch case when break is missing." },
+    { "word": "Nested loop", "meaning": "A loop placed inside another loop." },
+    { "word": "Return type", "meaning": "The type of value a method gives back." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-rev2-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which import statement is needed to use the Scanner class?", "options": ["import java.io.Scanner;", "import java.util.Scanner;", "import java.Scanner.*;", "No import is needed"], "correctIndex": 1, "answer": "import java.util.Scanner;", "explanation": "Scanner belongs to the java.util package, so the import statement must name java.util.Scanner.", "commonMistake": "Writing java.io instead of java.util." },
+    { "id": "icse-10-ca-q-rev2-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What does Math.ceil(3.2) return?", "options": ["3.0", "4.0", "3", "4"], "correctIndex": 1, "answer": "4.0", "explanation": "Math.ceil rounds upward to the next whole value and returns a double, so 3.2 becomes 4.0.", "commonMistake": "Writing 4 without the decimal point; the return type is double." },
+    { "id": "icse-10-ca-q-rev2-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which loop is guaranteed to execute its body at least once?", "options": ["for", "while", "do-while", "switch"], "correctIndex": 2, "answer": "do-while", "explanation": "A do-while loop runs its body first and checks the condition at the end, so it always executes at least one time. switch is a selection statement, not a loop.", "commonMistake": "Choosing while; while checks the condition first and may run zero times." },
+    { "id": "icse-10-ca-q-rev2-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What happens in a switch statement if break is missing after a matching case?", "options": ["A compile error occurs", "The switch ends at once", "Execution continues into the next case", "The default case runs first"], "correctIndex": 2, "answer": "Execution continues into the next case", "explanation": "Without break, control falls through into the following case statements until a break or the end of the switch is reached.", "commonMistake": "Thinking the matching case ends automatically; Java does not stop without break." },
+    { "id": "icse-10-ca-q-rev2-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "How many times does the inner statement print in: for (int i = 1; i <= 4; i++) for (int j = 1; j <= 3; j++) System.out.print(\"*\");?", "options": ["4", "7", "12", "3"], "correctIndex": 2, "answer": "12", "explanation": "The inner loop runs 3 times for each of the 4 turns of the outer loop, so the total is 4 × 3 = 12.", "commonMistake": "Adding 4 + 3 = 7 instead of multiplying." },
+    { "id": "icse-10-ca-q-rev2-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "Which expression gives a random integer from 1 to 10 inclusive?", "options": ["(int) Math.random() * 10", "(int) (Math.random() * 10)", "(int) (Math.random() * 10) + 1", "(int) (Math.random() * 11) - 1"], "correctIndex": 2, "answer": "(int) (Math.random() * 10) + 1", "explanation": "Math.random() * 10 is between 0.0 and less than 10.0; casting to int gives 0 to 9, and adding 1 gives 1 to 10 inclusive.", "commonMistake": "Forgetting the + 1, which gives 0 to 9, or using 11, which can give 11." },
+    { "id": "icse-10-ca-q-rev2-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the method ________ reads a whole number typed by the user through Scanner.", "answer": "nextInt()", "explanation": "nextInt() reads the next integer token from the keyboard. nextDouble() reads a decimal value and nextLine() reads a whole line.", "commonMistake": "Writing nextInteger(); the method name is nextInt()." },
+    { "id": "icse-10-ca-q-rev2-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: in a switch statement, the ________ label runs when no case matches.", "answer": "default", "explanation": "The default label is optional and runs only when none of the case values matches the switch expression.", "commonMistake": "Writing 'else'; else belongs to if, not switch." },
+    { "id": "icse-10-ca-q-rev2-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Difference between while and do-while loops with an example.", "answer": "A while loop is entry-controlled: it checks the condition before running the body, so the body may run zero times. A do-while loop is exit-controlled: it runs the body once and then checks the condition, so the body always runs at least once. For example, with int x = 5; while (x < 5) { ... } the body does not run, but do { ... } while (x < 5); runs the body once. A semicolon is needed after the while condition in do-while.", "explanation": "State entry-controlled versus exit-controlled, give an example where the condition is false at the start, and mention the semicolon.", "commonMistake": "Saying both loops run the same number of times, or forgetting the semicolon in do-while." },
+    { "id": "icse-10-ca-q-rev2-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Why might nextLine() return an empty string just after nextInt()? How do you fix it?", "answer": "When the user types a number and presses Enter, nextInt() reads only the number and leaves the Enter character in the input buffer. The following nextLine() then reads that leftover newline and returns an empty string. To fix it, call sc.nextLine() once extra after nextInt() to clear the leftover newline, and then call nextLine() again to read the actual line of text.", "explanation": "Explain the leftover newline in the buffer and give the extra nextLine() fix.", "commonMistake": "Saying nextInt() reads the newline; it stops before it." },
+    { "id": "icse-10-ca-q-rev2-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain any five Math library methods with their return values and one example each.", "answer": "Math.sqrt(x) returns the square root as a double: Math.sqrt(64) gives 8.0. Math.pow(a, b) returns a raised to b as a double: Math.pow(3, 4) gives 81.0. Math.abs(x) returns the absolute value with the same type: Math.abs(-12) gives 12. Math.ceil(x) rounds up to the next whole double: Math.ceil(2.1) gives 3.0. Math.floor(x) rounds down to the lower whole double: Math.floor(2.9) gives 2.0. Math.round(x) rounds to the nearest whole number and returns a long: Math.round(2.5) gives 3. It is important to remember that these methods are called with the class name Math and a dot, because they are static methods.", "explanation": "Name each method, state its return type, and give a correct example.", "commonMistake": "Saying ceil and floor return int; they return double." },
+    { "id": "icse-10-ca-q-rev2-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "For assigning grades A to E to marks out of 100, would you choose a switch statement or an else-if ladder? Give reasons.", "answer": "An else-if ladder is the better choice. Grades depend on ranges such as 90 and above, 75 to 89, 60 to 74 and so on. A switch statement compares one value with exact case labels, so it cannot directly test a range like marks >= 75 && marks <= 89. An else-if ladder checks each range from top to bottom and runs the first true branch. Using switch would need a long list of every single mark from 0 to 100, which is impractical. Therefore ranges call for an else-if ladder, while exact values such as a menu number 1, 2 or 3 suit switch.", "explanation": "State that switch handles exact values only, while else-if can test ranges and conditions.", "commonMistake": "Choosing switch without explaining how ranges would be checked." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 1); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

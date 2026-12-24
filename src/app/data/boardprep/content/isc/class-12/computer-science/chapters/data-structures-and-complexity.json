@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-cs-data-structures-and-complexity",
+  "title": "Binary Trees, Complexity and Big O",
+  "kind": "computer-science",
+  "tagline": "Tree terminology and traversals conceptually, and how Big O measures algorithm growth",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Product names mentioned are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material.",
+    "boardprep": "Original Target95 study material for ISC Class XII Computer Science (868), 2028 syllabus Section C: Data Structures (binary trees, conceptual only) and Complexity and Big O notation."
+  },
+  "overview": {
+    "intro": "A binary tree is a data structure in which each node has at most two children. The 2028 syllabus keeps binary trees as a conceptual topic: terminology and traversals, without coding a tree. This chapter also covers complexity and Big O notation, which describe how the running time or memory of an algorithm grows with input size.",
+    "facts": [
+      { "label": "Syllabus", "value": "Section C: Data Structures (binary trees only, conceptual) and Complexity and Big O notation" },
+      { "label": "Tree terms", "value": "Root, internal node, leaf/external node, parent, child, sibling, degree, height, depth, level, size and subtree" },
+      { "label": "Traversals", "value": "Pre-order: root, left, right; in-order: left, root, right; post-order: left, right, root" },
+      { "label": "Binary tree", "value": "A tree in which every node has at most two children" },
+      { "label": "Big O", "value": "Describes the upper bound of an algorithm's growth as input size n increases" },
+      { "label": "Common orders", "value": "O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n), O(n²) quadratic, O(2ⁿ) exponential" }
+    ]
+  },
+  "learningOutcomes": [
+    "Define and identify the parts of a binary tree: root, leaves, siblings, degree, height, depth and size.",
+    "Write the pre-order, in-order and post-order traversal of a given binary tree.",
+    "Explain what Big O notation measures and rank common orders of growth.",
+    "Find the Big O time complexity of simple loops and searching/sorting algorithms."
+  ],
+  "learn": [
+    {
+      "id": "binary-trees",
+      "title": "Binary trees and traversals",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A tree is a connected structure of nodes with no cycles, with one top node called the root. In a binary tree each node has at most two children, called the left child and right child. The root is the top node. A leaf or external node has no children; an internal node has at least one child. Parent, child and sibling describe relationships: a node's parent is the node immediately above it, and children of the same parent are siblings. The degree of a node is its number of children (0, 1 or 2 in a binary tree); the degree of a tree is the maximum degree, which is 2. The level of the root is 0 and each child's level is one more than its parent's. Depth of a node is the number of edges from the root to that node; height of a tree is the number of edges on the longest path from root to a leaf. Size is the total number of nodes, and a subtree is any node together with all its descendants."
+        },
+        {
+          "type": "paragraph",
+          "text": "Traversal means visiting every node once in a systematic order. Pre-order visits root first, then the left subtree, then the right subtree. In-order visits the left subtree, then the root, then the right subtree; for a binary search tree this gives sorted order. Post-order visits the left subtree, then the right subtree, then the root. For the tree with root A, left child B and right child C, pre-order is A B C, in-order is B A C and post-order is B C A."
+        }
+      ]
+    },
+    {
+      "id": "complexity-big-o",
+      "title": "Complexity and Big O notation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Complexity measures how the time or memory needed by an algorithm grows as input size n grows. Big O notation gives an upper bound on this growth, ignoring constant factors and small terms. For example, 3n² + 5n + 2 is O(n²) because n² dominates as n becomes large. O(1) means constant time regardless of n, such as reading an array element a[i]. O(log n) means logarithmic growth, as in binary search, where the range halves each step. O(n) means linear growth, as in one loop over n elements. O(n log n) appears in efficient sorting such as merge sort. O(n²) appears in nested loops, such as bubble and selection sort. O(2ⁿ) exponential growth is very slow for large n, as in naive recursive Fibonacci."
+        },
+        {
+          "type": "paragraph",
+          "text": "Big O looks at the worst-case number of basic operations. For code with two separate loops, one of n steps and one of n steps, the total is O(n + n) = O(n), not O(n²). For nested loops each running n times, it is O(n²). Space complexity is described in the same way but counts memory used. Selection sort, bubble sort and insertion sort all take O(n²) time in the worst average case, while binary search takes O(log n) time on a sorted array."
+        },
+        {
+          "type": "table",
+          "caption": "Common Big O orders from fastest growth to slowest",
+          "columns": ["Big O", "Name", "Example"],
+          "rows": [
+            ["O(1)", "Constant", "Access a[0], stack push/pop"],
+            ["O(log n)", "Logarithmic", "Binary search"],
+            ["O(n)", "Linear", "Linear search, one loop over n elements"],
+            ["O(n log n)", "Linearithmic", "Merge sort"],
+            ["O(n²)", "Quadratic", "Bubble sort, selection sort, nested loops"],
+            ["O(2ⁿ)", "Exponential", "Naive recursive Fibonacci"]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A binary tree has at most two children per node.",
+    "Root is the top node; leaves have no children; internal nodes have children.",
+    "Degree is the number of children of a node; a binary tree has degree at most 2.",
+    "Level of root is 0; depth counts edges from root; height is the longest root-to-leaf path.",
+    "Size is the number of nodes; a subtree is a node with all its descendants.",
+    "Pre-order: root, left, right; in-order: left, root, right; post-order: left, right, root.",
+    "Big O describes the upper bound of growth of time or memory with input size.",
+    "Common orders: O(1), O(log n), O(n), O(n log n), O(n²), O(2ⁿ)."
+  ],
+  "examFocus": [
+    "Identifying root, leaves, internal nodes, siblings and degree from a tree diagram.",
+    "Finding height, depth and size of a tree.",
+    "Writing the three traversals of a given binary tree.",
+    "Explaining Big O notation and ranking order of growth.",
+    "Finding time complexity of short code snippets."
+  ],
+  "vocabulary": [
+    { "word": "Root", "meaning": "The top node of a tree, with no parent." },
+    { "word": "Leaf", "meaning": "A node with no children." },
+    { "word": "Internal node", "meaning": "A node that has at least one child." },
+    { "word": "Sibling", "meaning": "Nodes that share the same parent." },
+    { "word": "Degree", "meaning": "The number of children of a node." },
+    { "word": "Height", "meaning": "The number of edges on the longest path from root to a leaf." },
+    { "word": "Subtree", "meaning": "A node together with all its descendants." },
+    { "word": "Traversal", "meaning": "Visiting every node of a tree once in a defined order." },
+    { "word": "Big O", "meaning": "Notation that describes the upper bound of an algorithm's growth." }
+  ],
+  "questions": [
+    { "id": "isc-12-cs-q-tree-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "In a binary tree, what is the maximum number of children a node can have?", "options": ["1", "2", "3", "Unlimited"], "correctIndex": 1, "answer": "2", "explanation": "By definition, each node in a binary tree has at most two children, called left child and right child.", "commonMistake": "Confusing a binary tree with a general tree, where degree can be more than 2." },
+    { "id": "isc-12-cs-q-tree-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which traversal visits left subtree, then root, then right subtree?", "options": ["Pre-order", "In-order", "Post-order", "Level-order"], "correctIndex": 1, "answer": "In-order", "explanation": "In-order traversal visits left, root, right. Pre-order visits root first and post-order visits root last.", "commonMistake": "Mixing in-order with pre-order." },
+    { "id": "isc-12-cs-q-tree-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the worst-case time complexity of binary search on a sorted array of n elements?", "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "correctIndex": 1, "answer": "O(log n)", "explanation": "Binary search halves the search range at each step, so the number of comparisons grows logarithmically, O(log n).", "commonMistake": "Choosing O(n); that is linear search." },
+    { "id": "isc-12-cs-q-tree-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "For a tree with root A, left child B (whose children are D and E) and right child C, what is the in-order traversal?", "options": ["A B D E C", "D B E A C", "D E B C A", "A B C D E"], "correctIndex": 1, "answer": "D B E A C", "explanation": "In-order visits left subtree of A first: in-order of B gives D, B, E; then root A; then right subtree C. The result is D B E A C.", "commonMistake": "Writing pre-order A B D E C, which visits the root first." },
+    { "id": "isc-12-cs-q-tree-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the Big O of a single loop that runs n times?", "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"], "correctIndex": 2, "answer": "O(n)", "explanation": "A loop running n times performs a constant amount of work per turn, so its time grows linearly, O(n).", "commonMistake": "Choosing O(n²) for any loop; only nested loops give n²." },
+    { "id": "isc-12-cs-q-tree-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "What is the time complexity of two separate loops, first n times and then n times?", "options": ["O(n²)", "O(n)", "O(2ⁿ)", "O(log n)"], "correctIndex": 1, "answer": "O(n)", "explanation": "The work is n + n = 2n, and constant 2 is ignored in Big O, so the complexity is O(n). Only nested loops would give O(n²).", "commonMistake": "Adding complexities as n × n; separate loops add, not multiply." },
+    { "id": "isc-12-cs-q-tree-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a node with no children is called a ________ or external node.", "answer": "leaf", "explanation": "A leaf has degree 0. An internal node has at least one child.", "commonMistake": "Writing 'root'; the root may or may not be a leaf." },
+    { "id": "isc-12-cs-q-tree-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: bubble sort has worst-case time complexity O(________).", "answer": "n²", "explanation": "Bubble sort uses nested passes and comparisons, so its worst-case time complexity is O(n²).", "commonMistake": "Writing O(n log n); that is merge sort, not bubble sort." },
+    { "id": "isc-12-cs-q-tree-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Explain root, leaf, degree, height and size of a binary tree.", "answer": "The root is the top node with no parent. A leaf is a node with no children. The degree of a node is the number of children it has; in a binary tree it is 0, 1 or 2. The height of a tree is the number of edges on the longest path from the root to a leaf. The size is the total number of nodes in the tree. For example, in a tree A at root with children B and C, A has degree 2, B and C are leaves (degree 0), the height is 1 and the size is 3.", "explanation": "Define each term and give one consistent example.", "commonMistake": "Counting height as nodes instead of edges, or confusing degree with size." },
+    { "id": "isc-12-cs-q-tree-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write the pre-order and post-order traversals of the tree: root A, left child B with children D and E, right child C.", "answer": "Pre-order visits root, left subtree, then right subtree. Root A is visited first; for the left subtree of B, B is visited then its left child D then right child E; then the right child C. So pre-order is A B D E C. Post-order visits left subtree, right subtree, then root. Left subtree B gives D E B, then right subtree C, then root A. So post-order is D E B C A.", "explanation": "Apply root-left-right for pre-order and left-right-root for post-order.", "commonMistake": "Mixing the two orders, for example writing D B E A C, which is in-order." },
+    { "id": "isc-12-cs-q-tree-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain Big O notation and rank O(1), O(log n), O(n), O(n log n), O(n²) and O(2ⁿ) with examples.", "answer": "Big O notation describes how the running time or memory of an algorithm grows as input size n increases. It gives an upper bound and ignores constants and smaller terms, so 2n + 5 is O(n). O(1) is constant time, independent of n, as in accessing a[0] or pushing to a stack. O(log n) is logarithmic: the work grows very slowly, as in binary search, which halves the range each step. O(n) is linear, as in linear search or one loop over n elements. O(n log n) is linearithmic, as in merge sort. O(n²) is quadratic, as in bubble sort, selection sort and nested loops of n. O(2ⁿ) is exponential, as in naive recursive Fibonacci, and becomes impractical quickly. In order of increasing growth: O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ).", "explanation": "Define Big O, give examples for each order and state the ranking.", "commonMistake": "Saying O(log n) grows faster than O(n); logarithmic growth is slower." },
+    { "id": "isc-12-cs-q-tree-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "An algorithm uses nested loops: for i from 1 to n, for j from 1 to n, do one addition. Another uses binary search on a sorted array of 1,048,576 elements. Compare their complexities in Big O and explain which is better for large n.", "answer": "The nested loops run the inner addition n times for each of n outer turns, so the work is n × n = n², giving O(n²). Binary search halves the range each step, so on 2²⁰ = 1,048,576 elements it needs at most about 20 comparisons, giving O(log n). For large n, O(log n) is far better: at n = 1,048,576, quadratic work is about 1.1 × 10¹² additions while binary search needs only about 20 comparisons. Big O ignores constants, so the comparison is about growth, not exact timings. Binary search does have a condition: the array must be sorted first, and if sorting is needed, sorting adds O(n log n) time. Still, once data is sorted, binary search is clearly superior for large n.", "explanation": "Derive O(n²) and O(log n), compare at 2²⁰ and mention the sorted-array requirement.", "commonMistake": "Comparing exact counts while ignoring that Big O measures growth; also forgetting binary search needs a sorted array." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ISC Class XII Computer Science syllabus (Section C: Binary Trees and Big O); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

@@ -5,13 +5,13 @@
   "classSlug": "class-10",
   "subjectSlug": "biology",
   "title": "Biology",
-  "description": "ICSE Class X Biology: one theory paper of 2 hours carrying 80 marks (Section I 40 compulsory, Section II choose 4 of 6) plus 20 marks internal assessment of practical work.",
+  "description": "ICSE Class X Biology (Science Paper 3, code 52) for the 2028 syllabus: one theory paper of 2 hours for 80 marks plus Internal Assessment of practical work for 20 marks. Notes cover all six units and the practical list. These notes were prepared with AI help and have not been checked by a biology teacher, so confirm any doubtful point with your textbook or teacher.",
   "syllabusBaselines": [
     {
-      "examYear": 2027,
-      "status": "official-reported",
-      "source": "CISCE, ICSE Examination Year 2027 Regulations and Syllabuses - Biology (www.cisce.org), corroborated by Oswal Publishers' 2026-27 reproduction.",
-      "note": "Based on the CISCE ICSE Examination Year 2027 Regulations and Syllabuses page for Biology (www.cisce.org), corroborated by Oswal Publishers' 2026-27 reproduction. The primary CISCE document was not retained or directly re-verified in this environment, so this baseline is reported rather than officially verified. Units: Basic Biology (cell cycle, genetics); Plant Physiology (absorption, transpiration, photosynthesis, chemical coordination); Human Anatomy and Physiology (circulatory, excretory, nervous, sense organs, endocrine, reproductive systems); Population; Pollution."
+      "examYear": 2028,
+      "status": "official-verified",
+      "source": "CISCE, ICSE Examination Year 2028, Science Paper 3: Biology (52), January 2026 (official CISCE document; full text read on 21 December 2026 from a mirror copy of https://cisce.org/wp-content/uploads/2026/01/12.-Biology.pdf). Class X: one theory paper of 2 hours for 80 marks and Internal Assessment of practical work for 20 marks (subject teacher 10 marks + external examiner 10 marks).",
+      "note": "Units and scope verified against the full 2028 document: 1 Basic Biology (Structure of chromosome; Cell Cycle and Cell Division), 2 Plant Physiology (Absorption by roots; Transpiration; Photosynthesis; Chemical coordination in Plants), 3 Human Anatomy and Physiology (Respiratory System; Circulatory System; Excretory System; Nervous system with Eye and Ear; Endocrine System; Reproductive System), 4 Genetics, 5 Population, 6 Environmental concerns and Pollution. Human Evolution, present in the 2027 syllabus, is not in the 2028 Class X syllabus, so it is not included here. Internal standard check only; external subject-expert sign-off has not been recorded."
     }
   ],
   "sections": [
@@ -19,14 +19,27 @@
       "id": "icse-10-bio-paper",
       "slug": "paper",
       "title": "Biology",
-      "paperLabel": "ICSE Class X · Theory + Practical",
+      "paperLabel": "ICSE Class X · Theory Paper (80 marks)",
       "kind": "biology",
-      "description": "Genetics, plant physiology, human physiology, population and pollution.",
+      "description": "All six units of the ICSE 2028 Biology syllabus, with plant physiology, human physiology, genetics, population and environmental concerns.",
       "groups": [
         {
           "id": "icse-10-bio-basic",
-          "title": "Basic Biology",
+          "title": "1. Basic Biology",
           "chapters": [
+            {
+              "id": "icse-10-bio-chromosome",
+              "slug": "structure-of-chromosome",
+              "title": "Structure of Chromosome",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2028
+              ],
+              "blurb": "Chromatin, chromatids, genes, DNA structure, centromere, autosomes and allosomes.",
+              "file": "chapters/structure-of-chromosome.json"
+            },
             {
               "id": "icse-10-bio-cell-division",
               "slug": "cell-cycle-and-cell-division",
@@ -35,29 +48,16 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Interphase, mitosis stages, meiosis as reduction division, chromosome structure.",
+              "blurb": "Interphase, mitosis in plant and animal cells, meiosis as reduction division, homologous chromosomes and significance.",
               "file": "chapters/cell-cycle-and-cell-division.json"
-            },
-            {
-              "id": "icse-10-bio-genetics",
-              "slug": "genetics",
-              "title": "Genetics: Mendel's Laws and Sex-Linked Inheritance",
-              "kind": "biology",
-              "status": "published",
-              "syllabusStatus": "listed",
-              "examYears": [
-                2027
-              ],
-              "blurb": "Monohybrid and dihybrid crosses, sex determination, haemophilia and colour blindness.",
-              "file": "chapters/genetics.json"
             }
           ]
         },
         {
           "id": "icse-10-bio-plant-physiology",
-          "title": "Plant Physiology",
+          "title": "2. Plant Physiology",
           "chapters": [
             {
               "id": "icse-10-bio-absorption",
@@ -67,9 +67,9 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Imbibition, diffusion, osmosis, plasmolysis, root pressure, ascent of sap.",
+              "blurb": "Imbibition, diffusion, osmosis, tonicity, root hair, plasmolysis, ascent of sap and transpiration pull.",
               "file": "chapters/absorption-by-roots.json"
             },
             {
@@ -80,9 +80,9 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Process, significance, potometer, factors, potassium ion theory, adaptations, guttation.",
+              "blurb": "Process, experiments, potometer, factors, potassium ion theory, adaptations, guttation and bleeding.",
               "file": "chapters/transpiration.json"
             },
             {
@@ -93,9 +93,9 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Light and dark reactions, experiments, chloroplast structure, carbon cycle.",
+              "blurb": "Light and biosynthetic phases, chloroplast, stomata, leaf adaptations, experiments and the carbon cycle.",
               "file": "chapters/photosynthesis.json"
             },
             {
@@ -106,17 +106,30 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Auxins, gibberellins, cytokinins, abscisic acid, ethylene; tropic movements.",
+              "blurb": "Auxin, gibberellin, cytokinin, abscisic acid and ethylene; tropic movements and the clinostat.",
               "file": "chapters/chemical-coordination-in-plants.json"
             }
           ]
         },
         {
           "id": "icse-10-bio-human-physiology",
-          "title": "Human Anatomy & Physiology",
+          "title": "3. Human Anatomy and Physiology",
           "chapters": [
+            {
+              "id": "icse-10-bio-respiratory",
+              "slug": "respiratory-system",
+              "title": "Respiratory System",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2028
+              ],
+              "blurb": "Respiratory organs, breathing mechanism, gas exchange, tissue respiration, respiratory volumes, altitude effects and hypoxia.",
+              "file": "chapters/respiratory-system.json"
+            },
             {
               "id": "icse-10-bio-circulatory",
               "slug": "circulatory-system",
@@ -125,9 +138,9 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Blood, lymph, heart, blood vessels, double circulation, pulse and blood pressure.",
+              "blurb": "Blood, blood counts, lymph, heart and pacemaker, blood vessels, double circulation, hepatic portal system, pulse and blood pressure.",
               "file": "chapters/circulatory-system.json"
             },
             {
@@ -138,9 +151,9 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Nephron structure and urine formation, dialysis, skin as an accessory excretory organ.",
+              "blurb": "Excretory organs, nephron and urine formation, malpighian capsule, urine composition, gout, kidney stones and dialysis.",
               "file": "chapters/excretory-system.json"
             },
             {
@@ -151,22 +164,22 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Neuron, brain and spinal cord, reflex action and reflex arc, voluntary and involuntary actions.",
+              "blurb": "Neuron, brain and spinal cord, grey and white matter, reflex action and reflex arc, voluntary and involuntary actions.",
               "file": "chapters/nervous-system.json"
             },
             {
               "id": "icse-10-bio-sense-organs",
               "slug": "sense-organs",
-              "title": "Sense Organs",
+              "title": "Sense Organs: Eye and Ear",
               "kind": "biology",
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Structure and working of the eye and ear, common defects of vision and hearing.",
+              "blurb": "Structure and working of the eye and ear, defects of vision and their correction, stereoscopic vision and balance.",
               "file": "chapters/sense-organs.json"
             },
             {
@@ -177,9 +190,9 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Major endocrine glands, hormones, feedback control, related disorders.",
+              "blurb": "Adrenal, pancreas, thyroid and pituitary glands, hormones, TSH feedback, hypo- and hyper-secretion disorders.",
               "file": "chapters/endocrine-system.json"
             },
             {
@@ -190,16 +203,35 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Male and female reproductive systems, menstrual cycle, birth control, reproductive health.",
+              "blurb": "Reproductive organs, fertilisation, placenta and foetal membranes, menstrual cycle, sex hormones and twins.",
               "file": "chapters/reproductive-system.json"
             }
           ]
         },
         {
-          "id": "icse-10-bio-population-pollution",
-          "title": "Population & Pollution",
+          "id": "icse-10-bio-genetics",
+          "title": "4. Genetics",
+          "chapters": [
+            {
+              "id": "icse-10-bio-genetics",
+              "slug": "genetics",
+              "title": "Genetics: Mendel's Laws and Sex-Linked Inheritance",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2028
+              ],
+              "blurb": "Mendel's three laws, monohybrid and dihybrid crosses, mutation, variation, autosomes, sex determination, haemophilia and colour blindness.",
+              "file": "chapters/genetics.json"
+            }
+          ]
+        },
+        {
+          "id": "icse-10-bio-population",
+          "title": "5. Population",
           "chapters": [
             {
               "id": "icse-10-bio-population",
@@ -209,11 +241,17 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Growth patterns, causes and consequences of population explosion, methods of control.",
+              "blurb": "Demography, population explosion in India, its problems, population education and methods of control.",
               "file": "chapters/population.json"
-            },
+            }
+          ]
+        },
+        {
+          "id": "icse-10-bio-environment",
+          "title": "6. Environmental Concerns and Pollution",
+          "chapters": [
             {
               "id": "icse-10-bio-pollution",
               "slug": "pollution-and-waste",
@@ -222,10 +260,39 @@
               "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
-                2027
+                2028
               ],
-              "blurb": "Types of pollution, biodegradable and non-biodegradable waste, waste management practices.",
+              "blurb": "Types and sources of pollution, biodegradable and non-biodegradable waste, biomedical and radiation waste, and control measures.",
               "file": "chapters/pollution-and-waste.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icse-10-bio-internal-assessment",
+      "slug": "internal-assessment",
+      "title": "Internal Assessment of Practical Work",
+      "paperLabel": "ICSE Class X · Practical Work (20 marks)",
+      "kind": "biology",
+      "description": "Practical skills for plant and animal life, record keeping, and how the 20 marks are awarded internally and externally.",
+      "groups": [
+        {
+          "id": "icse-10-bio-practical-group",
+          "title": "Practical Work",
+          "chapters": [
+            {
+              "id": "icse-10-bio-practical",
+              "slug": "practical-work-and-internal-assessment",
+              "title": "Practical Work and Internal Assessment",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2028
+              ],
+              "blurb": "Plant and animal practicals, bell jar, potometer, osmosis and photosynthesis experiments, and how the 20 marks are awarded.",
+              "file": "chapters/practical-work-and-internal-assessment.json"
             }
           ]
         }

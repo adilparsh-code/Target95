@@ -5,14 +5,274 @@
   "classSlug": "class-11",
   "subjectSlug": "computer-science",
   "title": "Computer Science",
-  "description": "ISC Class XI Computer Science: computer organisation, programming and problem solving.",
+  "description": "ISC Class XI Computer Science (868): Paper I Theory (3 hours, 70 marks) with Section A Hardware 25, Section B Java 30, Section C Python and Conceptual aspects 15, plus Paper II Practical (30 marks) with 20 assignments and one project.",
   "syllabusBaselines": [
     {
-      "examYear": 2027,
-      "status": "pending",
-      "source": "To be verified against the official board syllabus document.",
-      "note": "Syllabus structure not yet verified against an official source. No chapter titles are listed, so no unverified content is presented to students."
+      "examYear": 2028,
+      "status": "official-reported",
+      "source": "CISCE, ISC Computer Science (868), ISC Examination Year 2028, January 2026 (official URL https://cisce.org/wp-content/uploads/2026/01/25.-Computer-Science.pdf; text read on 23 December 2026 from a mirror copy of the same CISCE file because cisce.org returned HTTP 403). The Class XI final examination is conducted internally by the school under the ISC 2028 Regulations.",
+      "note": "Syllabus for 2028: Paper I Theory 70 marks: Section A Hardware 25 (system of numeration; encodings; propositional logic, hardware implementation and arithmetic operations); Section B Java 30 (intro to OOP, objects, primitive values and wrapper classes, variables and expressions, statements and scope, methods and constructors, arrays and strings, basic input/output and text file handling); Section C Python and conceptual aspects 15 (introduction to Python; trends in computing and ethical issues including AI, IoT, VR/AR, cyber security, digital arrest, intellectual property and open source). Paper II Practical 30: continuous assessment of assignments 10, project work 5, terminal Java programming problem 15; minimum 20 assignments (15 Java and 5 Python) and one project. Java 6.0 or later and Python 3.13 or later. Changes from 2027: Python is added as Section C; recursion, packages and the separate algorithm-implementation unit are removed from Class XI (recursion moves to Class XII); file handling is text-only with Scanner and FileReader/FileWriter; section marks are specified; digital arrest and multiplication in different bases are added. All chapters were written on 23 December 2026 with simple lessons, keywords and original practice questions with explained answers. Internal QA only; external subject-expert sign-off has not been recorded."
     }
   ],
-  "sections": []
+  "sections": [
+    {
+      "id": "isc-11-cs-section-a",
+      "slug": "section-a-hardware",
+      "title": "Section A — Hardware (25 marks)",
+      "paperLabel": "ISC Class XI · Paper I Theory (70 marks) · Section A Hardware 25 marks",
+      "kind": "computer-science",
+      "description": "Number systems, character encodings, propositional logic and logic circuits.",
+      "groups": [
+        {
+          "id": "isc-11-cs-unit-1-2",
+          "title": "Units 1 & 2 — System of Numeration and Encodings",
+          "syllabusUnit": "System of Numeration; Encodings",
+          "syllabusUnitNumber": 1,
+          "chapters": [
+            {
+              "id": "isc-11-cs-number-systems-and-encodings",
+              "slug": "number-systems-and-encodings",
+              "title": "Number Systems and Character Encodings",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Binary, octal, decimal and hexadecimal number systems with conversions and arithmetic, plus ASCII, ISCII and Unicode encodings.",
+              "syllabusTopics": [
+                "Positional number systems: base, place value and conversions between binary, octal, decimal and hexadecimal",
+                "Addition, subtraction and multiplication in different bases; 1's and 2's complement method for subtraction",
+                "Character encodings: ASCII, ISCII and Unicode; need for Unicode and its use in Java"
+              ],
+              "file": "chapters/number-systems-and-encodings.json"
+            }
+          ]
+        },
+        {
+          "id": "isc-11-cs-unit-3",
+          "title": "Unit 3 — Propositional Logic, Hardware and Arithmetic",
+          "syllabusUnit": "Propositional logic, Hardware implementation, Arithmetic operations",
+          "syllabusUnitNumber": 3,
+          "chapters": [
+            {
+              "id": "isc-11-cs-propositional-logic-and-hardware",
+              "slug": "propositional-logic-and-hardware",
+              "title": "Propositional Logic, Logic Gates and Adders",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Propositions, connectives, well-formed formulae, truth tables and satisfiability; AND, OR, NOT, NAND, NOR, XOR, XNOR, universality of NAND and NOR, half adder and full adder.",
+              "syllabusTopics": [
+                "Propositional variables, connectives (~, AND, OR, implies, iff), well-formed formulae, truth tables, tautology, contradiction and contingency",
+                "Logic gates: AND, OR, NOT, NAND, NOR, XOR, XNOR with symbols, truth tables and expressions",
+                "NAND and NOR as universal gates; half adder and full adder truth tables and expressions"
+              ],
+              "file": "chapters/propositional-logic-and-hardware.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc-11-cs-section-b",
+      "slug": "section-b-java",
+      "title": "Section B — Java (30 marks)",
+      "paperLabel": "ISC Class XI · Paper I Theory (70 marks) · Section B Java 30 marks",
+      "kind": "computer-science",
+      "description": "Object-oriented programming in Java: classes, objects, data, control statements, methods, arrays, strings and text file handling.",
+      "groups": [
+        {
+          "id": "isc-11-cs-unit-4-6",
+          "title": "Units 4–6 — OOP, Objects, Primitive Values and Casting",
+          "syllabusUnit": "Intro to OOP using Java; Objects; Primitive values, Wrapper classes, Types and casting",
+          "syllabusUnitNumber": 4,
+          "chapters": [
+            {
+              "id": "isc-11-cs-oop-objects-and-types",
+              "slug": "oop-objects-and-types",
+              "title": "OOP, Objects, Primitive Values and Casting",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Classes and objects, data and behaviour, JVM, compilation and errors, primitive types, wrapper classes and casting.",
+              "syllabusTopics": [
+                "Introduction to OOP: class as a blueprint, object as an instance, data members and methods, real-world examples",
+                "JVM, bytecode, javac and java; compile-time versus run-time errors; exceptions, try-catch, throw, throws and finally",
+                "Primitive data types (byte, short, int, long, float, double, boolean, char) and wrapper classes; type conversion, casting and coercion"
+              ],
+              "file": "chapters/oop-objects-and-types.json"
+            }
+          ]
+        },
+        {
+          "id": "isc-11-cs-unit-7-8",
+          "title": "Units 7 & 8 — Variables, Expressions, Statements and Scope",
+          "syllabusUnit": "Variables, Expressions; Statements, Scope",
+          "syllabusUnitNumber": 7,
+          "chapters": [
+            {
+              "id": "isc-11-cs-variables-statements-and-scope",
+              "slug": "variables-statements-and-scope",
+              "title": "Variables, Expressions, Statements and Scope",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Variables and final constants, operators and precedence, conditional and loop statements, blocks and scope of variables.",
+              "syllabusTopics": [
+                "Variables, naming rules, final constants, expressions, operator precedence and associativity, assignment and type conversion",
+                "Control statements: if, if-else, if-else-if ladder, switch-case, ternary operator, for, while and do-while, break and continue",
+                "Blocks, local variables, scope and visibility, and the role of the main method"
+              ],
+              "file": "chapters/variables-statements-and-scope.json"
+            }
+          ]
+        },
+        {
+          "id": "isc-11-cs-unit-9-10",
+          "title": "Units 9 & 10 — Methods, Constructors, Arrays and Strings",
+          "syllabusUnit": "Methods and Constructors; Arrays and Strings",
+          "syllabusUnitNumber": 9,
+          "chapters": [
+            {
+              "id": "isc-11-cs-methods-arrays-and-strings",
+              "slug": "methods-arrays-and-strings",
+              "title": "Methods, Constructors, Arrays and Strings",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Methods and constructors, static members and this; single and double dimensional arrays with searching and sorting; String operations.",
+              "syllabusTopics": [
+                "Methods: formal and actual arguments, return values, static methods and variables, this keyword",
+                "Constructors: purpose, features and overloading; new keyword",
+                "Arrays: single and double dimensional arrays, traversal, maximum and minimum, linear and binary search, bubble, selection and insertion sort",
+                "String class: creation, immutability, methods length, charAt, substring, indexOf, compareTo, concat, equals, toUpperCase, toLowerCase and loops over characters"
+              ],
+              "file": "chapters/methods-arrays-and-strings.json"
+            }
+          ]
+        },
+        {
+          "id": "isc-11-cs-unit-11",
+          "title": "Unit 11 — Basic Input/Output and Text File Handling",
+          "syllabusUnit": "Basic input/output and text file handling",
+          "syllabusUnitNumber": 11,
+          "chapters": [
+            {
+              "id": "isc-11-cs-java-io-and-text-files",
+              "slug": "java-io-and-text-files",
+              "title": "Java Input/Output and Text File Handling",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Scanner input, tokens and StringTokenizer, and file handling with FileReader and FileWriter for reading, writing, appending and searching text files.",
+              "syllabusTopics": [
+                "Basic input with Scanner: nextInt, nextDouble, nextLine and tokens with whitespace; StringTokenizer",
+                "Need for data files; input/output streams and character streams",
+                "FileReader and FileWriter: creating, opening, reading, writing and appending text files; searching a word or line; closing files"
+              ],
+              "file": "chapters/java-io-and-text-files.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc-11-cs-section-c",
+      "slug": "section-c-python-and-concepts",
+      "title": "Section C — Python and Conceptual Aspects (15 marks)",
+      "paperLabel": "ISC Class XI · Paper I Theory (70 marks) · Section C Python and conceptual aspects 15 marks",
+      "kind": "computer-science",
+      "description": "Introduction to Python programming and trends in computing with ethical issues.",
+      "groups": [
+        {
+          "id": "isc-11-cs-unit-12",
+          "title": "Unit 12 — Introduction to Python",
+          "syllabusUnit": "Introduction to Python",
+          "syllabusUnitNumber": 12,
+          "chapters": [
+            {
+              "id": "isc-11-cs-python-fundamentals",
+              "slug": "python-fundamentals",
+              "title": "Python Fundamentals",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Python installation and IDEs, tokens, variables, data types and mutability, input/output, operators, type conversion and control flow.",
+              "syllabusTopics": [
+                "Python installation and IDEs; interactive and script mode; character set, tokens, variables, comments and l-value/r-value",
+                "Data types: integer, float, complex, boolean, string, list, tuple, None and dictionary; mutable and immutable",
+                "Input and output; errors; arithmetic, relational, logical, assignment, identity and membership operators; precedence; type conversion",
+                "Flow of control: indentation, if-elif-else, for with range(), while, break, continue and nested loops"
+              ],
+              "file": "chapters/python-fundamentals.json"
+            }
+          ]
+        },
+        {
+          "id": "isc-11-cs-unit-13",
+          "title": "Unit 13 — Trends in Computing and Ethical Issues",
+          "syllabusUnit": "Trends in computing and ethical issues",
+          "syllabusUnitNumber": 13,
+          "chapters": [
+            {
+              "id": "isc-11-cs-trends-in-computing-and-ethics",
+              "slug": "trends-in-computing-and-ethics",
+              "title": "Trends in Computing and Ethical Issues",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "AI, IoT, VR and AR; cyber security, privacy, netiquette, spam, phishing and digital arrest; intellectual property, software licensing and open source.",
+              "syllabusTopics": [
+                "Emerging trends: artificial intelligence, Internet of Things, virtual reality and augmented reality",
+                "Cyber security and privacy: netiquette, spam, phishing and digital arrest",
+                "Intellectual property: software copyright and patents, trademarks, licensing and piracy",
+                "Free Software Foundation, open source software and licences such as GPL and BSD"
+              ],
+              "file": "chapters/trends-in-computing-and-ethics.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc-11-cs-practical",
+      "slug": "practical-work",
+      "title": "Practical Work",
+      "paperLabel": "ISC Class XI · Paper II Practical (30 marks)",
+      "kind": "computer-science",
+      "description": "Practical work: assignments in Java and Python, a project and a terminal Java programming problem.",
+      "groups": [
+        {
+          "id": "isc-11-cs-practical-group",
+          "title": "Paper II — Practical Work",
+          "chapters": [
+            {
+              "id": "isc-11-cs-practical-work",
+              "slug": "practical-work",
+              "title": "Practical Work and Project",
+              "kind": "computer-science",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Minimum 20 assignments (15 Java and 5 Python), one project and a terminal Java problem, with the mark scheme and planning method.",
+              "syllabusTopics": [
+                "Minimum 20 assignments: 15 Java (3 conditional/iterative, 3 single-dimensional arrays, 3 double-dimensional arrays, 4 string handling, 2 file handling) and 5 Python (1 sequential, 2 conditional/iteration, 2 nested iteration)",
+                "One project based on trends in computing and ethical issues, or any syllabus topic as printed in the evaluation table",
+                "Continuous marks: assignments 10, project 5",
+                "Terminal 15: Java programming problem on the computer with algorithm, documented program, printout and output on seen and unseen inputs",
+                "Planning session up to 90 minutes for algorithm and handwritten Java program, then 90 minutes for keying in and execution"
+              ],
+              "file": "chapters/practical-work.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

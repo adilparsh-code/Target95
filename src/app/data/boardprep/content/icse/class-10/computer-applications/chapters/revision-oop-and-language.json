@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-revision-oop-and-language",
+  "slug": "revision-oop-and-language",
+  "title": "Revision: OOP Concepts, Classes, Values and Operators",
+  "kind": "computer-applications",
+  "tagline": "The Class IX foundations the Class X paper assumes: objects, classes, data types and operators",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 1: Revision of Class IX Syllabus). All examples are original."
+  },
+  "overview": {
+    "intro": "Paper of Class X starts with a revision unit. The examiner expects you to already know how a Java program is built, how objects and classes relate, what each primitive data type can store, and how operators work. This chapter gathers those ideas in one place and shows the traps that still appear in the Class X question paper.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 1: Revision of Class IX Syllabus (OOP concepts, objects and classes, values and data types, operators)" },
+      { "label": "Four OOP principles", "value": "Abstraction, encapsulation, inheritance and polymorphism" },
+      { "label": "Primitive types", "value": "byte, short, int, long, float, double, char and boolean" },
+      { "label": "Integer division", "value": "int / int keeps only the whole part; % gives the remainder" },
+      { "label": "Assignment versus comparison", "value": "= stores a value; == compares two values" }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain the four principles of object-oriented programming with simple examples.",
+    "Distinguish a class from an object and describe how an object is created.",
+    "Choose the right primitive data type and predict the result of type conversion.",
+    "Evaluate Java expressions using operator precedence, integer division and increment operators."
+  ],
+  "learn": [
+    {
+      "id": "oop-and-objects",
+      "title": "Objects, classes and the structure of a program",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Object-oriented programming organises a program around objects. An object has state (data stored in variables) and behaviour (methods that act on that data). A class is the blueprint that describes what every object of that type will contain; an object is one real instance created from that blueprint. For example, a class Student may declare roll number and marks, and each Student object holds its own values."
+        },
+        {
+          "type": "paragraph",
+          "text": "Java has four main OOP principles. Abstraction hides unnecessary detail and shows only what matters. Encapsulation keeps data and the methods that use it together in one unit. Inheritance lets a new class reuse and extend an existing class. Polymorphism lets the same method name behave differently for different objects, as with method overloading."
+        },
+        {
+          "type": "paragraph",
+          "text": "Every Java application begins at the main method. The class name in a public class must match the file name. Statements end with a semicolon, blocks sit inside braces, and comments explain code without changing its behaviour: a single-line comment starts with // and a multi-line comment sits between /* and */."
+        },
+        {
+          "type": "terms",
+          "items": [
+            { "term": "Class", "meaning": "A blueprint that defines the variables and methods shared by objects of that type." },
+            { "term": "Object", "meaning": "An instance of a class, created with the new keyword." },
+            { "term": "Method", "meaning": "A named block of statements that performs an action and may return a value." },
+            { "term": "Encapsulation", "meaning": "Wrapping data and code together as one unit." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "values-and-operators",
+      "title": "Values, data types and operators",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Java has eight primitive data types. byte, short, int and long store whole numbers in different ranges; float and double store numbers with fractions; char stores a single character in single quotes; boolean stores only true or false. A variable must be declared with its type before use. An implicit conversion widens a smaller type to a larger one (int to double), while a narrowing conversion needs an explicit cast, as in (int) 7.9, which gives 7."
+        },
+        {
+          "type": "table",
+          "caption": "Operators and examples",
+          "columns": ["Operator group", "Symbols", "Example and result"],
+          "rows": [
+            ["Arithmetic", "+ - * / %", "17 / 5 gives 3; 17 % 5 gives 2"],
+            ["Relational", "== != < > <= >=", "8 <= 8 gives true"],
+            ["Logical", "&& || !", "(5 > 3) && (2 < 1) gives false"],
+            ["Increment", "++ --", "If i = 4, i++ yields 4 and leaves i = 5"],
+            ["Ternary", "? :", "(7 % 2 == 0) ? \"Even\" : \"Odd\" gives \"Odd\""]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Precedence decides which operator runs first: multiplication and division before addition and subtraction, relational comparisons before logical && and ||. When two operands are int, division keeps only the whole part. If either operand is a double, the result is a double. The postfix form i++ uses the current value first and then increments the variable; the prefix form ++i increments first and then yields the new value. Both change the variable itself."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "int a = 5, b = 2; double r = a / b;", "note": "a / b is integer division and gives 2; assigning it to double stores 2.0." },
+            { "text": "int a = 5, b = 2; double r = (double) a / b;", "note": "The cast turns a into 5.0 before division, so r is 2.5." },
+            { "text": "int i = 3; System.out.println(i++ + \" \" + i);", "note": "Post-increment yields 3 first, then i becomes 4; output is 3 4." }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A class is a blueprint; an object is a real instance created from it.",
+    "The four OOP principles are abstraction, encapsulation, inheritance and polymorphism.",
+    "Java has eight primitive types: byte, short, int, long, float, double, char and boolean.",
+    "Assignment = stores a value, while == compares two values.",
+    "int / int discards the fraction; a % b gives the remainder.",
+    "Post-increment i++ uses the old value first; ++i increments before use.",
+    "Parentheses can change the order of evaluation."
+  ],
+  "examFocus": [
+    "Predicting the output of small expressions with division, %, ++ and logical operators.",
+    "Difference between primitive types and their ranges.",
+    "Four OOP principles with a one-line example.",
+    "Difference between class and object.",
+    "Implicit conversion and explicit type casting."
+  ],
+  "vocabulary": [
+    { "word": "Class", "meaning": "A blueprint that defines variables and methods for a type of object." },
+    { "word": "Object", "meaning": "An instance of a class created in memory." },
+    { "word": "Instance", "meaning": "A single object made from a class." },
+    { "word": "Abstraction", "meaning": "Showing only the important features and hiding the rest." },
+    { "word": "Encapsulation", "meaning": "Keeping data and the code that works on it together as one unit." },
+    { "word": "Precedence", "meaning": "The fixed order in which operators are evaluated." },
+    { "word": "Type casting", "meaning": "Explicitly converting a value from one type to another." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-rev1-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which of these is NOT a principle of object-oriented programming?", "options": ["Abstraction", "Encapsulation", "Compilation", "Polymorphism"], "correctIndex": 2, "answer": "Compilation", "explanation": "Abstraction, encapsulation, inheritance and polymorphism are OOP principles. Compilation is the process of converting source code into bytecode.", "commonMistake": "Confusing a programming language feature with an OOP principle." },
+    { "id": "icse-10-ca-q-rev1-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What is the value of 19 / 4 in Java when both operands are int?", "options": ["4", "4.75", "5", "3"], "correctIndex": 0, "answer": "4", "explanation": "Integer division keeps only the whole part. Four 4s give 16 and the remaining 3 is discarded by /; the remainder is reported by 19 % 4.", "commonMistake": "Round 4.75 up to 5; integer division never rounds." },
+    { "id": "icse-10-ca-q-rev1-03", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What does 19 % 4 evaluate to?", "options": ["4", "3", "5", "0"], "correctIndex": 1, "answer": "3", "explanation": "19 divided by 4 gives 4 with 3 left over, so 19 % 4 is 3.", "commonMistake": "Answering 4, which is the quotient, not the remainder." },
+    { "id": "icse-10-ca-q-rev1-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which data type should be used to store a single character such as 'A'?", "options": ["String", "char", "int", "boolean"], "correctIndex": 1, "answer": "char", "explanation": "char stores one character inside single quotes. String stores a sequence of characters inside double quotes.", "commonMistake": "Choosing String for one character; String is not a primitive type." },
+    { "id": "icse-10-ca-q-rev1-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is printed by: int i = 4; System.out.println(i++ + \" \" + i);", "options": ["4 4", "4 5", "5 5", "5 4"], "correctIndex": 1, "answer": "4 5", "explanation": "The postfix i++ yields the current value 4 first and then increases i to 5. The next use of i prints 5.", "commonMistake": "Thinking i++ always adds one before printing; that is the prefix form ++i." },
+    { "id": "icse-10-ca-q-rev1-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "What is the result of (int) 8.99?", "options": ["9", "8", "8.0", "The program does not compile"], "correctIndex": 1, "answer": "8", "explanation": "An explicit cast from double to int drops the fractional part without rounding, so 8.99 becomes 8.", "commonMistake": "Rounding to 9; casting to int truncates and does not round." },
+    { "id": "icse-10-ca-q-rev1-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: an object is created from a class using the ________ keyword.", "answer": "new", "explanation": "The new keyword reserves memory for a new object and calls its constructor, as in Student s = new Student();.", "commonMistake": "Writing 'this', which refers to the current object rather than creating one." },
+    { "id": "icse-10-ca-q-rev1-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the ________ operator compares two values and returns true or false.", "answer": "==", "explanation": "The == operator compares two values for equality. A single = only assigns the right value to the left variable.", "commonMistake": "Writing '='; that is assignment, not comparison." },
+    { "id": "icse-10-ca-q-rev1-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Differentiate between a class and an object with an example.", "answer": "A class is a blueprint that declares what data and methods objects of that type will have. It does not hold actual values by itself. An object is a real instance created from the class; it has its own copy of the instance variables and can call the methods. For example, the class Book may declare title and price, while two objects b1 and b2 each store their own title and price.", "explanation": "The answer must state that a class is a blueprint, an object is an instance, and give an example.", "commonMistake": "Saying a class uses memory directly; memory is reserved when an object is created." },
+    { "id": "icse-10-ca-q-rev1-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Explain the difference between implicit type conversion and explicit type casting.", "answer": "Implicit type conversion happens automatically when a value of a smaller type is stored in a variable of a larger type, such as storing an int in a double. No special syntax is needed and no value is lost. Explicit type casting is written by the programmer in parentheses, such as (int) 9.6, and is needed when converting a larger type to a smaller one. In explicit casting, the fractional part or higher bits may be lost, so the programmer takes responsibility for the result.", "explanation": "Mention automatic widening versus programmer-written narrowing, with one example each.", "commonMistake": "Claiming implicit conversion always loses data; widening keeps the value." },
+    { "id": "icse-10-ca-q-rev1-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain the four principles of object-oriented programming with one example each.", "answer": "Abstraction shows only the essential features and hides the details; for example, a car driver uses the steering wheel and pedals without knowing how the engine works. Encapsulation keeps data and the methods that work on it in one unit; a BankAccount class stores balance and methods deposit and withdraw together. Inheritance allows a new class to take properties of an existing class; a SavingsAccount can reuse the fields and methods of Account. Polymorphism means one name can take different forms; the method area() can behave differently for a Circle and a Rectangle. These principles make programs easier to manage, reuse and extend.", "explanation": "Name all four principles, give a clear one-line explanation and an original example for each.", "commonMistake": "Mixing up encapsulation and abstraction; encapsulation is about bundling data, abstraction is about hiding detail." },
+    { "id": "icse-10-ca-q-rev1-12", "type": "hots", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "A student writes double r = 7 / 2; and expects 3.5, but gets 3.0. Explain the cause and give the corrected statement.", "answer": "Both 7 and 2 are int literals, so the division is done as integer division before the value is stored in r. Integer 7 / 2 gives 3, and only then is 3 widened to 3.0 and assigned to r. The fraction is lost during the int division, not during the assignment. To get 3.5, make at least one operand a double, for example double r = 7.0 / 2; or double r = (double) 7 / 2;. Writing double r = 7 / 2.0; also works.", "explanation": "Explain that the type of the operands decides the division, not the type of the variable that receives the result; then show a corrected line.", "commonMistake": "Blaming the double variable r; the division is completed before assignment." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 1); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

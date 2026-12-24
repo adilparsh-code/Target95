@@ -1,0 +1,303 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-cs-python-fundamentals",
+  "title": "Python Fundamentals",
+  "kind": "computer-science",
+  "tagline": "Python installation and IDEs, tokens, data types, input/output, operators, type conversion and control flow",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the ISC Class XI Computer Science (868) 2028 syllabus, Unit 12. All explanations, examples, questions and answers were written for this chapter. No textbook, guide or examination paper was copied."
+  },
+  "overview": {
+    "intro": "Python is a popular high-level language known for short, readable programs. This chapter starts from installing Python and then covers variables, data types, operators, input and output, and control statements using if, for and while.",
+    "facts": [
+      {
+        "label": "Section marks",
+        "value": "Part of Section C Python and conceptual aspects (15 marks) in the 70-mark Paper I."
+      },
+      {
+        "label": "Version",
+        "value": "Python 3.13 or later is required for ISC 2028."
+      },
+      {
+        "label": "Indentation",
+        "value": "Python uses indentation to show blocks instead of curly braces."
+      },
+      {
+        "label": "Mutable vs immutable",
+        "value": "Lists and dictionaries are mutable; strings, tuples and numbers are immutable."
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain Python features and use interactive and script mode with an IDE.",
+    "Identify tokens, variables and the main data types, including mutable and immutable types.",
+    "Use input, output, operators and type conversion correctly.",
+    "Write if-elif-else, for and while programs with indentation."
+  ],
+  "learn": [
+    {
+      "id": "tokens-types-and-operators",
+      "title": "Tokens, data types, input/output and operators",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python can be run in interactive mode (typing one statement at a time at the >>> prompt) or script mode (running a saved .py file). IDEs such as IDLE, PyCharm, VS Code, Spyder and Jupyter Notebook help write and run programs. Python is interpreted, so errors are found while running each statement."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Tokens: keywords (if, for, while, def), identifiers (variable names), literals (5, 3.14, \"hi\", True), operators (+, -, *, //, %), punctuators (( ) [ ] { } : , ;) and comments (#).",
+            "Variable naming: start with a letter or underscore, use letters, digits and underscores, and do not use keywords. Python is case-sensitive.",
+            "l-value is a variable that can be assigned, such as x in x = 10; r-value is the value on the right that is evaluated, such as 10 or a + b.",
+            "Comments start with # and explain the code; they are ignored by Python."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Main data types in Python",
+          "columns": ["Type", "Example", "Mutable?", "Notes"],
+          "rows": [
+            ["int", "10, -3, 0", "Immutable", "Whole numbers of any size"],
+            ["float", "3.14, 2.0", "Immutable", "Decimal numbers"],
+            ["complex", "2+3j", "Immutable", "Real and imaginary parts"],
+            ["bool", "True, False", "Immutable", "Used in conditions"],
+            ["str", "'hello' or \"hello\"", "Immutable", "Sequence of characters"],
+            ["list", "[1, 2, 3]", "Mutable", "Changeable sequence"],
+            ["tuple", "(1, 2, 3)", "Immutable", "Fixed sequence"],
+            ["None", "None", "Immutable", "Represents no value"],
+            ["dict", "{'a': 1}", "Mutable", "Key-value pairs"]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Operators in Python",
+          "columns": ["Category", "Operators", "Example"],
+          "rows": [
+            ["Arithmetic", "+ - * / // % **", "7 // 2 = 3; 7 % 2 = 1; 2 ** 3 = 8; 7 / 2 = 3.5"],
+            ["Relational", "== != > < >= <=", "5 > 3 is True"],
+            ["Logical", "and, or, not", "True and False is False"],
+            ["Assignment", "= += -= *= /= //= %= **=", "x += 3 means x = x + 3"],
+            ["Identity", "is, is not", "a is b checks same object"],
+            ["Membership", "in, not in", "'a' in 'cat' is True"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "input() always returns a string, so numbers must be converted with int() or float(). Example: n = int(input(\"Enter a number: \")). print() shows output; print(a, b, sep=\"-\", end=\" \") controls the separator and ending. Type conversion may be implicit (int + float gives float) or explicit using int(), float(), str() and bool(). Precedence from high to low: **, unary + and -, * / // %, + -, comparisons, not, and, or, assignment."
+        }
+      ]
+    },
+    {
+      "id": "control-flow",
+      "title": "Flow of control and common errors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python runs statements one by one unless a statement changes the flow. Indentation (usually four spaces) marks the block of an if, for or while. If indentation is missing or uneven, Python raises an error."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "if condition: runs the block only when the condition is True. if-elif-else checks conditions in order and runs the first true branch; else runs when none is true.",
+            "for loop: for i in range(1, 6) runs i = 1, 2, 3, 4, 5. range(stop) starts at 0; range(start, stop, step) allows steps, including negative steps. for ch in \"abc\" visits each character.",
+            "while loop: repeats while the condition is true. Remember to update the loop variable inside, or the loop never ends.",
+            "break exits the nearest loop; continue skips the rest of the current round.",
+            "Nested loops: an inner loop runs fully for each round of the outer loop; the inner loop must be indented again.",
+            "Errors: syntax errors are grammar mistakes found before running; logical errors give wrong output while the program runs; run-time errors happen during execution, such as dividing by zero (ZeroDivisionError) or using an undefined variable (NameError)."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Python program: n = int(input(\"Enter n: \")); s = 0; for i in range(1, n + 1): s += i; print(\"Sum =\", s). For n = 5 it prints Sum = 15.",
+              "note": "range(1, n + 1) includes n because the stop value is not included."
+            },
+            {
+              "text": "Python program: x = 7; if x % 2 == 0: print(\"Even\"); else: print(\"Odd\") prints Odd.",
+              "note": "The % operator gives the remainder; equality uses ==, not =."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Python 3.13 or later is used for ISC 2028; programmes run in interactive or script mode.",
+    "Tokens: keywords, identifiers, literals, operators, punctuators and comments.",
+    "Immutable types: int, float, complex, bool, str, tuple, None. Mutable types: list, dict.",
+    "input() returns a string; convert with int() or float() for numbers.",
+    "// gives floor division, % remainder, ** power, / true division.",
+    "Identity operators is and is not compare objects; membership operators in and not in test containment.",
+    "Indentation defines blocks in Python.",
+    "if-elif-else chooses paths; for uses range(); while repeats while true; break and continue change loops.",
+    "Errors: syntax, logical and run-time (for example ZeroDivisionError)."
+  ],
+  "examFocus": [
+    "Output and error questions on Python expressions and operators.",
+    "Difference between mutable and immutable types with examples.",
+    "Programs using input and print with type conversion.",
+    "for and while loops, including range with negative steps.",
+    "Pattern printing with nested loops and indentation.",
+    "Difference between syntax, logical and run-time errors."
+  ],
+  "vocabulary": [
+    { "word": "Interactive mode", "meaning": "Running Python statements one at a time at the prompt and seeing results immediately." },
+    { "word": "Script mode", "meaning": "Running a saved Python file as a whole program." },
+    { "word": "Token", "meaning": "The smallest meaningful unit of a Python program, such as a keyword, identifier or literal." },
+    { "word": "Mutable", "meaning": "Can be changed after creation, as with a list." },
+    { "word": "Immutable", "meaning": "Cannot be changed after creation, as with a string or tuple." },
+    { "word": "l-value", "meaning": "A variable on the left side of an assignment that receives a value." },
+    { "word": "Indentation", "meaning": "Spaces at the start of a line that define a block of code in Python." },
+    { "word": "range()", "meaning": "A Python function that produces a sequence of numbers for loops." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-cs-py-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which of these is a mutable data type in Python?",
+      "options": ["str", "tuple", "list", "int"],
+      "correctIndex": 2,
+      "answer": "list",
+      "explanation": "A list can be changed after creation, so it is mutable. Strings, tuples and integers are immutable.",
+      "commonMistake": "Selecting tuple because it looks like a list; tuples cannot be changed."
+    },
+    {
+      "id": "isc-11-cs-py-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What is the value of 7 // 2 in Python?",
+      "options": ["3", "3.5", "4", "1"],
+      "correctIndex": 0,
+      "answer": "3",
+      "explanation": "// performs floor division and gives the whole-number quotient 3. 7 / 2 gives 3.5 and 7 % 2 gives 1.",
+      "commonMistake": "Confusing // with /, which gives 3.5."
+    },
+    {
+      "id": "isc-11-cs-py-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What is the result of 2 ** 3 ** 2 in Python?",
+      "options": ["64", "512", "36", "12"],
+      "correctIndex": 1,
+      "answer": "512",
+      "explanation": "The ** operator is right-associative, so 2 ** 3 ** 2 is 2 ** (3 ** 2) = 2 ** 9 = 512.",
+      "commonMistake": "Evaluating from left to right as (2 ** 3) ** 2 = 64."
+    },
+    {
+      "id": "isc-11-cs-py-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which statement correctly reads an integer from the user?",
+      "options": ["n = input()", "n = int(input())", "n = str(input())", "n = float(input())"],
+      "correctIndex": 1,
+      "answer": "n = int(input())",
+      "explanation": "input() returns a string, so int(input()) converts it to an integer.",
+      "commonMistake": "Using n = input() and then doing arithmetic with a string, which causes a TypeError."
+    },
+    {
+      "id": "isc-11-cs-py-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which value of i is NOT produced by range(2, 10, 3)?",
+      "options": ["2", "5", "8", "10"],
+      "correctIndex": 3,
+      "answer": "10",
+      "explanation": "range(2, 10, 3) produces 2, 5 and 8. The stop value 10 is never included.",
+      "commonMistake": "Thinking 10 is included because it is written in the range call."
+    },
+    {
+      "id": "isc-11-cs-py-q06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What happens when Python runs: x = 10 / 0?",
+      "options": ["x becomes 0", "Nothing happens", "A ZeroDivisionError occurs", "A syntax error occurs"],
+      "correctIndex": 2,
+      "answer": "A ZeroDivisionError occurs",
+      "explanation": "Division by zero is not allowed in arithmetic, so Python stops with a run-time ZeroDivisionError.",
+      "commonMistake": "Calling it a syntax error; the statement is grammatically valid but fails when run."
+    },
+    {
+      "id": "isc-11-cs-py-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: Python uses ________ to define blocks of code instead of curly braces.",
+      "answer": "indentation",
+      "explanation": "Lines in the same block must have the same indentation; uneven spacing causes an IndentationError.",
+      "commonMistake": "Writing 'semicolons', which are used in Java and C, not for Python blocks."
+    },
+    {
+      "id": "isc-11-cs-py-q08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the operator that tests whether a value is present in a string or list is ________.",
+      "answer": "in",
+      "explanation": "The membership operator in gives True when the left value appears in the right sequence, as in 'a' in 'cat'.",
+      "commonMistake": "Writing 'is', which is an identity operator, not membership."
+    },
+    {
+      "id": "isc-11-cs-py-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain the difference between interactive mode and script mode in Python.",
+      "answer": "In interactive mode, the user types one statement at the prompt (>>>) and gets the result immediately; it is useful for trying small expressions and testing. In script mode, the program is saved in a file with a .py extension and run as a whole; it is used for full programs and can be run again and again. Interactive mode does not save the code automatically, while script mode keeps the program for editing and submission. IDLE, PyCharm and VS Code support both ways.",
+      "explanation": "Contrast immediate one-line execution with running a saved program file.",
+      "commonMistake": "Saying script mode is only for Java or that interactive mode cannot use variables."
+    },
+    {
+      "id": "isc-11-cs-py-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain implicit and explicit type conversion with one example each.",
+      "answer": "Implicit conversion is done automatically by Python when mixed types are used in an expression. Example: 5 + 2.5 gives 7.5, because the integer 5 is automatically converted to float. Explicit conversion is done by the programmer using functions such as int(), float(), str() and bool(). Example: int(\"25\") converts the string \"25\" to the number 25, and int(9.8) gives 9 by removing the fractional part. Explicit conversion is needed when input() gives a string but arithmetic is required.",
+      "explanation": "Show automatic promotion by Python and conversion using a type function.",
+      "commonMistake": "Saying int(\"25.5\") works; it raises a ValueError because \"25.5\" is not a valid integer string."
+    },
+    {
+      "id": "isc-11-cs-py-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Write a Python program to print the multiplication table of a number n entered by the user from 1 to 10, and state the output for n = 7.",
+      "answer": "Program: n = int(input(\"Enter a number: \")); for i in range(1, 11): print(n, \"x\", i, \"=\", n * i). For n = 7 the output lines are: 7 x 1 = 7, 7 x 2 = 14, 7 x 3 = 21, 7 x 4 = 28, 7 x 5 = 35, 7 x 6 = 42, 7 x 7 = 49, 7 x 8 = 56, 7 x 9 = 63 and 7 x 10 = 70. The range(1, 11) gives 1 to 10 because the stop value 11 is excluded. print() puts a space between its arguments.",
+      "explanation": "Show the input conversion, the for loop with range(1, 11) and the printed lines.",
+      "commonMistake": "Using range(1, 10), which stops at 9 and misses the 10th row."
+    },
+    {
+      "id": "isc-11-cs-py-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the errors in this Python code and rewrite it correctly: x = input(\"Enter a number\") if x > 10 print(\"Big\") else print(\"Small\")",
+      "answer": "Error 1: input() returns a string, so comparing x > 10 with an integer raises a TypeError. Convert with x = int(input(\"Enter a number: \")). Error 2: the if line is missing a colon at the end. Error 3: there is no indentation for the body of if or else. Error 4: the statements must be placed on separate indented lines. Corrected code: x = int(input(\"Enter a number: \"))\\nif x > 10:\\n    print(\"Big\")\\nelse:\\n    print(\"Small\"). For x = 15 it prints Big; for x = 4 it prints Small.",
+      "explanation": "List the type, colon and indentation errors, then show the corrected program.",
+      "commonMistake": "Fixing only the colon and forgetting that input() gives a string."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 23 December 2026: chapter written for the ISC 2028 Computer Science (868) syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

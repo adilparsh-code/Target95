@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-library-classes",
+  "slug": "library-classes",
+  "title": "Library Classes and Wrapper Classes",
+  "kind": "computer-applications",
+  "tagline": "Parsing text into numbers, testing characters, and the bridge between primitive and object types",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 2: Library classes, wrapper classes and their methods, autoboxing and unboxing, primitive versus composite types)."
+  },
+  "overview": {
+    "intro": "Java treats numbers and characters as primitive values, but some tasks need them as objects or need to convert text into numbers. Library classes provide these ready-made tools. The wrapper classes Integer, Long, Float, Double, Character and Boolean hold a primitive value inside an object and supply useful methods for parsing and checking characters.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 2: Library classes" },
+      { "label": "Numeric parsing", "value": "Integer.parseInt, Long.parseLong, Double.parseDouble, Float.parseFloat" },
+      { "label": "Wrapper objects", "value": "Integer.valueOf(\"25\") creates an Integer object holding 25" },
+      { "label": "Autoboxing", "value": "Automatic conversion of a primitive to its wrapper object" },
+      { "label": "Unboxing", "value": "Automatic conversion of a wrapper object back to its primitive value" },
+      { "label": "Character tests", "value": "isDigit, isLetter, isLetterOrDigit, isLowerCase, isUpperCase, isWhitespace" }
+    ]
+  },
+  "learningOutcomes": [
+    "Convert a string of digits into int, long, float or double using wrapper class parse methods.",
+    "Use Character class methods to test and change the case of a single character.",
+    "Explain autoboxing and unboxing with examples.",
+    "Distinguish primitive types from composite (class) types and say when each is used."
+  ],
+  "learn": [
+    {
+      "id": "parsing-and-character",
+      "title": "Parsing values and testing characters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Values typed through Scanner.nextLine() or passed from a text field arrive as strings. To use them in arithmetic, convert them to numbers. Integer.parseInt(\"125\") returns the int 125; Long.parseLong returns a long; Float.parseFloat and Double.parseDouble return decimal values. If the text is not a valid number, for example Integer.parseInt(\"12a\"), Java throws a NumberFormatException. The toString() method works in the other direction, and valueOf() returns a wrapper object rather than a primitive."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Character class works on a single char value. Character.isDigit(c) is true for '0' to '9', isLetter(c) for letters, isLetterOrDigit(c) for either, isLowerCase(c) and isUpperCase(c) for the case of a letter, and isWhitespace(c) for spaces, tabs and newlines. The methods toLowerCase(char) and toUpperCase(char) return the converted character. For example, Character.toUpperCase('b') returns 'B'."
+        },
+        {
+          "type": "table",
+          "caption": "Wrapper class methods at a glance",
+          "columns": ["Method", "Input example", "Result"],
+          "rows": [
+            ["Integer.parseInt(\"48\")", "String of digits", "int 48"],
+            ["Double.parseDouble(\"9.5\")", "String with decimal", "double 9.5"],
+            ["Integer.valueOf(\"48\")", "String of digits", "Integer object holding 48"],
+            ["Character.isDigit('7')", "single char", "true"],
+            ["Character.isLetter('k')", "single char", "true"],
+            ["Character.toUpperCase('m')", "single char", "'M'"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autoboxing-and-types",
+      "title": "Autoboxing, unboxing and composite types",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each primitive type has a matching wrapper class. Autoboxing is the automatic wrapping of a primitive value into its wrapper object where an object is required, such as Integer count = 10;. Unboxing is the reverse: taking the primitive value out of a wrapper object, such as int n = count;. Java performs both automatically, but the programmer should know they are happening."
+        },
+        {
+          "type": "paragraph",
+          "text": "Primitive types (int, double, char, boolean) store the value directly and have a fixed size. Composite or class types (String, arrays, Scanner, wrapper classes) refer to an object in memory and have methods that can be called with a dot. A primitive cannot call methods, while a composite value can. This is why length of a String is found with a method len.length() but length of an array is a field arr.length without parentheses."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "int n = Integer.parseInt(\"256\");", "note": "Text becomes a primitive int and can now be used in arithmetic." },
+            { "text": "Integer obj = 75; int m = obj;", "note": "The first line autoboxes 75 into an Integer object; the second unboxes it back to int." },
+            { "text": "char ch = 'a'; char up = Character.toUpperCase(ch);", "note": "up holds 'A'; the original ch is unchanged." }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "parseInt, parseLong, parseFloat and parseDouble convert strings into primitive numbers.",
+    "Invalid numeric text throws NumberFormatException.",
+    "valueOf() returns a wrapper object; parse methods return primitives.",
+    "Character methods test digits, letters, case and whitespace.",
+    "toUpperCase(char) and toLowerCase(char) return a new character value.",
+    "Autoboxing converts primitive to wrapper object; unboxing converts back.",
+    "Primitive values have no methods; composite values are objects with methods."
+  ],
+  "examFocus": [
+    "Predicting the result of Character tests on a given character.",
+    "Difference between Integer.parseInt and Integer.valueOf.",
+    "Meaning and examples of autoboxing and unboxing.",
+    "Explaining why Integer.parseInt(\"12.5\") fails.",
+    "Difference between primitive and composite types."
+  ],
+  "vocabulary": [
+    { "word": "Wrapper class", "meaning": "A class that holds a primitive value inside an object." },
+    { "word": "Parsing", "meaning": "Converting text into a number or another data type." },
+    { "word": "NumberFormatException", "meaning": "The error thrown when text cannot be converted into a number." },
+    { "word": "Autoboxing", "meaning": "Java's automatic conversion of a primitive value into its wrapper object." },
+    { "word": "Unboxing", "meaning": "Java's automatic conversion of a wrapper object into its primitive value." },
+    { "word": "Composite type", "meaning": "A type whose values are objects, such as String or an array." },
+    { "word": "Whitespace", "meaning": "A space, tab or newline character." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-lib-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which method converts the string \"42\" into the primitive int 42?", "options": ["Integer.valueOf(\"42\")", "Integer.parseInt(\"42\")", "Integer.toString(\"42\")", "Double.parseDouble(\"42\")"], "correctIndex": 1, "answer": "Integer.parseInt(\"42\")", "explanation": "Integer.parseInt returns a primitive int. Integer.valueOf returns an Integer object, Integer.toString needs a number and returns a string, and parseDouble returns a double.", "commonMistake": "Choosing valueOf; that returns an object, not a primitive int." },
+    { "id": "icse-10-ca-q-lib-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What does Character.isDigit('9') return?", "options": ["true", "false", "9", "'9'"], "correctIndex": 0, "answer": "true", "explanation": "Character.isDigit returns a boolean true when the character is a digit from '0' to '9', and '9' is a digit.", "commonMistake": "Expecting the character or a number; the method returns boolean." },
+    { "id": "icse-10-ca-q-lib-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the result of Character.isLetterOrDigit('#');", "options": ["true", "false", "'#'", "An error occurs"], "correctIndex": 1, "answer": "false", "explanation": "'#' is neither a letter nor a digit, so isLetterOrDigit returns false.", "commonMistake": "Assuming any visible character counts as a letter or digit." },
+    { "id": "icse-10-ca-q-lib-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which line shows autoboxing?", "options": ["int x = 5;", "Integer y = Integer.parseInt(\"5\");", "Integer y = 5;", "String s = \"5\";"], "correctIndex": 2, "answer": "Integer y = 5;", "explanation": "Autoboxing automatically wraps the primitive int 5 into an Integer object, so Integer y = 5; is autoboxing.", "commonMistake": "Choosing parseInt; that is parsing a string, not boxing a primitive." },
+    { "id": "icse-10-ca-q-lib-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What happens when Integer.parseInt(\"12.7\") is executed?", "options": ["It returns 12", "It returns 13", "It throws NumberFormatException", "It returns 12.7"], "correctIndex": 2, "answer": "It throws NumberFormatException", "explanation": "parseInt accepts only whole-number text. The decimal point makes \"12.7\" invalid for int, so Java throws NumberFormatException.", "commonMistake": "Thinking the decimal part is silently removed; parseInt rejects it." },
+    { "id": "icse-10-ca-q-lib-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "What does char ch = 'm'; char c = Character.toUpperCase(ch); store in c, and what is ch now?", "options": ["Only c gets the uppercase value; ch is unchanged", "Both c and ch get the uppercase value", "Only ch gets the uppercase value; c is unchanged", "Neither variable changes"], "correctIndex": 0, "answer": "Only c gets the uppercase value; ch is unchanged", "explanation": "Character.toUpperCase returns a new character value 'M', which is stored in c. The original variable ch is unchanged and remains 'm'.", "commonMistake": "Believing the method changes ch in place; it returns a new value." },
+    { "id": "icse-10-ca-q-lib-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: converting a wrapper object back into its primitive value is called ________.", "answer": "unboxing", "explanation": "Unboxing takes the primitive value out of a wrapper object, as in int n = Integer.valueOf(8);.", "commonMistake": "Writing 'parsing'; parsing converts text into a number." },
+    { "id": "icse-10-ca-q-lib-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the method ________ returns the double value of the string \"3.25\".", "answer": "Double.parseDouble()", "explanation": "Double.parseDouble(\"3.25\") returns the primitive double 3.25.", "commonMistake": "Writing Double.valueOf(); that returns a Double object." },
+    { "id": "icse-10-ca-q-lib-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Explain the difference between Integer.parseInt() and Integer.valueOf().", "answer": "Integer.parseInt(String) converts a string of digits into a primitive int, for example Integer.parseInt(\"30\") gives the int 30. Integer.valueOf(String) returns an Integer object that holds that value, for example Integer.valueOf(\"30\") gives an Integer object wrapping 30. A primitive int has no methods, while the Integer object belongs to the wrapper class and can be used where an object is needed. Both throw NumberFormatException for invalid text.", "explanation": "State the return type of each method and give an example.", "commonMistake": "Saying both return the same type; one returns a primitive and the other an object." },
+    { "id": "icse-10-ca-q-lib-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "What are the differences between primitive data types and composite types?", "answer": "Primitive types such as int, double, char and boolean store a single value directly in the variable and do not have methods. Composite or class types such as String, arrays, Scanner and wrapper classes refer to an object created in memory, and methods can be called on them with a dot. For example, a String's length is found with name.length(), while an array's length is stored in the field arr.length without parentheses. Primitive types are fixed in size, while composite objects can hold more data and behaviour.", "explanation": "Mention direct value versus object reference, methods, and one example of each.", "commonMistake": "Calling String a primitive type because it holds characters." },
+    { "id": "icse-10-ca-q-lib-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain the parse methods and at least four Character class methods with examples.", "answer": "Wrapper class parse methods turn strings into primitive numbers: Integer.parseInt(\"90\") returns int 90, Long.parseLong(\"900000\") returns a long, Float.parseFloat(\"2.5\") returns a float and Double.parseDouble(\"2.55\") returns a double. Invalid text causes NumberFormatException. The Character class works on single characters. Character.isDigit('4') returns true for digits 0 to 9. Character.isLetter('g') returns true for letters. Character.isLetterOrDigit('$') returns false. Character.isWhitespace(' ') returns true for spaces, tabs and newlines. Character.isUpperCase('A') returns true and Character.isLowerCase('a') returns true. Character.toUpperCase('r') gives 'R' and Character.toLowerCase('R') gives 'r'. These methods return boolean values except the case-change methods, which return a char.", "explanation": "Name the parse methods, then give four Character methods with return values.", "commonMistake": "Saying Character methods change the character in place; they return a value." },
+    { "id": "icse-10-ca-q-lib-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "A program reads the text \"85\" from a text field and needs to calculate 10% of it. Write the steps, and explain why the conversion is necessary.", "answer": "The text field gives the value as a String, not a number. Arithmetic such as division or multiplication cannot be done on a String, and writing \"85\" * 10 would cause an error. First import java.util or use java.util.Scanner if input is being read; then convert the text with int marks = Integer.parseInt(text);. Now marks is a primitive int and 10% can be calculated as double bonus = marks * 10 / 100.0; which gives 8.5. If the text could contain a decimal value, use Double.parseDouble(text) instead. The program should also handle invalid input with a try-catch for NumberFormatException, because text like \"abc\" would otherwise stop the program.", "explanation": "Mention String to number conversion with parseInt, the arithmetic step, and validation of bad input.", "commonMistake": "Forgetting the conversion and expecting Java to multiply text by a number automatically." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 2); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

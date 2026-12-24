@@ -12,6 +12,7 @@ const GUARD_PATTERNS = [
   /requireAdmin\(/,
   /requireBlogAdmin\(/,
   /getVerifiedSession/,
+  /verifySession:/,
   /isAuthorizedCronRequest/,
   /verifySessionCookie\(/,
   /verifyIdToken\(/,

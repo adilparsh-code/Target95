@@ -82,14 +82,15 @@ function request({ eventType = "page_view", page = "dashboard", session = "signe
 
 function handlerFor({ state = {}, time = 1_800_000_000_000, verifySession, retentionMs } = {}) {
   const fake = makeDb(state);
+  const clock = { now: time };
   const handler = createActivityHandler({
     getDb: () => fake.db,
     getAuth: () => ({ auth: true }),
     verifySession: verifySession || (async () => ({ uid: "test-student" })),
-    now: () => time,
+    now: () => clock.now,
     retentionMs,
   });
-  return { handler, ...fake };
+  return { handler, clock, ...fake };
 }
 
 test("unauthenticated and invalid sessions cannot write activity", async () => {
@@ -146,9 +147,9 @@ test("rapid repeated page views are throttled and do not write event documents",
 
 test("page view is permitted again after server-side interval", async () => {
   let now = 1_800_000_000_000;
-  const { handler, state } = handlerFor({ time: now });
+  const { handler, state, clock } = handlerFor({ time: now });
   await handler(request());
-  now += 15_001;
+  clock.now += 15_001;
   const second = await handler(request({ page: "learning" }));
   assert.equal((await second.json()).recorded, true);
   assert.equal(state.events.length, 2);
@@ -156,9 +157,9 @@ test("page view is permitted again after server-side interval", async () => {
 
 test("heartbeats are throttled independently of page views", async () => {
   let now = 1_800_000_000_000;
-  const { handler, state } = handlerFor({ time: now });
+  const { handler, state, clock } = handlerFor({ time: now });
   assert.equal((await handler(request({ eventType: "heartbeat" }))).status, 200);
-  now += 60_000;
+  clock.now += 60_000;
   const repeat = await handler(request({ eventType: "heartbeat" }));
   assert.equal((await repeat.json()).throttled, true);
   assert.equal(state.events.length, 1);

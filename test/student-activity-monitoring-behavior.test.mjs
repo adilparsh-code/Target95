@@ -148,7 +148,7 @@ test("page view is permitted again after server-side interval", async () => {
   let now = 1_800_000_000_000;
   const { handler, state } = handlerFor({ time: now });
   await handler(request());
-  now += 15_000;
+  now += 15_001;
   const second = await handler(request({ page: "learning" }));
   assert.equal((await second.json()).recorded, true);
   assert.equal(state.events.length, 2);

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-cs-boolean-algebra-and-logic-gates",
+  "title": "Boolean Algebra and Logic Gates",
+  "kind": "computer-science",
+  "tagline": "Boolean laws, minimisation with K-maps, gates, adders, subtractors and combinational circuits",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, Python, BlueJ and other product names are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material.",
+    "boardprep": "Original Target95 study material for ISC Class XII Computer Science (868), 2028 syllabus Section A: Boolean Algebra. Examples and truth tables are written independently."
+  },
+  "overview": {
+    "intro": "Digital circuits work with two values, 0 and 1, and Boolean algebra is the mathematics used to describe and simplify them. This chapter covers Boolean laws, De Morgan's theorems, sum of products and product of sums, Karnaugh maps, logic gates, half and full adders, half and full subtractors, and encoders, decoders and multiplexers. Only two values are used in this chapter.",
+    "facts": [
+      { "label": "Syllabus", "value": "Section A, Unit 1: Boolean Algebra (2028 adds half and full subtractors and gate performance, expression, truth table and symbol)" },
+      { "label": "Basic operations", "value": "OR (addition, +), AND (multiplication, ·), NOT (complement, ')" },
+      { "label": "Gate set", "value": "NOT, AND, OR, NAND, NOR, XOR and XNOR" },
+      { "label": "Universality", "value": "NAND and NOR are universal gates: any logic function can be built from them alone" },
+      { "label": "K-map", "value": "Karnaugh map groups adjacent 1s in powers of two; up to 4 variables; helps minimise expressions" },
+      { "label": "Adders and subtractors", "value": "Half adder: 2 inputs, 2 outputs; full adder: 3 inputs, 2 outputs; same pattern for subtractors with borrow" },
+      { "label": "MSI circuits", "value": "Encoder (many lines to binary code), decoder (binary code to one line), multiplexer (many inputs to one output)" }
+    ]
+  },
+  "learningOutcomes": [
+    "Apply Boolean laws and De Morgan's theorems to simplify expressions.",
+    "Find SOP and POS forms and minimise up to 4-variable functions with K-maps.",
+    "Draw the symbol and truth table and write the expression for all seven gates.",
+    "Design half and full adders and subtractors, and explain encoders, decoders and multiplexers."
+  ],
+  "learn": [
+    {
+      "id": "laws-kmap",
+      "title": "Boolean laws, De Morgan and K-maps",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Boolean algebra has identities that simplify logic expressions. Important ones include A + 0 = A, A · 1 = A, A + 1 = 1, A · 0 = 0, A + A = A, A · A = A, A + A' = 1, A · A' = 0, A + (B · C) = (A + B) · (A + C), A · (B + C) = A · B + A · C, and double complement (A')' = A. Absorption laws give A + A · B = A and A · (A + B) = A."
+        },
+        {
+          "type": "paragraph",
+          "text": "De Morgan's theorems change an OR into an AND of complements and vice versa: (A + B)' = A' · B' and (A · B)' = A' + B'. A sum of products (SOP) expression writes a function as an OR of AND terms, and a product of sums (POS) writes it as an AND of OR terms. Canons in SOP are called minterms; POS terms are maxterms. A Karnaugh map places the minterms in a grid ordered by Gray code (00, 01, 11, 10) so that adjacent cells differ in one variable. Group 1s in groups of 1, 2, 4, 8 and so on, choosing the largest groups, and drop variables that change within a group. For four variables use a 4×4 map; wrap-around groups (top with bottom, left with right) are allowed."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "A + A · B = A", "note": "Absorption law: the A · B term adds nothing when A is already present." },
+            { "text": "(A + B)' = A' · B'", "note": "First De Morgan theorem: break the bar and change OR to AND." },
+            { "text": "F = AB + AB' = A(B + B') = A", "note": "Complement law B + B' = 1, so the function simplifies to A." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gates-and-circuits",
+      "title": "Logic gates, adders, subtractors and combinational circuits",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "NOT gives the opposite of its input. AND gives 1 only when both inputs are 1. OR gives 0 only when both inputs are 0. NAND is NOT-AND (output 0 only when both inputs are 1), and NOR is NOT-OR (output 1 only when both inputs are 0). XOR gives 1 when inputs differ; XNOR gives 1 when inputs are the same. NAND and NOR are universal because AND, OR and NOT can each be built from either of them."
+        },
+        {
+          "type": "paragraph",
+          "text": "A half adder adds two single bits A and B. Its sum is S = A XOR B and its carry is C = A AND B. A full adder adds three bits A, B and carry-in Cin. Its sum is S = A XOR B XOR Cin and its carry-out is Cout = (A AND B) OR (B AND Cin) OR (A AND Cin). A half subtractor finds A minus B: the difference is D = A XOR B and the borrow is Bout = A' AND B. A full subtractor includes borrow-in Bin: D = A XOR B XOR Bin and Bout = (A' AND B) OR (Bin AND (A XOR B)')."
+        },
+        {
+          "type": "paragraph",
+          "text": "An encoder converts information from many input lines into a binary code. A decoder does the reverse, turning a binary code into one active output line. A multiplexer (MUX) has many inputs and selects one of them to send to a single output, chosen by select lines. These circuits are combinational because their outputs depend only on the present inputs."
+        },
+        {
+          "type": "table",
+          "caption": "Gate summary",
+          "columns": ["Gate", "Boolean expression", "Output is 1 when"],
+          "rows": [
+            ["NOT", "Y = A'", "input A is 0"],
+            ["AND", "Y = A · B", "both inputs are 1"],
+            ["OR", "Y = A + B", "at least one input is 1"],
+            ["NAND", "Y = (A · B)'", "not both inputs are 1"],
+            ["NOR", "Y = (A + B)'", "both inputs are 0"],
+            ["XOR", "Y = A ⊕ B", "inputs are different"],
+            ["XNOR", "Y = (A ⊕ B)'", "inputs are the same"]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Boolean variables take only two values, 0 and 1.",
+    "De Morgan: (A + B)' = A' · B' and (A · B)' = A' + B'.",
+    "SOP is an OR of AND terms (minterms); POS is an AND of OR terms (maxterms).",
+    "K-maps use Gray code order and group adjacent 1s in powers of two.",
+    "NAND and NOR are universal gates.",
+    "XOR gives 1 when inputs differ; XNOR gives 1 when they are equal.",
+    "Half adder: S = A XOR B, C = A AND B. Full adder has a carry-in and carry-out.",
+    "Half subtractor: D = A XOR B, borrow = A' AND B.",
+    "Encoder: many lines to code; decoder: code to one line; multiplexer: many inputs to one output."
+  ],
+  "examFocus": [
+    "Simplifying Boolean expressions using laws and De Morgan.",
+    "Truth table, expression and symbol of gates.",
+    "SOP/POS and K-map minimisation (up to 4 variables).",
+    "Half and full adder and subtractor circuits.",
+    "Encoder, decoder and multiplexer working."
+  ],
+  "vocabulary": [
+    { "word": "Boolean variable", "meaning": "A variable that can have only two values, 0 or 1." },
+    { "word": "Complement", "meaning": "The opposite value of a Boolean variable, written with a bar or a dash." },
+    { "word": "Minterm", "meaning": "An AND term in canonical SOP that contains every variable once." },
+    { "word": "Karnaugh map", "meaning": "A grid used to minimise Boolean expressions by grouping adjacent 1s." },
+    { "word": "Universal gate", "meaning": "A gate from which every other logic function can be built, such as NAND or NOR." },
+    { "word": "Half adder", "meaning": "A circuit that adds two bits and gives sum and carry." },
+    { "word": "Multiplexer", "meaning": "A circuit that selects one of many inputs for a single output." },
+    { "word": "Encoder", "meaning": "A circuit that converts many input lines into a binary code." }
+  ],
+  "questions": [
+    { "id": "isc-12-cs-q-bool-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which gate gives output 1 only when both inputs are 1?", "options": ["OR", "AND", "NOR", "XOR"], "correctIndex": 1, "answer": "AND", "explanation": "An AND gate outputs 1 only when every input is 1. OR outputs 1 when at least one input is 1.", "commonMistake": "Choosing OR; OR is 1 even when only one input is 1." },
+    { "id": "isc-12-cs-q-bool-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which gate is called a universal gate?", "options": ["AND", "XOR", "NAND", "NOT"], "correctIndex": 2, "answer": "NAND", "explanation": "NAND (and NOR) are universal because any logic function, including NOT, AND and OR, can be built using only NAND gates.", "commonMistake": "Choosing AND; AND alone cannot build NOT or OR." },
+    { "id": "isc-12-cs-q-bool-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is (A + B)' according to De Morgan's theorem?", "options": ["A' + B'", "A' · B'", "A · B", "A + B"], "correctIndex": 1, "answer": "A' · B'", "explanation": "De Morgan's first theorem says the complement of an OR is the AND of the complements: (A + B)' = A' · B'.", "commonMistake": "Writing A' + B', which is the complement of A · B, not of A + B." },
+    { "id": "isc-12-cs-q-bool-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "The sum output of a half adder is given by which operation?", "options": ["A AND B", "A OR B", "A XOR B", "A XNOR B"], "correctIndex": 2, "answer": "A XOR B", "explanation": "In a half adder, sum S = A XOR B and carry C = A AND B.", "commonMistake": "Choosing A AND B, which is the carry output, not the sum." },
+    { "id": "isc-12-cs-q-bool-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "How many input and output lines does a full adder have?", "options": ["2 inputs, 2 outputs", "3 inputs, 2 outputs", "3 inputs, 3 outputs", "2 inputs, 1 output"], "correctIndex": 1, "answer": "3 inputs, 2 outputs", "explanation": "A full adder adds A, B and carry-in (3 inputs) and gives sum and carry-out (2 outputs). A half adder has 2 inputs and 2 outputs.", "commonMistake": "Confusing the full adder with the half adder's 2 inputs." },
+    { "id": "isc-12-cs-q-bool-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "A K-map group contains the cells 000 and 010 (A, B, C). Which expression does this group give?", "options": ["A'B'", "A'C'", "B'C'", "AC'"], "correctIndex": 0, "answer": "A'B'", "explanation": "In 000 and 010, A = 0 and B = 0 stay constant while C changes from 0 to 1. Dropping the changing variable gives A'B'.", "commonMistake": "Keeping C in the term; the variable that changes inside a group is dropped." },
+    { "id": "isc-12-cs-q-bool-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a circuit that selects one of many input lines and sends it to a single output is called a ________.", "answer": "multiplexer", "explanation": "A multiplexer (MUX) uses select lines to choose one input out of many for a single output. A demultiplexer does the reverse.", "commonMistake": "Writing 'encoder'; an encoder converts many lines into a binary code." },
+    { "id": "isc-12-cs-q-bool-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a full subtractor has three inputs: A, B and borrow-________.", "answer": "in", "explanation": "A full subtractor takes minuend A, subtrahend B and borrow-in Bin, and gives difference D and borrow-out Bout.", "commonMistake": "Writing 'out'; borrow-in is the third input and borrow-out is the result." },
+    { "id": "isc-12-cs-q-bool-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Simplify using Boolean laws: F = A · B + A · B'.", "answer": "F = A · B + A · B'. Take A common: F = A · (B + B'). By the complement law, B + B' = 1. So F = A · 1 = A. Thus the expression simplifies to A.", "explanation": "Show the common factor and the complement law step.", "commonMistake": "Cancelling A altogether; A is multiplied with both terms and is kept." },
+    { "id": "isc-12-cs-q-bool-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "How are NAND gates used to build NOT, AND and OR gates?", "answer": "NOT from NAND: connect both inputs of a NAND gate together to the same input A; the output is (A · A)' = A'. AND from NAND: take the NAND output (A · B)' and feed it into a second NAND whose two inputs are tied together; this complements it again to give A · B. OR from NAND: first invert A and B using two tied-input NAND gates to get A' and B', then feed these into a NAND gate; by De Morgan the output is (A' · B')' = A + B. Thus every basic gate can be made from NAND alone.", "explanation": "Explain each construction using the NAND expression and De Morgan's theorem.", "commonMistake": "Saying NAND can build gates without showing how; the connections must be described." },
+    { "id": "isc-12-cs-q-bool-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Draw the truth table and expressions for a full adder and explain how it adds three bits.", "answer": "A full adder has inputs A, B and Cin and outputs S and Cout. Its sum is S = A XOR B XOR Cin, and its carry is Cout = A·B + B·Cin + A·Cin. Truth table: for A,B,Cin = 000, S = 0, Cout = 0; 001 gives S = 1, Cout = 0; 010 gives S = 1, Cout = 0; 011 gives S = 0, Cout = 1; 100 gives S = 1, Cout = 0; 101 gives S = 0, Cout = 1; 110 gives S = 0, Cout = 1; 111 gives S = 1, Cout = 1. The sum bit is 1 when an odd number of inputs is 1, which is why XOR of all three inputs works. The carry is 1 when at least two inputs are 1. Two half adders and an OR gate can also build a full adder: the first half adder adds A and B, the second adds that sum with Cin, and the OR gate combines both carries.", "explanation": "Give both expressions, the eight-row truth table and the condition for sum and carry.", "commonMistake": "Writing Cout as A·B only; carry must also include pairs with Cin." },
+    { "id": "isc-12-cs-q-bool-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "Minimise F(A, B, C, D) = Σ(0, 1, 2, 3, 8, 9, 10, 11) using a K-map and explain the groups.", "answer": "Write the minterms in a 4-variable K-map with rows AB = 00, 01, 11, 10 and columns CD = 00, 01, 11, 10. The cells 0, 1, 2, 3 fill the whole top row AB = 00 (CD = 00, 01, 11, 10). The cells 8, 9, 10, 11 fill the bottom row AB = 10. These two rows form a group of eight cells (rows 00 and 10, both columns), because the top and bottom rows are adjacent by wrap-around and differ only in A while B stays 0. In this 8-cell group C and D change, A changes, and B is always 0. So the term is B'. Therefore the minimised function is F = B'.", "explanation": "Use row and column Gray order, identify the 8-cell wrap group, and drop the changing variables A, C and D.", "commonMistake": "Making two groups of four and writing A'B' + AB' without noticing the wrap-around group of eight; the simpler answer is B'." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ISC Class XII Computer Science syllabus (Section A, Boolean Algebra); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

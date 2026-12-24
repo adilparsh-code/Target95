@@ -9,13 +9,12 @@ import {
 } from '../src/lib/boardprepCurriculum.mjs';
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
-// Counts cover published chapters only. The counts are reconciled across the
-// 2028 English, Biology and Accountancy branches, the legacy BoardPrep subjects
-// ported for reconciliation (ICSE IX Computer Applications; ISC XI Physics,
-// Chemistry, Business Studies, Commerce, Economics, Geography, History and
-// Political Science), ISC XII Chemistry, and the Mathematics, Physics and
-// Chemistry updates from main, and ICSE X English (18 chapters, 189 questions)
-// published for the 2028 syllabus.
+// Counts cover published chapters only. The counts cover the reconciled 2028
+// content: English, Biology and Accountancy; the legacy BoardPrep subjects
+// ported for reconciliation; ICSE X Computer Applications (86) and English;
+// ISC XI Computer Science and Hindi; and ISC XII Chemistry, English, Hindi,
+// Computer Science, Economics, History, Political Science, Business Studies,
+// Psychology, Sociology and the other published ISC XII subjects.
 const expected = { boards: 3, classes: 6, subjects: 75, chapters: 506, questions: 6901 };
 const counts = getBoardPrepCounts();
 const errors = [];

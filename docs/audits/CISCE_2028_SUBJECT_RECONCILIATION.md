@@ -1,8 +1,8 @@
 # Target95 — ICSE IX–X and ISC XI–XII 2028 Subject Reconciliation
 
-**Date:** 23 December 2026
+**Date:** 24 December 2026
 **Working branch:** `content-2028-reconcile`
-**Basis:** merged `origin/main` (`5dcb3f86`), the Biology/Accountancy branch `freebuff/72427759dfe9d52f7a1edff2` (PR #201, `79c86540`) and the English 2028 branch `english-2028-content` (PR #218, `f8a73312`), then ported published subject content from older verified branches.
+**Basis:** merged `origin/main` (`5dcb3f86`), the Biology/Accountancy branch `freebuff/72427759dfe9d52f7a1edff2` (PR #201, `79c86540`) and the English 2028 branch `english-2028-content` (PR #218, `f8a73312`), then ported published subject content from older verified branches and added the remaining 2028 subjects.
 
 ## 1. Why a reconciliation was needed
 
@@ -26,8 +26,9 @@ student-facing tree on any one branch was incomplete:
 - ISC XII educational subjects other than English, Mathematics, Physics,
   Chemistry, Biology and Accountancy had no chapter content on any branch.
 
-All of the above was consolidated on `content-2028-reconcile`. The migration
-validator now passes with **428 published chapters and 5,965 questions**.
+All of the above was consolidated on `content-2028-reconcile`, and the missing
+2028 subjects were authored. The migration validator now passes with
+**506 published chapters and 6,901 questions**.
 
 ## 2. Subject status after reconciliation
 
@@ -63,7 +64,7 @@ verified.
 | Biology | 2028 official-verified | 17 | 17 | 204 | Complete |
 | Geography | 2027 pending | 15 | 15 | 144 | Complete (baseline pending) |
 | Hindi | 2027 pending | 5 | 5 | 33 | Complete (baseline pending) |
-| Computer Applications | 2027 pending | 0 | 0 | 0 | **Missing** |
+| Computer Applications | 2028 official-verified | 11 | 11 | 132 | Complete |
 
 ### ISC Class XI
 
@@ -75,8 +76,8 @@ verified.
 | Chemistry | 2027 official-verified | 15 | 15 | 152 | Complete (legacy 2027 content; 2028 check pending) |
 | Biology | 2028 official-verified | 20 | 20 | 240 | Complete |
 | Geography | 2027 official-verified | 7 | 7 | 70 | Complete (legacy 2027 content; 2028 check pending) |
-| Hindi | 2027 pending | 0 | 0 | 0 | **Missing** |
-| Computer Science | 2027 pending | 0 | 0 | 0 | **Missing** |
+| Hindi | 2028 official-reported | 6 | 6 | 72 | Complete |
+| Computer Science | 2028 official-reported | 9 | 9 | 108 | Complete |
 | History | 2027 official-verified | 12 | 12 | 120 | Complete (legacy 2027 content; 2028 check pending) |
 | Political Science | 2027 official-verified | 12 | 12 | 120 | Complete (legacy 2027 content; 2028 check pending) |
 | Economics | 2027 official-verified | 3 | 3 | 30 | Complete (legacy 2027 content; 2028 check pending) |
@@ -93,16 +94,16 @@ verified.
 | Physics | 2027 official-verified | 10 | 10 | 220 | Complete |
 | Chemistry | 2027 official-reported | 10 | 10 | 220 | Complete (registry published in this run) |
 | Biology | 2028 official-verified | 14 | 14 | 168 | Complete |
-| Hindi | 2027 pending | 0 | 0 | 0 | **Missing** |
-| Commerce | 2027 pending | 0 | 0 | 0 | **Missing** |
-| Economics | 2027 pending | 0 | 0 | 0 | **Missing** |
+| Hindi | 2028 official-verified | 6 | 6 | 72 | Complete |
+| Commerce | 2028 official-reported | 0 | 0 | 0 | **Missing** — registry is a stub note that Commerce is now Business Studies |
+| Economics | 2028 official-reported | 7 | 7 | 84 | Complete |
 | Accountancy | 2028 official-reported | 15 | 13 | 152 | Partial — 2 planned (`redemption-of-debentures`, `database-management-system`) |
-| Business Studies | 2027 pending | 0 | 0 | 0 | **Missing** |
-| Computer Science | 2027 pending | 0 | 0 | 0 | **Missing** |
-| History | 2027 pending | 0 | 0 | 0 | **Missing** |
-| Political Science | 2027 pending | 0 | 0 | 0 | **Missing** |
-| Psychology | 2027 pending | 0 | 0 | 0 | **Missing** |
-| Sociology | 2027 pending | 0 | 0 | 0 | **Missing** |
+| Business Studies | 2028 official-reported | 5 | 5 | 60 | Complete |
+| Computer Science | 2028 official-verified | 8 | 8 | 96 | Complete |
+| History | 2028 official-reported | 6 | 6 | 72 | Complete |
+| Political Science | 2028 official-reported | 5 | 5 | 60 | Complete |
+| Psychology | 2028 official-verified | 8 | 8 | 96 | Complete |
+| Sociology | 2028 official-verified | 7 | 7 | 84 | Complete |
 
 ## 3. Completed in this reconciliation run
 
@@ -123,32 +124,45 @@ verified.
    12 questions; the subject total is 237 (language and literature).
 7. Fixed one duplicate question prompt in ISC XII Chemistry
    (`isc-12-chem-q-haloalkanes-01`).
-8. Updated the migration validator expected totals to
-   `{ boards: 3, classes: 6, subjects: 75, chapters: 428, questions: 5965 }`.
+8. Published ICSE X Computer Applications (86) for 2028: 11 original chapters
+   and 132 questions. The 2028 rules were applied (no encapsulation unit, no 2D
+   arrays, disruptive technologies added, 15 assignments and a project).
+9. Published ISC XI Computer Science (868): 9 original chapters and 108
+   questions, with the 2028 changes (Python at Class XI, file handling text
+   files only, no stacks/queues/linked lists).
+10. Published ISC XI Hindi (805): 6 original chapters and 72 questions in
+    Devanagari.
+11. Published ISC XII Psychology (855): 8 chapters and 96 questions; ISC XII
+    Sociology (854): 7 chapters and 84 questions. Both follow the 2028 syllabus,
+    which is unchanged from 2027, including the 70-mark theory paper and the
+    30-mark project paper.
+12. Published ISC XII Hindi (805): 6 chapters and 72 questions in Devanagari,
+    covering Bhasha aur Vyakaran, Gadya Sankalan, Kavya Manjari, Aashad ka Ek
+    Din (Ank 2–3), Saara Aakash Uttararddh and Pariyojana Karya.
+13. Published ISC XII Computer Science (868): 8 chapters and 96 questions,
+    covering Boolean algebra, computer hardware, Java methods/recursion,
+    arrays/String/StringBuffer, inheritance and conceptual interfaces, Python,
+    binary trees and Big O, and practical work.
+14. Published the remaining ISC XII subjects earlier in the run: Economics (7
+    chapters, 84 questions), History (6, 72), Political Science (5, 60) and
+    Business Studies (5, 60).
+15. Updated the migration validator expected totals to
+    `{ boards: 3, classes: 6, subjects: 75, chapters: 506, questions: 6901 }`.
 
 ## 4. Remaining gaps (next authoring batches)
 
-1. **ICSE X Computer Applications** — no chapter content. Use the ICSE 2028
-   Computer Applications (86) syllabus: the 2028 Class X part drops the
-   encapsulation/access-specifier unit and 2D arrays and adds disruptive
-   technologies. Do not reuse the 2027 chapter list unchanged.
-2. **ISC XI Computer Science** — 16 planned chapter titles exist on the legacy
-   branch but no chapter files.
-3. **ISC XI Hindi** — 6 planned chapter titles exist on the legacy branch but
-   no chapter files.
-4. **ISC XII Commerce, Business Studies, Economics, History, Political
-   Science, Psychology, Sociology, Hindi** — no registry sections and no
-   content. Each needs a 2028 syllabus check, chapter registry and original
-   chapters.
-5. **ISC XII Computer Science** — a 15-chapter planned registry exists on
-   `freebuff/d864f920a510eeefc74bb186`; no chapter files.
-6. **ISC XII Accountancy** — review the two planned chapters
+1. **ISC XII Commerce** — the registry currently has no chapters and describes
+   Commerce as now Business Studies. Confirm the 2028 ISC list before adding
+   chapters or marking it as a redirect.
+2. **ISC XII Accountancy** — review the two planned chapters
    (`redemption-of-debentures`, `database-management-system`) against the 2028
    syllabus before publishing or keeping them as supplementary.
-7. **2028 baseline check** — all published subjects whose baseline is still
+3. **ISC XI Mathematics** — `mathematical-induction` stays planned as
+   supplementary.
+4. **2028 baseline check** — all published subjects whose baseline is still
    2027 need a 2028 syllabus comparison and baseline update where the syllabus
    changed.
-8. **Legacy review state** — many ported 2027 chapters carry
+5. **Legacy review state** — many ported 2027 chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.
@@ -160,7 +174,7 @@ verified.
   `transpiration`) and six old ICSE IX English literature files that now belong
   to the ICSE X English registry. No file was deleted.
 - `scripts/validate-boardprep-migration.mjs` expected counts now match the
-  reconciled totals.
-- Checks run: migration validator PASSED (428 published + 3 planned file-backed
-  chapters, 8 unregistered files, 5,965 questions); focused BoardPrep tests
+  reconciled totals (506 chapters, 6,901 questions).
+- Checks run: migration validator PASSED (506 published + 3 planned file-backed
+  chapters, 8 unregistered files, 6,901 questions); focused BoardPrep tests
   9/9 PASSED.

@@ -1,0 +1,85 @@
+import { Timestamp } from "firebase-admin/firestore";
+
+const HEARTBEAT_INTERVAL_MS = 5 * 60 * 1000;
+const PAGE_VIEW_INTERVAL_MS = 15 * 1000;
+const ACTIVITY_RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
+const ALLOWED_PAGES = new Set(["dashboard", "learning", "practice", "mock-test", "student-area"]);
+
+const jsonResponse = (body, status = 200) => new Response(JSON.stringify(body), {
+  status,
+  headers: { "content-type": "application/json" },
+});
+
+export function createActivityHandler({
+  getDb,
+  getAuth,
+  verifySession,
+  now = () => Date.now(),
+  retentionMs = ACTIVITY_RETENTION_MS,
+  jsonResponse = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } }),
+} = {}) {
+  return async function POST(request) {
+    try {
+      const session = request.cookies.get("session")?.value;
+      if (!session) return jsonResponse({ success: false, error: "Unauthorized." }, 401);
+
+      const db = getDb();
+      const decoded = await verifySession(session, { auth: getAuth(), adminDb: db });
+      if (!decoded?.uid) return jsonResponse({ success: false, error: "Unauthorized." }, 401);
+
+      const profileRef = db.collection("users").doc(decoded.uid);
+      const profile = await profileRef.get();
+      const profileData = profile.data();
+      if (!profile.exists || (profileData?.role || "student") !== "student" || profileData?.disabled === true || profileData?.status !== "active") {
+        return jsonResponse({ success: false, error: "Student access required." }, 403);
+      }
+
+      const body = await request.json().catch(() => ({}));
+      const page = typeof body?.page === "string" ? body.page : "";
+      const requestedType = body?.eventType;
+      if (!ALLOWED_PAGES.has(page) || !["page_view", "heartbeat"].includes(requestedType)) {
+        return jsonResponse({ success: false, error: "Unsupported activity event." }, 400);
+      }
+
+      const currentMs = now();
+      const current = Timestamp.fromMillis(currentMs);
+      const expiresAt = Timestamp.fromMillis(currentMs + retentionMs);
+      const throttleRef = db.collection("studentActivityThrottle").doc(decoded.uid);
+      const eventRef = db.collection("studentActivity").doc();
+
+      const result = await db.runTransaction(async (transaction) => {
+        const throttleSnap = await transaction.get(throttleRef);
+        const throttle = throttleSnap.exists ? throttleSnap.data() : {};
+        const lastPageViewMs = typeof throttle.lastPageViewAt?.toMillis === "function" ? throttle.lastPageViewAt.toMillis() : 0;
+        const lastHeartbeatMs = typeof throttle.lastHeartbeatAt?.toMillis === "function" ? throttle.lastHeartbeatAt.toMillis() : 0;
+        const permitted = requestedType === "page_view"
+          ? currentMs - lastPageViewMs >= PAGE_VIEW_INTERVAL_MS
+          : currentMs - lastHeartbeatMs >= HEARTBEAT_INTERVAL_MS;
+
+        // Do not turn rapid client requests into Firestore writes or timeline events.
+        if (!permitted) return { recorded: false, throttled: true };
+
+        const throttleUpdate = requestedType === "page_view"
+          ? { lastPageViewAt: current, updatedAt: current, expiresAt }
+          : { lastHeartbeatAt: current, updatedAt: current, expiresAt };
+        transaction.set(throttleRef, throttleUpdate, { merge: true });
+        transaction.set(profileRef, { lastActiveAt: current }, { merge: true });
+        transaction.set(eventRef, {
+          uid: decoded.uid,
+          eventType: requestedType === "heartbeat" ? "activity" : "page_view",
+          page,
+          occurredAt: current,
+          expiresAt,
+          source: "student-client",
+        });
+        return { recorded: true, throttled: false };
+      });
+
+      return jsonResponse({ success: true, ...result }, 200);
+    } catch (error) {
+      console.error("Student activity tracking failed:", error);
+      return jsonResponse({ success: false, error: "Unable to record activity." }, 500);
+    }
+  };
+}
+

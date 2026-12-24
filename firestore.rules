@@ -178,5 +178,16 @@ service cloud.firestore {
       allow read: if isActiveUser();
       allow write: if isAdmin();
     }
+
+    // Per-student server-side activity throttle state is private to Admin SDK.
+    match /studentActivityThrottle/{uid} {
+      allow read, write: if false;
+    }
+
+    // Activity events and their TTL are server-managed; clients cannot forge,
+    // inspect, or delete these records.
+    match /studentActivity/{eventId} {
+      allow read, write: if false;
+    }
   }
 }

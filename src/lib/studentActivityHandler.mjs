@@ -21,24 +21,24 @@ export function createActivityHandler({
   return async function POST(request) {
     try {
       const session = request.cookies.get("session")?.value;
-      if (!session) return jsonResponse({ success: false, error: "Unauthorized." }, { status: 401 });
+      if (!session) return jsonResponse({ success: false, error: "Unauthorized." }, 401);
 
       const db = getDb();
       const decoded = await verifySession(session, { auth: getAuth(), adminDb: db });
-      if (!decoded?.uid) return jsonResponse({ success: false, error: "Unauthorized." }, { status: 401 });
+      if (!decoded?.uid) return jsonResponse({ success: false, error: "Unauthorized." }, 401);
 
       const profileRef = db.collection("users").doc(decoded.uid);
       const profile = await profileRef.get();
       const profileData = profile.data();
       if (!profile.exists || (profileData?.role || "student") !== "student" || profileData?.disabled === true || profileData?.status !== "active") {
-        return jsonResponse({ success: false, error: "Student access required." }, { status: 403 });
+        return jsonResponse({ success: false, error: "Student access required." }, 403);
       }
 
       const body = await request.json().catch(() => ({}));
       const page = typeof body?.page === "string" ? body.page : "";
       const requestedType = body?.eventType;
       if (!ALLOWED_PAGES.has(page) || !["page_view", "heartbeat"].includes(requestedType)) {
-        return jsonResponse({ success: false, error: "Unsupported activity event." }, { status: 400 });
+        return jsonResponse({ success: false, error: "Unsupported activity event." }, 400);
       }
 
       const currentMs = now();
@@ -75,10 +75,10 @@ export function createActivityHandler({
         return { recorded: true, throttled: false };
       });
 
-      return jsonResponse({ success: true, ...result });
+      return jsonResponse({ success: true, ...result }, 200);
     } catch (error) {
       console.error("Student activity tracking failed:", error);
-      return jsonResponse({ success: false, error: "Unable to record activity." }, { status: 500 });
+      return jsonResponse({ success: false, error: "Unable to record activity." }, 500);
     }
   };
 }

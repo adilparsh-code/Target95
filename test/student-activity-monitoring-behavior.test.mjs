@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createActivityHandler } from "../src/app/api/student/activity/route.js";
+import { createActivityHandler } from "../src/lib/studentActivityHandler.mjs";
 
 function makeDb({ profile = { role: "student", status: "active", disabled: false }, initialThrottle = {} } = {}) {
   let transactionTail = Promise.resolve();

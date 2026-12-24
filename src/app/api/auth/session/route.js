@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/app/lib/firebase-admin";
 import { hasActiveProfile, verifyActiveSession, isAuthInfrastructureError } from "@/lib/accountStatus.mjs";
+import { buildStudentActivityEvent } from "@/lib/student-activity/events.mjs";
 
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60;
 const SESSION_EXPIRES_IN = SESSION_MAX_AGE * 1000;
@@ -12,17 +13,19 @@ function sessionFailure(body, status) {
   response.cookies.set("session", "", { ...sessionCookieOptions(), maxAge: 0, expires: new Date(0) });
   return response;
 }
-async function recordStudentEvent(uid, eventType) {
-  const db = getAdminDb();
-  const now = new Date();
+
+async function recordStudentEvent(db, uid, eventType) {
+  const now = Date.now();
+  const event = buildStudentActivityEvent({ uid, eventType, now, source: "server-auth" });
   const profileUpdate = eventType === "session_started"
-    ? { lastActiveAt: now, lastLoginAt: now }
-    : { lastActiveAt: now };
+    ? { lastActiveAt: new Date(now), lastLoginAt: new Date(now) }
+    : { lastActiveAt: new Date(now) };
   await Promise.all([
     db.collection("users").doc(uid).set(profileUpdate, { merge: true }),
-    db.collection("studentActivity").add({ uid, eventType, occurredAt: now, source: "server-auth" }),
+    db.collection("studentActivity").add(event),
   ]);
 }
+
 export async function POST(request) {
   try {
     const contentType = request.headers.get("content-type") || "";
@@ -38,10 +41,9 @@ export async function POST(request) {
     const sessionCookie = await adminAuth.createSessionCookie(idToken, { expiresIn: SESSION_EXPIRES_IN });
     try {
       const profile = await db.collection("users").doc(decodedToken.uid).get();
-      if ((profile.data()?.role || "student") === "student") await recordStudentEvent(decodedToken.uid, "session_started");
+      if ((profile.data()?.role || "student") === "student") await recordStudentEvent(db, decodedToken.uid, "session_started");
     } catch (trackingError) {
-      // Activity logging is best-effort and must never block a valid login.
-      console.warn("Student session event could not be recorded:", trackingError);
+      console.warn("Student session event could not be recorded:", { code: trackingError?.code || null });
     }
     const response = NextResponse.json({ success: true });
     response.cookies.set("session", sessionCookie, sessionCookieOptions());
@@ -82,10 +84,11 @@ export async function DELETE(request) {
       try {
         const profile = await db.collection("users").doc(decodedToken.uid).get();
         if ((profile.data()?.role || "student") === "student") {
-          await db.collection("studentActivity").add({ uid: decodedToken.uid, eventType: "session_ended", occurredAt: new Date(), source: "server-auth" });
+          const event = buildStudentActivityEvent({ uid: decodedToken.uid, eventType: "session_ended", source: "server-auth" });
+          await db.collection("studentActivity").add(event);
         }
       } catch (trackingError) {
-        console.warn("Student logout event could not be recorded:", trackingError);
+        console.warn("Student logout event could not be recorded:", { code: trackingError?.code || null });
       }
       await auth.revokeRefreshTokens(decodedToken.uid);
     } catch (error) {

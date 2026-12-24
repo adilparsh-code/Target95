@@ -761,6 +761,16 @@ npm outdated
 **Maintained By**: Security Team
 
 **Review Schedule**: Quarterly
+
+## Student activity monitoring
+
+### Student activity retention and review blockers
+
+- The initial privacy-preserving retention proposal is 90 days. Each event document gets a server-generated `expiresAt` timestamp and `firestore.indexes.json` declares a Firestore TTL policy for the event and limiter collections.
+- TTL enforcement requires the TTL policy to be deployed/enabled in the target Firebase project. A committed configuration file or emulator CI is not proof that production TTL is active.
+- Activity event writes are rate-limited through an atomic Firestore transaction: maximum 10 accepted page-view/heartbeat writes per verified student per rolling minute. The two event types share the same quota.
+- This is a proposed initial policy; review the published privacy notice and school retention requirements before production release.
+
 ## Account status: deactivation guarantees and reconciliation
 
 Access requires both an active `users/{uid}` profile (checked by `firestore.rules`, `verifyActiveSession` for session APIs, and `requireBlogAdmin`) and an enabled Firebase Auth user. `transitionAccountStatus` (`src/lib/accountStatus.mjs`) orders writes so every partial failure reduces access.

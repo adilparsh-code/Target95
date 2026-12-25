@@ -16,7 +16,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // ISC XI Computer Science and Hindi; and ISC XII Chemistry, English, Hindi,
 // Computer Science, Economics, History, Political Science, Business Studies,
 // Psychology, Sociology and the other published ISC XII subjects.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 506, questions: 6901 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 494, questions: 6781 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

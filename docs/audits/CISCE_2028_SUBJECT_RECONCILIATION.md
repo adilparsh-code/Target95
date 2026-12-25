@@ -27,8 +27,11 @@ student-facing tree on any one branch was incomplete:
   Chemistry, Biology and Accountancy had no chapter content on any branch.
 
 All of the above was consolidated on `content-2028-reconcile`, and the missing
-2028 subjects were authored. The migration validator now passes with
-**506 published chapters and 6,901 questions**.
+2028 subjects were authored. Every CISCE published subject now carries a 2028
+syllabus baseline (checked on 25 December 2026 against CISCE Circular
+CISCE/CIRCULAR/2026-2027/03 dated 23 January 2026 and the 2028 syllabus
+documents). The migration validator now passes with **494 published chapters
+and 6,781 questions**.
 
 ## 2. Subject status after reconciliation
 
@@ -43,13 +46,13 @@ verified.
 | Subject | Baseline | Registered | Published | Questions | Status |
 |---|---|---:|---:|---:|---|
 | English | 2028 official-verified | 20 | 20 | 245 | Complete |
-| History & Civics | 2027 official-verified | 14 | 14 | 168 | Complete |
-| Mathematics | 2027 official-verified | 14 | 14 | 372 | Complete |
-| Physics | 2027 official-verified | 9 | 9 | 234 | Complete |
-| Chemistry | 2027 official-verified | 6 | 6 | 84 | Complete |
+| History & Civics | 2028 official-reported (unchanged from 2027) | 14 | 14 | 168 | Complete |
+| Mathematics | 2028 official-reported (unchanged from 2027) | 14 | 14 | 372 | Complete |
+| Physics | 2028 official-reported (revised) | 9 | 9 | 234 | Complete for 2027 content — 2028 revised topics need a chapter content update |
+| Chemistry | 2028 official-reported (revised) | 8 | 6 | 84 | Partial — 2028 syllabus revised; 2 planned (`study-of-gas-laws`, `atmospheric-and-environmental-chemistry`) and published chapters need a 2028 content update |
 | Biology | 2028 official-verified | 13 | 13 | 156 | Complete |
-| Geography | 2027 official-verified | 11 | 11 | 131 | Complete |
-| Hindi | 2027 pending | 6 | 6 | 40 | Complete (baseline pending) |
+| Geography | 2028 official-reported (unchanged from 2027) | 11 | 11 | 131 | Complete |
+| Hindi | 2028 pending (unchanged from 2027) | 6 | 6 | 40 | Complete (baseline pending) |
 | Computer Applications | 2028 verified | 11 | 11 | 111 | Complete |
 
 ### ICSE Class X
@@ -57,13 +60,13 @@ verified.
 | Subject | Baseline | Registered | Published | Questions | Status |
 |---|---|---:|---:|---:|---|
 | English | 2028 official-verified | 18 | 18 | 237 | Complete |
-| History & Civics | 2027 pending | 20 | 20 | 202 | Complete (baseline pending) |
-| Mathematics | 2027 official-reported | 18 | 18 | 396 | Complete |
-| Physics | 2027 official-verified | 10 | 10 | 220 | Complete |
-| Chemistry | 2027 official-reported | 12 | 12 | 309 | Complete |
+| History & Civics | 2028 pending (unchanged from 2027) | 20 | 20 | 202 | Complete (baseline pending) |
+| Mathematics | 2028 official-reported (unchanged from 2027) | 18 | 18 | 396 | Complete |
+| Physics | 2028 official-reported (revised) | 10 | 10 | 220 | Complete for 2027 content — 2028 revised topics need a chapter content update |
+| Chemistry | 2028 official-reported (revised) | 12 | 12 | 309 | Complete for 2027 content — 2028 revised topics need a chapter content update |
 | Biology | 2028 official-verified | 17 | 17 | 204 | Complete |
-| Geography | 2027 pending | 15 | 15 | 144 | Complete (baseline pending) |
-| Hindi | 2027 pending | 5 | 5 | 33 | Complete (baseline pending) |
+| Geography | 2028 pending (unchanged from 2027) | 15 | 15 | 144 | Complete (baseline pending) |
+| Hindi | 2028 pending (unchanged from 2027) | 5 | 5 | 33 | Complete (baseline pending) |
 | Computer Applications | 2028 official-verified | 11 | 11 | 132 | Complete |
 
 ### ISC Class XI
@@ -71,28 +74,28 @@ verified.
 | Subject | Baseline | Registered | Published | Questions | Status |
 |---|---|---:|---:|---:|---|
 | English | 2028 official-verified | 15 | 15 | 180 | Complete |
-| Mathematics | 2027 official-verified | 18 | 17 | 238 | Partial — `mathematical-induction` is supplementary and stays planned |
-| Physics | 2027 official-verified | 10 | 10 | 120 | Complete (legacy 2027 content; 2028 check pending) |
-| Chemistry | 2027 official-verified | 15 | 15 | 152 | Complete (legacy 2027 content; 2028 check pending) |
+| Mathematics | 2028 official-reported (unchanged from 2027) | 18 | 17 | 238 | Partial — `mathematical-induction` is supplementary and stays planned |
+| Physics | 2028 official-reported (unchanged from 2027) | 10 | 10 | 120 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
+| Chemistry | 2028 official-reported (unchanged from 2027) | 15 | 15 | 152 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
 | Biology | 2028 official-verified | 20 | 20 | 240 | Complete |
-| Geography | 2027 official-verified | 7 | 7 | 70 | Complete (legacy 2027 content; 2028 check pending) |
+| Geography | 2028 official-reported (unchanged from 2027) | 7 | 7 | 70 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
 | Hindi | 2028 official-reported | 6 | 6 | 72 | Complete |
 | Computer Science | 2028 official-reported | 9 | 9 | 108 | Complete |
-| History | 2027 official-verified | 12 | 12 | 120 | Complete (legacy 2027 content; 2028 check pending) |
-| Political Science | 2027 official-verified | 12 | 12 | 120 | Complete (legacy 2027 content; 2028 check pending) |
-| Economics | 2027 official-verified | 3 | 3 | 30 | Complete (legacy 2027 content; 2028 check pending) |
+| History | 2028 official-reported (unchanged from 2027) | 12 | 12 | 120 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
+| Political Science | 2028 official-reported (unchanged from 2027) | 12 | 12 | 120 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
+| Economics | 2028 official-reported (unchanged from 2027) | 3 | 3 | 30 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
 | Accountancy | 2028 official-reported | 17 | 17 | 195 | Complete |
-| Business Studies | 2027 official-verified | 4 | 4 | 40 | Complete (legacy 2027 content; 2028 check pending) |
-| Commerce | 2027 official-verified | 8 | 8 | 80 | Complete (legacy 2027 content; 2028 check pending) |
+| Business Studies | 2028 official-reported (revised, 857) | 10 (6 planned + 4 suppl.) | 0 | 0 | Planned — 5 units and project work registered for 2028 (no chapter files yet); old Business Studies (859) chapters stay supplementary and unpublished |
+| Commerce | 2028 official-reported (renamed) | 8 suppl. | 0 | 0 | **Redirect** to Business Studies — renamed for 2028; old 2027 Commerce chapters kept supplementary and unpublished |
 
 ### ISC Class XII
 
 | Subject | Baseline | Registered | Published | Questions | Status |
 |---|---|---:|---:|---:|---|
 | English | 2028 official-verified | 15 | 15 | 180 | Complete |
-| Mathematics | 2027 official-reported | 7 | 7 | 154 | Complete |
-| Physics | 2027 official-verified | 10 | 10 | 220 | Complete |
-| Chemistry | 2027 official-reported | 10 | 10 | 220 | Complete (registry published in this run) |
+| Mathematics | 2028 official-reported (unchanged from 2027) | 7 | 7 | 154 | Complete |
+| Physics | 2028 official-reported (unchanged from 2027) | 10 | 10 | 220 | Complete |
+| Chemistry | 2028 official-reported (unchanged from 2027) | 10 | 10 | 220 | Complete (registry published in this run) |
 | Biology | 2028 official-verified | 14 | 14 | 168 | Complete |
 | Hindi | 2028 official-verified | 6 | 6 | 72 | Complete |
 | Commerce | 2028 official-reported | 0 | 0 | 0 | **Redirect** to Business Studies — Commerce (857) is renamed Business Studies (857) for 2028, so it has no chapters of its own |
@@ -146,8 +149,9 @@ verified.
 14. Published the remaining ISC XII subjects earlier in the run: Economics (7
     chapters, 84 questions), History (6, 72), Political Science (5, 60) and
     Business Studies (5, 60).
-15. Updated the migration validator expected totals to
-    `{ boards: 3, classes: 6, subjects: 75, chapters: 506, questions: 6901 }`.
+15. Set the migration validator expected totals for the reconciled content;
+    after the 2028 baseline check they are
+    `{ boards: 3, classes: 6, subjects: 75, chapters: 494, questions: 6781 }`.
 16. Marked ISC XII Commerce as a redirect to Business Studies. The ISC 2028
     syllabus has no separate Commerce paper: subject 857 is Business Studies
     (previously Commerce) and code 859 is Entrepreneurship. The Commerce
@@ -164,17 +168,40 @@ verified.
     supplementary, unpublished and draft (`status: "planned"`,
     `syllabusStatus: "supplementary"`, `reviewStatus: "draft"`), and their
     facts and review notes now state that they are not examinable in 2028.
+18. Checked all 24 published CISCE subjects whose baseline was still 2027
+    against the 2028 syllabus on 25 December 2026, using CISCE Circular
+    CISCE/CIRCULAR/2026-2027/03 dated 23 January 2026 (which lists the subjects
+    revised for 2028 and states that the syllabus of the remaining subjects
+    remains the same) and the 2028 syllabus texts on the AglaSem Docs mirror.
+    18 subjects are unchanged for 2028 and now carry a 2028 baseline: ICSE IX
+    and X History & Civics, Mathematics, Geography and Hindi; ISC XI
+    Mathematics, Physics, Chemistry, Economics, Geography, History and
+    Political Science; ISC XII Mathematics, Physics and Chemistry. Six subjects
+    were revised or renamed: ICSE IX and X Physics and Chemistry, and ISC XI
+    Business Studies and Commerce. The ICSE science registries moved to 2028
+    with the revised scope recorded in their baseline notes; ICSE IX Chemistry
+    also registers two previously missing topics (`study-of-gas-laws`,
+    `atmospheric-and-environmental-chemistry`) as planned chapters. For ISC XI,
+    Commerce (857) is now a redirect to Business Studies, matching Class XII.
+    Business Studies (857) is updated to the 2028 five-unit syllabus: its 5
+    unit chapters and project work are registered as planned, and the four old
+    Business Studies (859) chapters and eight old Commerce (857) chapters are
+    kept as supplementary, unpublished material. Published totals fell from 506
+    chapters and 6,901 questions to 494 chapters and 6,781 questions because
+    those 12 old chapters are no longer published for 2028.
 
 ## 4. Remaining gaps (next authoring batches)
 
 1. **ISC XI Mathematics** — `mathematical-induction` stays planned as
    supplementary.
-2. **2028 baseline check** — all published subjects whose baseline is still
-   2027 need a 2028 syllabus comparison and baseline update where the syllabus
-   changed. This includes ISC XI Commerce (857), which still holds 8 legacy
-   2027 chapters: the 2028 rename to Business Studies (857) also applies to
-   Class XI.
-3. **Legacy review state** — many ported 2027 chapters carry
+2. **ISC XI Business Studies (857)** — author the six planned 2028 chapters
+   (five theory units and project work). The old Business Studies (859) and
+   Commerce (857) chapters stay supplementary and unpublished until then.
+3. **ICSE IX and X Physics and Chemistry** — update the published chapters for
+   the 2028 additions listed in their baseline notes. ICSE IX Chemistry also
+   has two planned chapters (`study-of-gas-laws`,
+   `atmospheric-and-environmental-chemistry`) with no chapter files yet.
+4. **Legacy review state** — many ported 2027 chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.
@@ -186,7 +213,7 @@ verified.
   `transpiration`) and six old ICSE IX English literature files that now belong
   to the ICSE X English registry. No file was deleted.
 - `scripts/validate-boardprep-migration.mjs` expected counts now match the
-  reconciled totals (506 chapters, 6,901 questions).
-- Checks run: migration validator PASSED (506 published + 3 planned file-backed
-  chapters, 8 unregistered files, 6,901 questions); focused BoardPrep tests
-  9/9 PASSED.
+  reconciled totals (494 chapters, 6,781 questions).
+- Checks run: migration validator PASSED (494 published + 15 planned file-backed
+  chapters, 8 unregistered files, 6,781 questions); focused BoardPrep tests
+  17/17 PASSED.

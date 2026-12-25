@@ -6,6 +6,7 @@ import {
   getAllChapterMetadata,
   getChapterRecord,
   getBoardPrepCounts,
+  getPublishedChapters,
 } from '../src/lib/boardprepCurriculum.mjs';
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
@@ -60,8 +61,18 @@ function checkChapter(chapter, where, promptScope) {
   }
 }
 
-for (const board of getBoards()) for (const classInfo of board.classes || []) for (const subject of getSubjects(board.slug, classInfo.slug)) {
+for (const board of getBoards()) for (const classInfo of board.classes || []) {
+  const classSubjects = getSubjects(board.slug, classInfo.slug);
+  for (const subject of classSubjects) {
   const subjectKey = `${board.slug}/${classInfo.slug}/${subject.slug}`;
+  // A renamed subject keeps its old registry entry with redirectTo and no
+  // chapters. The target must exist in the same class and must not redirect.
+  if (subject.redirectTo) {
+    const target = classSubjects.find((item) => item.slug === subject.redirectTo);
+    if (!target) errors.push(`Redirect target ${subject.redirectTo} not found for ${subjectKey}`);
+    else if (target.redirectTo) errors.push(`Redirect chain at ${subjectKey} -> ${subject.redirectTo}`);
+    else if (getPublishedChapters(board.slug, classInfo.slug, subject.slug).length) errors.push(`Redirected subject ${subjectKey} must not list published chapters`);
+  }
   for (const meta of getAllChapterMetadata(board.slug, classInfo.slug, subject.slug)) {
     // Registry entries without a file are served from the separate chapter-content
     // store, not from BoardPrep JSON, so there is nothing to validate here.
@@ -75,6 +86,7 @@ for (const board of getBoards()) for (const classInfo of board.classes || []) fo
     if (['mathematics', 'physics'].includes(subject.slug)) {
       for (const question of chapter.questions || []) if (question.origin !== 'practice') errors.push(`Non-practice origin for ${question.id} (${subjectKey}/${meta.slug})`);
     }
+  }
   }
 }
 

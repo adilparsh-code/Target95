@@ -1,6 +1,6 @@
 # Target95 — ICSE IX–X and ISC XI–XII 2028 Subject Reconciliation
 
-**Date:** 24 December 2026
+**Date:** 25 December 2026
 **Working branch:** `content-2028-reconcile`
 **Basis:** merged `origin/main` (`5dcb3f86`), the Biology/Accountancy branch `freebuff/72427759dfe9d52f7a1edff2` (PR #201, `79c86540`) and the English 2028 branch `english-2028-content` (PR #218, `f8a73312`), then ported published subject content from older verified branches and added the remaining 2028 subjects.
 
@@ -95,7 +95,7 @@ verified.
 | Chemistry | 2027 official-reported | 10 | 10 | 220 | Complete (registry published in this run) |
 | Biology | 2028 official-verified | 14 | 14 | 168 | Complete |
 | Hindi | 2028 official-verified | 6 | 6 | 72 | Complete |
-| Commerce | 2028 official-reported | 0 | 0 | 0 | **Missing** — registry is a stub note that Commerce is now Business Studies |
+| Commerce | 2028 official-reported | 0 | 0 | 0 | **Redirect** to Business Studies — Commerce (857) is renamed Business Studies (857) for 2028, so it has no chapters of its own |
 | Economics | 2028 official-reported | 7 | 7 | 84 | Complete |
 | Accountancy | 2028 official-reported | 15 | 13 | 152 | Partial — 2 planned (`redemption-of-debentures`, `database-management-system`) |
 | Business Studies | 2028 official-reported | 5 | 5 | 60 | Complete |
@@ -148,21 +148,27 @@ verified.
     Business Studies (5, 60).
 15. Updated the migration validator expected totals to
     `{ boards: 3, classes: 6, subjects: 75, chapters: 506, questions: 6901 }`.
+16. Marked ISC XII Commerce as a redirect to Business Studies. The ISC 2028
+    syllabus has no separate Commerce paper: subject 857 is Business Studies
+    (previously Commerce) and code 859 is Entrepreneurship. The Commerce
+    registry keeps no chapters and carries `redirectTo: "business-studies"`.
+    The subject page sends the reader to Business Studies, the class page shows
+    a "Renamed" card that links to Business Studies, and the validator checks
+    that a redirect target exists, has no chain, and has no chapters of its own.
 
 ## 4. Remaining gaps (next authoring batches)
 
-1. **ISC XII Commerce** — the registry currently has no chapters and describes
-   Commerce as now Business Studies. Confirm the 2028 ISC list before adding
-   chapters or marking it as a redirect.
-2. **ISC XII Accountancy** — review the two planned chapters
+1. **ISC XII Accountancy** — review the two planned chapters
    (`redemption-of-debentures`, `database-management-system`) against the 2028
    syllabus before publishing or keeping them as supplementary.
-3. **ISC XI Mathematics** — `mathematical-induction` stays planned as
+2. **ISC XI Mathematics** — `mathematical-induction` stays planned as
    supplementary.
-4. **2028 baseline check** — all published subjects whose baseline is still
+3. **2028 baseline check** — all published subjects whose baseline is still
    2027 need a 2028 syllabus comparison and baseline update where the syllabus
-   changed.
-5. **Legacy review state** — many ported 2027 chapters carry
+   changed. This includes ISC XI Commerce (857), which still holds 8 legacy
+   2027 chapters: the 2028 rename to Business Studies (857) also applies to
+   Class XI.
+4. **Legacy review state** — many ported 2027 chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.

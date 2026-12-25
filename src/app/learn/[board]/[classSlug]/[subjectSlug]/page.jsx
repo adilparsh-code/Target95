@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getChapterQuestionCounts, getSubject, getPublishedChapters } from '@/lib/boardprepCurriculum.mjs';
 import { getSubjectChapterSequence } from '@/lib/boardprepChapterNav.mjs';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import SubjectCover from '@/app/components/SubjectCover';
 import MathText from '@/app/components/boardprep/MathText';
 
@@ -9,6 +9,12 @@ export default async function SubjectPage({ params }) {
   const { board, classSlug, subjectSlug } = await params;
   const subject = getSubject(board, classSlug, subjectSlug);
   if (!subject) notFound();
+  // A renamed subject (for example ISC XII Commerce) keeps its old URL and
+  // sends the reader to the subject that now owns the syllabus.
+  if (subject.redirectTo) {
+    const target = getSubject(board, classSlug, subject.redirectTo);
+    if (target && !target.redirectTo) redirect(`/learn/${board}/${classSlug}/${subject.redirectTo}`);
+  }
 
   const chapters = getPublishedChapters(board, classSlug, subjectSlug);
   const sequence = getSubjectChapterSequence(board, classSlug, subjectSlug);

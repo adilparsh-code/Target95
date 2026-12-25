@@ -97,7 +97,7 @@ verified.
 | Hindi | 2028 official-verified | 6 | 6 | 72 | Complete |
 | Commerce | 2028 official-reported | 0 | 0 | 0 | **Redirect** to Business Studies — Commerce (857) is renamed Business Studies (857) for 2028, so it has no chapters of its own |
 | Economics | 2028 official-reported | 7 | 7 | 84 | Complete |
-| Accountancy | 2028 official-reported | 15 | 13 | 152 | Partial — 2 planned (`redemption-of-debentures`, `database-management-system`) |
+| Accountancy | 2028 official-reported | 15 | 13 | 152 | Complete for 2028 — all 13 listed chapters published; 2 supplementary chapters (`redemption-of-debentures`, `database-management-system`) stay planned and draft |
 | Business Studies | 2028 official-reported | 5 | 5 | 60 | Complete |
 | Computer Science | 2028 official-verified | 8 | 8 | 96 | Complete |
 | History | 2028 official-reported | 6 | 6 | 72 | Complete |
@@ -155,20 +155,26 @@ verified.
     The subject page sends the reader to Business Studies, the class page shows
     a "Renamed" card that links to Business Studies, and the validator checks
     that a redirect target exists, has no chain, and has no chapters of its own.
+17. Re-checked the two planned ISC XII Accountancy chapters against the 2028
+    syllabus (858), full text reviewed on 25 December 2026. The 2028 paper has
+    Issue of Debentures (4 marks) and Application of Electronic Spreadsheet
+    (3 marks) only: it has no Redemption of Debentures unit and no DBMS unit.
+    Redemption appears only as a cash flow item (redemption at par) and as a
+    project topic under Issue of Debentures. Both chapters therefore stay
+    supplementary, unpublished and draft (`status: "planned"`,
+    `syllabusStatus: "supplementary"`, `reviewStatus: "draft"`), and their
+    facts and review notes now state that they are not examinable in 2028.
 
 ## 4. Remaining gaps (next authoring batches)
 
-1. **ISC XII Accountancy** — review the two planned chapters
-   (`redemption-of-debentures`, `database-management-system`) against the 2028
-   syllabus before publishing or keeping them as supplementary.
-2. **ISC XI Mathematics** — `mathematical-induction` stays planned as
+1. **ISC XI Mathematics** — `mathematical-induction` stays planned as
    supplementary.
-3. **2028 baseline check** — all published subjects whose baseline is still
+2. **2028 baseline check** — all published subjects whose baseline is still
    2027 need a 2028 syllabus comparison and baseline update where the syllabus
    changed. This includes ISC XI Commerce (857), which still holds 8 legacy
    2027 chapters: the 2028 rename to Business Studies (857) also applies to
    Class XI.
-4. **Legacy review state** — many ported 2027 chapters carry
+3. **Legacy review state** — many ported 2027 chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.

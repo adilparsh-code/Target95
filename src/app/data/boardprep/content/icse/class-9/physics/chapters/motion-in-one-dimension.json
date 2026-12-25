@@ -7,7 +7,7 @@
   "reviewStatus": "draft",
   "sourceNote": {
     "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question. 2028 syllabus update: The chapter was updated on 25 December 2026 for the ICSE 2028 syllabus; the new material is original practice content."
   },
   "overview": {
     "intro": "Motion is a change of position with time, and the whole of this chapter is about how to describe that change with as few numbers as possible. The first job is to decide whether a quantity needs a direction, which separates scalars from vectors. The second job is to describe how that quantity changes, which for almost every school problem means assuming constant acceleration and using one of four equations that connect initial velocity, final velocity, acceleration, displacement and time. Learning to choose the right equation, rather than memorising all four, is what makes these questions quick.",
@@ -201,18 +201,64 @@
           ]
         }
       ]
+    },
+    {
+      "id": "motion-under-gravity-2028",
+      "title": "2028 focus: motion under gravity and graphical derivation of the equations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A body moving only under the pull of gravity is in free fall if we ignore air resistance. Take upward as positive and write the acceleration as -g, where g is about 9.8 m per second squared near the Earth. The same equations of motion then work for a dropped stone and for a ball thrown upward."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "For a body dropped from rest: v = gt, s = 1/2 g t^2 and v^2 = 2gs, taking downward as positive.",
+            "For a body thrown upward with speed u: at the highest point v = 0, so time to reach the top is t = u/g.",
+            "The maximum height is H = u^2/(2g), and the total time to return to the starting point is 2u/g.",
+            "Graphical derivation: on a velocity-time graph the slope of the straight line is the acceleration a.",
+            "The area under the velocity-time graph is the displacement. The area of the trapezium is s = 1/2 (u + v) t.",
+            "Using v = u + at (from the slope) in the area gives s = ut + 1/2 a t^2. Eliminating t between these two relations gives v^2 = u^2 + 2as."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A stone is dropped from a height of 45 m. Taking g as 10 m per second squared, find the time of fall and the speed on reaching the ground.",
+              "note": "Downward positive: s = 1/2 g t^2 gives 45 = 1/2 x 10 x t^2 = 5t^2, so t^2 = 9 and t = 3 s. Speed v = gt = 10 x 3 = 30 m per second."
+            },
+            {
+              "text": "A ball is thrown vertically upward with a speed of 20 m per second. Taking g as 10 m per second squared, find the maximum height and the total time of flight.",
+              "note": "Time to the top = u/g = 20/10 = 2 s. Maximum height H = u^2/(2g) = 400/20 = 20 m. Total time of flight = 2u/g = 4 s, because the upward and downward journeys take equal times."
+            }
+          ]
+        }
+      ]
     }
   ],
   "figures": [
     {
       "caption": "Figure: Distance-time graphs",
       "description": "A straight line through the origin means uniform speed (slope = speed); a horizontal line means at rest (slope zero); a steeper slope means greater speed; a curved line means changing speed.",
-      "labels": ["distance axis", "time axis", "slope = speed", "steeper = faster", "horizontal = at rest"]
+      "labels": [
+        "distance axis",
+        "time axis",
+        "slope = speed",
+        "steeper = faster",
+        "horizontal = at rest"
+      ]
     },
     {
       "caption": "Figure: Velocity-time graph",
       "description": "Slope of a v-t graph gives acceleration; area under the graph gives distance (or displacement) travelled; a horizontal line means uniform velocity and zero acceleration.",
-      "labels": ["velocity axis", "time axis", "slope = acceleration", "area = distance", "uniform velocity line"]
+      "labels": [
+        "velocity axis",
+        "time axis",
+        "slope = acceleration",
+        "area = distance",
+        "uniform velocity line"
+      ]
     }
   ],
   "keyPoints": [
@@ -579,6 +625,46 @@
       "answer": "Taking the direction of motion as positive, u = 24 m per second, v = 0 and a = minus 4 m per second squared. From the first equation, 0 = 24 minus 4t, so t = 6 s. Using the second equation, s = 24 x 6 + (1/2)(-4)(36) = 144 minus 72 = 72 m. The check with the third equation gives 0 = 576 + 2 x (-4) x 72 = 576 minus 576, which is zero, confirming both results.",
       "explanation": "Writing the retardation as a negative acceleration and then cross-checking with the time-free equation catches any sign error immediately.",
       "commonMistake": "Using a = plus 4 m per second squared, which would suggest the body speeds up and never stops."
+    },
+    {
+      "id": "icse-9-phy-q-mot-2028-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A stone dropped from rest falls freely for 2 s. Taking g as 10 m per second squared, the distance fallen is:",
+      "options": [
+        "20 m",
+        "10 m",
+        "40 m",
+        "5 m"
+      ],
+      "correctIndex": 0,
+      "answer": "20 m",
+      "explanation": "s = 1/2 g t^2 = 1/2 x 10 x 2^2 = 20 m.",
+      "commonMistake": "Using s = gt^2 and forgetting the factor 1/2."
+    },
+    {
+      "id": "icse-9-phy-q-mot-2028-02",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "A ball is thrown vertically upward with a speed of 19.6 m per second. Taking g as 9.8 m per second squared, find the time to reach the highest point and the maximum height.",
+      "answer": "Time to the top = u/g = 19.6/9.8 = 2 s. Maximum height H = u^2/(2g) = (19.6 x 19.6)/(2 x 9.8) = 384.16/19.6 = 19.6 m.",
+      "explanation": "At the highest point the velocity is zero, so the upward motion is just a deceleration of g until v = 0.",
+      "commonMistake": "Using g as 10 and getting a time of 1.96 s when the question says to use 9.8."
+    },
+    {
+      "id": "icse-9-phy-q-mot-2028-03",
+      "type": "analytical",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Draw a velocity-time graph for uniformly accelerated motion and use it to derive s = ut + 1/2 a t^2.",
+      "answer": "The graph is a straight line starting at velocity u on the vertical axis and rising to velocity v after time t. The slope of the line is a = (v - u)/t, so v = u + at. The area under the graph is the displacement s, and the shape is a trapezium with parallel sides u and v and height t. So s = 1/2 (u + v) t. Substituting v = u + at gives s = 1/2 (u + u + at) t = ut + 1/2 a t^2.",
+      "explanation": "The slope gives acceleration and the area gives displacement, so the two facts together produce the equation.",
+      "commonMistake": "Using a rectangle of height v only, which would give s = vt and ignores the initial speed."
     }
   ]
 }

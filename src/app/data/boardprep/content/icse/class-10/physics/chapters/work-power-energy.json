@@ -7,7 +7,7 @@
   "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "ICSE Class 10 Physics syllabus scope for the named chapter (inferred from standard board-prescribed topic titles); CISCE primary document not directly fetched in this environment. Content independently authored for Target95 BoardPrep.",
-    "boardprep": "Original explanations, examples, figure descriptions and practice questions drafted for revision; not copied from textbooks or question banks."
+    "boardprep": "Original explanations, examples, figure descriptions and practice questions drafted for revision; not copied from textbooks or question banks. 2028 syllabus update: the chapter was updated on 25 December 2026 for the ICSE 2028 syllabus; the new material is original practice content."
   },
   "overview": {
     "intro": "Work, energy and power describe how forces cause motion and how energy is transferred or transformed. Work is done when a force produces displacement in its direction, energy is the capacity to do work, and power measures the rate of doing work. This chapter develops calculations involving work, kinetic and potential energy, conservation of energy, and power, with attention to units and practical interpretations.",
@@ -178,6 +178,39 @@
             "Use consistent units (kg, m, s, N, J, W).",
             "Distinguish energy (kWh) from power (kW).",
             "State whether energy losses are neglected in conservation problems."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work-energy-theorem-2028",
+      "title": "2028 focus: work-energy theorem and conservation of energy",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2028 syllabus lists the work-energy theorem without its derivation and the law of conservation of energy. You do not need to derive the theorem; you must be able to state it and use it in simple numericals."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Work-energy theorem: the net work done on a body by all the forces acting on it is equal to the change in its kinetic energy. W = final kinetic energy - initial kinetic energy.",
+            "Positive work increases kinetic energy; negative work decreases kinetic energy.",
+            "Examples: a moving car stops by braking, so the work done by the braking force equals the kinetic energy lost; a free-falling body gains kinetic energy equal to the work done by its weight.",
+            "Law of conservation of energy: energy can neither be created nor destroyed; it changes from one form to another, and the total energy remains constant.",
+            "For a freely falling body or a swinging pendulum, the total mechanical energy (kinetic + potential) stays the same if air resistance and friction are ignored. In real systems, friction changes some mechanical energy into heat and sound."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A force of 20 N acts on a 2 kg body initially at rest and moves it through 5 m along its direction. Find the final kinetic energy and speed.",
+              "note": "Work done = force x distance = 20 x 5 = 100 J. By the work-energy theorem, kinetic energy gained = 100 J. Then (1/2)mv^2 = 100 gives v^2 = 200/2 = 100 and v = 10 m per second."
+            },
+            {
+              "text": "A stone of mass 1 kg is dropped from a height of 10 m. Find its kinetic energy just before it hits the ground. Take g as 10 m per second squared and ignore air resistance.",
+              "note": "Potential energy at the top = mgh = 1 x 10 x 10 = 100 J. By conservation of energy, all of it becomes kinetic energy at the ground, so KE = 100 J."
+            }
           ]
         }
       ]
@@ -566,6 +599,46 @@
       "explanation": "Scientific work depends on displacement of the object acted upon.",
       "commonMistake": "Distinguish physical sensation from the physics definition of work.",
       "origin": "practice"
+    },
+    {
+      "type": "mcq",
+      "origin": "practice",
+      "id": "icse-10-phy-q-wpe-2028-01",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The work-energy theorem states that the net work done on a body equals the change in its:",
+      "options": [
+        "kinetic energy",
+        "potential energy",
+        "momentum",
+        "power"
+      ],
+      "correctIndex": 0,
+      "answer": "kinetic energy",
+      "explanation": "The net work done by all forces on a body is equal to the change in its kinetic energy.",
+      "commonMistake": "Choosing momentum, which is related to impulse and not directly to work."
+    },
+    {
+      "type": "short",
+      "origin": "practice",
+      "id": "icse-10-phy-q-wpe-2028-02",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "A force of 20 N moves a 2 kg body from rest through 5 m along its direction. Find the kinetic energy gained and the final speed.",
+      "answer": "Work done = 20 x 5 = 100 J. By the work-energy theorem, KE gained = 100 J. (1/2) x 2 x v^2 = 100 gives v^2 = 100, so v = 10 m per second.",
+      "explanation": "The net work becomes kinetic energy, and solving (1/2)mv^2 = 100 gives the speed.",
+      "commonMistake": "Using KE = 100/m instead of 2 x 100/m, which forgets the factor 1/2 in kinetic energy."
+    },
+    {
+      "type": "short",
+      "origin": "practice",
+      "id": "icse-10-phy-q-wpe-2028-03",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State the law of conservation of energy and explain it for a freely falling stone.",
+      "answer": "The law states that energy can neither be created nor destroyed, only changed from one form to another, so the total energy stays constant. For a falling stone, potential energy decreases and kinetic energy increases by the same amount, so their sum stays constant if air resistance is ignored.",
+      "explanation": "During free fall, the loss in potential energy equals the gain in kinetic energy, so the total mechanical energy is conserved.",
+      "commonMistake": "Saying the stone loses energy because its potential energy falls, without mentioning the equal gain in kinetic energy."
     }
   ],
   "reviewNote": "Reviewed 11 December 2026 against the project content contract: JSON schema, answer-key alignment, question mix, duplicate prompts and syllabus mapping were checked automatically, and a sample of explanations and numerical answers was read independently. External subject-expert sign-off has not been recorded."

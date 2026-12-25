@@ -7,7 +7,7 @@
   "reviewStatus": "draft",
   "sourceNote": {
     "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question. 2028 syllabus update: The chapter was updated on 25 December 2026 for the ICSE 2028 syllabus; the new material is original practice content."
   },
   "overview": {
     "intro": "This chapter asks why things move the way they do. The answer begins with inertia, the tendency of a body to keep doing what it is already doing, which is why a force is needed to change any motion at all. Newton's three laws then say how that force is related to mass and acceleration, and the law of conservation of momentum turns those laws into a rule for collisions in which no external force acts. Gravitation closes the chapter by explaining why a body falls, why the value of g is what it is, and why weight and mass are not the same quantity.",
@@ -160,18 +160,83 @@
           ]
         }
       ]
+    },
+    {
+      "id": "inertia-gravitation-2028",
+      "title": "2028 focus: types of inertia, inverse-square gravitation and applications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inertia is the tendency of a body to resist a change in its state of rest or of uniform motion. The 2028 syllabus names two kinds of inertia and asks for the inverse-square relation of gravitation and for everyday applications of the second law."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Inertia of rest (static inertia)",
+              "meaning": "A body at rest stays at rest unless a net external force acts on it. Example: a passenger falls backward when a bus starts suddenly."
+            },
+            {
+              "term": "Inertia of motion (dynamic inertia)",
+              "meaning": "A moving body keeps moving with the same speed and direction unless a net external force acts on it. Example: a passenger falls forward when a moving bus stops suddenly."
+            },
+            {
+              "term": "Inverse-square law of gravitation",
+              "meaning": "The gravitational force between two masses is inversely proportional to the square of the distance between them: F = G m1 m2 / d^2."
+            },
+            {
+              "term": "Application of the second law",
+              "meaning": "The same change of momentum spread over a longer time needs a smaller force, because F = change in momentum / time."
+            }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "If the distance between two masses is doubled, the gravitational force becomes one-fourth. If the distance is made three times, the force becomes one-ninth.",
+            "Catching a moving ball: pulling the hands back makes the time of catch longer, so the force on the hands is smaller.",
+            "Seat belts and air bags increase the time taken to stop during a crash, so the force on the passenger is reduced.",
+            "Gravitation explains the weight of a body (W = mg), free fall, the orbit of the Moon around the Earth and tides in the sea."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Two balls of masses 2 kg and 8 kg are 4 m apart. If the distance is halved, what happens to the gravitational force?",
+              "note": "Halving the distance makes the force 4 times larger, because force is inversely proportional to the square of distance."
+            },
+            {
+              "text": "A 2 kg ball moving at 10 m per second is brought to rest in 0.5 s. Find the force on it.",
+              "note": "Acceleration a = (0 - 10)/0.5 = -20 m per second squared. Retarding force = ma = 2 x 20 = 40 N, opposite to the motion."
+            }
+          ]
+        }
+      ]
     }
   ],
   "figures": [
     {
       "caption": "Figure: Newton's three laws in everyday situations",
       "description": "First law (inertia): a coin flies forward off a flicked card; second law: F = ma, doubling force doubles acceleration; third law: a swimmer pushes water backward and moves forward.",
-      "labels": ["inertia at rest", "F = m·a", "action–reaction pair", "force direction", "motion direction"]
+      "labels": [
+        "inertia at rest",
+        "F = m·a",
+        "action–reaction pair",
+        "force direction",
+        "motion direction"
+      ]
     },
     {
       "caption": "Figure: Weight, normal reaction and friction",
       "description": "On a horizontal surface the normal reaction N equals the weight W; friction acts opposite to the direction of (or intended) motion and is at most μN; motion begins only when the applied force exceeds limiting friction.",
-      "labels": ["weight W = mg", "normal reaction N", "applied force", "friction f ≤ μN", "limiting friction"]
+      "labels": [
+        "weight W = mg",
+        "normal reaction N",
+        "applied force",
+        "friction f ≤ μN",
+        "limiting friction"
+      ]
     }
   ],
   "keyPoints": [
@@ -538,6 +603,46 @@
       "answer": "Only two forces act on the body: its weight mg acting vertically downwards, and the normal reaction of the plane acting perpendicular to the surface of the plane. Because the plane is inclined, these two forces are not in the same straight line, so they cannot be equal and opposite and therefore cannot cancel. Resolving the weight along the slope gives a component mg sin(theta) pulling the body down the incline, and since the plane is smooth there is no friction to oppose it. The body therefore slides down the plane. The description of the body being at rest can hold only if it is held by an additional external force, which is a third force not mentioned in the question.",
       "explanation": "Weight and normal reaction are not collinear on an incline, so they cannot balance, and a smooth plane supplies no friction to hold the body.",
       "commonMistake": "Saying the normal reaction equals the weight on an incline, which is true only for a horizontal surface where the two forces are collinear and vertical."
+    },
+    {
+      "id": "icse-9-phy-q-lom-2028-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If the distance between two masses is doubled, the gravitational force between them becomes:",
+      "options": [
+        "one-fourth",
+        "one-half",
+        "double",
+        "four times"
+      ],
+      "correctIndex": 0,
+      "answer": "one-fourth",
+      "explanation": "Gravitational force is inversely proportional to the square of the distance, so doubling d divides the force by 2^2 = 4.",
+      "commonMistake": "Halving the force, which treats the relation as inversely proportional to distance only."
+    },
+    {
+      "id": "icse-9-phy-q-lom-2028-02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Name the two types of inertia and give one example of each.",
+      "answer": "Inertia of rest: a passenger in a bus falls backward when the bus starts suddenly. Inertia of motion: a passenger falls forward when a moving bus stops suddenly.",
+      "explanation": "Inertia of rest is linked to a body at rest, and inertia of motion to a body already moving.",
+      "commonMistake": "Calling both examples the same type of inertia."
+    },
+    {
+      "id": "icse-9-phy-q-lom-2028-03",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "A 2 kg ball moving at 10 m per second is stopped in 0.5 s. Find the retardation and the retarding force.",
+      "answer": "Retardation a = (10 - 0)/0.5 = 20 m per second squared. Retarding force F = ma = 2 x 20 = 40 N against the direction of motion.",
+      "explanation": "The change in velocity divided by the stopping time gives retardation, and force is mass times retardation.",
+      "commonMistake": "Giving the force as 20 N by multiplying 10 by 0.5 instead of dividing."
     }
   ]
 }

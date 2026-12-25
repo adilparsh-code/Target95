@@ -7,7 +7,7 @@
   "reviewStatus": "draft",
   "sourceNote": {
     "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question. 2028 syllabus update: The chapter was updated on 25 December 2026 for the ICSE 2028 syllabus; the new material is original practice content."
   },
   "overview": {
     "intro": "A fluid cannot hold its own shape, so it is identified not by its shape but by how it responds to pressure. This chapter is built on one formula, pressure equals depth multiplied by density multiplied by g, which explains why pressure increases as you dive and why a dam is built thick at its base. Pascal's law then shows that a pressure applied to a confined fluid is transmitted undiminished in all directions, which is the principle behind the hydraulic lift and the hydraulic brake. Archimedes' principle explains why a ship made of steel floats and a solid steel block sinks, the answer being density rather than mass.",
@@ -146,18 +146,92 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pascal-buoyancy-2028",
+      "title": "2028 focus: pressure in a fluid, Pascal law and buoyancy in three cases",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2028 syllabus focuses on pressure in a stationary fluid, Pascal law with simple numericals, and the three cases of buoyancy. Atmospheric pressure is no longer listed for Class IX Physics."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Pressure in a fluid",
+              "meaning": "P = h rho g, where h is the depth, rho is the density of the fluid and g is the acceleration due to gravity. Pressure acts equally in all directions at a point."
+            },
+            {
+              "term": "Factors affecting pressure",
+              "meaning": "Depth of the point, density of the fluid and acceleration due to gravity. The shape and area of the container do not change the pressure at a given depth."
+            },
+            {
+              "term": "Pascal law",
+              "meaning": "The pressure applied to an enclosed fluid is transmitted equally in all directions and undiminished throughout the fluid."
+            },
+            {
+              "term": "Apparent weight",
+              "meaning": "The weight of a body measured inside a fluid: apparent weight = weight in air - upthrust."
+            },
+            {
+              "term": "Relative density of a liquid",
+              "meaning": "For a body that sinks fully, relative density of the liquid = loss of weight in the liquid / loss of weight of the body in water."
+            }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Hydraulic lift: F1/A1 = F2/A2, so a small force on a small piston produces a large force on a large piston.",
+            "Case 1: weight of body > upthrust. The body sinks; its apparent weight is positive.",
+            "Case 2: weight of body = upthrust. The body stays at rest wholly inside the liquid.",
+            "Case 3: weight of body < upthrust. The body rises and floats with part of it above the surface.",
+            "Relative density of a liquid = (weight of body in air - weight in liquid) divided by (weight in air - weight in water), for a body that is fully immersed in both liquids."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the pressure at a depth of 2 m in water. Take density = 1000 kg per cubic metre and g = 10 m per second squared.",
+              "note": "P = h rho g = 2 x 1000 x 10 = 20000 Pa, or 20 kPa."
+            },
+            {
+              "text": "In a hydraulic lift the small piston has area 0.01 m squared and the large piston has area 0.5 m squared. A force of 50 N acts on the small piston. Find the force on the large piston.",
+              "note": "F2 = F1 x A2/A1 = 50 x 0.5/0.01 = 50 x 50 = 2500 N."
+            },
+            {
+              "text": "A body weighs 5 N in air, 4 N in water and 4.5 N in a liquid. Find the relative density of the liquid.",
+              "note": "Loss in water = 5 - 4 = 1 N. Loss in the liquid = 5 - 4.5 = 0.5 N. Relative density of the liquid = 0.5/1 = 0.5."
+            }
+          ]
+        }
+      ]
     }
   ],
   "figures": [
     {
       "caption": "Figure: Pascal's law and the hydraulic press",
       "description": "Pressure applied to an enclosed fluid is transmitted equally in all directions; a small force on the small piston creates a large force on the large piston because F₂/A₂ = F₁/A₁ — force is magnified in proportion to area.",
-      "labels": ["small piston F1", "large piston F2", "equal pressure everywhere", "force magnified by area ratio", "enclosed incompressible fluid"]
+      "labels": [
+        "small piston F1",
+        "large piston F2",
+        "equal pressure everywhere",
+        "force magnified by area ratio",
+        "enclosed incompressible fluid"
+      ]
     },
     {
       "caption": "Figure: Archimedes' principle and floating",
       "description": "A submerged body experiences an upward upthrust equal to the weight of fluid displaced; if the body's weight exceeds the upthrust it sinks, and if it is less the body floats with part submerged — density relative to the fluid decides.",
-      "labels": ["weight W downward", "upthrust = weight of fluid displaced", "submerged volume", "floats when density < fluid", "sinks when density > fluid"]
+      "labels": [
+        "weight W downward",
+        "upthrust = weight of fluid displaced",
+        "submerged volume",
+        "floats when density < fluid",
+        "sinks when density > fluid"
+      ]
     }
   ],
   "keyPoints": [
@@ -525,6 +599,46 @@
       "answer": "Rearranging p = h rho g for the depth gives h = p/(rho g) = 2940/(1000 x 9.8) = 2940/9800 = 0.3 m, that is 30 cm.",
       "explanation": "The formula is rearranged so that the depth, the unknown quantity, is isolated.",
       "commonMistake": "Multiplying by the density and g instead of dividing, which would give 28812000 m."
+    },
+    {
+      "id": "icse-9-phy-q-flu-2028-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The pressure at a point in a stationary liquid depends on:",
+      "options": [
+        "depth, density of the liquid and g",
+        "shape of the vessel and depth",
+        "area of the base and depth",
+        "mass of the liquid only"
+      ],
+      "correctIndex": 0,
+      "answer": "depth, density of the liquid and g",
+      "explanation": "Pressure at depth h is P = h rho g, so only depth, density and g matter. The shape and base area of the vessel do not change the pressure at that depth.",
+      "commonMistake": "Thinking a wider vessel gives greater pressure at the same depth."
+    },
+    {
+      "id": "icse-9-phy-q-flu-2028-02",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "State Pascal law. In a hydraulic machine a force of 100 N acts on a piston of area 0.02 m squared. Find the force on a piston of area 0.4 m squared.",
+      "answer": "Pascal law: pressure applied to an enclosed fluid is transmitted equally in all directions and undiminished. F2 = F1 x A2/A1 = 100 x 0.4/0.02 = 100 x 20 = 2000 N.",
+      "explanation": "The pressure is the same on both pistons, so F1/A1 = F2/A2.",
+      "commonMistake": "Multiplying force by the area ratio upside down and getting 5 N."
+    },
+    {
+      "id": "icse-9-phy-q-flu-2028-03",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "State the three cases of buoyancy and explain the apparent weight of a body in a liquid.",
+      "answer": "Case 1: weight > upthrust, the body sinks. Case 2: weight = upthrust, the body stays wholly inside the liquid. Case 3: weight < upthrust, the body floats partly above the surface. Apparent weight is the weight of the body in air minus the upthrust, which is equal to the weight the body appears to have when weighed in the liquid.",
+      "explanation": "Buoyancy compares the weight of the body with the upthrust, and weighing in a liquid reduces the reading by the upthrust.",
+      "commonMistake": "Saying a body floats when its weight equals the upthrust even when it is fully under the surface."
     }
   ]
 }

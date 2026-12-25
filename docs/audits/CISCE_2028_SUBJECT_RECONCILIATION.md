@@ -30,8 +30,8 @@ All of the above was consolidated on `content-2028-reconcile`, and the missing
 2028 subjects were authored. Every CISCE published subject now carries a 2028
 syllabus baseline (checked on 25 December 2026 against CISCE Circular
 CISCE/CIRCULAR/2026-2027/03 dated 23 January 2026 and the 2028 syllabus
-documents). The migration validator now passes with **494 published chapters
-and 6,781 questions**.
+documents). The migration validator now passes with **496 published chapters
+and 6,902 questions**.
 
 ## 2. Subject status after reconciliation
 
@@ -48,8 +48,8 @@ verified.
 | English | 2028 official-verified | 20 | 20 | 245 | Complete |
 | History & Civics | 2028 official-reported (unchanged from 2027) | 14 | 14 | 168 | Complete |
 | Mathematics | 2028 official-reported (unchanged from 2027) | 14 | 14 | 372 | Complete |
-| Physics | 2028 official-reported (revised) | 9 | 9 | 234 | Complete for 2027 content — 2028 revised topics need a chapter content update |
-| Chemistry | 2028 official-reported (revised) | 8 | 6 | 84 | Partial — 2028 syllabus revised; 2 planned (`study-of-gas-laws`, `atmospheric-and-environmental-chemistry`) and published chapters need a 2028 content update |
+| Physics | 2028 official-reported (revised) | 9 | 9 | 261 | Complete — all chapters updated for the 2028 additions |
+| Chemistry | 2028 official-reported (revised) | 8 | 8 | 126 | Complete — all chapters updated for the 2028 additions; `study-of-gas-laws` and `atmospheric-and-environmental-chemistry` authored and published |
 | Biology | 2028 official-verified | 13 | 13 | 156 | Complete |
 | Geography | 2028 official-reported (unchanged from 2027) | 11 | 11 | 131 | Complete |
 | Hindi | 2028 pending (unchanged from 2027) | 6 | 6 | 40 | Complete (baseline pending) |
@@ -62,8 +62,8 @@ verified.
 | English | 2028 official-verified | 18 | 18 | 237 | Complete |
 | History & Civics | 2028 pending (unchanged from 2027) | 20 | 20 | 202 | Complete (baseline pending) |
 | Mathematics | 2028 official-reported (unchanged from 2027) | 18 | 18 | 396 | Complete |
-| Physics | 2028 official-reported (revised) | 10 | 10 | 220 | Complete for 2027 content — 2028 revised topics need a chapter content update |
-| Chemistry | 2028 official-reported (revised) | 12 | 12 | 309 | Complete for 2027 content — 2028 revised topics need a chapter content update |
+| Physics | 2028 official-reported (revised) | 10 | 10 | 239 | Complete — all chapters updated for the 2028 additions |
+| Chemistry | 2028 official-reported (revised) | 12 | 12 | 342 | Complete — all chapters updated for the 2028 additions |
 | Biology | 2028 official-verified | 17 | 17 | 204 | Complete |
 | Geography | 2028 pending (unchanged from 2027) | 15 | 15 | 144 | Complete (baseline pending) |
 | Hindi | 2028 pending (unchanged from 2027) | 5 | 5 | 33 | Complete (baseline pending) |
@@ -189,6 +189,42 @@ verified.
     kept as supplementary, unpublished material. Published totals fell from 506
     chapters and 6,901 questions to 494 chapters and 6,781 questions because
     those 12 old chapters are no longer published for 2028.
+ 19. Updated the published ICSE IX and X Physics and Chemistry chapters for the
+     2028 syllabus additions and authored the two planned ICSE IX Chemistry
+     chapters on 25 December 2026. Each of the 32 affected chapters gained an
+     original lesson on its 2028 focus and 3 new practice questions. ICSE IX
+     Physics: least count of common instruments and screw-gauge readings;
+     motion under gravity and graphical derivation; static and dynamic inertia,
+     inverse-square gravitation and applications; Pascal law numericals,
+     pressure factors and the three cases of buoyancy; parallel plane mirrors,
+     multiple images, key rays and Cartesian convention; wave motion, transverse
+     and longitudinal waves, time period, supersonic and subsonic; free
+     electrons, types of conductors, charge and Ohm law. Notes mark the removed
+     topics in fluids, heat and energy, and magnetism. ICSE IX Chemistry:
+     radical reactivity and atmospheric effects; named double displacement
+     reactions; solutions, colloids, solubility curves, hardness removal and
+     potable water; Rutherford, Bohr, ions and radicals; early periodic laws and
+     transition and inner-transition elements; electronic redox and hydrogen as
+     a reducing agent. ICSE X Physics: centre of gravity factors and types of
+     equilibrium; work-energy theorem and conservation of energy; applications
+     of total internal reflection; stages of power distribution and supply
+     voltages; latent heat of vaporisation and heating and cooling curves;
+     named radioisotopes and fission and fusion definitions. ICSE X Chemistry:
+     period 4 with the alkaline earth and zero groups; K2O, Na2O and Na3N dot
+     structures and the hydronium and ammonium ions; acid and base
+     classification with named salts; calcium and magnesium tests and amphoteric
+     aluminium, zinc and lead; metallic versus electrolytic conduction, nickel
+     and silver plating and copper electrorefining; mineral, ore, gangue, flux,
+     slag and common ores; the silver nitrate chloride test; nitric acid and
+     nitrate tests; the sulphate test and Contact process schematic; the Haber
+     process schematic; alkyl halide hydrolysis and denatured, methylated and
+     spurious alcohol. New chapters `study-of-gas-laws` (Boyle, Charles, absolute
+     zero, gas equation, graphs) and `atmospheric-and-environmental-chemistry`
+     (atmosphere, acid rain, global warming, ozone depletion, water pollution)
+     were written from scratch, each with 4 lessons, figures, and 12 original
+     practice questions. Published totals are now 496 chapters and 6,902
+     questions. Internal review only; external subject-expert sign-off has not
+     been recorded.
 
 ## 4. Remaining gaps (next authoring batches)
 
@@ -197,11 +233,7 @@ verified.
 2. **ISC XI Business Studies (857)** — author the six planned 2028 chapters
    (five theory units and project work). The old Business Studies (859) and
    Commerce (857) chapters stay supplementary and unpublished until then.
-3. **ICSE IX and X Physics and Chemistry** — update the published chapters for
-   the 2028 additions listed in their baseline notes. ICSE IX Chemistry also
-   has two planned chapters (`study-of-gas-laws`,
-   `atmospheric-and-environmental-chemistry`) with no chapter files yet.
-4. **Legacy review state** — many ported 2027 chapters carry
+3. **Legacy review state** — many ported 2027 chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.
@@ -213,7 +245,7 @@ verified.
   `transpiration`) and six old ICSE IX English literature files that now belong
   to the ICSE X English registry. No file was deleted.
 - `scripts/validate-boardprep-migration.mjs` expected counts now match the
-  reconciled totals (494 chapters, 6,781 questions).
-- Checks run: migration validator PASSED (494 published + 15 planned file-backed
-  chapters, 8 unregistered files, 6,781 questions); focused BoardPrep tests
-  17/17 PASSED.
+  reconciled totals (496 chapters, 6,902 questions).
+- Checks run: migration validator PASSED (496 published + 15 planned file-backed
+  chapters, 8 unregistered files, 6,902 questions); focused BoardPrep tests
+  13/13 PASSED.

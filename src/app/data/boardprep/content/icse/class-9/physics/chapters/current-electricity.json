@@ -7,7 +7,7 @@
   "reviewStatus": "draft",
   "sourceNote": {
     "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board-examination paper was consulted, so every question is original practice and not a previous year question."
+    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board-examination paper was consulted, so every question is original practice and not a previous year question. 2028 syllabus update: The chapter was updated on 25 December 2026 for the ICSE 2028 syllabus; the new material is original practice content."
   },
   "overview": {
     "intro": "Electric current is the rate at which charge flows past a point, and potential difference is the energy given to each unit of charge as it moves between two points. Ohm's law links the two through the resistance of the conductor, and almost every numerical question in this chapter is a rearrangement of that one relation. The harder half of the chapter is about how resistances combine, in series and in parallel, and about power, which is the rate at which electrical energy is converted into heat.",
@@ -179,18 +179,91 @@
           ]
         }
       ]
+    },
+    {
+      "id": "charge-conductors-2028",
+      "title": "2028 focus: free electrons, types of conductors, charge and Ohm law",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In a metal wire, some of the outermost electrons are not held tightly by their atoms. These free electrons move through the metal and carry electric charge. When a cell is connected across the ends of the wire, the free electrons drift from the negative terminal towards the positive terminal."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Free electron",
+              "meaning": "An electron that can move freely through a metal because it is loosely held by its atom. Metals have many free electrons."
+            },
+            {
+              "term": "Conductor",
+              "meaning": "A material that allows electric charge to flow easily, for example copper, silver, aluminium and graphite."
+            },
+            {
+              "term": "Insulator",
+              "meaning": "A material that does not allow charge to flow easily, for example rubber, plastic, glass and dry wood."
+            },
+            {
+              "term": "Electric charge",
+              "meaning": "Q = I x t, where I is the current and t is the time. Its SI unit is the coulomb (C); 1 C = 1 A s."
+            },
+            {
+              "term": "Ohm law",
+              "meaning": "At constant temperature, the current through a conductor is directly proportional to the potential difference across it: V = IR, so R = V/I and the unit of resistance is the ohm."
+            }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Conventional current flows from the positive terminal to the negative terminal in the external circuit, while the free electrons flow from negative to positive.",
+            "Good conductors have a large number of free electrons; insulators have very few free electrons.",
+            "Resistance of a wire depends on its length, area of cross-section, material and temperature.",
+            "Examples: a current of 2 A flowing for 5 minutes carries Q = 2 x 300 = 600 C. A potential difference of 12 V across 6 ohm gives I = V/R = 2 A."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A current of 3 A flows through a wire for 2 minutes. Find the charge that passes.",
+              "note": "t = 2 x 60 = 120 s. Q = It = 3 x 120 = 360 C."
+            },
+            {
+              "text": "A potential difference of 6 V is applied across a resistor of 12 ohm. Find the current.",
+              "note": "I = V/R = 6/12 = 0.5 A."
+            },
+            {
+              "text": "A conductor carries a current of 0.5 A when 6 V is applied across it. Find its resistance.",
+              "note": "R = V/I = 6/0.5 = 12 ohm."
+            }
+          ]
+        }
+      ]
     }
   ],
   "figures": [
     {
       "caption": "Figure: Ohm's law — V–I graph",
       "description": "For a metallic conductor at constant temperature, current is directly proportional to potential difference, so the V–I graph is a straight line through the origin; its slope gives the resistance R = V/I.",
-      "labels": ["potential difference V (volts)", "current I (amperes)", "straight line through origin", "slope = resistance R", "constant temperature"]
+      "labels": [
+        "potential difference V (volts)",
+        "current I (amperes)",
+        "straight line through origin",
+        "slope = resistance R",
+        "constant temperature"
+      ]
     },
     {
       "caption": "Figure: Series and parallel combinations",
       "description": "In series the same current passes through each resistor and resistances add (R = R1 + R2); in parallel the same voltage acts across each and reciprocal resistances add (1/R = 1/R1 + 1/R2), so the total is smaller than the smallest.",
-      "labels": ["series: current same", "series: R adds", "parallel: voltage same", "parallel: 1/R adds", "total < smallest in parallel"]
+      "labels": [
+        "series: current same",
+        "series: R adds",
+        "parallel: voltage same",
+        "parallel: 1/R adds",
+        "total < smallest in parallel"
+      ]
     }
   ],
   "keyPoints": [
@@ -252,7 +325,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The SI unit of electric current is the:",
-      "options": ["ampere", "volt", "ohm", "coulomb"],
+      "options": [
+        "ampere",
+        "volt",
+        "ohm",
+        "coulomb"
+      ],
       "correctIndex": 0,
       "answer": "ampere",
       "explanation": "Current is charge per unit time, so its unit is the coulomb per second, which is called the ampere. The volt measures potential difference and the ohm measures resistance.",
@@ -265,7 +343,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The SI unit of resistance, expressed in base units, is:",
-      "options": ["V/A", "A/V", "VA", "J/C"],
+      "options": [
+        "V/A",
+        "A/V",
+        "VA",
+        "J/C"
+      ],
       "correctIndex": 0,
       "answer": "V/A",
       "explanation": "Resistance is potential difference divided by current, so its unit is the volt per ampere. Since the volt is a joule per coulomb, this is also a kilogram metre squared per second cubed per coulomb squared.",
@@ -278,7 +361,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Resistors of 6 ohm and 3 ohm are connected in parallel. Their combined resistance is:",
-      "options": ["2 ohm", "9 ohm", "4.5 ohm", "18 ohm"],
+      "options": [
+        "2 ohm",
+        "9 ohm",
+        "4.5 ohm",
+        "18 ohm"
+      ],
       "correctIndex": 0,
       "answer": "2 ohm",
       "explanation": "Using R = (R1 x R2)/(R1 + R2) gives (6 x 3)/(6 + 3) = 18/9 = 2 ohm, which is less than the smaller resistor as a parallel combination always is.",
@@ -291,7 +379,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "A potential difference of 12 V is applied across a 4 ohm resistor. The current is:",
-      "options": ["3 A", "48 A", "0.33 A", "8 A"],
+      "options": [
+        "3 A",
+        "48 A",
+        "0.33 A",
+        "8 A"
+      ],
       "correctIndex": 0,
       "answer": "3 A",
       "explanation": "From Ohm's law, I = V/R = 12/4 = 3 A.",
@@ -304,7 +397,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "A wire is stretched so that its length is doubled and its cross-sectional area is halved. Its new resistance relative to the original is:",
-      "options": ["four times", "half", "twice", "unchanged"],
+      "options": [
+        "four times",
+        "half",
+        "twice",
+        "unchanged"
+      ],
       "correctIndex": 0,
       "answer": "four times",
       "explanation": "Resistance is proportional to length and inversely proportional to area, so the new resistance is (2 x L) divided by (A/2) = 4 x (L/A), that is four times the original resistance.",
@@ -540,6 +638,53 @@
       "answer": "The current in the 8 ohm resistor is 12/8 = 1.5 A and in the 2 ohm resistor is 12/2 = 6 A. Since they are in parallel, the total current is 1.5 + 6 = 7.5 A. As a check, the combined resistance is (8 x 2)/(8 + 2) = 16/10 = 1.6 ohms, and the total current is 12/1.6 = 7.5 A, which agrees.",
       "explanation": "Finding the branch currents and adding them is equivalent to finding the combined resistance and dividing once, and the two routes should agree.",
       "commonMistake": "Using the series total of 10 ohms to compute the current, which would wrongly give 1.2 A."
+    },
+    {
+      "id": "icse-9-phy-q-cur-2028-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A current of 3 A flows for 2 minutes. The charge that passes is:",
+      "options": [
+        "360 C",
+        "6 C",
+        "90 C",
+        "1800 C"
+      ],
+      "correctIndex": 0,
+      "answer": "360 C",
+      "explanation": "Q = It = 3 x (2 x 60) = 3 x 120 = 360 C.",
+      "commonMistake": "Forgetting to convert minutes into seconds and getting 6 C."
+    },
+    {
+      "id": "icse-9-phy-q-cur-2028-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Electric current in a metal wire is carried by:",
+      "options": [
+        "free electrons",
+        "protons",
+        "positive ions",
+        "neutrons"
+      ],
+      "correctIndex": 0,
+      "answer": "free electrons",
+      "explanation": "In metals, loosely held electrons move through the wire and carry the current; the positive ions stay fixed in their positions.",
+      "commonMistake": "Choosing positive ions, which do not move in a solid metal."
+    },
+    {
+      "id": "icse-9-phy-q-cur-2028-03",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Distinguish between a conductor and an insulator with one example of each. A conductor carries 0.5 A when 6 V is applied across it. Find its resistance.",
+      "answer": "A conductor allows charge to flow easily and has many free electrons, e.g. copper. An insulator does not allow charge to flow easily and has very few free electrons, e.g. rubber. R = V/I = 6/0.5 = 12 ohm.",
+      "explanation": "The distinction is the ease of charge flow and the number of free electrons; resistance follows from Ohm law R = V/I.",
+      "commonMistake": "Giving R = V x I and getting 3 ohm instead of 12 ohm."
     }
   ]
 }

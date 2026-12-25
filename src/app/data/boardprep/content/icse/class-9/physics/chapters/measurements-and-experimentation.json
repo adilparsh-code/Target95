@@ -7,7 +7,7 @@
   "reviewStatus": "draft",
   "sourceNote": {
     "thirdParty": "",
-    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question."
+    "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question. 2028 syllabus update: The chapter was updated on 25 December 2026 for the ICSE 2028 syllabus; the new material is original practice content."
   },
   "overview": {
     "intro": "Every physical quantity is useless without a number and a unit attached to it, and a number is meaningless unless you know how precisely it was measured. This chapter deals with both halves of that problem. On one side are the SI units and the instrument known as the metre rule, together with Vernier callipers and the screw gauge for measuring very small lengths. On the other side is the simple pendulum, the classic Class 9 experiment, which turns a stopwatch and a piece of string into a measurement of the gravitational field of the Earth. The accuracy of an instrument and the precision of a reading are different ideas, and confusing them is the most common exam error in this unit.",
@@ -208,18 +208,82 @@
           ]
         }
       ]
+    },
+    {
+      "id": "least-count-common-instruments-2028",
+      "title": "2028 focus: least count of common instruments and screw-gauge readings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The 2028 syllabus asks you to state the least count of common laboratory instruments and to work out screw-gauge readings from a picture. The least count is the smallest change an instrument can show."
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Metre rule",
+              "meaning": "Least count 0.1 cm (1 mm), because the smallest mark is one millimetre."
+            },
+            {
+              "term": "Vernier callipers",
+              "meaning": "Least count 0.01 cm (0.1 mm) for a 10-division Vernier callipers with the main scale in centimetres."
+            },
+            {
+              "term": "Screw gauge",
+              "meaning": "Least count = pitch divided by number of circular divisions. With pitch 1 mm and 100 divisions it is 0.01 mm."
+            },
+            {
+              "term": "Stopwatch",
+              "meaning": "Least count 0.1 s for a mechanical stopwatch and 0.01 s for a digital stopwatch."
+            }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Screw-gauge reading = main scale reading + (circular scale reading x least count).",
+            "For pitch 1 mm and 100 circular divisions, a main scale reading of 5 mm and a circular scale reading of 42 gives 5 + 42 x 0.01 = 5.42 mm.",
+            "Subtract a positive zero error and add a negative zero error to the observed reading."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A screw gauge has pitch 1 mm and 100 circular divisions. The main scale reads 3 mm and the circular scale reads 27 divisions. Find the reading with no zero error.",
+              "note": "Least count = 1/100 = 0.01 mm. Circular part = 27 x 0.01 = 0.27 mm. Reading = 3 + 0.27 = 3.27 mm."
+            },
+            {
+              "text": "The same screw gauge has a positive zero error of 0.03 mm. The main scale reads 4 mm and the circular scale reads 15 divisions. Find the corrected reading.",
+              "note": "Observed reading = 4 + 15 x 0.01 = 4.15 mm. Positive zero error is subtracted, so the corrected reading is 4.15 - 0.03 = 4.12 mm."
+            }
+          ]
+        }
+      ]
     }
   ],
   "figures": [
     {
       "caption": "Figure: Reading a vernier calliper",
       "description": "Main scale reading + (vernier coinciding division × least count) gives the total reading; the least count is one main-scale division minus one vernier-scale division, typically 0.01 cm.",
-      "labels": ["main scale", "vernier scale", "least count", "coinciding division", "jaws for external measurement"]
+      "labels": [
+        "main scale",
+        "vernier scale",
+        "least count",
+        "coinciding division",
+        "jaws for external measurement"
+      ]
     },
     {
       "caption": "Figure: Simple pendulum and its time period",
       "description": "A simple pendulum's period T = 2π√(L/g): it depends only on length L and gravity g, not on mass or amplitude (for small amplitudes). Timing many oscillations and dividing reduces error.",
-      "labels": ["suspension point", "inextensible string length L", "bob", "small amplitude θ < 15°", "period T for one oscillation"]
+      "labels": [
+        "suspension point",
+        "inextensible string length L",
+        "bob",
+        "small amplitude θ < 15°",
+        "period T for one oscillation"
+      ]
     }
   ],
   "keyPoints": [
@@ -589,6 +653,53 @@
       "answer": "The acceleration due to gravity at the Earth's surface is 9.8 m per second squared, often rounded to 10 m per second squared. The weight of a body depends on the mass of the body, since W = mg, and on the strength of the gravitational field at the place, so the same body weighs less on the Moon than on the Earth.",
       "explanation": "Weight is the product of mass and the local value of g, so it changes with place even though mass does not.",
       "commonMistake": "Saying weight depends only on mass, forgetting that the value of g is not the same everywhere."
+    },
+    {
+      "id": "icse-9-phy-q-mea-2028-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The least count of a Vernier callipers with 10 Vernier divisions and a main scale marked in centimetres is:",
+      "options": [
+        "0.01 cm",
+        "0.1 cm",
+        "0.09 cm",
+        "1 cm"
+      ],
+      "correctIndex": 0,
+      "answer": "0.01 cm",
+      "explanation": "Ten Vernier divisions equal 9 main scale divisions of 0.1 cm each, so the least count is 0.1 - 0.09 = 0.01 cm.",
+      "commonMistake": "Choosing 0.1 cm, which is the main scale division and not the least count of the instrument."
+    },
+    {
+      "id": "icse-9-phy-q-mea-2028-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A screw gauge has pitch 1 mm and 100 circular divisions. Its least count is:",
+      "options": [
+        "0.01 mm",
+        "0.1 mm",
+        "1 mm",
+        "0.001 mm"
+      ],
+      "correctIndex": 0,
+      "answer": "0.01 mm",
+      "explanation": "Least count = pitch divided by circular divisions = 1/100 = 0.01 mm.",
+      "commonMistake": "Dividing 100 by 1 instead of dividing the pitch by the number of divisions."
+    },
+    {
+      "id": "icse-9-phy-q-mea-2028-03",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "A screw gauge has pitch 1 mm and 100 circular divisions, with a positive zero error of 0.02 mm. The main scale reads 2 mm and the circular scale reads 36 divisions. Find the corrected reading.",
+      "answer": "Least count = 1/100 = 0.01 mm. Circular part = 36 x 0.01 = 0.36 mm. Observed reading = 2 + 0.36 = 2.36 mm. Subtract the positive zero error: 2.36 - 0.02 = 2.34 mm.",
+      "explanation": "The circular reading is multiplied by the least count, and a positive zero error is always subtracted from the observed value.",
+      "commonMistake": "Adding the positive zero error and getting 2.38 mm."
     }
   ]
 }

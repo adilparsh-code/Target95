@@ -30,8 +30,8 @@ All of the above was consolidated on `content-2028-reconcile`, and the missing
 2028 subjects were authored. Every CISCE published subject now carries a 2028
 syllabus baseline (checked on 25 December 2026 against CISCE Circular
 CISCE/CIRCULAR/2026-2027/03 dated 23 January 2026 and the 2028 syllabus
-documents). The migration validator now passes with **496 published chapters
-and 6,902 questions**.
+documents). The migration validator now passes with **502 published chapters
+and 6,974 questions**.
 
 ## 2. Subject status after reconciliation
 
@@ -85,7 +85,7 @@ verified.
 | Political Science | 2028 official-reported (unchanged from 2027) | 12 | 12 | 120 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
 | Economics | 2028 official-reported (unchanged from 2027) | 3 | 3 | 30 | Complete (legacy 2027 content; 2028 syllabus unchanged) |
 | Accountancy | 2028 official-reported | 17 | 17 | 195 | Complete |
-| Business Studies | 2028 official-reported (revised, 857) | 10 (6 planned + 4 suppl.) | 0 | 0 | Planned — 5 units and project work registered for 2028 (no chapter files yet); old Business Studies (859) chapters stay supplementary and unpublished |
+| Business Studies | 2028 official-reported (revised, 857) | 10 (6 listed + 4 suppl.) | 6 | 72 | Complete — all five theory units and project work published for 2028; old Business Studies (859) chapters stay supplementary and unpublished |
 | Commerce | 2028 official-reported (renamed) | 8 suppl. | 0 | 0 | **Redirect** to Business Studies — renamed for 2028; old 2027 Commerce chapters kept supplementary and unpublished |
 
 ### ISC Class XII
@@ -225,15 +225,26 @@ verified.
      practice questions. Published totals are now 496 chapters and 6,902
      questions. Internal review only; external subject-expert sign-off has not
      been recorded.
+20. Closed the remaining readiness gaps on 26 December 2026. The 15 published
+    ICSE IX Physics (9) and IX Chemistry (6) chapter files that still described
+    their source baseline as examination year 2027 now state that they were
+    first written for 2027 and updated for the revised ICSE 2028 syllabus
+    (official-reported baseline). The six ISC XI Business Studies (857) 2028
+    chapters were authored and published with original lessons, tables, key
+    points, vocabulary and 12 original practice questions each: Business:
+    Purpose and Classification (10 marks), Forms and Types of Business
+    Organisation (30 marks), Contemporary and Evolving Modes of Business (15
+    marks), Domestic Trade (10 marks), Business Risks and Insurance (15 marks)
+    and Project Work (20 marks). The ten suggested projects are described in
+    original words. Published totals are now 502 chapters and 6,974 questions.
+    Internal review only; external subject-expert sign-off has not been
+    recorded.
 
 ## 4. Remaining gaps (next authoring batches)
 
 1. **ISC XI Mathematics** — `mathematical-induction` stays planned as
    supplementary.
-2. **ISC XI Business Studies (857)** — author the six planned 2028 chapters
-   (five theory units and project work). The old Business Studies (859) and
-   Commerce (857) chapters stay supplementary and unpublished until then.
-3. **Legacy review state** — many ported 2027 chapters carry
+2. **Legacy review state** — many ported 2027 chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.
@@ -245,7 +256,7 @@ verified.
   `transpiration`) and six old ICSE IX English literature files that now belong
   to the ICSE X English registry. No file was deleted.
 - `scripts/validate-boardprep-migration.mjs` expected counts now match the
-  reconciled totals (496 chapters, 6,902 questions).
-- Checks run: migration validator PASSED (496 published + 15 planned file-backed
-  chapters, 8 unregistered files, 6,902 questions); focused BoardPrep tests
+  reconciled totals (502 chapters, 6,974 questions).
+- Checks run: migration validator PASSED (502 published + 15 planned file-backed
+  chapters, 8 unregistered files, 6,974 questions); focused BoardPrep tests
   13/13 PASSED.

@@ -239,6 +239,12 @@ verified.
     original words. Published totals are now 502 chapters and 6,974 questions.
     Internal review only; external subject-expert sign-off has not been
     recorded.
+21. Added two new easy-reading syllabus guides in `docs/content/`:
+    [ISC Business Studies 2028 easy syllabus](../content/isc-business-studies-easy-syllabus-2028.md)
+    and
+    [ISC Economics 2028 easy syllabus](../content/isc-economics-easy-syllabus-2028.md).
+    Both guides use simple English, follow the subject registries and cite the
+    CISCE circulars. External subject-expert sign-off is pending.
 
 ## 4. Remaining gaps (next authoring batches)
 

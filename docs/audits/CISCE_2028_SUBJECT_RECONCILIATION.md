@@ -245,6 +245,22 @@ verified.
     [ISC Economics 2028 easy syllabus](../content/isc-economics-easy-syllabus-2028.md).
     Both guides use simple English, follow the subject registries and cite the
     CISCE circulars. External subject-expert sign-off is pending.
+22. Started the original visual work on 26 December 2026. Nineteen new SVG
+    diagrams were drawn for ICSE IX and X and linked to their chapters through
+    the existing `figure.src` field. ICSE IX Chemistry: criss-cross formula
+    (aluminium sulphate), electron transfer in sodium chloride, Mendeleev
+    predictions versus discoveries, laboratory preparation of hydrogen, Boyle's
+    law graphs, Charles's law graph, four types of reaction, solubility curves
+    of KNO3 and NaCl, and acid rain formation. ICSE IX Mathematics:
+    simultaneous equations graph and simple versus compound interest growth.
+    ICSE X Mathematics: number line for inequations, ogive with median,
+    quadratic graphs for the three discriminant cases, and reflection of a
+    triangle in the x-axis. ICSE IX Biology: labelled plant cell and labelled
+    flower. ICSE X Biology: labelled motor neuron and open stoma with guard
+    cells. Files sit in `public/visuals/icse-ix/` (new) and
+    `public/visuals/icse-x/`. Every file is original SVG, so there is no
+    third-party image or copied artwork. Internal review only; the diagrams
+    were not rendered in a browser because `node_modules` is not installed.
 
 ## 4. Remaining gaps (next authoring batches)
 

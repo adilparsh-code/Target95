@@ -261,6 +261,24 @@ verified.
     `public/visuals/icse-x/`. Every file is original SVG, so there is no
     third-party image or copied artwork. Internal review only; the diagrams
     were not rendered in a browser because `node_modules` is not installed.
+23. Continued the original visual work on 26 December 2026 with 33 new SVG
+    diagrams for ISC Class XI, all linked through `figure.src` and stored in
+    `public/visuals/isc-xi/`. ISC XI Chemistry (20 figures across 12 chapters):
+    electron transfer in sodium chloride, VSEPR shapes, approach to
+    equilibrium, pH scale, Hess cycle, catalyst energy profile, delocalised
+    benzene ring, ortho, meta and para positions, hydrogen peroxide open-book
+    shape, mole map, diamond and graphite, periodic trends, aluminium
+    ionisation energies, Solvay process, lime cycle, vapour pressure curve,
+    hydrogen energy levels, Aufbau diagonal diagram, crystal field splitting
+    and electrolytic refining of copper. ISC XI Mathematics (13 figures across
+    13 chapters): sine graph, discriminant parabolas, histogram with midpoints,
+    two-set Venn diagram, addition theorem Venn diagram, geometric progression
+    staircase, slope as rise over run, secant approaching tangent, graph of
+    sin x / x, cube roots of unity, parabola with focus and directrix,
+    bijection arrow diagram and line-circle distance cases. Every file is
+    original SVG drawn for Target95; no third-party image or copied artwork.
+    Internal review only; the files pass XML checks but were not rendered in a
+    browser because `node_modules` is not installed.
 
 ## 4. Remaining gaps (next authoring batches)
 

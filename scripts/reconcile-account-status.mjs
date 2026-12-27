@@ -210,17 +210,23 @@ export async function main({
     err("FIREBASE_SERVICE_ACCOUNT is not set.");
     return 1;
   }
-  const { db, auth } = await loadFirebase(raw);
+  const { db, auth } = await loadFirebase(raw, env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
   const summary = await reconcileAccounts({ db, auth, apply: args.apply, ...(args.uid ? { uid: args.uid } : {}), log: out });
   out(JSON.stringify(summary));
   return exitCodeFor(summary);
 }
 
-async function defaultLoadFirebase(raw) {
+async function defaultLoadFirebase(raw, expectedProjectId) {
+  const { assertProjectMatch, parseServiceAccount } = await import("../src/app/lib/firebaseServiceAccount.mjs");
   const { cert, initializeApp } = await import("firebase-admin/app");
   const { getAuth } = await import("firebase-admin/auth");
   const { getFirestore } = await import("firebase-admin/firestore");
-  const app = initializeApp({ credential: cert(JSON.parse(raw)) });
+  const serviceAccount = parseServiceAccount(raw);
+  assertProjectMatch(serviceAccount, expectedProjectId);
+  const app = initializeApp({
+    credential: cert(serviceAccount),
+    projectId: serviceAccount.project_id,
+  });
   return { db: getFirestore(app), auth: getAuth(app) };
 }
 

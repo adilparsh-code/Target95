@@ -352,6 +352,25 @@ verified.
     Internal review only; external subject-expert sign-off has not been
     recorded. The migration validator expected totals now read 503 chapters and
     6,986 questions.
+28. Added original SVG diagrams for all ISC Class XI Biology chapters on
+    27 December 2026. Created 46 new SVG files in `public/visuals/isc-xi/` (for
+    example `human-heart.svg`, `human-respiratory-system.svg`,
+    `alveolus-gas-exchange.svg`, `neuron-structure.svg`,
+    `stages-of-mitosis.svg`, `meiosis-i-ii.svg`, `chloroplast-structure.svg`,
+    `calvin-cycle.svg`, `kidney-and-nephron.svg`, `frog-life-cycle.svg`,
+    `ts-dicot-monocot-stem.svg`, `three-domain-system.svg`,
+    `funaria-life-cycle.svg`, `plant-animal-cell-compare.svg`,
+    `taxonomic-hierarchy.svg`) and linked every figure entry in the 20 ISC XI
+    Biology chapters through `figure.src`. ISC XI Biology now has 46 of 46
+    figure entries linked to a file on disk. All files use the house SVG style
+    (white background, Arial text, labelled leaders, footer note) and are
+    original drawings; no external image or artwork was used. CISCE audit after
+    the batch: 651 figure entries, 170 linked, 481 without src; 217 SVG files,
+    170 referenced, 47 unreferenced (46 legacy Java and ICSE files plus the CBSE
+    `sets-venn.svg`). Migration validator PASSED (503 chapters, 6,986
+    questions); audit PASSED with 0 schema or registry errors; focused
+    BoardPrep tests 17/17 PASSED; all 217 SVG files parse and no anchor lies
+    outside its viewBox. A browser render of the new SVGs was not done.
 
 ## 4. Remaining gaps (next authoring batches)
 
@@ -370,9 +389,9 @@ verified.
 4. **Learning outcomes** — 127 published chapters have no `learningOutcomes`
    array yet.
 5. **Visuals** — 651 figure entries exist in the 502 published CISCE chapters.
-   124 have an original SVG file (77 from items 22 and 23, 47 from item 25) and
-   527 entries in other subjects still have no image. 238 published chapters
-   have no figure entry at all. The 47 SVG files in `public/visuals/` that no
+   170 have an original SVG file (77 from items 22 and 23, 47 from item 25,
+   46 from item 28) and 481 entries in other subjects still have no image.
+   238 published chapters have no figure entry at all. The 47 SVG files in `public/visuals/` that no
    CISCE chapter references are 46 legacy Java and ICSE files plus the new CBSE
    `sets-venn.svg`, which belongs to the CBSE chapter.
 6. **ICSE IX and X Hindi Section B** — prescribed-text chapters are not
@@ -401,5 +420,5 @@ verified.
   Both are human-readable; no content change was made.
 - Checks run: migration validator PASSED (503 published + 15 planned file-backed
   chapters, 8 unregistered files, 6,986 questions); CISCE audit PASSED with 0
-  schema errors; all JSON and all 171 SVG files parse; 125 figure src paths
+  schema errors; all JSON and all 217 SVG files parse; 170 figure src paths
   resolve to files on disk; focused BoardPrep tests 17/17 PASSED.

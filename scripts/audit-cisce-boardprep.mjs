@@ -11,7 +11,7 @@ import { validateChapterRecord, normalizeAnswer } from '../src/lib/boardprepCont
 
 const ROOT = path.join(process.cwd(), 'src/app/data/boardprep/content');
 const VISUALS = path.join(process.cwd(), 'public/visuals');
-const BOARDS = ['icse', 'isc'];
+const BOARDS = ['icse', 'isc', 'cbse'];
 const MIN_QUESTIONS = 12;
 
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -163,7 +163,7 @@ const unregisteredFiles = BOARDS.flatMap((board) => walk(path.join(ROOT, board))
   .filter((file) => file.endsWith('.json') && !['board.json', 'class.json', 'subject.json'].includes(path.basename(file)))
   .filter((file) => !registeredFiles.has(path.resolve(file)));
 
-console.log('=== CISCE BoardPrep completeness audit ===');
+console.log('=== BoardPrep completeness audit (ICSE, ISC, CBSE) ===');
 console.log(`Subjects: ${totals.subjects} | Published chapters: ${totals.published} | Planned: ${totals.planned} | Questions: ${totals.questions}`);
 console.log(`Figures: ${totals.figures} (linked ${totals.linkedFigures}, unlinked ${totals.figures - totals.linkedFigures}) | Chapters without figures: ${gap.chaptersWithoutFigures.length}`);
 console.log(`Question mix: ${JSON.stringify(questionTypeTotals)}`);

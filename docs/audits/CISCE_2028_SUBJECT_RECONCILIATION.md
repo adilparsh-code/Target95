@@ -52,7 +52,7 @@ verified.
 | Chemistry | 2028 official-reported (revised) | 8 | 8 | 126 | Complete — all chapters updated for the 2028 additions; `study-of-gas-laws` and `atmospheric-and-environmental-chemistry` authored and published |
 | Biology | 2028 official-verified | 13 | 13 | 156 | Complete |
 | Geography | 2028 official-reported (unchanged from 2027) | 11 | 11 | 131 | Complete |
-| Hindi | 2028 pending (unchanged from 2027) | 6 | 6 | 40 | Complete (baseline pending) |
+| Hindi | 2028 official-reported (unchanged from 2027) | 6 | 6 | 40 | Complete for Section A; Section B prescribed texts not yet written |
 | Computer Applications | 2028 verified | 11 | 11 | 111 | Complete |
 
 ### ICSE Class X
@@ -60,13 +60,13 @@ verified.
 | Subject | Baseline | Registered | Published | Questions | Status |
 |---|---|---:|---:|---:|---|
 | English | 2028 official-verified | 18 | 18 | 237 | Complete |
-| History & Civics | 2028 pending (unchanged from 2027) | 20 | 20 | 202 | Complete (baseline pending) |
+| History & Civics | 2028 official-reported (unchanged from 2027) | 20 | 20 | 202 | Complete |
 | Mathematics | 2028 official-reported (unchanged from 2027) | 18 | 18 | 396 | Complete |
 | Physics | 2028 official-reported (revised) | 10 | 10 | 239 | Complete — all chapters updated for the 2028 additions |
 | Chemistry | 2028 official-reported (revised) | 12 | 12 | 342 | Complete — all chapters updated for the 2028 additions |
 | Biology | 2028 official-verified | 17 | 17 | 204 | Complete |
-| Geography | 2028 pending (unchanged from 2027) | 15 | 15 | 144 | Complete (baseline pending) |
-| Hindi | 2028 pending (unchanged from 2027) | 5 | 5 | 33 | Complete (baseline pending) |
+| Geography | 2028 official-reported (unchanged from 2027) | 15 | 15 | 144 | Complete |
+| Hindi | 2028 official-reported (unchanged from 2027) | 5 | 5 | 33 | Complete for Section A; Section B prescribed texts not yet written |
 | Computer Applications | 2028 official-verified | 11 | 11 | 132 | Complete |
 
 ### ISC Class XI
@@ -279,15 +279,111 @@ verified.
     original SVG drawn for Target95; no third-party image or copied artwork.
     Internal review only; the files pass XML checks but were not rendered in a
     browser because `node_modules` is not installed.
+24. Closed the last four pending ICSE syllabus baselines on 27 December 2026.
+    ICSE IX Hindi and ICSE X Hindi now cite the official 2028 Second Languages
+    (Indian Languages, Hindi, code 05) document, re-issued in April 2026. The
+    PDF returns HTTP 403 to automated fetches, so the text was read through the
+    AglaSem Docs mirror. The baseline also records Circular
+    CISCE/CIRCULAR/2026-27/33 dated 20 April 2026, which bifurcates the
+    prescribed texts for 2027 and 2028: the Class IX paper is set only on the
+    Class IX portion, the Class X paper only on the Class X portion, and
+    Section A is not bifurcated. Section B prescribed-text chapters are still
+    not written, and no prescribed text is reproduced because of copyright.
+    ICSE X History & Civics and ICSE X Geography now cite their official 2028
+    documents (read from school-hosted copies because cisce.org returns HTTP
+    403). The paper structure is recorded in each baseline: History & Civics is
+    one paper of 2 hours for 80 marks plus 20 marks Internal Assessment; the 20
+    published chapters follow its Civics and History sections. Geography is one
+    paper of 2 hours for 80 marks plus 20 marks Internal Assessment (project
+    report only); the 15 published chapters follow Part I Map Work and Part II
+    Geography of India. All four baselines now carry status `official-reported`
+    for 2028. No chapter text changed in this step.
+25. Finished the figure set for ISC XI Chemistry and ISC XI Mathematics on 27
+    December 2026 with 47 new original SVG diagrams in `public/visuals/isc-xi/`,
+    all linked through `figure.src`. ISC XI Chemistry (24 figures across 14
+    chapters): limiting reagent, shapes of s, p and d orbitals, diagonal
+    relationship, hydrogen bond between water molecules, Boyle and Charles
+    graphs, van der Waals corrections, Gibbs feasibility lines, Le Chatelier
+    shift, position of hydrogen, hydrogen bonding in ice, s-block trends, BF3
+    adduct, n-type and p-type doping, geometrical isomerism, SN2 inversion, SN1
+    carbocation, electrophilic substitution in benzene, Markovnikov addition,
+    phenoxide resonance, Lucas test, Williamson ether synthesis, carbonyl
+    addition, Tollens test and carboxylate resonance. ISC XI Mathematics (23
+    figures across 16 chapters): three-set Venn diagram, Cartesian product
+    grid, unit circle signs, Argand plane, roots on the number line, sign chart,
+    modulus as distance, tree diagram, combinations from permutations, Pascal
+    triangle, binomial path count, AP number line, point-line distance, circle
+    tangent, cone cut to a parabola, ellipse and hyperbola, three-dimensional
+    axes, distance in space, segment division, removable discontinuity, tangent
+    and normal, dot plots for spread and dice sample-space grid. Every
+    published ISC XI Chemistry figure (44 of 44) and every published ISC XI
+    Mathematics figure (36 of 36) now has a src. The two captioned figures in
+    the planned supplementary induction chapter stay without src because that
+    chapter is not published. Every file is original SVG drawn for Target95; no
+    third-party image or copied artwork. Internal review only; the files pass
+    XML checks but were not rendered in a browser because `node_modules` is not
+    installed.
+26. Ran a full CISCE completeness checkup on 27 December 2026 and added a
+    read-only audit script, `scripts/audit-cisce-boardprep.mjs`, so the checkup
+    can be repeated. Measured on the tree after items 24 and 25: 47 subjects,
+    502 published chapters, 15 planned chapters, 6,974 questions. Schema and
+    registry errors: 0. Duplicate question ids: 0. Duplicate prompts inside a
+    subject: 0. MCQ key or option-count problems: 0. Missing or short
+    explanations: 0. Figure paths missing on disk: 0. Redirects: 2, both valid.
+    Remaining gaps found and listed in section 4: 527 figure entries without
+    src, 238 published chapters without any figure entry, 120 published
+    chapters below 12 questions, 127 published chapters without a
+    `learningOutcomes` array, 115 published chapters whose file still carries
+    `reviewStatus: "draft"`, and 10 cosmetic differences between the registry
+    title and the chapter heading. 8 unregistered legacy chapter files remain
+    in the tree and pass the migration validator.
+27. Started CBSE BoardPrep content on 27 December 2026 with Class XI
+    Mathematics (041). The subject baseline is now `official-verified` for
+    examination year 2027 against the official CBSE Senior Secondary Curriculum
+    2026-27, Mathematics (041) (read on 27 December 2026 from
+    cbseacademic.nic.in). No 2027-28 senior secondary curriculum was published
+    on that date. Unit marks: Sets and Functions 23, Algebra 25, Coordinate
+    Geometry 12, Calculus 08, Statistics and Probability 12; Internal
+    Assessment 20. All fourteen chapters are registered in five unit groups;
+    the first chapter, Sets, is published with four lesson sections, one
+    original SVG figure (`public/visuals/cbse-xi/sets-venn.svg`), six learning
+    outcomes, key points, exam focus, vocabulary and 12 original practice
+    questions (`origin: "practice"`). The other thirteen chapters stay planned.
+    Internal review only; external subject-expert sign-off has not been
+    recorded. The migration validator expected totals now read 503 chapters and
+    6,986 questions.
 
 ## 4. Remaining gaps (next authoring batches)
 
 1. **ISC XI Mathematics** — `mathematical-induction` stays planned as
    supplementary.
-2. **Legacy review state** — many ported 2027 chapters carry
+2. **Legacy review state** — 115 published chapters carry
    `reviewStatus: "draft"` in their chapter files although their registry entry
    is published. They pass schema and integrity checks; subject-teacher review
    is still pending.
+3. **Question depth** — 120 published chapters have 6 to 11 questions, below the
+   12-question standard used for new chapters (266 questions would be needed to
+   bring all of them to 12): ICSE IX 26 (English 2, History & Civics 1,
+   Geography 6, Hindi 6, Computer Applications 11); ICSE X 39 (History & Civics
+   19, Geography 15, Hindi 5); ISC XI 53 (Chemistry 14, Geography 7, History 12,
+   Political Science 12, Economics 3, Accountancy 5); ISC XII 2 (Accountancy 2).
+4. **Learning outcomes** — 127 published chapters have no `learningOutcomes`
+   array yet.
+5. **Visuals** — 651 figure entries exist in the 502 published CISCE chapters.
+   124 have an original SVG file (77 from items 22 and 23, 47 from item 25) and
+   527 entries in other subjects still have no image. 238 published chapters
+   have no figure entry at all. The 47 SVG files in `public/visuals/` that no
+   CISCE chapter references are 46 legacy Java and ICSE files plus the new CBSE
+   `sets-venn.svg`, which belongs to the CBSE chapter.
+6. **ICSE IX and X Hindi Section B** — prescribed-text chapters are not
+   written; the official 2028 bifurcation is now recorded in the baseline, and
+   no prescribed text is copied.
+7. **CBSE** — only Class XI Mathematics (041) has a verified baseline and a
+   published chapter so far. Its 13 planned chapters, and the other 28 CBSE
+   Class XI-XII subjects in the BoardPrep registry, still have `pending`
+   baselines and no chapters.
+8. **External review** — subject-expert sign-off and a browser render of the
+   pages and SVG files are still pending.
 
 ## 5. Files left untouched or noted
 
@@ -296,7 +392,14 @@ verified.
   `transpiration`) and six old ICSE IX English literature files that now belong
   to the ICSE X English registry. No file was deleted.
 - `scripts/validate-boardprep-migration.mjs` expected counts now match the
-  reconciled totals (502 chapters, 6,974 questions).
-- Checks run: migration validator PASSED (502 published + 15 planned file-backed
-  chapters, 8 unregistered files, 6,974 questions); focused BoardPrep tests
-  13/13 PASSED.
+  totals after the CBSE chapter (503 chapters, 6,986 questions).
+- `scripts/audit-cisce-boardprep.mjs` is the read-only CISCE completeness
+  checkup. It never writes to the repository and exits non-zero only on
+  schema or registry errors.
+- Ten chapters show a wording difference between the registry title and the
+  chapter heading (for example "Sense Organs: Eye and Ear" and "Sense Organs").
+  Both are human-readable; no content change was made.
+- Checks run: migration validator PASSED (503 published + 15 planned file-backed
+  chapters, 8 unregistered files, 6,986 questions); CISCE audit PASSED with 0
+  schema errors; all JSON and all 171 SVG files parse; 125 figure src paths
+  resolve to files on disk; focused BoardPrep tests 17/17 PASSED.

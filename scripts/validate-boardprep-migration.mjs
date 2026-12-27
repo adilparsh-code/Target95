@@ -15,8 +15,10 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // ported for reconciliation; ICSE X Computer Applications (86) and English;
 // ISC XI Computer Science and Hindi; and ISC XII Chemistry, English, Hindi,
 // Computer Science, Economics, History, Political Science, Business Studies,
-// Psychology, Sociology and the other published ISC XII subjects.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 502, questions: 6974 };
+// Psychology, Sociology and the other published ISC XII subjects. The first
+// CBSE chapter (Class XI Mathematics, Sets) adds one chapter and twelve
+// questions to the library totals.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 503, questions: 6986 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

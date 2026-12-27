@@ -288,7 +288,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The table makes the mechanism visible. The three pairs are 3 + 28, 8 + 23 and 13 + 18, and each totals 31. One row already adds all six terms, so the sum is 3 × 31 = 93. The second row is the same sum written backwards and is not added again. For an odd number of terms the middle term pairs with itself, and the same conclusion follows. Either way, the formula (n/2)(first + last) gives the correct single sum."
+          "text": "The table makes the mechanism visible. The three pairs are 3 + 28, 8 + 23 and 13 + 18, and each totals 31. One row already adds all six terms, so the sum is 3 \u00d7 31 = 93. The second row is the same sum written backwards and is not added again. For an odd number of terms the middle term pairs with itself, and the same conclusion follows. Either way, the formula (n/2)(first + last) gives the correct single sum."
         }
       ]
     },
@@ -533,41 +533,47 @@
       "id": "ap-fig-1",
       "title": "Terms of an arithmetic progression",
       "description": "A number-line style diagram showing equally spaced terms a, a+d, a+2d, a+3d with arrows indicating the constant common difference d between consecutive terms.",
-      "alt": "Equally spaced A.P. terms showing constant difference"
+      "alt": "Equally spaced A.P. terms showing constant difference",
+      "src": "/visuals/icse-x/ap-fig-1.svg",
+      "caption": "Terms of an arithmetic progression"
     },
     {
       "id": "ap-fig-2",
       "title": "Deriving the sum of n terms",
       "description": "Pairs of terms written forward and backward (first with last, second with second-last) illustrating that each pair sums to (a + l), leading to S_n = n(a + l)/2.",
-      "alt": "Pairing of A.P. terms to derive sum formula"
+      "alt": "Pairing of A.P. terms to derive sum formula",
+      "src": "/visuals/icse-x/ap-fig-2.svg",
+      "caption": "Deriving the sum of n terms"
     },
     {
       "id": "ap-fig-3",
       "title": "Arithmetic means between two numbers",
-      "description": "A sequence from a to b with k inserted means marked between them, showing equal step size d = (b − a)/(k + 1).",
-      "alt": "Inserted arithmetic means forming equal steps"
+      "description": "A sequence from a to b with k inserted means marked between them, showing equal step size d = (b \u2212 a)/(k + 1).",
+      "alt": "Inserted arithmetic means forming equal steps",
+      "src": "/visuals/icse-x/ap-fig-3.svg",
+      "caption": "Arithmetic means between two numbers"
     }
   ],
   "keyPoints": [
     "An arithmetic progression (A.P.) is a sequence in which the difference between consecutive terms is constant; this constant is the common difference d.",
-    "If a is the first term and d the common difference, the nth term is T_n = a + (n − 1)d.",
-    "The common difference d = T_n − T_{n−1}; it may be positive, negative or zero.",
-    "The sum of the first n terms is S_n = n/2 [2a + (n − 1)d] or S_n = n/2 (a + l), where l is the last term.",
-    "To find which term equals a given value, form and solve a + (n − 1)d = value for a positive integer n.",
+    "If a is the first term and d the common difference, the nth term is T_n = a + (n \u2212 1)d.",
+    "The common difference d = T_n \u2212 T_{n\u22121}; it may be positive, negative or zero.",
+    "The sum of the first n terms is S_n = n/2 [2a + (n \u2212 1)d] or S_n = n/2 (a + l), where l is the last term.",
+    "To find which term equals a given value, form and solve a + (n \u2212 1)d = value for a positive integer n.",
     "Arithmetic mean of two numbers x and y is (x + y)/2; k arithmetic means between x and y form an A.P. of k + 2 terms.",
     "In word problems, identify a, d, n or S_n from the context before substituting into formulas.",
-    "Sum of first n natural numbers is n(n + 1)/2; sum of first n odd numbers is n².",
-    "Three terms in A.P. can be taken as (a − d), a, (a + d) to simplify symmetric conditions.",
-    "Check answers for reasonableness: term number n must be a positive integer and sums should match the progression’s growth."
+    "Sum of first n natural numbers is n(n + 1)/2; sum of first n odd numbers is n\u00b2.",
+    "Three terms in A.P. can be taken as (a \u2212 d), a, (a + d) to simplify symmetric conditions.",
+    "Check answers for reasonableness: term number n must be a positive integer and sums should match the progression\u2019s growth."
   ],
   "examFocus": [
     "Write the correct formula for T_n or S_n before substitution and show clear algebraic steps.",
     "When given two terms (e.g. T_p and T_q), form simultaneous equations to find a and d.",
-    "For ‘which term’ questions, verify that n comes out as a positive integer; if not, recheck calculations.",
+    "For \u2018which term\u2019 questions, verify that n comes out as a positive integer; if not, recheck calculations.",
     "In application problems (savings, rows, deposits), clearly state what a, d and n represent.",
-    "Use the appropriate sum formula: n/2(a + l) when last term is known, else n/2[2a + (n − 1)d].",
-    "For inserting arithmetic means, compute d = (b − a)/(k + 1) carefully, including fractional means if required.",
-    "When finding sums over a range (e.g. 21 to 40), use difference of sums: S_40 − S_20.",
+    "Use the appropriate sum formula: n/2(a + l) when last term is known, else n/2[2a + (n \u2212 1)d].",
+    "For inserting arithmetic means, compute d = (b \u2212 a)/(k + 1) carefully, including fractional means if required.",
+    "When finding sums over a range (e.g. 21 to 40), use difference of sums: S_40 \u2212 S_20.",
     "State final answers with correct units/values and, where asked, give both the term and the sum."
   ],
   "vocabulary": [
@@ -584,7 +590,7 @@
       "word": "Common difference (d)"
     },
     {
-      "meaning": "The term at position n, given by T_n = a + (n − 1)d.",
+      "meaning": "The term at position n, given by T_n = a + (n \u2212 1)d.",
       "word": "nth term (T_n)"
     },
     {
@@ -818,7 +824,7 @@
       "origin": "practice",
       "prompt": "Find the sum of the integers from 21 to 40 inclusive.",
       "answer": "610",
-      "explanation": "Sum 1 to 40 is 40×41/2 = 820 and sum 1 to 20 is 20×21/2 = 210, so the required sum is 820 − 210 = 610.",
+      "explanation": "Sum 1 to 40 is 40\u00d741/2 = 820 and sum 1 to 20 is 20\u00d721/2 = 210, so the required sum is 820 \u2212 210 = 610.",
       "commonMistake": "Subtracting only the sum to 20 from the sum to 40 but forgetting that the sum to 20 must exclude 21, or using 30 terms with the wrong first term."
     },
     {
@@ -876,7 +882,7 @@
       "origin": "practice",
       "prompt": "The first term of an arithmetic progression is 5 and the common difference is 3. The 100th term is:",
       "answer": "302",
-      "explanation": "Using T_n = a + (n − 1)d, T_100 = 5 + 99×3 = 5 + 297 = 302.",
+      "explanation": "Using T_n = a + (n \u2212 1)d, T_100 = 5 + 99\u00d73 = 5 + 297 = 302.",
       "commonMistake": "Taking one hundred steps, which gives 305 and reports the hundred and first term.",
       "options": [
         "299",

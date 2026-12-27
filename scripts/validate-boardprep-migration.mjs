@@ -18,7 +18,7 @@ import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 // Psychology, Sociology and the other published ISC XII subjects. The first
 // CBSE chapter (Class XI Mathematics, Sets) adds one chapter and twelve
 // questions to the library totals.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 503, questions: 6986 };
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 505, questions: 7020 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);

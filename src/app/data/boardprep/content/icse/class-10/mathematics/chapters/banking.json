@@ -401,26 +401,32 @@
       "id": "bank-fig-1",
       "title": "Monthly instalments on a timeline",
       "description": "A horizontal timeline showing equal monthly deposits P at month 1 to month n, with the first deposit held longest and the last for one month, illustrating instalment-months.",
-      "alt": "Timeline of recurring deposit instalments"
+      "alt": "Timeline of recurring deposit instalments",
+      "src": "/visuals/icse-x/bank-fig-1.svg",
+      "caption": "Monthly instalments on a timeline"
     },
     {
       "id": "bank-fig-2",
       "title": "Maturity value components",
       "description": "A stacked bar showing total deposits (Pn) and interest (I) combining to form maturity value MV = Pn + I.",
-      "alt": "Maturity value as deposits plus interest"
+      "alt": "Maturity value as deposits plus interest",
+      "src": "/visuals/icse-x/bank-fig-2.svg",
+      "caption": "Maturity value components"
     },
     {
       "id": "bank-fig-3",
       "title": "RD versus lump-sum deposit",
       "description": "Comparison diagram showing gradual RD deposits accumulating to the same total as a lump-sum fixed deposit, explaining why RD earns less interest over the same term.",
-      "alt": "Comparison of recurring deposit and fixed deposit"
+      "alt": "Comparison of recurring deposit and fixed deposit",
+      "src": "/visuals/icse-x/bank-fig-3.svg",
+      "caption": "RD versus lump-sum deposit"
     }
   ],
   "keyPoints": [
     "A Recurring Deposit (RD) is a scheme where a fixed instalment is deposited every month for a chosen period and earns interest.",
-    "Total deposit (principal sum of instalments) = monthly instalment P × number of months n.",
-    "Instalment-months (equivalent principal for 1 month) = P × n(n + 1)/2.",
-    "Interest on RD (simple interest) is I = P × n(n + 1) × r / (2 × 12 × 100) = P n(n+1)r / 2400, where r is rate % per annum.",
+    "Total deposit (principal sum of instalments) = monthly instalment P \u00d7 number of months n.",
+    "Instalment-months (equivalent principal for 1 month) = P \u00d7 n(n + 1)/2.",
+    "Interest on RD (simple interest) is I = P \u00d7 n(n + 1) \u00d7 r / (2 \u00d7 12 \u00d7 100) = P n(n+1)r / 2400, where r is rate % per annum.",
     "Maturity value MV = total deposit + interest = Pn + I.",
     "The divisor 2400 comes from 100 (percentage), 12 (months per year) and 2 (from sum 1+2+...+n).",
     "Each instalment earns interest only for the months it remains in the account; the first for n months, the last for 1 month.",
@@ -433,7 +439,7 @@
     "Compute n(n+1)/2 or n(n+1) carefully to avoid arithmetic errors in instalment-months.",
     "Distinguish total deposit (Pn) from maturity value (Pn + I) in the final answer.",
     "When asked to find P, n or r, rearrange the formula stepwise and state the answer with units.",
-    "For ‘months to term’ problems, select the positive integer root and reject impossible values.",
+    "For \u2018months to term\u2019 problems, select the positive integer root and reject impossible values.",
     "In comparison questions (RD vs fixed/lump sum), calculate both interests/values and explain the difference clearly.",
     "Remember the last instalment earns interest for 1 month and the first for n months.",
     "Verify answers by substituting back into I or MV when time permits."
@@ -533,7 +539,7 @@
       "origin": "practice",
       "prompt": "A depositor pays 2000 rupees every month for 12 months. Find the total amount deposited.",
       "answer": "24000",
-      "explanation": "Total amount deposited = monthly instalment × number of months = 2000 × 12 = 24000 rupees.",
+      "explanation": "Total amount deposited = monthly instalment \u00d7 number of months = 2000 \u00d7 12 = 24000 rupees.",
       "commonMistake": "Quoting the maturity value instead of the amount actually paid in."
     },
     {
@@ -553,15 +559,15 @@
       "difficulty": "medium",
       "marks": 2,
       "origin": "practice",
-      "prompt": "Ravi deposits ₹2000 every month for 12 months at 8% per annum in a recurring deposit. The interest and maturity value are:",
-      "answer": "Interest ₹1040, MV ₹25040",
-      "explanation": "I = Pn(n+1)r/2400 = 2000×12×13×8/2400 = 1040. MV = Pn + I = 24000 + 1040 = 25040 rupees.",
+      "prompt": "Ravi deposits \u20b92000 every month for 12 months at 8% per annum in a recurring deposit. The interest and maturity value are:",
+      "answer": "Interest \u20b91040, MV \u20b925040",
+      "explanation": "I = Pn(n+1)r/2400 = 2000\u00d712\u00d713\u00d78/2400 = 1040. MV = Pn + I = 24000 + 1040 = 25040 rupees.",
       "commonMistake": "Dividing by 1200 instead of 2400, which applies the annual rate without allowing for the months and doubles the interest.",
       "options": [
-        "Interest ₹960, MV ₹24960",
-        "Interest ₹1040, MV ₹24040",
-        "Interest ₹2080, MV ₹26080",
-        "Interest ₹1040, MV ₹25040"
+        "Interest \u20b9960, MV \u20b924960",
+        "Interest \u20b91040, MV \u20b924040",
+        "Interest \u20b92080, MV \u20b926080",
+        "Interest \u20b91040, MV \u20b925040"
       ],
       "correctIndex": 3
     },
@@ -571,15 +577,15 @@
       "difficulty": "medium",
       "marks": 2,
       "origin": "practice",
-      "prompt": "The maturity value of a recurring deposit of ₹1200 per month for 12 months at 10% per annum is:",
-      "answer": "₹15180",
-      "explanation": "I = 1200×12×13×10/2400 = 780. MV = 1200×12 + 780 = 14400 + 780 = 15180 rupees.",
+      "prompt": "The maturity value of a recurring deposit of \u20b91200 per month for 12 months at 10% per annum is:",
+      "answer": "\u20b915180",
+      "explanation": "I = 1200\u00d712\u00d713\u00d710/2400 = 780. MV = 1200\u00d712 + 780 = 14400 + 780 = 15180 rupees.",
       "commonMistake": "Omitting the addition and reporting 780 as though it were the amount received.",
       "options": [
-        "₹14400",
-        "₹15000",
-        "₹15180",
-        "₹15600"
+        "\u20b914400",
+        "\u20b915000",
+        "\u20b915180",
+        "\u20b915600"
       ],
       "correctIndex": 2
     },
@@ -652,14 +658,14 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "The maturity value of a recurring deposit in terms of instalment P, term n months and interest I is:",
-      "answer": "MV = P × n + I",
-      "explanation": "Maturity value equals the total of all instalments plus interest earned: MV = P × n + I.",
+      "answer": "MV = P \u00d7 n + I",
+      "explanation": "Maturity value equals the total of all instalments plus interest earned: MV = P \u00d7 n + I.",
       "commonMistake": "Writing P times n times I, which multiplies rather than adds the interest.",
       "options": [
         "MV = P + n + I",
-        "MV = P × n × I",
-        "MV = P × n + I",
-        "MV = I − P × n"
+        "MV = P \u00d7 n \u00d7 I",
+        "MV = P \u00d7 n + I",
+        "MV = I \u2212 P \u00d7 n"
       ],
       "correctIndex": 2
     },

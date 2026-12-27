@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAdminAuth, getAdminDb } from "@/app/lib/firebase-admin";
-import { hasActiveProfile, verifyActiveSession } from "@/lib/accountStatus.mjs";
+import { hasActiveProfile, verifyActiveSession, isAuthInfrastructureError } from "@/lib/accountStatus.mjs";
 
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60;
 const SESSION_EXPIRES_IN = SESSION_MAX_AGE * 1000;
@@ -15,29 +15,41 @@ function sessionCookieOptions() {
   };
 }
 
+// A failed session exchange must not leave a previous account's server cookie
+// paired with the newly authenticated Firebase client identity.
+function sessionFailure(body, status) {
+  const response = NextResponse.json(body, { status });
+  response.cookies.set("session", "", {
+    ...sessionCookieOptions(),
+    maxAge: 0,
+    expires: new Date(0),
+  });
+  return response;
+}
+
 export async function POST(request) {
   try {
     const contentType = request.headers.get("content-type") || "";
     if (!contentType.toLowerCase().includes("application/json")) {
-      return NextResponse.json({ success: false, error: "Invalid request." }, { status: 400 });
+      return sessionFailure({ success: false, error: "Invalid request." }, 400);
     }
 
     const body = await request.json();
     const idToken = typeof body?.idToken === "string" ? body.idToken.trim() : "";
 
     if (!idToken || idToken.length > 12000) {
-      return NextResponse.json({ success: false, error: "Invalid token." }, { status: 401 });
+      return sessionFailure({ success: false, error: "Invalid token." }, 401);
     }
 
     const adminAuth = getAdminAuth();
     const decodedToken = await adminAuth.verifyIdToken(idToken, true);
 
     if (decodedToken.email_verified !== true) {
-      return NextResponse.json({ success: false, error: "Email verification required." }, { status: 403 });
+      return sessionFailure({ success: false, error: "Email verification required." }, 403);
     }
 
     if (!(await hasActiveProfile(getAdminDb(), decodedToken.uid))) {
-      return NextResponse.json({ success: false, error: "This account is not active." }, { status: 403 });
+      return sessionFailure({ success: false, error: "This account is not active." }, 403);
     }
 
     const sessionCookie = await adminAuth.createSessionCookie(idToken, {
@@ -48,8 +60,24 @@ export async function POST(request) {
     response.cookies.set("session", sessionCookie, sessionCookieOptions());
     return response;
   } catch (error) {
-    console.error("Session creation failed:", error);
-    return NextResponse.json({ success: false, error: "Unable to create a secure session." }, { status: 401 });
+    // A verifier/Admin/Firestore outage is not proof that the user's token is
+    // invalid. Return a retryable service failure so the client does not sign
+    // out a valid Firebase user. Unknown errors remain fail-closed.
+    const infrastructureFailure = isAuthInfrastructureError(error);
+    console.error("Session creation failed:", {
+      code: error?.code || null,
+      name: error?.name || "Error",
+      infrastructureFailure,
+    });
+    return sessionFailure(
+      {
+        success: false,
+        error: infrastructureFailure
+          ? "Session service is temporarily unavailable. Please retry."
+          : "Unable to create a secure session.",
+      },
+      infrastructureFailure ? 503 : 401
+    );
   }
 }
 

@@ -2,6 +2,16 @@ const CACHE_NAME = 'target95-v2';
 const DYNAMIC_CACHE = 'target95-dynamic-v2';
 const OFFLINE_URL = '/offline';
 
+const SESSION_BOUND_PREFIXES = [
+  '/admin', '/analytics', '/bookmarks', '/dashboard', '/student/dashboard',
+  '/daily-challenge', '/ai-tutor', '/mock-test', '/my-learning', '/practice',
+  '/profile', '/rewards', '/settings', '/teacher',
+];
+
+function isSessionBoundPath(pathname) {
+  return SESSION_BOUND_PREFIXES.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
 // Assets to cache on install
 const STATIC_ASSETS = [
   '/',
@@ -27,8 +37,6 @@ self.addEventListener('install', (event) => {
       caches.open(CACHE_NAME).then((cache) => {
         return cache.addAll(STATIC_ASSETS);
       }),
-      // Enable navigation preload if supported
-      self.registration?.navigationPreload?.enable(),
     ]).then(() => self.skipWaiting())
   );
 });
@@ -43,6 +51,15 @@ self.addEventListener('activate', (event) => {
             .filter((name) => name !== CACHE_NAME && name !== DYNAMIC_CACHE)
             .map((name) => caches.delete(name))
         );
+      }),
+      // Purge previously cached session-bound HTML so a logged-out or revoked
+      // user cannot receive protected markup from an offline cache.
+      caches.open(DYNAMIC_CACHE).then(async (cache) => {
+        const keys = await cache.keys();
+        await Promise.all(keys.filter((request) => {
+          const url = new URL(request.url);
+          return url.origin === self.location.origin && (isSessionBoundPath(url.pathname) || url.pathname.startsWith("/api/"));
+        }).map((request) => cache.delete(request)));
       }),
       // Take control of all clients immediately
       self.clients.claim(),
@@ -107,6 +124,11 @@ self.addEventListener('fetch', (event) => {
 
   // Handle navigation requests - network first, offline fallback
   if (event.request.mode === 'navigate') {
+    if (isSessionBoundPath(pathname)) {
+      // Never cache or replay HTML protected by a server-side session gate.
+      event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)));
+      return;
+    }
     event.respondWith(networkFirstWithFallback(event.request));
     return;
   }
@@ -129,12 +151,14 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // API-like requests / question data - stale while revalidate
-  if (
-    pathname.includes('/api/') ||
-    pathname.includes('/data/') ||
-    pathname.match(/\.json$/)
-  ) {
+  // API responses may contain account-specific data; never cache or replay them.
+  if (pathname.startsWith('/api/')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
+
+  // Public static data / question JSON may use stale-while-revalidate.
+  if (pathname.includes('/data/') || pathname.match(/\.json$/)) {
     event.respondWith(staleWhileRevalidate(event.request));
     return;
   }

@@ -534,8 +534,8 @@
       "marks": 4,
       "origin": "practice",
       "prompt": "A student claims that two triangles with two equal sides and one equal angle must be congruent. Give a counter-example and explain the flaw.",
-      "answer": "The claim confuses SAS with SSA. Take two triangles with AB = 5, AC = 5 and angle A = 30 degrees, but with the third side different in each. The angle of 30 degrees is opposite the base BC, so it is not the included angle between the two equal sides; the data are SSA and, by the ambiguous case, two different third sides are possible. For instance, with sides 5 and 5 and a small included angle the base is short, while with a large included angle the base is long, yet the non-included angle can be the same. No congruence follows.",
-      "explanation": "The flaw is the position of the equal angle. This is the SSA ambiguity and is a standard examination trap.",
+      "answer": "The claim confuses SAS with SSA. A valid ambiguous-case example is: let angle A = 30°, side BC = 5 cm (opposite A), and side AC = 7 cm. The sine rule gives sin B = (AC × sin A)/BC = (7 × 0.5)/5 = 0.7. Thus B can be approximately 44.4° or 135.6°. Both choices leave a positive angle C (approximately 105.6° or 14.4°), so they produce two different triangles with the same two side lengths and the same non-included angle. Therefore SSA does not guarantee congruence. By contrast, SAS requires the equal angle to be included between the two equal sides.",
+      "explanation": "For the ambiguous SSA case, the sine rule can produce two supplementary possibilities for the second angle. The previous example incorrectly used the angle between the two equal sides, which is an included angle and would give SAS congruence.",
       "commonMistake": "Assuming any three equal quantities are sufficient, without checking that the angle is the included one."
     },
     {

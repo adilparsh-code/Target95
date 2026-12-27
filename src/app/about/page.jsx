@@ -189,6 +189,9 @@ export default function AboutPage() {
               </p>
               <ContentSourceNotice />
               <p>
+                Target95+ is an independent educational platform. It is not affiliated with, endorsed by, sponsored by, or officially associated with the Council for the Indian School Certificate Examinations (CISCE), ICSE, or ISC. Board names are used only to identify the educational context and remain the property of their owners.
+              </p>
+              <p>
                 Target95+ is a study aid. Educational outcomes may vary, and we do not guarantee specific examination results. Our{" "}
                 <a href="/terms" className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Terms of Service</a>{" "}
                 set out the full platform disclaimer.

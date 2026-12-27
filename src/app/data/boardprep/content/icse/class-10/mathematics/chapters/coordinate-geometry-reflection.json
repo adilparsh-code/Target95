@@ -530,12 +530,12 @@
     }
   ],
   "keyPoints": [
-    "Reflection in the x-axis maps (x, y) to (x, \u2212y); reflection in the y-axis maps (x, y) to (\u2212x, y).",
-    "Reflection in the origin maps (x, y) to (\u2212x, \u2212y), equivalent to reflection in x-axis followed by y-axis (or vice versa).",
+    "Reflection in the x-axis maps (x, y) to (x, −y); reflection in the y-axis maps (x, y) to (−x, y).",
+    "Reflection in the origin maps (x, y) to (−x, −y), equivalent to reflection in x-axis followed by y-axis (or vice versa).",
     "Invariant points under reflection in a line are exactly the points lying on that line (e.g. x-axis points under reflection in x-axis).",
-    "The mid-point of the segment joining (x\u2081, y\u2081) and (x\u2082, y\u2082) is ((x\u2081 + x\u2082)/2, (y\u2081 + y\u2082)/2).",
-    "The section formula for internal division in ratio m:n is ((mx\u2082 + nx\u2081)/(m+n), (my\u2082 + ny\u2081)/(m+n)); mid-point is the special case m = n.",
-    "Gradient (slope) of a line through (x\u2081, y\u2081) and (x\u2082, y\u2082) is (y\u2082 \u2212 y\u2081)/(x\u2082 \u2212 x\u2081), provided x\u2082 \u2260 x\u2081.",
+    "The mid-point of the segment joining (x₁, y₁) and (x₂, y₂) is ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+    "The section formula for internal division in ratio m:n is ((mx₂ + nx₁)/(m+n), (my₂ + ny₁)/(m+n)); mid-point is the special case m = n.",
+    "Gradient (slope) of a line through (x₁, y₁) and (x₂, y₂) is (y₂ − y₁)/(x₂ − x₁), provided x₂ ≠ x₁.",
     "Equation of a line can be found using point-slope or two-point form; vertical lines have equation x = constant, horizontal y = constant.",
     "Collinearity can be verified by equal gradients between pairs or by showing one point satisfies the line through the other two (or using section/mid-point relations).",
     "Reflection preserves distances and shape but reverses orientation; combining reflections gives standard images.",
@@ -543,8 +543,8 @@
   ],
   "examFocus": [
     "Apply the correct reflection rule for x-axis, y-axis, origin, or line y = x as specified.",
-    "Write mid-point and section formula with correct order of coordinates and ratio parts (m with x\u2082, n with x\u2081).",
-    "For \u2018find the other end\u2019 problems, use the mid-point/section formula and solve for unknown coordinates.",
+    "Write mid-point and section formula with correct order of coordinates and ratio parts (m with x₂, n with x₁).",
+    "For ‘find the other end’ problems, use the mid-point/section formula and solve for unknown coordinates.",
     "Show substitution steps when finding gradients and equations of lines; verify with given points if asked.",
     "Identify invariant points by relating the reflection rule to the line of reflection.",
     "In multi-step problems (reflect then find mid-point/line), track each image point accurately.",
@@ -668,7 +668,7 @@
       "origin": "practice",
       "prompt": "Points invariant under reflection in the x-axis are:",
       "answer": "All points on the x-axis",
-      "explanation": "Reflection in the x-axis maps (x, y) to (x, \u2212y). A point is invariant if y = \u2212y, i.e. y = 0, so all points on the x-axis remain unchanged.",
+      "explanation": "Reflection in the x-axis maps (x, y) to (x, −y). A point is invariant if y = −y, i.e. y = 0, so all points on the x-axis remain unchanged.",
       "commonMistake": "Claiming only the origin is invariant, when in fact every point on the mirror line qualifies.",
       "options": [
         "All points on the y-axis",
@@ -695,7 +695,7 @@
       "difficulty": "medium",
       "marks": 4,
       "origin": "practice",
-      "prompt": "Reflect the point minus three, four in the x-axis, then in the y-axis, then in the origin, and state the image under each reflection separately.",
+      "prompt": "Find the image of the original point (−3, 4) under each of these reflections separately: (i) in the x-axis, (ii) in the y-axis, and (iii) in the origin.",
       "answer": "In the x-axis: minus three, minus four. In the y-axis: three, four. In the origin: three, minus four",
       "explanation": "Reflection in the x-axis inverts the ordinate only, giving minus three, minus four. Reflection in the y-axis inverts the abscissa only, giving three, four. Reflection in the origin inverts both, giving three, minus four. Note that the last two results are related: reflecting first in the x-axis and then in the y-axis gives three, minus four, which equals the single reflection in the origin.",
       "commonMistake": "Applying the reflections successively rather than each to the original point, and reporting a single chain instead of three separate images."
@@ -708,7 +708,7 @@
       "origin": "practice",
       "prompt": "The point that divides the segment joining (1, 2) and (10, 5) in the ratio 2:1 is:",
       "answer": "(7, 4)",
-      "explanation": "Using section formula: ((2\u00d710 + 1\u00d71)/(2+1), (2\u00d75 + 1\u00d72)/(2+1)) = (21/3, 12/3) = (7, 4).",
+      "explanation": "Using section formula: ((2×10 + 1×1)/(2+1), (2×5 + 1×2)/(2+1)) = (21/3, 12/3) = (7, 4).",
       "commonMistake": "Weighting the endpoints by the nearer part rather than the opposite one, which gives a point outside the segment.",
       "options": [
         "(4, 3)",

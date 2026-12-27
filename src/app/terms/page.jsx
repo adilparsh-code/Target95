@@ -116,7 +116,14 @@ export default function TermsPage() {
                 </section>
 
                 <section>
-                  <h2 className="text-2xl font-bold text-gray-900">12. Contact Information</h2>
+                  <h2 className="text-2xl font-bold text-gray-900">12. Independent Educational Platform</h2>
+                  <p className="mt-3">
+                    Target95+ is an independent educational platform. It is not affiliated with, endorsed by, sponsored by, or officially associated with the Council for the Indian School Certificate Examinations (CISCE), ICSE, or ISC. Board names are used only to identify the educational context and remain the property of their owners.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-2xl font-bold text-gray-900">13. Contact Information</h2>
                   <p className="mt-3">
                     If you have questions about these Terms of Service, please contact us at:
                   </p>

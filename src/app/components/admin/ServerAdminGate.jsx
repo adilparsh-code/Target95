@@ -1,6 +1,5 @@
 import { headers as nextHeaders } from "next/headers";
 import { requireAdmin } from "@/app/lib/server-auth";
-import { createAdminGateRequest } from "@/app/lib/adminGateRequest.mjs";
 import AdminAccessDenied from "./AdminAccessDenied";
 
 /**
@@ -18,9 +17,13 @@ export default async function ServerAdminGate({ children }) {
     .map((part) => part.trim())
     .find((part) => part.startsWith("session="));
 
-  // requireAdmin reads NextRequest.cookies; a native Web Request has no
-  // cookies API and silently makes every server-side admin check fail.
-  const request = createAdminGateRequest(session || "");
+  const request = new Request("http://local", {
+    // Rebuild the cookie header with the original name. requireAdmin() reads
+    // request.cookies.get("session"), so passing only the raw token would make
+    // every server-side admin check fail (and would also make the gate diverge
+    // from the API authorization path).
+    headers: { cookie: session || "" },
+  });
   const admin = await requireAdmin(request);
 
   if (!admin) {

@@ -204,7 +204,7 @@ function normalizeKeyTerms(sd, content) {
   return null;
 }
 
-import { getVisualsForChapter } from "../app/data/chapter-content/visuals/icseJavaVisualRegistry";
+import icseJavaVisualRegistry from "../app/data/chapter-content/visuals/icseJavaVisualRegistry";
 
 /* -------------------------------------------------------------------------- */
 /* Diagrams                                                                  */
@@ -217,15 +217,19 @@ function normalizeDiagrams(chapterSlug, sdDiagrams, content) {
 
   if (explicit) return explicit;
 
-  const registryVisuals = getVisualsForChapter(chapterSlug).map((visual) => ({
-    id: visual.id,
-    type: "image",
-    title: visual.title,
-    explanation: visual.purpose || "Use this visual to connect the concept with the Java program flow.",
-    src: visual.path,
-    alt: visual.alt || visual.title,
-    caption: visual.caption || "",
-  }));
+  const registryVisuals = Array.isArray(icseJavaVisualRegistry)
+    ? icseJavaVisualRegistry
+        .filter((visual) => visual?.chapterSlug === chapterSlug && visual?.path)
+        .map((visual) => ({
+          id: visual.id,
+          type: "image",
+          title: visual.title,
+          explanation: visual.purpose || "Use this visual to connect the concept with the Java program flow.",
+          src: visual.path,
+          alt: visual.alt || visual.title,
+          caption: visual.caption || "",
+        }))
+    : [];
 
   if (registryVisuals.length) return registryVisuals;
 

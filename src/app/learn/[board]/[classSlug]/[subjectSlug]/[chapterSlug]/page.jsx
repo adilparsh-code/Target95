@@ -79,6 +79,12 @@ export default async function ChapterPage({ params }) {
             <div className="mt-5 space-y-4">
               {chapter.figures.map((figure) => (
                 <figure key={figure.caption} className="rounded-xl border border-slate-200 p-4">
+                  {figure.image && (
+                    <div className="mb-4 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={figure.image} alt={figure.imageAlt || figure.caption} className="h-auto w-full" loading="lazy" />
+                    </div>
+                  )}
                   <figcaption className="font-semibold text-slate-800"><MathText>{figure.caption}</MathText></figcaption>
                   {figure.description && <p className="mt-2 text-sm text-slate-600"><MathText>{figure.description}</MathText></p>}
                   {figure.labels?.length > 0 && (

@@ -26,6 +26,7 @@ const COVER_SLUGS = new Set([
 const CLASS_COVER_SLUGS = new Set([
   "physics-class-9", "physics-class-10", "physics-class-11", "physics-class-12",
   "chemistry-class-9", "chemistry-class-10", "chemistry-class-11", "chemistry-class-12",
+  "biology-class-9", "biology-class-10", "biology-class-11", "biology-class-12",
 ]);
 
 export function getSubjectCoverSrc(subjectSlug, classSlug) {

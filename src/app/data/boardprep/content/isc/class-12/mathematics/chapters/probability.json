@@ -736,9 +736,9 @@
       "difficulty": "medium",
       "marks": 3,
       "origin": "practice",
-      "prompt": "A speaks the truth in 70% of cases and B in 80% of cases. In what percentage of cases are they likely to contradict each other in stating the same fact?",
+      "prompt": "A speaks the truth in 70% of cases and B in 80% of cases. Assuming their truth-telling events are independent, in what percentage of cases are they likely to contradict each other in stating the same fact?",
       "answer": "Let T_A and T_B be the events that A and B speak the truth. Assuming their statements are independent, P(T_A)=0.7, P(T_A′)=0.3, P(T_B)=0.8 and P(T_B′)=0.2. They contradict each other when one speaks the truth and the other does not: P(contradiction)=P(T_A ∩ T_B′)+P(T_A′ ∩ T_B)=0.7×0.2 + 0.3×0.8 = 0.14 + 0.24 = 0.38. Therefore they contradict each other in 38% of cases.",
-      "explanation": "The two ways of contradicting are mutually exclusive, so their probabilities are added, and each is a product because the speakers are taken to be independent. The complementary event, agreeing, would have probability 0.7×0.8 + 0.3×0.2 = 0.62.",
+      "explanation": "The independence assumption allows the two joint probabilities to be multiplied. The two ways of contradicting are mutually exclusive, so P(contradiction)=0.7×0.2 + 0.3×0.8 = 0.14 + 0.24 = 0.38, or 38%. Without independence, the given marginal truth rates alone would not determine the contradiction probability.",
       "commonMistake": "Including the case where both are wrong as a contradiction; if both make the same false statement they agree, but in this standard model contradiction means one true and one false."
     },
     {

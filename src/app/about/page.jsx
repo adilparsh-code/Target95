@@ -141,9 +141,8 @@ export default function AboutPage() {
                 <span className="text-sm font-bold uppercase tracking-[0.18em] text-blue-300">Growing Every Day</span>
                 <h2 className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl">Our Impact</h2>
               </div>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-6">
                 {[
-                  { number: "10,000+", label: "Students Learning" },
                   { number: "5,000+", label: "Practice Questions" },
                   { number: "12", label: "Topics Covered" },
                   { number: "200+", label: "Practice Tests" },
@@ -189,6 +188,9 @@ export default function AboutPage() {
                 Every effort has been made to ensure the accuracy, quality, and reliability of the educational content available on this platform. However, despite our best efforts, human errors, unintentional inaccuracies, or technical issues may occasionally occur.
               </p>
               <ContentSourceNotice />
+              <p>
+                Target95+ is an independent educational platform. It is not affiliated with, endorsed by, sponsored by, or officially associated with the Council for the Indian School Certificate Examinations (CISCE), ICSE, or ISC. Board names are used only to identify the educational context and remain the property of their owners.
+              </p>
               <p>
                 Target95+ is a study aid. Educational outcomes may vary, and we do not guarantee specific examination results. Our{" "}
                 <a href="/terms" className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">Terms of Service</a>{" "}

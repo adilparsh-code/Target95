@@ -4,10 +4,10 @@
   "title": "Dual Nature of Radiation and Matter",
   "kind": "physics",
   "tagline": "The photoelectric effect, the photon model of light and de Broglie matter waves, treated in the ISC XII syllabus.",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
-    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XII Physics syllabus (Unit 7 — Dual Nature of Radiation and Matter; examination year 2027). No board examination paper was consulted, so every question is original practice and not a previous year question. Sub-topic selection follows the syllabus topics registered for this chapter; UNVERIFIED against the primary CISCE PDF in this environment.",
-    "thirdParty": "Based on the publicly documented CISCE ISC 2027 Physics syllabus (Unit 7 — Dual Nature of Radiation and Matter); no textbook passage has been reproduced."
+    "thirdParty": "Mapped directly to the official CISCE ISC Examination Year 2027 Physics syllabus (subject code 861): https://cisce.org/wp-content/uploads/2026/02/ISC-2027-Physics.pdf. The study material and all practice questions are original Target95 content; no past-paper provenance is claimed.",
+    "boardprep": "Internally audited and revised for ISC 2027 scope, SI units, derivation depth, diagram/graph expectations, worked numerical method and board-style assessment. Independent external Physics-teacher sign-off remains separate."
   },
   "overview": {
     "intro": "This chapter is about the experiment that forced physics to abandon a purely wave picture of light, and about the idea that matter has a wave side too. The photoelectric effect shows that light delivers its energy to matter in discrete packets rather than continuously: below a certain frequency no electrons are emitted no matter how intense the light, and above it electrons appear almost instantly with a maximum kinetic energy that depends on frequency alone. Einstein explained all of this in 1905 by treating light as a stream of photons of energy h nu, and his equation h nu = phi_0 + K_max is the central result of the chapter. The photon picture also fixes the energy and momentum carried by radiation, p = h / lambda, which becomes the bridge to matter waves. In 1924 de Broglie proposed the reverse idea: a particle of momentum p behaves like a wave of wavelength lambda = h / p. Three years later Davisson and Germer diffracted electrons from a nickel crystal and found exactly this wavelength, and G. P. Thomson obtained diffraction rings with thin films. The chapter therefore ends with wave-particle duality: neither a pure wave nor a pure particle description is complete, and the description that applies depends on the experiment being performed. The numerical work is mainly about photon energy, stopping potential, threshold wavelength and de Broglie wavelengths of accelerated electrons.",
@@ -17,8 +17,8 @@
         "value": "Dual Nature of Radiation and Matter"
       },
       {
-        "label": "Syllabus topics",
-        "value": "Photoelectric effect; matter waves; dual nature of radiation and matter"
+        "label": "Official theory weightage",
+        "value": "7 marks in the 70-mark theory paper"
       },
       {
         "label": "Planck constant",
@@ -58,11 +58,15 @@
       },
       {
         "label": "Electron accelerated through V volts",
-        "value": "lambda = 12.27 / sqrt(V) angstrom = 1.227 / sqrt(V) nm"
+        "value": "lambda = 1.227 / sqrt(V) nm, with V in volts"
       },
       {
         "label": "Davisson-Germer result",
         "value": "54 V electrons diffracted from nickel at about 50 degrees, giving a wavelength close to the de Broglie value"
+      },
+      {
+        "label": "Stopping-potential graph",
+        "value": "V₀ versus ν is a straight line with slope h/e and frequency-axis intercept ν₀"
       }
     ]
   },
@@ -204,6 +208,18 @@
               "note": "Photon energy = 1240 / 400 = 3.10 eV, so K_max = 1.10 eV and V_0 = 1.10 V. The same light on caesium (2.14 eV) gives 0.96 eV and 0.96 V."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The graph of stopping potential V₀ against incident frequency ν is a straight line: eV₀ = hν − φ₀, so V₀ = (h/e)ν − φ₀/e. Its slope is h/e, from which Planck's constant h can be determined. The frequency-axis intercept is the threshold frequency ν₀ = φ₀/h, where the stopping potential becomes zero. For a fixed photosensitive metal, changing light intensity does not change this graph; changing the metal changes the work-function intercept."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "V₀–ν graph: straight line with slope h/e.",
+            "Frequency-axis intercept gives ν₀, the threshold frequency.",
+            "The stopping potential is independent of intensity at fixed frequency; saturation current changes with intensity."
+          ]
         }
       ]
     },
@@ -218,11 +234,10 @@
         {
           "type": "bullets",
           "items": [
-            "Wave theory predicts that energy arrives continuously, so any frequency should eventually eject electrons after a long enough exposure; experiment shows a sharp threshold frequency.",
-            "Wave theory predicts that brighter light gives faster electrons; experiment shows K_max independent of intensity.",
-            "Wave theory predicts a measurable time lag while energy builds up in the metal; experiment shows emission within about 10^-9 s even for very faint light.",
-            "Wave theory has no way to produce a maximum kinetic energy at all, because the wave energy would be shared among many electrons over time.",
-            "The photon picture accounts for all three failures at once: energy is delivered in indivisible amounts h nu to individual electrons."
+            "Below threshold frequency, no photoelectric emission occurs, however intense the light.",
+            "For light above threshold, maximum kinetic energy depends on frequency, not intensity.",
+            "Emission is practically instantaneous, even for very faint light.",
+            "In the photon model, one photon transfers energy hν to one electron; intensity changes photon arrival rate, not the energy per photon."
           ]
         },
         {
@@ -250,13 +265,13 @@
         },
         {
           "type": "paragraph",
-          "text": "For an electron accelerated from rest through a potential difference V, the kinetic energy is e V, so p = sqrt(2 m e V) and lambda = h / sqrt(2 m e V). Substituting the electron mass and charge gives the handy result lambda = 12.27 / sqrt(V) angstrom, or 1.227 / sqrt(V) nm, with V in volts. For a particle of kinetic energy K the same formula reads lambda = h / sqrt(2 m K). The wavelength falls as the mass and the speed increase, which is why wave effects are obvious for electrons and unobservable for everyday objects: an electron of a few tens of electron volts has a wavelength of the order of an interatomic spacing, so a crystal can act as a diffraction grating for it, while a cricket ball has a wavelength far smaller than any physical aperture."
+          "text": "For an electron accelerated from rest through a potential difference V, the kinetic energy is e V, so p = sqrt(2 m e V) and lambda = h / sqrt(2 m e V). Substituting the electron mass and charge gives the handy result lambda = 1.227 / sqrt(V) nm, with V in volts. For a particle of kinetic energy K the same formula reads lambda = h / sqrt(2 m K). The wavelength falls as the mass and the speed increase, which is why wave effects are obvious for electrons and unobservable for everyday objects: an electron of a few tens of electron volts has a wavelength of the order of an interatomic spacing, so a crystal can act as a diffraction grating for it, while a cricket ball has a wavelength far smaller than any physical aperture."
         },
         {
           "type": "bullets",
           "items": [
             "lambda = h / p = h / (m v) for a particle of mass m and speed v.",
-            "Accelerated charge: lambda = h / sqrt(2 m q V), and for electrons lambda = 12.27 / sqrt(V) angstrom.",
+            "Accelerated charge: lambda = h / sqrt(2 m q V), and for electrons lambda = 1.227 / sqrt(V) nm.",
             "Given kinetic energy: lambda = h / sqrt(2 m K).",
             "Thermal particles: lambda = h / sqrt(3 m k T) using the root-mean-square speed.",
             "Heavier or faster particles have shorter wavelengths, which is why macroscopic objects show no observable wave behaviour.",
@@ -268,7 +283,7 @@
           "items": [
             {
               "text": "Find the de Broglie wavelength of an electron accelerated through 100 V.",
-              "note": "lambda = 12.27 / sqrt(100) = 1.23 angstrom, comparable to the spacing of atomic planes in a crystal, so electron diffraction is observable."
+              "note": "lambda = 1.227 / sqrt(100) = 0.123 nm, comparable to the spacing of atomic planes in a crystal, so electron diffraction is observable."
             },
             {
               "text": "Estimate the de Broglie wavelength of a 0.16 kg cricket ball moving at 40 m s^-1.",
@@ -288,66 +303,18 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The decisive test came in 1927. Davisson and Germer directed a beam of electrons at a nickel crystal and measured the intensity of the scattered electrons as a function of angle. During the experiment the nickel target was accidentally heated and recrystallised, which turned it into a single crystal with regular atomic planes, and the scattered intensity then showed sharp maxima at particular angles, exactly like the diffraction pattern of X-rays. The angles satisfied the Bragg condition 2 d sin(theta) = n lambda, using the known spacing d of the nickel planes. The wavelength extracted from the diffraction pattern agreed with h / p for the accelerating voltage used. In the same year George Thomson, working independently, passed electron beams through thin films and obtained concentric diffraction rings, again matching the de Broglie prediction."
+          "text": "Davisson and Germer directed a beam of accelerated electrons at a nickel crystal and measured the intensity of electrons scattered at different angles. Instead of a smooth distribution, they observed pronounced maxima at particular angles. This is the characteristic behaviour of diffraction and shows that electrons have wave properties."
         },
         {
           "type": "paragraph",
-          "text": "These experiments settled the question: electrons, long regarded as the clearest example of particles, diffract and interfere like waves, with a wavelength given by de Broglie's relation. The result is not a curiosity. Electron diffraction is now a standard method for studying surface structure and thin films, and the wave nature of electrons is the basis of the electron microscope, whose resolving power is set by the very short de Broglie wavelength of accelerated electrons rather than by the wavelength of visible light."
+          "text": "The electron wavelength inferred from the diffraction pattern agreed with the de Broglie wavelength λ = h/p for the electron momentum set by the accelerating potential. The experiment therefore provided direct evidence for de Broglie's matter-wave hypothesis. The syllabus treatment is qualitative: describe the arrangement, the observed intensity maxima and the conclusion that electrons behave as waves."
         },
         {
           "type": "bullets",
           "items": [
-            "A beam of electrons of known energy is scattered from a crystal surface.",
-            "The scattered intensity shows maxima at specific angles, a diffraction pattern rather than a smooth classical scattering.",
-            "The pattern obeys the Bragg relation 2 d sin(theta) = n lambda, with d known from X-ray measurements of the same crystal.",
-            "The wavelength obtained this way equals h / p, confirming lambda = h / (m v).",
-            "The experiment works only because the electron wavelength is comparable to atomic spacing, of the order of an angstrom.",
-            "G. P. Thomson's thin-film experiment produced diffraction rings and gave independent confirmation."
-          ]
-        },
-        {
-          "type": "table",
-          "caption": "Table: Evidence for the wave and particle descriptions",
-          "columns": [
-            "Observation",
-            "Description supported",
-            "Reason"
-          ],
-          "rows": [
-            [
-              "Interference and diffraction of light",
-              "Wave",
-              "Requires superposition of amplitudes from different paths"
-            ],
-            [
-              "Photoelectric effect",
-              "Particle",
-              "Energy is delivered in indivisible quanta h nu to single electrons"
-            ],
-            [
-              "Compton scattering",
-              "Particle",
-              "Photon momentum h / lambda is transferred in a collision"
-            ],
-            [
-              "Electron diffraction from a crystal",
-              "Wave nature of matter",
-              "Maxima satisfy the Bragg condition with lambda = h / p"
-            ],
-            [
-              "Definite tracks and impacts of electrons",
-              "Particle nature of matter",
-              "Detectors record localised arrivals with definite momentum"
-            ]
-          ]
-        },
-        {
-          "type": "examples",
-          "items": [
-            {
-              "text": "In a Davisson-Germer type experiment, electrons accelerated through 54 V are diffracted from nickel planes of spacing 0.91 angstrom. Estimate the diffraction angle for the first-order maximum.",
-              "note": "lambda = 12.27 / sqrt(54) = 1.67 angstrom. From 2 d sin(theta) = lambda, sin(theta) = 1.67 / (2 x 0.91) = 0.917, so theta = 66 degrees, close to the observed angle. The agreement is the point of the experiment."
-            }
+            "An electron beam is accelerated through a known potential difference and directed at a nickel crystal.",
+            "The scattered electron intensity has maxima at particular angles, demonstrating diffraction.",
+            "The inferred wavelength agrees with λ = h/p, confirming the wave nature of electrons."
           ]
         }
       ]
@@ -367,13 +334,10 @@
         {
           "type": "bullets",
           "items": [
-            "Wave aspect: interference, diffraction and polarisation of light; diffraction of electrons and neutrons.",
-            "Particle aspect: photoelectric effect, Compton scattering, pair production, and the localised tracks of particles.",
-            "Complementarity: the description that applies is fixed by the experiment, not chosen at will.",
-            "Correspondence: wave optics reduces to ray optics when the wavelength is negligible compared with the apparatus.",
-            "Photocell: light above the threshold frequency releases electrons, giving a current proportional to intensity.",
-            "Applications: automatic doors, alarms, smoke detectors, counters, light meters and photomultipliers.",
-            "Electron microscope: short de Broglie wavelength allows resolution far beyond the optical limit."
+            "Wave behaviour of light is demonstrated by interference and diffraction; the photoelectric effect demonstrates its particle-like energy transfer.",
+            "Matter waves are demonstrated by electron diffraction in the Davisson–Germer experiment.",
+            "A photocell uses photoelectric emission: incident light above the threshold frequency produces a current that depends on light intensity.",
+            "Applications include automatic doors, burglar alarms, counters, light meters and photoelectric control systems."
           ]
         },
         {
@@ -401,9 +365,10 @@
     "The threshold frequency and wavelength satisfy h nu_0 = phi_0 and lambda_0 = h c / phi_0.",
     "A photon has energy E = h nu, momentum p = h / lambda and zero rest mass.",
     "de Broglie proposed that every particle has a wavelength lambda = h / p = h / (m v).",
-    "For electrons accelerated through V volts, lambda = 12.27 / sqrt(V) angstrom.",
+    "For electrons accelerated through V volts, lambda = 1.227 / sqrt(V) nm.",
     "Davisson and Germer diffracted electrons from a nickel crystal and confirmed the de Broglie wavelength.",
-    "Wave-particle duality means that wave and particle descriptions are complementary, and the experiment determines which is appropriate."
+    "Wave-particle duality means that wave and particle descriptions are complementary, and the experiment determines which is appropriate.",
+    "The stopping-potential graph V₀ against frequency ν is linear with slope h/e and frequency-axis intercept ν₀."
   ],
   "examFocus": [
     "Deriving and applying Einstein's photoelectric equation, including the graph of K_max against frequency and the meaning of its slope and intercepts.",
@@ -412,7 +377,8 @@
     "Calculating de Broglie wavelengths for electrons accelerated through a potential difference and comparing particles of different mass.",
     "Describing the Davisson-Germer experiment and stating how the diffraction result confirms lambda = h / p.",
     "Explaining the working of a photocell and why it responds to frequency rather than merely to intensity.",
-    "Using photon flux to relate the power of a monochromatic source to the number of photons emitted per second."
+    "Using photon flux to relate the power of a monochromatic source to the number of photons emitted per second.",
+    "Draw and interpret the V₀–ν graph; use its slope h/e to determine Planck's constant and its frequency-axis intercept to determine threshold frequency."
   ],
   "vocabulary": [
     {
@@ -468,16 +434,16 @@
       "meaning": "The 1927 scattering of electrons from a nickel crystal that first confirmed the de Broglie wavelength."
     },
     {
-      "word": "Bragg condition",
-      "meaning": "The relation 2 d sin(theta) = n lambda for constructive interference of waves scattered from parallel crystal planes."
-    },
-    {
       "word": "Wave-particle duality",
       "meaning": "The principle that radiation and matter show both wave and particle properties, with the appropriate description depending on the experiment."
     },
     {
       "word": "Photocell",
       "meaning": "A device in which light above a threshold frequency releases electrons from a photosensitive cathode, producing a current."
+    },
+    {
+      "word": "Stopping-potential graph",
+      "meaning": "A straight-line graph of stopping potential V₀ against frequency ν; its slope is h/e and its frequency-axis intercept is the threshold frequency ν₀."
     }
   ],
   "figures": [
@@ -546,10 +512,22 @@
         "accelerating voltage axis",
         "de Broglie wavelength axis",
         "curve falling as one over root V",
-        "marked point at 100 V with wavelength about 1.2 angstrom",
-        "marked point at 10000 V with wavelength about 0.12 angstrom",
+        "marked point at 100 V with wavelength about 0.12 nm",
+        "marked point at 10000 V with wavelength about 0.012 nm",
         "shorter wavelength at higher voltage",
         "region where wavelength is comparable to atomic spacing"
+      ]
+    },
+    {
+      "caption": "Figure: Stopping potential versus frequency",
+      "description": "A straight-line graph of stopping potential V₀ on the vertical axis against incident-light frequency ν on the horizontal axis. The line has positive slope h/e and cuts the frequency axis at threshold frequency ν₀, where V₀ is zero. Add a second parallel line for another metal with a different work function to show that the slope is common but the threshold frequency changes.",
+      "labels": [
+        "stopping potential V₀",
+        "frequency ν",
+        "slope h/e",
+        "threshold frequency ν₀",
+        "zero stopping potential",
+        "parallel line for a different metal"
       ]
     }
   ],
@@ -686,16 +664,16 @@
       "difficulty": "medium",
       "marks": 1,
       "origin": "practice",
-      "prompt": "For a given photosensitive surface, the stopping potential depends on:",
+      "prompt": "For a given photosensitive metal, the graph of stopping potential V₀ against frequency ν is a straight line. Its slope is:",
       "options": [
-        "the intensity of the incident radiation",
-        "the time for which the radiation falls on the surface",
-        "the area of the illuminated surface",
-        "the frequency of the incident radiation"
+        "h/e",
+        "e/h",
+        "h",
+        "φ₀/e"
       ],
-      "correctIndex": 3,
-      "answer": "the frequency of the incident radiation",
-      "explanation": "The stopping potential is set by the maximum kinetic energy, e V_0 = h nu - phi_0, which involves the frequency and the work function but not the intensity, exposure time or area.",
+      "correctIndex": 0,
+      "answer": "h/e",
+      "explanation": "From Einstein's equation eV₀ = hν − φ₀, so V₀ = (h/e)ν − φ₀/e. Therefore the slope of the V₀–ν graph is h/e.",
       "commonMistake": "Expecting a brighter beam to require a larger stopping potential."
     },
     {
@@ -771,8 +749,8 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "State de Broglie's hypothesis and write the expression for the de Broglie wavelength of an electron accelerated from rest through a potential difference V.",
-      "answer": "de Broglie proposed that every moving particle has an associated wave of wavelength lambda = h / p, where p is its momentum. For an electron accelerated through V volts, the kinetic energy is e V, so lambda = h / sqrt(2 m e V), numerically 12.27 / sqrt(V) angstrom.",
-      "explanation": "The hypothesis extends the photon relation p = h / lambda to matter. Substituting the electron mass and charge and expressing the result in angstroms gives the standard shortcut with V in volts.",
+      "answer": "de Broglie proposed that every moving particle has an associated wave of wavelength lambda = h / p, where p is its momentum. For an electron accelerated through V volts, the kinetic energy is e V, so lambda = h / sqrt(2 m e V), numerically 1.227 / sqrt(V) nm.",
+      "explanation": "The hypothesis extends the photon relation p = h / lambda to matter. Substituting the electron mass and charge and expressing the result in nanometres (nm) gives the standard shortcut with V in volts.",
       "commonMistake": "Writing lambda = h / (m V) instead of using the square root of the kinetic energy."
     },
     {
@@ -793,8 +771,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Describe the Davisson-Germer experiment and explain how its results confirmed the wave nature of electrons.",
-      "answer": "A beam of electrons accelerated through a known potential difference was directed at a nickel crystal and the scattered intensity was measured as a function of angle. Sharp maxima appeared at particular angles, showing diffraction rather than smooth classical scattering. The angles obeyed the Bragg condition 2 d sin(theta) = n lambda with the known plane spacing d, and the wavelength obtained agreed with h / p for the accelerating voltage. Since a wavelength deduced from diffraction matched the de Broglie prediction, the experiment confirmed that electrons behave as waves.",
-      "explanation": "Diffraction maxima can only arise from interference between waves scattered from different crystal planes. The quantitative agreement with lambda = h / sqrt(2 m e V) rules out any classical explanation and directly verifies de Broglie's relation.",
+      "answer": "Davisson and Germer directed an accelerated electron beam at a nickel crystal and measured the scattered intensity at different angles. They observed sharp intensity maxima, showing diffraction. The wavelength inferred from the pattern agreed with the de Broglie value λ = h/p for the accelerated electrons. This confirmed that electrons have wave properties.",
+      "explanation": "Describe the electron gun, nickel crystal and movable detector, the observed angular intensity maxima and the agreement with the de Broglie wavelength. The Class XII syllabus requires the experiment qualitatively.",
       "commonMistake": "Describing the experiment as measuring the charge-to-mass ratio of the electron."
     },
     {
@@ -826,7 +804,7 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "An electron and a proton are each accelerated from rest through the same potential difference of 100 V. Calculate the de Broglie wavelength of the electron and compare it with that of the proton.",
-      "answer": "For the electron lambda = 12.27 / sqrt(100) = 1.23 angstrom. For equal kinetic energy the wavelength varies as 1 / sqrt(m), so lambda_e / lambda_p = sqrt(m_p / m_e) = sqrt(1836) = 42.8. Hence lambda_p = 0.0287 angstrom, about 43 times shorter than the electron wavelength.",
+      "answer": "For the electron lambda = 1.227 / sqrt(100) = 0.123 nm. For equal kinetic energy the wavelength varies as 1 / sqrt(m), so lambda_e / lambda_p = sqrt(m_p / m_e) = sqrt(1836) = 42.8. Hence lambda_p = 0.00287 nm, about 43 times shorter than the electron wavelength.",
       "explanation": "Both particles gain the same kinetic energy e V, so their momenta differ by the square root of their masses. The lighter electron therefore has the longer de Broglie wavelength.",
       "commonMistake": "Assuming equal momenta rather than equal kinetic energies, which would give equal wavelengths."
     },
@@ -836,10 +814,10 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "A source emits 100 W of monochromatic light of wavelength 600 nm uniformly in all directions. Assuming all the power is radiated as photons, calculate the number of photons emitted per second and the total momentum carried away per second.",
-      "answer": "Each photon has energy h c / lambda = 1.99 x 10^-25 / 6.0 x 10^-7 = 3.32 x 10^-19 J, that is 2.07 eV. The emission rate is 100 / 3.32 x 10^-19 = 3.0 x 10^20 photons per second. Each photon carries momentum h / lambda = 1.11 x 10^-27 kg m s^-1, so the total momentum per second is 3.0 x 10^20 x 1.11 x 10^-27 = 3.3 x 10^-7 kg m s^-2, that is a force of about 3.3 x 10^-7 N on the source.",
-      "explanation": "Dividing the power by the energy of one photon gives the photon rate, and multiplying by the momentum of one photon gives the momentum delivered per second, which by Newton's second law is the force. The force is tiny, which is why radiation pressure is not noticed in everyday life.",
-      "commonMistake": "Using the photon energy instead of the photon momentum when computing the force."
+      "prompt": "A 100 W laser emits a narrow monochromatic beam of wavelength 600 nm. Assuming all the power is carried by photons, calculate the number of photons emitted per second and the rate of momentum carried in the beam.",
+      "answer": "Each photon has energy E = hc/λ = (6.63 × 10⁻³⁴)(3.00 × 10⁸)/(6.00 × 10⁻⁷) = 3.315 × 10⁻¹⁹ J. Photon rate N = P/E = 100/(3.315 × 10⁻¹⁹) ≈ 3.02 × 10²⁰ s⁻¹. Momentum per photon p = h/λ = 1.105 × 10⁻²⁷ kg m s⁻¹. For the collimated beam, momentum rate = Np = P/c ≈ 3.33 × 10⁻⁷ N in the beam direction.",
+      "explanation": "The beam is collimated, so the photon momenta add in the same direction. For an isotropic source the vector sum of momentum over all directions would be zero; that is why the question specifies a laser beam. Use E = hc/λ, N = P/E and p = h/λ.",
+      "commonMistake": "Summing photon momentum as a scalar for an isotropic source; here the photons form a directed laser beam, so their momentum vectors are aligned."
     },
     {
       "id": "isc-12-physics-q-dual-nature-22",

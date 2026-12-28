@@ -324,8 +324,8 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "Find the median and the mode of 4, 7, 4, 9, 2, 7, 4, 7.",
-      "answer": "Arranged in ascending order the data is 2, 4, 4, 4, 7, 7, 7, 9. There are 8 observations, so the median is the mean of the 4th and 5th, which are 4 and 7, giving (4 + 7)/2 = 5.5. The mode is 4, because it occurs 3 times, while 7 occurs 3 times as well, so both 4 and 7 are modes and the data is bimodal.",
-      "explanation": "The median of an even data set averages the two central values, and the mode counts repetitions rather than taking a middle position.",
+      "answer": "Arranged in ascending order, the data are 2, 4, 4, 4, 7, 7, 7, 9. There are 8 observations, so the median is the mean of the 4th and 5th values: (4 + 7)/2 = 5.5. Both 4 and 7 occur 3 times, so the data are bimodal and the two modes are 4 and 7.",
+      "explanation": "The median averages the two central observations. The mode is any value with the highest frequency; because 4 and 7 tie at three occurrences each, there are two modes.",
       "commonMistake": "Reporting only one mode when two values tie for the highest frequency, and reporting the median as 4 instead of averaging."
     },
     {
@@ -411,9 +411,9 @@
       "difficulty": "medium",
       "marks": 2,
       "origin": "practice",
-      "prompt": "The marks of 8 students are 45, 52, 60, 60, 67, 71, 78 and 85. Find the lower quartile and the upper quartile.",
-      "answer": "The data is already in ascending order with n = 8. The lower quartile is the value at position n/4 = 2, which is the 2nd observation, 52. The upper quartile is at position 3n/4 = 6, which is the 6th observation, 71. The median is the mean of the 4th and 5th observations, (60 + 67)/2 = 63.5, which is consistent with the median being the 50th percentile between the two quartiles.",
-      "explanation": "The quartiles sit at the 25th and 75th percentiles, that is at positions n/4 and 3n/4 of the ordered data.",
+      "prompt": "The marks of 8 students are 45, 52, 60, 60, 67, 71, 78 and 85. Using the median-of-halves method, find the lower quartile and the upper quartile.",
+      "answer": "The data are already in ascending order. The lower half is 45, 52, 60, 60, so the lower quartile is its median: (52 + 60)/2 = 56. The upper half is 67, 71, 78, 85, so the upper quartile is its median: (71 + 78)/2 = 74.5.",
+      "explanation": "Quartile conventions can differ for a small even data set, so the method is stated explicitly. Under the median-of-halves method, Q1 is the median of the lower four values and Q3 is the median of the upper four values.",
       "commonMistake": "Using position (n+1)/4, which is the formula for the median of an odd data set rather than for a quartile."
     },
     {

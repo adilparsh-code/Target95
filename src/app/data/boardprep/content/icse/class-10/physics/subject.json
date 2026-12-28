@@ -5,13 +5,13 @@
   "classSlug": "class-10",
   "subjectSlug": "physics",
   "title": "Physics",
-  "description": "ICSE Class X Physics: one theory paper of 2 hours carrying 80 marks plus 20 marks internal assessment of practical work.",
+  "description": "ICSE Class X Physics: all six syllabus areas from Force, Work, Power and Energy through Light, Sound, Electricity and Magnetism, Heat, and Modern Physics, with theory and practical support.",
   "syllabusBaselines": [
     {
       "examYear": 2027,
-      "status": "official-reported",
-      "source": "CISCE, ICSE Examination Year 2027 Regulations and Syllabuses - Physics (www.cisce.org), corroborated by Oswal Publishers' 2026-27 reproduction.",
-      "note": "Based on the CISCE ICSE Examination Year 2027 Regulations and Syllabuses page for Physics (www.cisce.org), corroborated by Oswal Publishers' 2026-27 reproduction. The primary CISCE document was not retained or directly re-verified in this environment, so this baseline is reported rather than officially verified. Units: Force; Work, Power and Energy; Machines; Refraction of Light; Refraction through a Lens; Spectrum; Sound; Electricity and Electromagnetism."
+      "status": "official-verified",
+      "source": "CISCE, ICSE Examination Year 2027 Regulations and Syllabuses — Physics (official PDF: https://cisce.org/wp-content/uploads/2025/03/10.-Physics.pdf).",
+      "note": "Primary CISCE ICSE Year 2027 Physics syllabus directly checked. The six official syllabus areas are Force, Work, Power and Energy; Light; Sound; Electricity and Magnetism; Heat; and Modern Physics. Target95 organizes these into ten student-friendly chapters. Heat includes calorimetry, method of mixtures, specific heat capacity and fusion-only latent heat. Modern Physics includes qualitative nuclear structure, alpha/beta/gamma, simple decay equations, radioisotopes, safety, background radiation, X-rays/fallout, waste safety, fission and fusion. Internal review only; external subject-expert sign-off has not been recorded."
     }
   ],
   "sections": [
@@ -21,7 +21,7 @@
       "title": "Physics",
       "paperLabel": "ICSE Class X · Theory + Practical",
       "kind": "physics",
-      "description": "Mechanics, optics, sound and electricity units.",
+      "description": "All six official CISCE syllabus areas, organized into student-friendly chapters.",
       "groups": [
         {
           "id": "icse-10-phy-mechanics",
@@ -32,7 +32,7 @@
               "slug": "force",
               "title": "Force",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
@@ -45,7 +45,7 @@
               "slug": "work-power-energy",
               "title": "Work, Energy and Power",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
@@ -58,7 +58,7 @@
               "slug": "machines",
               "title": "Machines",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
@@ -77,7 +77,7 @@
               "slug": "refraction-of-light",
               "title": "Refraction of Light",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
@@ -90,7 +90,7 @@
               "slug": "refraction-through-a-lens",
               "title": "Refraction through a Lens",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
@@ -103,7 +103,7 @@
               "slug": "spectrum",
               "title": "Spectrum",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
@@ -122,12 +122,12 @@
               "slug": "sound",
               "title": "Sound",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
               ],
-              "blurb": "Reflection of sound, echoes, natural and forced vibrations, resonance, loudness, pitch and quality.",
+              "blurb": "Reflection, echoes and SONAR; damped/forced vibrations, resonance, loudness, intensity, pitch, quality and noise pollution.",
               "file": "chapters/sound.json"
             },
             {
@@ -135,13 +135,45 @@
               "slug": "electricity-and-electromagnetism",
               "title": "Electricity and Electromagnetism",
               "kind": "physics",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
               ],
-              "blurb": "Ohm's law, resistance combinations, power, household circuits, electromagnets and the d.c. motor.",
+              "blurb": "Current electricity, e.m.f., V–I graphs, resistivity, internal resistance, superconductors, household circuits, motors, induction, generators and transformers.",
               "file": "chapters/electricity-and-electromagnetism.json"
+            }
+          ]
+        },
+        {
+          "id": "icse-10-phy-heat-modern",
+          "title": "Heat & Modern Physics",
+          "chapters": [
+            {
+              "id": "icse-10-phy-heat",
+              "slug": "heat",
+              "title": "Heat",
+              "kind": "physics",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Calorimetry, method of mixtures, specific heat capacity, heat loss/gain and latent heat of fusion.",
+              "file": "chapters/heat.json"
+            },
+            {
+              "id": "icse-10-phy-modern-physics",
+              "slug": "modern-physics",
+              "title": "Modern Physics",
+              "kind": "physics",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [
+                2027
+              ],
+              "blurb": "Nuclear structure, radioactivity, alpha/beta/gamma, radiation safety, radioisotopes, fission and fusion.",
+              "file": "chapters/modern-physics.json"
             }
           ]
         }

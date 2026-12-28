@@ -360,14 +360,14 @@
       "origin": "practice",
       "prompt": "Which expression must always be irrational?",
       "options": [
-        "√2 + √3",
+        "√2 × √8",
         "√2 × √2",
         "(√3 + 1)/(√3 - 1)",
         "√5 - √5"
       ],
       "correctIndex": 2,
       "answer": "(√3 + 1)/(√3 - 1)",
-      "explanation": "Rationalising the fraction gives (√3 + 1) squared divided by (3 - 1), that is (4 + 2 √3)/2 = 2 + √3, which is rational plus irrational, so irrational. The other three are rational: √2 × √2 = 2, √5 − √5 = 0, and √2 + √3 is the sum of two unlike surds, which is irrational but not forced by any theorem.",
+      "explanation": "The fraction (√3 + 1)/(√3 − 1) rationalises to 2 + √3, which is irrational. The other three expressions are rational: √2 × √8 = √16 = 4, √2 × √2 = 2, and √5 − √5 = 0. Thus only the keyed option is necessarily irrational.",
       "commonMistake": "Choosing √2 plus √3. That value is irrational, but the question asks which expression is *always* irrational as a consequence of a theorem."
     },
     {
@@ -539,8 +539,8 @@
       "marks": 3,
       "origin": "practice",
       "prompt": "Is the sum of two irrational numbers always irrational? Justify your answer with two appropriate examples.",
-      "answer": "No. The sum may be rational or irrational. For a rational sum, √2 + (3 - √2) = 3, where both summands are irrational but the sum is the whole number 3. For an irrational sum, √2 + √3 is irrational because if it were rational, subtracting √3 (irrational) from it would give √2 as the difference of a rational and an irrational, which must be irrational — no contradiction there, so instead argue that squaring (√2 + √3) gives 5 + 2 √6, and a rational number has a rational square, forcing √6 rational, which is false.",
-      "explanation": "Both examples are needed: one shows the sum can be rational, the other shows it can be irrational. This is why the theorem only guarantees behaviour when exactly one of the two numbers is irrational.",
+      "answer": "No. The sum may be rational or irrational. A rational example is √2 + (3 − √2) = 3, where both summands are irrational. An irrational example is √2 + √3: if it were a rational number r, then r² = 5 + 2√6, so √6 = (r² − 5)/2 would be rational. But √6 is irrational: if √6 = p/q in lowest terms, p² = 6q² forces both 2 and 3 to divide p, so 6 divides p; substituting p = 6k then forces 2 and 3 to divide q as well, a contradiction. Hence √2 + √3 is irrational.",
+      "explanation": "One counter-example shows that a sum of two irrationals can be rational; a second shows it can be irrational. For the second, squaring a hypothetical rational value isolates √6 and contradicts its irrationality.",
       "commonMistake": "Giving only the irrational example and concluding 'yes, it is irrational'."
     },
     {
@@ -549,9 +549,9 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "Prove that the sum of √5 and √3 is irrational, using the fact that an even square has an even base and an odd square has an odd base.",
-      "answer": "Suppose √5 + √3 = r where r is rational. Squaring gives 5 + 3 + 2 √15 = r squared, so 8 + 2 √15 = r squared, hence 2 √15 = r squared - 8. The right-hand side is rational, so √15 would be rational. But that contradicts the proven irrationality of √15 (as 15 = 3 times 5 and the standard proof applies). Therefore √5 + √3 is irrational.",
-      "explanation": "The key move is squaring once so that the irrational part is isolated on its own side of the equation, then applying a previously proved result."
+      "prompt": "Prove that the sum of √5 and √3 is irrational, using the fact that if a prime divides a square, it divides the base.",
+      "answer": "Suppose √5 + √3 = r, where r is rational. Squaring gives r² = 8 + 2√15, so √15 = (r² − 8)/2 would be rational. But if √15 = p/q in lowest terms, then p² = 15q². Since 3 and 5 divide p², both primes divide p, so p = 15k for some integer k. Substituting gives 225k² = 15q², hence q² = 15k², so 3 and 5 also divide q. This contradicts that p and q are relatively prime. Therefore √15 is irrational, and the assumed rationality of √5 + √3 is impossible.",
+      "explanation": "The proof first isolates √15 by squaring the assumed rational sum. The prime-divisibility argument then shows √15 cannot be rational, giving the contradiction."
     },
     {
       "id": "icse-9-math-q-rin-21",

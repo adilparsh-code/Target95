@@ -1,0 +1,33 @@
+name: Web Engine Reconciliation Regression
+
+on:
+  pull_request:
+    paths:
+      - "src/app/api/search/**"
+      - "src/lib/web-engine/**"
+      - "src/app/components/StudentGlobalSearch.jsx"
+      - "test/web-engine-*.test.mjs"
+      - "package.json"
+      - ".github/workflows/web-engine-regression.yml"
+  push:
+    branches:
+      - feat/web-engine-main-reconciliation
+
+permissions:
+  contents: read
+
+jobs:
+  web-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test test/web-engine-search-contract.test.mjs test/web-engine-internal-search.test.mjs test/web-engine-search-api.test.mjs test/web-engine-external-search.test.mjs test/web-engine-ace-ui-contract.test.mjs
+      - run: npm test
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

@@ -31,9 +31,18 @@ jobs:
           set -euo pipefail
           npm ci --prefer-offline=false --ignore-scripts --no-audit --no-fund
 
+      - name: Lint application
+        run: npm run lint
+
+      - name: Typecheck application
+        run: npm run typecheck
+
       - name: Validate academic data
         shell: bash
         run: npm run validate:data
+
+      - name: Validate BoardPrep migration counts and chapter records
+        run: npm run validate:boardprep
 
       - name: Audit chapter content
         shell: bash

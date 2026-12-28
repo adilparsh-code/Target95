@@ -83,11 +83,16 @@ export async function generateMetadata({ params }) {
 // Tailwind's preflight strips default element styles and the typography plugin
 // is not installed, so every element is styled explicitly here.
 function renderInline(text, keyPrefix) {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") && part.length > 4
-      ? <strong key={`${keyPrefix}-${i}`} className="font-bold text-slate-900 dark:text-white">{part.slice(2, -2)}</strong>
-      : part
-  );
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, i) => {
+    const key = `${keyPrefix}-${i}`;
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return <strong key={key} className="font-bold text-slate-900 dark:text-white">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return <code key={key} className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-slate-800 dark:bg-slate-800 dark:text-slate-100">{part.slice(1, -1)}</code>;
+    }
+    return part;
+  });
 }
 
 const bodyText = "text-base leading-8 text-slate-700 sm:text-lg sm:leading-9 dark:text-slate-300";
@@ -98,36 +103,72 @@ function renderContent(content) {
     // A heading directly followed by text is still its own block.
     .replace(/^(#{2,3} [^\n]+)\n(?!\n)/gm, "$1\n\n");
 
-  return normalised.split(/\n\n+/).map((block, index) => {
-    const text = block.trim();
-    if (!text) return null;
-    if (text.startsWith("## ")) {
-      return <h2 key={index} className="mt-12 mb-4 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl dark:text-white">{renderInline(text.slice(3), index)}</h2>;
-    }
-    if (text.startsWith("### ")) {
-      return <h3 key={index} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), index)}</h3>;
+  // Split with the fenced block itself as a captured segment. This keeps
+  // blank lines intact and avoids placeholder collisions or adjacency bugs.
+  const segments = normalised.split(/(```(?:[a-zA-Z0-9_-]+)?\n[\s\S]*?\n```)/g);
+
+  return segments.flatMap((segment, segmentIndex) => {
+    if (!segment.trim()) return [];
+    const codeMatch = segment.match(/^```(?:[a-zA-Z0-9_-]+)?\n([\s\S]*?)\n```$/);
+    if (codeMatch) {
+      return [
+        <pre key={`code-${segmentIndex}`} className="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-950 p-5 text-sm leading-7 text-slate-100 shadow-inner">
+          <code>{codeMatch[1]}</code>
+        </pre>,
+      ];
     }
 
-    const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
-    if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
-      return (
-        <ul key={index} className={`mt-5 list-disc space-y-2 pl-6 ${bodyText}`}>
-          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^[-*]\s+/, ""), `${index}-${i}`)}</li>)}
-        </ul>
-      );
-    }
-    if (lines.length && lines.every((line) => /^\d+[.)]\s+/.test(line))) {
-      return (
-        <ol key={index} className={`mt-5 list-decimal space-y-2 pl-6 ${bodyText}`}>
-          {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^\d+[.)]\s+/, ""), `${index}-${i}`)}</li>)}
-        </ol>
-      );
-    }
+    return segment.split(/\n\n+/).map((block, blockIndex) => {
+      const text = block.trim();
+      if (!text) return null;
+      const key = `${segmentIndex}-${blockIndex}`;
+      if (text.startsWith("## ")) {
+        return <h2 key={key} className="mt-12 mb-4 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl dark:text-white">{renderInline(text.slice(3), key)}</h2>;
+      }
+      if (text.startsWith("### ")) {
+        return <h3 key={key} className="mt-8 mb-3 text-xl font-extrabold text-slate-950 sm:text-2xl dark:text-white">{renderInline(text.slice(4), key)}</h3>;
+      }
 
-    return <p key={index} className={`mt-5 ${bodyText}`}>{renderInline(text, index)}</p>;
+      const lines = text.split("\n").map((line) => line.trim()).filter(Boolean);
+      const isMarkdownTable = lines.length >= 3
+        && lines.every((line) => line.startsWith("|") && line.endsWith("|"))
+        && lines[1].split("|").slice(1, -1).every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
+      if (isMarkdownTable) {
+        const cells = (line) => line.split("|").slice(1, -1).map((cell) => cell.trim());
+        return (
+          <div key={key} className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800">
+            <table className="min-w-full divide-y divide-slate-200 text-left text-sm dark:divide-slate-800">
+              <thead className="bg-slate-100 dark:bg-slate-900">
+                <tr>{cells(lines[0]).map((cell, i) => <th key={i} scope="col" className="px-4 py-3 font-extrabold text-slate-900 dark:text-white">{cell}</th>)}</tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {lines.slice(2).map((line, rowIndex) => (
+                  <tr key={rowIndex}>{cells(line).map((cell, cellIndex) => <td key={cellIndex} className="px-4 py-3 text-slate-700 dark:text-slate-300">{cell}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      }
+      if (lines.length && lines.every((line) => /^[-*]\s+/.test(line))) {
+        return (
+          <ul key={key} className={`mt-5 list-disc space-y-2 pl-6 ${bodyText}`}>
+            {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^[-*]\s+/, ""), `${key}-${i}`)}</li>)}
+          </ul>
+        );
+      }
+      if (lines.length && lines.every((line) => /^\d+[.)]\s+/.test(line))) {
+        return (
+          <ol key={key} className={`mt-5 list-decimal space-y-2 pl-6 ${bodyText}`}>
+            {lines.map((line, i) => <li key={i}>{renderInline(line.replace(/^\d+[.)]\s+/, ""), `${key}-${i}`)}</li>)}
+          </ol>
+        );
+      }
+
+      return <p key={key} className={`mt-5 ${bodyText}`}>{renderInline(text, key)}</p>;
+    });
   });
 }
-
 // "<" is escaped so article text can never close the script tag.
 function jsonLd(data) {
   return JSON.stringify(data).replace(/</g, "\\u003c");

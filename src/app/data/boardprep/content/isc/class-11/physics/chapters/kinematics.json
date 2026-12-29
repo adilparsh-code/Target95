@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-kinematics",
+  "title": "Kinematics",
+  "kind": "physics",
+  "tagline": "Describing motion: displacement, velocity, acceleration and their graphs",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Kinematics, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Kinematics is the study of motion without considering the forces that cause it. This chapter covers displacement, velocity, acceleration, equations of motion, projectile motion and uniform circular motion. Graphs of motion are used throughout to build intuition.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Kinematics"
+      },
+      {
+        "label": "Key topics",
+        "value": "Displacement, velocity, acceleration, equations of motion, projectiles, circular motion"
+      },
+      {
+        "label": "Equations of motion",
+        "value": "v = u + at, s = ut + ½at², v² = u² + 2as"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "basics",
+      "title": "Displacement, velocity and acceleration",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Displacement: change in position; vector quantity.",
+            "Distance: total path length; scalar quantity.",
+            "Velocity: rate of change of displacement; v = Δs/Δt.",
+            "Speed: rate of change of distance; scalar.",
+            "Acceleration: rate of change of velocity; a = Δv/Δt.",
+            "Uniform motion: constant velocity; zero acceleration."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Distance is the total length of the path travelled, while displacement is the straight-line change in position from start to finish. Speed and distance are scalars; velocity and acceleration are vectors, so their direction matters. Average velocity uses total displacement over total time, but instantaneous velocity is the limit of displacement over time as the time interval becomes very small."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A person walks 30 m east, then 40 m north. Find the distance and the displacement.",
+              "note": "Distance = 30 + 40 = 70 m. Displacement is the straight line from start to finish: √(30² + 40²) = 50 m, directed north-east."
+            },
+            {
+              "text": "A car moves 100 m in 5 s along a straight road. Find its average speed and velocity.",
+              "note": "Average speed = 100 / 5 = 20 m/s. The motion is straight, so average velocity = 20 m/s in the direction of motion."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Scalar and vector quantities in kinematics",
+          "columns": [
+            "Quantity",
+            "Type",
+            "What it tells us",
+            "SI unit"
+          ],
+          "rows": [
+            [
+              "Distance",
+              "Scalar",
+              "Total path length",
+              "m"
+            ],
+            [
+              "Displacement",
+              "Vector",
+              "Change in position",
+              "m"
+            ],
+            [
+              "Speed",
+              "Scalar",
+              "Rate of covering distance",
+              "m/s"
+            ],
+            [
+              "Velocity",
+              "Vector",
+              "Rate of change of displacement",
+              "m/s"
+            ],
+            [
+              "Acceleration",
+              "Vector",
+              "Rate of change of velocity",
+              "m/s²"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equations",
+      "title": "Equations of motion (uniform acceleration)",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "v = u + at (velocity after time t)",
+            "s = ut + ½at² (displacement in time t)",
+            "v² = u² + 2as (velocity-displacement relation)",
+            "s = (u+v)/2 × t (average velocity)",
+            "These apply only for constant acceleration."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The equations of motion apply only when acceleration is constant in both magnitude and direction. Choose the equation that contains the three known quantities and the one unknown. Take one direction as positive and put signs on u, v, a and s before substituting. For motion under gravity, use a = -g if upward is positive and a = +g if downward is positive."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A car starts from rest and reaches 20 m/s in 5 s. Find its acceleration and the distance covered.",
+              "note": "u = 0, v = 20 m/s, t = 5 s. From v = u + at, a = (20 - 0) / 5 = 4 m/s². From s = ut + ½at², s = 0 + ½ × 4 × 5² = 50 m."
+            },
+            {
+              "text": "A bus moving at 15 m/s stops in 30 m. Find its acceleration.",
+              "note": "u = 15 m/s, v = 0, s = 30 m. Use v² = u² + 2as: 0 = 225 + 60a, so a = -3.75 m/s². The negative sign shows that the acceleration opposes the motion."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Choosing an equation of motion",
+          "columns": [
+            "Equation",
+            "Missing quantity",
+            "Use it when you know"
+          ],
+          "rows": [
+            [
+              "v = u + at",
+              "s",
+              "u, a and t"
+            ],
+            [
+              "s = ut + ½at²",
+              "v",
+              "u, a and t"
+            ],
+            [
+              "v² = u² + 2as",
+              "t",
+              "u, v and a"
+            ],
+            [
+              "s = ((u + v)/2)t",
+              "a",
+              "u, v and t"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projectiles",
+      "title": "Projectile motion",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Horizontal motion: uniform (no acceleration).",
+            "Vertical motion: uniformly accelerated (g downward).",
+            "Range: R = u² sin(2θ)/g.",
+            "Maximum height: H = u² sin²(θ)/(2g).",
+            "Time of flight: T = 2u sin(θ)/g.",
+            "Trajectory: parabolic path."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A projectile moves under gravity alone after launch. Treat horizontal and vertical motion separately. The horizontal velocity stays constant because gravity has no horizontal component. The vertical motion has constant acceleration g downwards. The two motions happen in the same time, so the time of flight links them. Air resistance is ignored in standard problems."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A ball is launched at 20 m/s at 30° to the horizontal. Find its time of flight, maximum height and range. Use g = 10 m/s².",
+              "note": "u = 20 m/s, ux = 20 cos 30° ≈ 17.3 m/s and uy = 20 sin 30° = 10 m/s. T = 2uy/g = 2.0 s. H = uy²/(2g) = 100/20 = 5.0 m. R = u² sin(2θ)/g = 400 sin 60°/10 ≈ 34.6 m."
+            },
+            {
+              "text": "At what launch angle is the range maximum on level ground?",
+              "note": "Range R = u² sin(2θ)/g is largest when sin(2θ) = 1. That happens at 2θ = 90°, so θ = 45°. The maximum range is u²/g."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Projectile quantities for launch speed u and angle θ",
+          "columns": [
+            "Quantity",
+            "Formula",
+            "What it depends on"
+          ],
+          "rows": [
+            [
+              "Time of flight",
+              "T = 2u sin θ / g",
+              "Vertical component and g"
+            ],
+            [
+              "Maximum height",
+              "H = u² sin²θ / (2g)",
+              "Square of vertical component"
+            ],
+            [
+              "Horizontal range",
+              "R = u² sin 2θ / g",
+              "Launch speed, angle and g"
+            ],
+            [
+              "Trajectory",
+              "y = x tan θ - gx² / (2u² cos²θ)",
+              "A parabola for level ground"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circular",
+      "title": "Uniform circular motion",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Speed is constant but velocity changes direction.",
+            "Centripetal acceleration: a = v²/r = ω²r.",
+            "Centripetal force: F = mv²/r.",
+            "Angular velocity: ω = v/r = 2π/T.",
+            "Period: T = 2πr/v."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In uniform circular motion the speed is constant, but the direction of velocity changes at every instant. That change in direction means the body has acceleration. The acceleration points towards the centre and is called centripetal acceleration. The velocity is always tangent to the circle, so velocity and acceleration are perpendicular."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A particle moves in a circle of radius 5 m at 10 m/s. Find its centripetal acceleration and time period.",
+              "note": "a = v²/r = 100/5 = 20 m/s². Time period T = 2πr/v = 2π × 5 / 10 = π s ≈ 3.14 s."
+            },
+            {
+              "text": "A wheel completes 120 revolutions in one minute. Find its angular speed.",
+              "note": "Frequency f = 120/60 = 2 rev/s, so angular speed ω = 2πf = 4π rad/s ≈ 12.6 rad/s."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Linear and angular quantities in circular motion",
+          "columns": [
+            "Linear quantity",
+            "Angular quantity",
+            "Relation",
+            "Unit"
+          ],
+          "rows": [
+            [
+              "Speed v",
+              "Angular speed ω",
+              "v = ωr",
+              "m/s and rad/s"
+            ],
+            [
+              "Acceleration a = v²/r",
+              "a = ω²r",
+              "a = ωv",
+              "m/s²"
+            ],
+            [
+              "Distance s = rθ",
+              "Angle θ",
+              "s = rθ",
+              "m and rad"
+            ],
+            [
+              "Time period T",
+              "Frequency f",
+              "T = 1/f = 2π/ω",
+              "s and Hz"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs of motion",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Displacement-time graph: slope = velocity.",
+            "Velocity-time graph: slope = acceleration; area = displacement.",
+            "Acceleration-time graph: area = change in velocity.",
+            "Straight line on s-t graph means uniform velocity.",
+            "Parabola on s-t graph means uniform acceleration."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Graphs turn motion into a picture. The slope of a position-time graph gives velocity. The slope of a velocity-time graph gives acceleration, and the area under it gives displacement. Areas below the time axis are negative displacement. An acceleration-time graph gives change in velocity as its area. Read the axes and units before you calculate any slope or area."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A velocity-time graph is a straight line from 5 m/s at t = 0 to 15 m/s at t = 10 s. Find the acceleration and displacement.",
+              "note": "Slope a = (15 - 5)/10 = 1 m/s². The area is a trapezium: s = ½(5 + 15) × 10 = 100 m."
+            },
+            {
+              "text": "Sketch the position-time graph for a body at rest, then for a body moving with uniform velocity.",
+              "note": "A body at rest gives a horizontal line. Uniform velocity gives a straight line with constant non-zero slope. A curved line would mean changing velocity."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Reading motion graphs",
+          "columns": [
+            "Graph",
+            "Slope gives",
+            "Area gives",
+            "Straight line means"
+          ],
+          "rows": [
+            [
+              "Position-time",
+              "Velocity",
+              "No direct physical quantity",
+              "Uniform velocity"
+            ],
+            [
+              "Velocity-time",
+              "Acceleration",
+              "Displacement",
+              "Uniform acceleration"
+            ],
+            [
+              "Acceleration-time",
+              "Rate of change of acceleration",
+              "Change in velocity",
+              "Constant acceleration"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-kinematics-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the difference between distance and displacement?",
+      "answer": "Distance is the total path length (scalar). Displacement is the change in position (vector).",
+      "explanation": "Distance is the total path length (scalar); displacement is the shortest straight-line change in position (vector).",
+      "commonMistake": "Treating distance and displacement as the same.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "State the three equations of motion for uniform acceleration.",
+      "answer": "v = u + at; s = ut + ½at²; v² = u² + 2as.",
+      "explanation": "These three equations relate u, v, a, s and t for motion with constant acceleration.",
+      "commonMistake": "Using them for non-uniform acceleration.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In projectile motion, which component has zero acceleration?",
+      "options": [
+        "Vertical",
+        "Horizontal",
+        "Both",
+        "Neither"
+      ],
+      "correctIndex": 1,
+      "answer": "Horizontal",
+      "explanation": "Gravity acts vertically, so horizontal acceleration is zero and horizontal velocity is constant.",
+      "commonMistake": "Thinking gravity slows horizontal motion.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What does the area under a velocity-time graph represent?",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Speed",
+        "Force"
+      ],
+      "correctIndex": 1,
+      "answer": "Displacement",
+      "explanation": "Integrating velocity over time gives displacement; area under v-t graph = Δx.",
+      "commonMistake": "Confusing with area under acceleration-time graph.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which quantity is a vector?",
+      "answer": "Displacement",
+      "explanation": "Displacement has both magnitude and direction, unlike distance which is scalar.",
+      "commonMistake": "Confusing displacement with distance.",
+      "origin": "practice",
+      "options": [
+        "Displacement",
+        "Distance",
+        "Speed",
+        "Time"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-kinematics-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "For uniformly accelerated motion, which equation is correct?",
+      "answer": "v = u + at",
+      "explanation": "This is the first kinematic equation for constant acceleration.",
+      "commonMistake": "Using v = u + a t^2.",
+      "origin": "practice",
+      "options": [
+        "v = u + at",
+        "v = u + a t^2",
+        "s = ut + (1/2)at",
+        "v^2 = u^2 + a s"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-kinematics-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The slope of a velocity-time graph gives ______.",
+      "answer": "acceleration",
+      "explanation": "Slope = Δv/Δt = acceleration.",
+      "commonMistake": "Reading the area under the graph instead.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State the three kinematic equations for uniformly accelerated motion.",
+      "answer": "v = u + at; s = ut + (1/2)at^2; v^2 = u^2 + 2as.",
+      "explanation": "These relate initial velocity u, final velocity v, acceleration a, displacement s and time t.",
+      "commonMistake": "Mixing up the variables in each equation.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Explain the difference between average speed and average velocity.",
+      "answer": "Average speed = total distance / total time (scalar). Average velocity = total displacement / total time (vector). They are equal only for straight-line motion without reversal.",
+      "explanation": "Average velocity uses displacement, so it can be zero even when average speed is not.",
+      "commonMistake": "Treating average speed and average velocity as always equal.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A car starts from rest and accelerates at 2 m/s^2 for 5 s, then moves with constant velocity for 10 s. Find the total distance covered.",
+      "answer": "125 m",
+      "explanation": "First phase: s1 = (1/2)*2*25 = 25 m, final velocity 10 m/s. Second phase: s2 = 10*10 = 100 m. Total = 125 m.",
+      "commonMistake": "Ignoring the first accelerated phase.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A body is thrown vertically upward with speed 20 m/s. Find the maximum height reached (g = 10 m/s^2).",
+      "answer": "20 m",
+      "explanation": "At maximum height v = 0. Using v^2 = u^2 - 2gh: 0 = 400 - 20h, so h = 20 m.",
+      "commonMistake": "Using h = ut instead of the correct kinematic relation.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-kinematics-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Derive the equation v^2 = u^2 + 2as for uniformly accelerated motion.",
+      "answer": "From v = u + at, t = (v-u)/a. Substitute into s = ut + (1/2)at^2: s = u(v-u)/a + (v-u)^2/(2a) = (v^2 - u^2)/(2a). Hence v^2 = u^2 + 2as.",
+      "explanation": "Eliminating time t between the first two kinematic equations gives the third.",
+      "commonMistake": "Algebraic error while eliminating t.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Displacement is a vector quantity: Δr = r_final - r_initial; distance is the total path length traversed.",
+    "Velocity is the rate of change of displacement: v = Δr/Δt; average vs instantaneous velocity.",
+    "Acceleration is the rate of change of velocity: a = Δv/Δt; constant acceleration equations relate s, u, v, a, t.",
+    "Projectile motion has independent horizontal (uniform velocity) and vertical (uniform acceleration g) components.",
+    "Maximum range for a projectile on level ground is R = u²sin(2θ)/g at launch angle θ.",
+    "Uniform circular motion has constant speed but changing velocity direction, requiring centripetal acceleration a_c = v²/r.",
+    "Relative velocity: v_AB = v_A - v_B; important for problems with moving reference frames.",
+    "Graphs of motion: slope of position-time graph gives velocity; slope of velocity-time graph gives acceleration.",
+    "The area under a velocity-time graph gives displacement; the area under an acceleration-time graph gives velocity change.",
+    "Real-world application: vehicle safety, sports projectile events, and orbital mechanics."
+  ],
+  "examFocus": [
+    "Distinguish distance from displacement and speed from velocity using vector and scalar quantities.",
+    "Derive and apply the equations of motion for uniform acceleration.",
+    "Solve projectile motion problems using independent horizontal and vertical components.",
+    "Interpret position-time, velocity-time and acceleration-time graphs.",
+    "Calculate centripetal acceleration for uniform circular motion and relative velocity between frames.",
+    "Solve numerical problems by choosing the correct equation of motion and applying signs consistently.",
+    "Find time of flight, maximum height and range for a projectile launched at an angle.",
+    "Relate slopes and areas of motion graphs to velocity, acceleration and displacement."
+  ],
+  "vocabulary": [
+    {
+      "word": "displacement",
+      "meaning": "change in position; a vector quantity given by Δr = r_final − r_initial"
+    },
+    {
+      "word": "velocity",
+      "meaning": "rate of change of displacement; v = Δr/Δt"
+    },
+    {
+      "word": "acceleration",
+      "meaning": "rate of change of velocity; a = Δv/Δt"
+    },
+    {
+      "word": "projectile motion",
+      "meaning": "two-dimensional motion under gravity with constant horizontal velocity"
+    },
+    {
+      "word": "centripetal acceleration",
+      "meaning": "acceleration directed towards the centre of a circular path; a = v²/r"
+    },
+    {
+      "word": "relative velocity",
+      "meaning": "velocity of one body as seen from another; v_AB = v_A − v_B"
+    },
+    {
+      "word": "uniform circular motion",
+      "meaning": "motion along a circle at constant speed with changing velocity direction"
+    },
+    {
+      "word": "free fall",
+      "meaning": "motion under gravity alone with acceleration g and no other forces"
+    },
+    {
+      "word": "instantaneous velocity",
+      "meaning": "velocity at one instant, equal to the slope of the position-time graph at that instant"
+    },
+    {
+      "word": "trajectory",
+      "meaning": "the path followed by a projectile; a parabola for motion under gravity without air resistance"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve kinematics problems using fundamental principles",
+    "Derive key results from first principles for kinematics",
+    "Identify and avoid common misconceptions in kinematics"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Projectile motion trajectory",
+      "description": "Parabolic path; horizontal motion at constant velocity, vertical motion under constant gravity g.",
+      "labels": [
+        "initial velocity u at angle θ",
+        "horizontal component u cos θ",
+        "vertical component u sin θ",
+        "maximum height H",
+        "range R"
+      ],
+      "image": "/visuals/physics/isc-11-kinematics-1.svg",
+      "imageAlt": "Figure: Projectile motion trajectory"
+    },
+    {
+      "caption": "Figure: Velocity-time graph for uniform acceleration",
+      "description": "Straight line from (0, u) to (t, v); slope = a; area = displacement s.",
+      "labels": [
+        "initial velocity u",
+        "final velocity v",
+        "time t",
+        "acceleration a",
+        "displacement s"
+      ],
+      "image": "/visuals/physics/isc-11-kinematics-2.svg",
+      "imageAlt": "Figure: Velocity-time graph for uniform acceleration"
+    }
+  ]
+}

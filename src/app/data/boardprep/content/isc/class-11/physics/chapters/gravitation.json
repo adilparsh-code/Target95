@@ -1,0 +1,554 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-gravitation",
+  "title": "Gravitation",
+  "kind": "physics",
+  "tagline": "Universal gravitation, planetary motion and gravitational potential",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Gravitation, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Gravitation is the force of attraction between all masses. This chapter covers Newton's law of universal gravitation, acceleration due to gravity, gravitational potential energy, orbital motion and Kepler's laws. These concepts explain why planets orbit the Sun and why objects fall on Earth.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Gravitation"
+      },
+      {
+        "label": "Key topics",
+        "value": "Universal gravitation, g, potential energy, orbital velocity, Kepler's laws"
+      },
+      {
+        "label": "Key formula",
+        "value": "F = Gm₁m₂/r²"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "universal-gravitation",
+      "title": "Newton's law of universal gravitation",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "F = Gm₁m₂/r²; every mass attracts every other mass.",
+            "G = 6.67 × 10⁻¹¹ N m² kg⁻² (gravitational constant).",
+            "Force is attractive and acts along the line joining the centres.",
+            "Gravitational force is the weakest of the four fundamental forces.",
+            "Principle of superposition: net force is the vector sum of individual forces."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Newton's law of universal gravitation says that every particle attracts every other particle with a force proportional to the product of their masses and inversely proportional to the square of the distance between their centres. The force acts along the line joining the centres and is always attractive. The constant G is the same everywhere in the universe, unlike g, which depends on the planet and location."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the gravitational force between two 10 kg spheres whose centres are 1 m apart. G = 6.67 × 10⁻¹¹ N m² kg⁻².",
+              "note": "F = Gm₁m₂/r² = 6.67 × 10⁻¹¹ × 10 × 10 / 1² = 6.67 × 10⁻⁹ N. This force is extremely small."
+            },
+            {
+              "text": "The mass of the Earth is about 6 × 10²⁴ kg and its radius about 6.4 × 10⁶ m. Estimate g at its surface.",
+              "note": "g = GM/R² = 6.67 × 10⁻¹¹ × 6 × 10²⁴ / (6.4 × 10⁶)² ≈ 9.8 m/s²."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Gravitational constant G and acceleration due to gravity g",
+          "columns": [
+            "Feature",
+            "G",
+            "g"
+          ],
+          "rows": [
+            [
+              "Nature",
+              "Universal constant",
+              "Varies from place to place"
+            ],
+            [
+              "Value",
+              "6.67 × 10⁻¹¹ N m² kg⁻²",
+              "About 9.8 m/s² on Earth"
+            ],
+            [
+              "Depends on",
+              "Nothing",
+              "Planet mass, radius, height and rotation"
+            ],
+            [
+              "Unit",
+              "N m² kg⁻²",
+              "m/s²"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "acceleration-due-to-gravity",
+      "title": "Acceleration due to gravity",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "g = GM/R² (at Earth's surface).",
+            "g varies with altitude: g' = g(1 - 2h/R) for small h.",
+            "g varies with depth: g' = g(1 - d/R).",
+            "g varies with latitude due to Earth's rotation.",
+            "Value: g ≈ 9.8 m/s² at sea level."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "At the surface of a planet, g = GM/R². At height h above the surface, g' = GM/(R + h)², which is less than g. At depth d below the surface, only the mass inside the smaller sphere matters, so g' = g(1 - d/R). Rotation also changes the effective value slightly: g is smallest at the equator and largest at the poles."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find g at a height equal to half the Earth's radius above the surface.",
+              "note": "g' = g R²/(R + h)² = g R²/(1.5R)² = g/2.25 = (4/9)g ≈ 4.36 m/s²."
+            },
+            {
+              "text": "Find g at a depth of half the Earth's radius below the surface.",
+              "note": "g' = g(1 - d/R) = g(1 - 0.5) = 0.5g ≈ 4.9 m/s²."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Variation of g",
+          "columns": [
+            "Location",
+            "Formula",
+            "Change from surface value"
+          ],
+          "rows": [
+            [
+              "Height h above surface",
+              "g' = gR²/(R + h)²",
+              "Decreases"
+            ],
+            [
+              "Depth d below surface",
+              "g' = g(1 - d/R)",
+              "Decreases linearly with depth"
+            ],
+            [
+              "Pole",
+              "Largest effective g",
+              "No rotational effect"
+            ],
+            [
+              "Equator",
+              "Smallest effective g",
+              "Maximum rotational effect"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gravitational-potential",
+      "title": "Gravitational potential and energy",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Gravitational potential: V = -GM/r.",
+            "Gravitational potential energy: U = -GMm/r.",
+            "Work done to move a mass from infinity to a point: W = -GMm/r.",
+            "Escape velocity: v_e = √(2GM/R).",
+            "Binding energy: the energy needed to remove a body from a gravitational field."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Gravitational potential at a point is the work done per unit mass in bringing a small test mass from infinity to that point. At infinity the potential is taken as zero, so near a mass the potential is negative: V = -GM/r. Gravitational potential energy of a mass m is U = -GMm/r. The escape velocity is the minimum speed needed at the surface to reach infinity, found by equating kinetic energy to the magnitude of the binding energy."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the escape velocity from Earth. Use GM = 3.98 × 10¹⁴ m³ s⁻² and R = 6.4 × 10⁶ m.",
+              "note": "v_e = √(2GM/R) = √(2 × 3.98 × 10¹⁴ / 6.4 × 10⁶) = √(1.24 × 10⁸) ≈ 1.11 × 10⁴ m/s ≈ 11.1 km/s."
+            },
+            {
+              "text": "Find the gravitational potential energy of a 1 kg mass on the Earth's surface. Use GM = 3.98 × 10¹⁴ and R = 6.4 × 10⁶ m.",
+              "note": "U = -GMm/R = -(3.98 × 10¹⁴ × 1)/(6.4 × 10⁶) ≈ -6.22 × 10⁷ J. The negative sign shows that energy is needed to remove the mass to infinity."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Potential and potential energy",
+          "columns": [
+            "Quantity",
+            "Formula",
+            "Zero level",
+            "Unit"
+          ],
+          "rows": [
+            [
+              "Gravitational potential V",
+              "V = -GM/r",
+              "Infinity",
+              "J/kg"
+            ],
+            [
+              "Gravitational potential energy U",
+              "U = -GMm/r",
+              "Infinity",
+              "J"
+            ],
+            [
+              "Potential near Earth's surface",
+              "ΔU = mgh",
+              "Chosen ground level",
+              "J"
+            ],
+            [
+              "Escape velocity",
+              "v_e = √(2GM/R)",
+              "Reaches zero energy at infinity",
+              "m/s"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orbital-motion",
+      "title": "Orbital motion and Kepler's laws",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Orbital velocity: v = √(GM/r).",
+            "Time period of satellite: T = 2π√(r³/GM).",
+            "Kepler's first law: orbits are ellipses with the Sun at one focus.",
+            "Kepler's second law: equal areas in equal times (conservation of angular momentum).",
+            "Kepler's third law: T² ∝ r³ (for circular orbits)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A satellite stays in a circular orbit because the gravitational force supplies the centripetal force. Setting GMm/r² = mv²/r gives orbital speed v = √(GM/r). The time period is T = 2π√(r³/GM), so T² is proportional to r³. Kepler's laws describe planetary motion: orbits are ellipses with the Sun at one focus, equal areas are swept in equal times, and the square of the period is proportional to the cube of the semi-major axis."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the orbital speed of a satellite close to the Earth's surface. Use GM = 3.98 × 10¹⁴ m³ s⁻² and R = 6.4 × 10⁶ m.",
+              "note": "v = √(GM/R) = √(3.98 × 10¹⁴ / 6.4 × 10⁶) ≈ 7.9 × 10³ m/s ≈ 7.9 km/s."
+            },
+            {
+              "text": "A satellite orbits at radius 4R. Find the ratio of its time period to that of a satellite at radius R.",
+              "note": "T ∝ r^(3/2). The ratio is (4R/R)^(3/2) = 4^(3/2) = 8. So the farther satellite takes 8 times as long."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Kepler's laws and their meaning",
+          "columns": [
+            "Law",
+            "Statement",
+            "Physical idea"
+          ],
+          "rows": [
+            [
+              "First law",
+              "Planets move in ellipses with the Sun at one focus",
+              "Orbit shape"
+            ],
+            [
+              "Second law",
+              "The radius vector sweeps equal areas in equal times",
+              "Conservation of angular momentum"
+            ],
+            [
+              "Third law",
+              "T² ∝ a³ for planets around the same central body",
+              "Links period and orbit size"
+            ],
+            [
+              "Circular orbit",
+              "v = √(GM/r), T = 2π√(r³/GM)",
+              "Gravity supplies centripetal force"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-gravitation-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "State Newton's law of universal gravitation.",
+      "answer": "Every mass attracts every other mass with a force F = Gm₁m₂/r², where G is the gravitational constant.",
+      "explanation": "Newton's law states that gravitational force is proportional to the product of masses and inversely proportional to the square of separation.",
+      "commonMistake": "Forgetting the inverse-square dependence or the gravitational constant G.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is escape velocity?",
+      "answer": "The minimum velocity needed for a body to escape Earth's gravitational field: v_e = √(2GM/R).",
+      "explanation": "Escape velocity is found by equating kinetic energy to gravitational potential energy: ½mv_e² = GMm/R.",
+      "commonMistake": "Using orbital velocity instead of escape velocity.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "How does g change with altitude?",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Unchanged",
+        "Becomes zero"
+      ],
+      "correctIndex": 1,
+      "answer": "Decreases",
+      "explanation": "g' = g/(1+h/R)², so g decreases as altitude h increases.",
+      "commonMistake": "Thinking g increases with height or stays constant.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Kepler's second law is a consequence of:",
+      "options": [
+        "Conservation of energy",
+        "Conservation of angular momentum",
+        "Conservation of mass",
+        "Newton's third law"
+      ],
+      "correctIndex": 1,
+      "answer": "Conservation of angular momentum",
+      "explanation": "Areal velocity is constant because torque about the sun is zero, so angular momentum is conserved.",
+      "commonMistake": "Confusing angular momentum with energy or linear momentum.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The value of g is maximum at:",
+      "answer": "The poles",
+      "explanation": "g is largest at the poles because the rotational effect is zero there.",
+      "commonMistake": "Choosing the equator.",
+      "origin": "practice",
+      "options": [
+        "The poles",
+        "The equator",
+        "Sea level",
+        "Mountains"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-gravitation-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "A satellite in a circular orbit has speed independent of:",
+      "answer": "Its mass",
+      "explanation": "Orbital speed v = √(GM/r) does not depend on the satellite's mass.",
+      "commonMistake": "Thinking heavier satellites orbit faster.",
+      "origin": "practice",
+      "options": [
+        "Its mass",
+        "Radius of orbit",
+        "Mass of central body",
+        "Gravitational constant"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-gravitation-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The time period of a satellite in a circular orbit of radius r is T = 2π√(r^3/______).",
+      "answer": "GM",
+      "explanation": "T = 2π√(r^3/GM), where M is the mass of the central body.",
+      "commonMistake": "Writing g or R instead of GM.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Derive the expression for orbital velocity of a satellite.",
+      "answer": "Equating gravitational force to centripetal force: GMm/r^2 = mv^2/r, so v = √(GM/r).",
+      "explanation": "Gravity supplies the centripetal force needed for circular motion.",
+      "commonMistake": "Equating to centrifugal force incorrectly.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Explain Kepler's third law.",
+      "answer": "The square of the orbital period is proportional to the cube of the semi-major axis: T^2 ∝ a^3.",
+      "explanation": "It links the size of an orbit to its period.",
+      "commonMistake": "Confusing it with the second law.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Find the height above Earth's surface at which g becomes one-fourth of its surface value (R = 6400 km).",
+      "answer": "6400 km",
+      "explanation": "g'/g = R^2/(R+h)^2 = 1/4 => (R+h)/R = 2 => h = R = 6400 km.",
+      "commonMistake": "Using linear approximation g' = g(1-2h/R) for large h.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A satellite orbits just above Earth's surface. Find its time period (R = 6400 km, g = 10 m/s^2).",
+      "answer": "About 84 minutes",
+      "explanation": "T = 2π√(R/g) = 2π√(6.4×10^6/10) ≈ 5027 s ≈ 84 min.",
+      "commonMistake": "Using T = 2π√(R^3/GM) without substituting GM = gR^2.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-gravitation-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain weightlessness in an orbiting satellite.",
+      "answer": "Both the satellite and its occupants are in free fall toward Earth with the same acceleration, so there is no normal force and apparent weight is zero.",
+      "explanation": "Weightlessness is not absence of gravity but absence of a supporting force.",
+      "commonMistake": "Thinking gravity is zero in orbit.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Newton's law of universal gravitation states that every particle attracts every other particle with a force proportional to their masses and inversely proportional to the square of the distance between them.",
+    "The acceleration due to gravity (g) on Earth's surface is approximately 9.8 m/s² and varies with altitude and latitude.",
+    "Gravitational potential at a point is the work done per unit mass in bringing a small test mass from infinity to that point.",
+    "Satellite motion: orbital velocity, time period and energy relations for circular and elliptical orbits.",
+    "Escape velocity is v_esc = √(2gR) and is the minimum speed to escape a planet's gravitational field.",
+    "Weightlessness in orbit occurs because both the satellite and observer are in free fall towards Earth.",
+    "Gravitational potential energy near Earth's surface: U = mgh; the general formula: U = -GMm/r.",
+    "Kepler's laws describe planetary motion: elliptical orbits, equal areas in equal times, and the harmonic law.",
+    "The gravitational constant G was first measured by Cavendish's torsion balance experiment.",
+    "Real-world application: gravitation governs planetary motion, satellite launches and tidal patterns."
+  ],
+  "examFocus": [
+    "State and apply Newton's law of universal gravitation to find the force between two masses.",
+    "Derive expressions for acceleration due to gravity g and its variation with height, depth and latitude.",
+    "Solve problems on escape velocity, orbital velocity, time period and energy of satellites.",
+    "Explain Kepler's three laws of planetary motion and their connection with Newton's law.",
+    "Distinguish gravitational potential from gravitational potential energy and explain weightlessness in orbit.",
+    "Calculate gravitational force and acceleration using Newton's law and g = GM/R².",
+    "Derive and use expressions for g at a height, at a depth and at different latitudes.",
+    "Solve problems on escape velocity, orbital speed, time period and Kepler's third law."
+  ],
+  "vocabulary": [
+    {
+      "word": "universal gravitational constant G",
+      "meaning": "constant in Newton's law of gravitation; G = 6.67 × 10⁻¹¹ N m² kg⁻²"
+    },
+    {
+      "word": "acceleration due to gravity (g)",
+      "meaning": "acceleration of a freely falling body; about 9.8 m/s² at Earth's surface"
+    },
+    {
+      "word": "gravitational potential",
+      "meaning": "work done per unit mass to bring a test mass from infinity to a point"
+    },
+    {
+      "word": "gravitational potential energy",
+      "meaning": "energy of a mass due to its position in a gravitational field; U = −GMm/r"
+    },
+    {
+      "word": "escape velocity",
+      "meaning": "minimum speed needed to escape a planet's gravitational field; v = √(2gR)"
+    },
+    {
+      "word": "orbital velocity",
+      "meaning": "speed of a satellite in a circular orbit; v = √(GM/r)"
+    },
+    {
+      "word": "Kepler's laws",
+      "meaning": "three laws of planetary motion: elliptical orbits, equal areas in equal times, T² ∝ a³"
+    },
+    {
+      "word": "weightlessness",
+      "meaning": "state in orbit where satellite and observer are in free fall, so apparent weight is zero"
+    },
+    {
+      "word": "geostationary satellite",
+      "meaning": "a satellite in an equatorial orbit with a period of 24 hours, so it stays above one point on Earth"
+    },
+    {
+      "word": "semi-major axis",
+      "meaning": "half the longest diameter of an elliptical orbit; its size in Kepler's third law"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve gravitation problems using fundamental principles",
+    "Derive key results from first principles for gravitation",
+    "Identify and avoid common misconceptions in gravitation"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Gravitational field lines around a spherical mass",
+      "description": "Field lines point toward the mass and their density indicates field strength; g = GM/r².",
+      "labels": [
+        "mass M",
+        "distance r",
+        "gravitational field g",
+        "field line density"
+      ],
+      "image": "/visuals/physics/isc-11-gravitation-1.svg",
+      "imageAlt": "Figure: Gravitational field lines around a spherical mass"
+    },
+    {
+      "caption": "Figure: Satellite in circular orbit",
+      "description": "Orbital velocity v = √(GM/r); the balance of gravitational force and centripetal acceleration.",
+      "labels": [
+        "satellite",
+        "gravitational force F_g",
+        "centripetal force F_c",
+        "orbital velocity v"
+      ],
+      "image": "/visuals/physics/isc-11-gravitation-2.svg",
+      "imageAlt": "Figure: Satellite in circular orbit"
+    }
+  ]
+}

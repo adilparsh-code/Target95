@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-oscillations",
+  "title": "Oscillations",
+  "kind": "physics",
+  "tagline": "Simple harmonic motion and its characteristics",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Oscillations, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Oscillatory motion is motion that repeats itself. Simple harmonic motion (SHM) is the simplest type, where the restoring force is proportional to displacement. This chapter covers SHM, its equations, energy in SHM, the simple pendulum and damped/driven oscillations.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Oscillations"
+      },
+      {
+        "label": "Key topics",
+        "value": "SHM, amplitude, frequency, period, energy, simple pendulum"
+      },
+      {
+        "label": "Key formula",
+        "value": "ω = √(k/m); T = 2π/ω"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "shm",
+      "title": "Simple harmonic motion",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "SHM: motion where restoring force F = -kx (proportional to displacement).",
+            "Equation: x = A cos(ωt + φ).",
+            "Angular frequency: ω = √(k/m) = 2π/T.",
+            "Period: T = 2π/ω; frequency: f = 1/T.",
+            "Velocity: v = -Aω sin(ωt + φ); max velocity = Aω.",
+            "Acceleration: a = -ω²x; max acceleration = Aω²."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Simple harmonic motion is oscillatory motion in which the restoring force is directly proportional to displacement from the mean position and always points towards it: F = -kx. The displacement can be written as x = A cos(ωt + φ), where A is amplitude, ω is angular frequency and φ is phase. Velocity is maximum at the mean position and zero at the extremes. Acceleration is proportional to displacement and opposite to it, so a = -ω²x."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A particle moves as x = 0.05 cos(4πt) m. Find its amplitude, time period, maximum speed and maximum acceleration.",
+              "note": "A = 0.05 m, ω = 4π rad/s, T = 2π/ω = 0.50 s. v_max = Aω = 0.05 × 4π ≈ 0.63 m/s. a_max = Aω² = 0.05 × 16π² ≈ 7.9 m/s²."
+            },
+            {
+              "text": "At what point in SHM is the speed maximum, and at what point is the acceleration maximum?",
+              "note": "Speed is maximum at the mean position x = 0, where acceleration is zero. Acceleration is maximum at the extremes x = ±A, where speed is zero."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: SHM quantities at key positions",
+          "columns": [
+            "Position",
+            "Displacement",
+            "Velocity",
+            "Acceleration",
+            "Force"
+          ],
+          "rows": [
+            [
+              "Mean position",
+              "x = 0",
+              "Maximum, v = Aω",
+              "Zero",
+              "Zero"
+            ],
+            [
+              "Extreme position",
+              "x = ±A",
+              "Zero",
+              "Maximum, a = Aω²",
+              "Maximum, opposite to x"
+            ],
+            [
+              "General point",
+              "x",
+              "v = ω√(A² - x²)",
+              "a = -ω²x",
+              "F = -kx"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy-in-shm",
+      "title": "Energy in SHM",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Kinetic energy: K = ½mv² = ½mω²(A² - x²).",
+            "Potential energy: U = ½kx² = ½mω²x².",
+            "Total energy: E = ½kA² (constant).",
+            "At equilibrium (x=0): K is maximum, U is zero.",
+            "At extreme (x=±A): K is zero, U is maximum."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In SHM the total mechanical energy stays constant when damping is absent. Kinetic energy is maximum at the mean position and zero at the extremes. Potential energy is zero at the mean position and maximum at the extremes. As the particle moves between these points, energy changes repeatedly from kinetic to potential and back. The total energy is E = ½kA² = ½mω²A² and depends on the square of the amplitude."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A spring of constant 100 N/m oscillates with amplitude 0.10 m. Find the total energy and the kinetic energy at x = 0.05 m.",
+              "note": "E = ½kA² = ½ × 100 × 0.10² = 0.50 J. At x = 0.05 m, U = ½kx² = ½ × 100 × 0.05² = 0.125 J. So K = E - U = 0.375 J."
+            },
+            {
+              "text": "How does the total energy of a simple harmonic oscillator change if its amplitude is tripled?",
+              "note": "Total energy is proportional to A². Tripling the amplitude multiplies the energy by 3² = 9."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Energy in SHM",
+          "columns": [
+            "Quantity",
+            "Formula",
+            "Value at mean position",
+            "Value at extreme"
+          ],
+          "rows": [
+            [
+              "Kinetic energy K",
+              "½mω²(A² - x²)",
+              "Maximum, ½kA²",
+              "Zero"
+            ],
+            [
+              "Potential energy U",
+              "½mω²x²",
+              "Zero",
+              "Maximum, ½kA²"
+            ],
+            [
+              "Total energy E",
+              "½kA² = ½mω²A²",
+              "½kA²",
+              "½kA²"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pendulum",
+      "title": "Simple pendulum",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "A simple pendulum: a point mass on a massless string.",
+            "Period: T = 2π√(L/g).",
+            "Time period is independent of mass and amplitude (for small angles).",
+            "Seconds pendulum: T = 2 s; L = g/π² ≈ 1 m.",
+            "Physical pendulum: T = 2π√(I/mgh)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A simple pendulum consists of a small heavy bob on a light, inextensible string. For small angular displacements, the restoring force is proportional to displacement, so the motion is simple harmonic. Its time period is T = 2π√(L/g). The period does not depend on the mass of the bob or on the amplitude, as long as the amplitude is small. It increases with length and decreases where g is larger."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the length of a seconds pendulum, which has a time period of 2.0 s. Use g = 9.8 m/s².",
+              "note": "T = 2π√(L/g), so L = gT²/(4π²) = 9.8 × 4 / (4 × 9.87) ≈ 0.99 m. A seconds pendulum is about one metre long."
+            },
+            {
+              "text": "What happens to the period of a pendulum if it is taken to the Moon, where g is about one-sixth of Earth's value?",
+              "note": "T ∝ 1/√g. With g reduced to one-sixth, the period increases by a factor of √6 ≈ 2.45, so the pendulum swings more slowly."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Factors affecting the period of a simple pendulum",
+          "columns": [
+            "Change",
+            "Effect on T = 2π√(L/g)",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "Length L increases",
+              "Period increases",
+              "Longer path and smaller restoring acceleration"
+            ],
+            [
+              "Mass of bob increases",
+              "No change",
+              "Mass cancels in the restoring acceleration"
+            ],
+            [
+              "Amplitude increases slightly",
+              "Nearly no change",
+              "Small-angle approximation still holds"
+            ],
+            [
+              "g increases",
+              "Period decreases",
+              "Stronger restoring acceleration"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "damped-driven",
+      "title": "Damped and driven oscillations",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Damped oscillation: amplitude decreases due to friction/air resistance.",
+            "Types: underdamped, critically damped, overdamped.",
+            "Driven oscillation: external periodic force drives the system.",
+            "Resonance: when driving frequency equals natural frequency, amplitude is maximum.",
+            "Resonance can cause large amplitudes (bridges, buildings)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In real oscillators, friction and air resistance remove energy, so the amplitude decreases with time. This is damping. In underdamped motion the system still oscillates with steadily falling amplitude. In critically damped motion it returns to equilibrium as fast as possible without overshooting. In overdamped motion it returns slowly without oscillating. A driven oscillator is pushed by a periodic external force; when the driving frequency equals the natural frequency, the amplitude becomes very large. This is resonance."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A bridge begins to vibrate strongly when marching soldiers cross at a particular steady pace. Explain why.",
+              "note": "The regular steps act as a periodic driving force. If the step frequency comes close to a natural frequency of the bridge, resonance makes the amplitude large and can damage the structure. Soldiers are told to break step on bridges for this reason."
+            },
+            {
+              "text": "Why do vehicle shock absorbers use critical damping rather than no damping?",
+              "note": "Critical damping lets the body return to its rest position quickly without bouncing repeatedly. Without damping, bumps would make the vehicle oscillate for a long time."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Types of damping",
+          "columns": [
+            "Type",
+            "Behaviour",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Underdamped",
+              "Oscillates with amplitude decreasing slowly",
+              "A plucked guitar string"
+            ],
+            [
+              "Critically damped",
+              "Returns to rest quickly without overshoot",
+              "Well-designed door closer"
+            ],
+            [
+              "Overdamped",
+              "Returns to rest slowly without oscillation",
+              "A heavily oiled pendulum"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-oscillations-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is simple harmonic motion?",
+      "answer": "Motion where the restoring force is proportional to displacement and directed opposite to it: F = -kx.",
+      "explanation": "SHM requires a restoring force F = -kx, proportional to displacement and opposite in direction.",
+      "commonMistake": "Confusing any periodic motion with SHM.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-oscillations-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the time period of a simple pendulum?",
+      "answer": "T = 2π√(L/g), where L is the length and g is acceleration due to gravity.",
+      "explanation": "The period of a simple pendulum is T = 2π√(L/g), independent of mass and amplitude for small angles.",
+      "commonMistake": "Including mass in the formula.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-oscillations-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In SHM, at the equilibrium position:",
+      "options": [
+        "Kinetic energy is zero",
+        "Potential energy is maximum",
+        "Kinetic energy is maximum",
+        "Both energies are zero"
+      ],
+      "correctIndex": 2,
+      "answer": "Kinetic energy is maximum",
+      "explanation": "At equilibrium, displacement is zero, potential energy is minimum and kinetic energy is maximum.",
+      "commonMistake": "Thinking energy is zero at equilibrium.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-oscillations-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Resonance occurs when:",
+      "options": [
+        "Driving frequency is zero",
+        "Driving frequency equals natural frequency",
+        "Amplitude is zero",
+        "Damping is maximum"
+      ],
+      "correctIndex": 1,
+      "answer": "Driving frequency equals natural frequency",
+      "explanation": "Resonance occurs when the driving frequency matches the natural frequency, giving maximum amplitude.",
+      "commonMistake": "Confusing resonance with beats or damping.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-osc-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "In SHM, acceleration is:",
+      "answer": "Proportional to displacement and opposite in direction",
+      "explanation": "In SHM the restoring force is F = -kx, so acceleration a = F/m = -ω^2 x, proportional to displacement and opposite in direction.",
+      "commonMistake": "Thinking acceleration is constant.",
+      "origin": "practice",
+      "options": [
+        "Proportional to displacement and opposite in direction",
+        "Constant",
+        "Proportional to velocity",
+        "Zero at extremes"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-osc-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The time period of a simple pendulum depends on:",
+      "answer": "Length and g",
+      "explanation": "T = 2π√(l/g); mass cancels out.",
+      "commonMistake": "Thinking it depends on mass or amplitude.",
+      "origin": "practice",
+      "options": [
+        "Length and g",
+        "Mass and length",
+        "Amplitude and mass",
+        "Mass and g"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-osc-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "In SHM, the velocity is maximum at the ______ position.",
+      "answer": "equilibrium (mean)",
+      "explanation": "At x = 0, all energy is kinetic, so speed is maximum.",
+      "commonMistake": "Writing 'extreme'.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-osc-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Write the equation of SHM and define amplitude, angular frequency and phase.",
+      "answer": "x = A cos(ωt + φ). A is amplitude, ω = 2π/T is angular frequency, φ is initial phase.",
+      "explanation": "These three parameters fix the motion completely.",
+      "commonMistake": "Confusing ω with frequency f.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-osc-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Explain energy exchange in SHM.",
+      "answer": "Energy oscillates between kinetic and potential; total mechanical energy E = (1/2)kA^2 remains constant (no damping).",
+      "explanation": "At extremes energy is all potential; at mean position all kinetic.",
+      "commonMistake": "Forgetting total energy is constant.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-osc-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A particle in SHM has amplitude 0.1 m and period 2 s. Find its speed at x = 0.05 m.",
+      "answer": "0.272 m/s",
+      "explanation": "ω = 2π/2 = π rad/s. v = ω√(A^2 - x^2) = π√(0.01-0.0025) = 0.272 m/s.",
+      "commonMistake": "Using v = ωx instead of the correct relation.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-osc-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A simple pendulum has period 2 s on Earth. Find its period on the Moon (g_moon = g/6).",
+      "answer": "4.9 s",
+      "explanation": "T ∝ 1/√g, so T_moon = T_earth × √6 = 2√6 ≈ 4.9 s.",
+      "commonMistake": "Thinking period is independent of g.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-osc-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Derive the expression for the time period of a simple pendulum for small angles.",
+      "answer": "For small θ, restoring torque τ = -mgl sin θ ≈ -mgl θ. Using τ = I α with I = ml^2 gives α = -(g/l)θ, so ω = √(g/l) and T = 2π√(l/g).",
+      "explanation": "The small-angle approximation sin θ ≈ θ makes the motion simple harmonic.",
+      "commonMistake": "Using sin θ ≈ θ for large angles.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Simple harmonic motion (SHM): restoring force F = -kx, giving acceleration a = -ω²x where ω = √(k/m).",
+    "The time period of a mass-spring system: T = 2π√(m/k); for a simple pendulum: T = 2π√(L/g) (small angles).",
+    "Angular frequency ω = 2πf = 2π/T; displacement x = Acos(ωt + φ) where A is amplitude.",
+    "Velocity in SHM: v = ±ω√(A² - x²); maximum speed at equilibrium position v_max = ωA.",
+    "Energy in SHM: total energy E = ½kA² is constant, sharing between kinetic (K = ½mv²) and potential (U = ½kx²).",
+    "Damped oscillations: resistive force reduces amplitude exponentially; underdamped, critically damped, overdamped.",
+    "Forced oscillations and resonance: when driving frequency matches natural frequency, amplitude peaks.",
+    "Resonance applications: radios, bridges (Tacoma Narrows), and musical instruments.",
+    "The period of a simple pendulum is independent of amplitude (for small angles < 15°) and mass.",
+    "Real-world application: clocks, seismometers, building design in earthquake zones."
+  ],
+  "examFocus": [
+    "Define simple harmonic motion and show that acceleration is proportional to displacement and directed towards the mean position.",
+    "Derive and apply the time period formulas for a mass-spring system and a simple pendulum.",
+    "Solve problems using x = A cos(ωt + φ), velocity and acceleration in SHM.",
+    "Explain the interchange of kinetic and potential energy in SHM and calculate total energy.",
+    "Describe damped, forced and resonant oscillations with examples.",
+    "Write the equation of SHM and find amplitude, angular frequency, period and phase from it.",
+    "Use energy conservation in SHM to find speed and kinetic or potential energy at a position.",
+    "Explain damping types and resonance, and solve simple pendulum period problems."
+  ],
+  "vocabulary": [
+    {
+      "word": "simple harmonic motion",
+      "meaning": "oscillatory motion where restoring force F = −kx and acceleration a = −ω²x"
+    },
+    {
+      "word": "amplitude",
+      "meaning": "maximum displacement from the mean position"
+    },
+    {
+      "word": "time period",
+      "meaning": "time taken for one complete oscillation; T = 2π/ω"
+    },
+    {
+      "word": "angular frequency",
+      "meaning": "ω = 2πf = 2π/T; relates restoring force to displacement"
+    },
+    {
+      "word": "damping",
+      "meaning": "gradual decrease in amplitude of an oscillation due to resistive forces"
+    },
+    {
+      "word": "resonance",
+      "meaning": "large amplitude when the driving frequency equals the natural frequency"
+    },
+    {
+      "word": "simple pendulum",
+      "meaning": "mass on a string; period T = 2π√(L/g) for small angles"
+    },
+    {
+      "word": "restoring force",
+      "meaning": "force directed towards the mean position that keeps an oscillator moving"
+    },
+    {
+      "word": "phase",
+      "meaning": "the stage of an oscillating motion, given by the angle (ωt + φ) in the SHM equation"
+    },
+    {
+      "word": "natural frequency",
+      "meaning": "the frequency at which a system oscillates when no external driving force acts on it"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve oscillations problems using fundamental principles",
+    "Derive key results from first principles for oscillations",
+    "Identify and avoid common misconceptions in oscillations"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Simple harmonic motion displacement-time graph",
+      "description": "Cosine wave x = A cos(ωt); amplitude A, angular frequency ω = 2π/T, period T.",
+      "labels": [
+        "displacement x",
+        "amplitude A",
+        "time t",
+        "angular frequency ω",
+        "period T"
+      ],
+      "image": "/visuals/physics/isc-11-oscillations-1.svg",
+      "imageAlt": "Figure: Simple harmonic motion displacement-time graph"
+    },
+    {
+      "caption": "Figure: Energy in SHM: kinetic vs potential",
+      "description": "Kinetic energy K = ½mv² maximum at equilibrium; potential U = ½kx² maximum at extremes; total E constant.",
+      "labels": [
+        "total energy E (constant)",
+        "kinetic energy K",
+        "potential energy U",
+        "position x (zero at equilibrium)"
+      ],
+      "image": "/visuals/physics/isc-11-oscillations-2.svg",
+      "imageAlt": "Figure: Energy in SHM: kinetic vs potential"
+    }
+  ]
+}

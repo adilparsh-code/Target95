@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-work-energy",
+  "title": "Work, Energy and Power",
+  "kind": "physics",
+  "tagline": "Work, kinetic and potential energy, conservation of energy and power",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Work, Energy and Power, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Work, energy and power are central concepts in mechanics. Work is the transfer of energy by a force. Energy exists in many forms (kinetic, potential, etc.) and can be converted between them. Power is the rate of doing work. This chapter covers all three concepts and the work-energy theorem.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Work, Energy and Power"
+      },
+      {
+        "label": "Key topics",
+        "value": "Work, kinetic energy, potential energy, conservation of energy, power"
+      },
+      {
+        "label": "Key formula",
+        "value": "Work-energy theorem: W = ΔK"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "work",
+      "title": "Work",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Work: W = F·s·cos θ, where θ is the angle between force and displacement.",
+            "Work is zero if force is perpendicular to displacement.",
+            "Work is negative if force opposes displacement.",
+            "Work done by a variable force: W = ∫F dx.",
+            "Work is a scalar quantity (can be positive or negative)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Work is done when a force moves a body through a displacement. Only the component of force along the displacement does work, so W = Fs cos θ. Work is positive when the force has a component along the motion, zero when it is perpendicular to the motion, and negative when it opposes the motion. Work is a scalar measured in joules, even though it can be positive or negative."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A force of 50 N pulls a box 10 m along the floor at 60° to the horizontal. Find the work done.",
+              "note": "W = Fs cos θ = 50 × 10 × cos 60° = 500 × 0.5 = 250 J. Only the horizontal component, 25 N, does work."
+            },
+            {
+              "text": "A porter carries a bag horizontally at constant speed. How much work does he do against gravity?",
+              "note": "The upward force is perpendicular to the horizontal displacement, so cos 90° = 0 and the work done against gravity is zero."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Sign of work done",
+          "columns": [
+            "Angle between force and displacement",
+            "Sign of work",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Less than 90°",
+              "Positive",
+              "Pulling a cart forward"
+            ],
+            [
+              "Exactly 90°",
+              "Zero",
+              "Carrying a bag horizontally"
+            ],
+            [
+              "Greater than 90°",
+              "Negative",
+              "Friction stopping a sliding box"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "title": "Kinetic and potential energy",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Kinetic energy: K = ½mv².",
+            "Gravitational potential energy: U = mgh.",
+            "Elastic potential energy: U = ½kx² (spring).",
+            "Mechanical energy: E = K + U.",
+            "Conservative forces: work is path-independent; non-conservative (friction) dissipates energy."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Kinetic energy is the energy a body has because of its motion, K = ½mv². Gravitational potential energy near Earth's surface is U = mgh, measured from a chosen reference level. Elastic potential energy in a stretched spring is U = ½kx². Mechanical energy is the sum K + U. For conservative forces, mechanical energy stays constant; friction and air resistance transfer energy to heat and sound."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the kinetic energy of a 2 kg ball moving at 5 m/s.",
+              "note": "K = ½mv² = ½ × 2 × 25 = 25 J."
+            },
+            {
+              "text": "A spring of stiffness 200 N/m is stretched by 0.10 m. Find the elastic potential energy stored.",
+              "note": "U = ½kx² = ½ × 200 × (0.10)² = 1.0 J."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Forms of mechanical energy",
+          "columns": [
+            "Form",
+            "Formula",
+            "Depends on"
+          ],
+          "rows": [
+            [
+              "Kinetic energy",
+              "K = ½mv²",
+              "Mass and speed"
+            ],
+            [
+              "Gravitational potential energy",
+              "U = mgh",
+              "Mass, height and g"
+            ],
+            [
+              "Elastic potential energy",
+              "U = ½kx²",
+              "Spring constant and extension"
+            ],
+            [
+              "Mechanical energy",
+              "E = K + U",
+              "Sum of kinetic and potential energy"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "work-energy-theorem",
+      "title": "Work-energy theorem",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Net work done on a body equals its change in kinetic energy: W_net = ΔK.",
+            "This applies to any net force, including non-conservative ones.",
+            "Conservation of mechanical energy: K + U = constant (if only conservative forces act)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The work-energy theorem states that the net work done on a body equals its change in kinetic energy: W_net = K_final - K_initial. It holds for any net force, including friction. When only conservative forces act, the same result gives conservation of mechanical energy. When friction acts, the work done by friction is negative and reduces the mechanical energy."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A 2 kg block sliding at 10 m/s is brought to rest by friction in 20 m. Find the friction force.",
+              "note": "Initial K = ½ × 2 × 10² = 100 J, final K = 0. Net work = -100 J. Since W = -f s, f = 100/20 = 5 N."
+            },
+            {
+              "text": "A 1 kg ball falls from 5 m. Find its speed just before it hits the ground. Ignore air resistance.",
+              "note": "Loss in potential energy = mgh = 1 × 10 × 5 = 50 J. This becomes kinetic energy: ½mv² = 50, so v² = 100 and v = 10 m/s."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Power: P = W/t = rate of doing work.",
+            "Instantaneous power: P = F·v.",
+            "Unit: watt (W) = joule/second.",
+            "Efficiency: η = (useful output)/(total input) × 100%."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Power is the rate of doing work or transferring energy, P = W/t. Its SI unit is the watt, where 1 W = 1 J/s. Instantaneous power can be written as P = Fv cos θ when a constant force acts on a body moving with velocity v. Efficiency compares useful output power with total input power, so it is always less than 100% in real machines because some energy is lost as heat."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A motor lifts a 500 N load through 10 m in 20 s. Find its useful output power.",
+              "note": "Work = Fs = 500 × 10 = 5000 J. Power = 5000/20 = 250 W."
+            },
+            {
+              "text": "A machine receives 2000 W and delivers 1500 W of useful power. Find its efficiency.",
+              "note": "Efficiency = (1500/2000) × 100% = 75%. The remaining 500 W is lost mainly as heat and sound."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "collisions",
+      "title": "Collisions and energy",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Elastic collision: kinetic energy conserved.",
+            "Inelastic collision: kinetic energy not conserved (converted to heat/sound).",
+            "Perfectly inelastic: bodies stick together; maximum kinetic energy lost.",
+            "Momentum is conserved in all collisions (isolated system)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In every collision of an isolated system, total linear momentum is conserved. Kinetic energy is conserved only in elastic collisions. In an inelastic collision some kinetic energy changes into heat, sound or deformation. In a perfectly inelastic collision the bodies stick together, and the kinetic energy loss is maximum for the given initial state."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A 2 kg ball moving at 6 m/s hits a stationary 4 kg ball and they stick together. Find the common velocity and the kinetic energy lost.",
+              "note": "Momentum before = 12 kg m/s; after = 6v, so v = 2 m/s. Initial K = ½ × 2 × 36 = 36 J. Final K = ½ × 6 × 4 = 12 J. Energy lost = 24 J."
+            },
+            {
+              "text": "Two equal balls collide head-on elastically with equal speeds. What happens?",
+              "note": "They exchange velocities. After the collision each ball moves with the velocity that the other had before, so both momentum and kinetic energy are conserved."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Energy and momentum in collisions",
+          "columns": [
+            "Collision type",
+            "Momentum",
+            "Kinetic energy",
+            "Outcome"
+          ],
+          "rows": [
+            [
+              "Elastic",
+              "Conserved",
+              "Conserved",
+              "Bodies bounce apart"
+            ],
+            [
+              "Inelastic",
+              "Conserved",
+              "Some lost",
+              "Bodies may deform or heat up"
+            ],
+            [
+              "Perfectly inelastic",
+              "Conserved",
+              "Maximum loss",
+              "Bodies stick together"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-work-energy-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "State the work-energy theorem.",
+      "answer": "The net work done on a body equals its change in kinetic energy: W_net = ΔK.",
+      "explanation": "Net work done on a body equals its change in kinetic energy.",
+      "commonMistake": "Equating work with force or energy alone.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-work-energy-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "When is work done by a force zero?",
+      "answer": "When the force is perpendicular to the displacement, or when there is no displacement.",
+      "explanation": "Work W = F·s·cosθ; if θ = 90° or s = 0, work is zero.",
+      "commonMistake": "Thinking force alone guarantees work.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-work-energy-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In which type of collision is kinetic energy conserved?",
+      "options": [
+        "Inelastic",
+        "Perfectly inelastic",
+        "Elastic",
+        "All collisions"
+      ],
+      "correctIndex": 2,
+      "answer": "Elastic",
+      "explanation": "Only in elastic collisions is kinetic energy conserved; momentum is conserved in all collisions.",
+      "commonMistake": "Assuming kinetic energy is conserved in inelastic collisions.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-work-energy-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The SI unit of power is:",
+      "options": [
+        "Joule",
+        "Newton",
+        "Watt",
+        "Pascal"
+      ],
+      "correctIndex": 2,
+      "answer": "Watt",
+      "explanation": "Power is the rate of doing work; SI unit is the watt (W = J/s).",
+      "commonMistake": "Confusing watt with joule or newton.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-wep-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Work done by a force is zero when:",
+      "answer": "Force is perpendicular to displacement",
+      "explanation": "W = F s cos θ; if θ = 90°, cos 90° = 0.",
+      "commonMistake": "Thinking work is zero only when force is zero.",
+      "origin": "practice",
+      "options": [
+        "Force is perpendicular to displacement",
+        "Force is parallel to displacement",
+        "Displacement is zero",
+        "Force is zero"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-wep-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The work-energy theorem states that:",
+      "answer": "Net work done equals change in kinetic energy",
+      "explanation": "W_net = ΔK = (1/2)mv^2 - (1/2)mu^2.",
+      "commonMistake": "Confusing it with conservation of energy.",
+      "origin": "practice",
+      "options": [
+        "Net work done equals change in kinetic energy",
+        "Total energy is conserved",
+        "Work done by gravity is zero",
+        "Potential energy is constant"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-wep-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Power is the rate of doing ______.",
+      "answer": "work",
+      "explanation": "Power = work/time, measured in watts.",
+      "commonMistake": "Writing 'energy' instead of work.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-wep-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Define kinetic energy and potential energy with examples.",
+      "answer": "Kinetic energy is energy of motion, K = (1/2)mv^2 (e.g. a moving car). Potential energy is stored energy due to position, U = mgh (e.g. a raised weight).",
+      "explanation": "KE depends on speed; PE depends on position in a field.",
+      "commonMistake": "Mixing up the formulas.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-wep-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State the law of conservation of mechanical energy.",
+      "answer": "In the absence of non-conservative forces, the total mechanical energy (K + U) of a system remains constant.",
+      "explanation": "Energy converts between kinetic and potential forms without loss.",
+      "commonMistake": "Ignoring the condition of no friction.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-wep-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A 2 kg body moving at 3 m/s compresses a spring of constant 100 N/m. Find the maximum compression.",
+      "answer": "0.424 m",
+      "explanation": "(1/2)mv^2 = (1/2)kx^2 => x = v√(m/k) = 3√(2/100) = 0.424 m.",
+      "commonMistake": "Equating mv^2 to kx instead of (1/2) terms.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-wep-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A motor of power 2 kW lifts a 200 kg mass vertically. Find the speed of lifting (g = 10 m/s^2).",
+      "answer": "1 m/s",
+      "explanation": "P = F v = mg v => v = P/(mg) = 2000/(200*10) = 1 m/s.",
+      "commonMistake": "Using P = mgh/t without solving for v.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-wep-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain the difference between elastic and inelastic collisions, with examples.",
+      "answer": "In an elastic collision both momentum and kinetic energy are conserved (e.g. gas molecules). In an inelastic collision only momentum is conserved; kinetic energy is lost to heat/deformation (e.g. a car crash).",
+      "explanation": "The key distinction is whether kinetic energy is conserved.",
+      "commonMistake": "Assuming all collisions conserve kinetic energy.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Work done by a constant force: W = F·d·cosθ = Fd cosθ where θ is the angle between force and displacement vectors.",
+    "Work done by a variable force: W = ∫F·dr; the area under a force-displacement graph gives work.",
+    "Kinetic energy: K = ½mv²; work-energy theorem: W_net = ΔK = K_final - K_initial.",
+    "Potential energy near Earth: U = mgh; gravitational potential energy general form: U = -GMm/r.",
+    "Conservative forces: work done is path-independent; potential energy can be defined (gravity, electrostatic).",
+    "Non-conservative forces: friction, air resistance dissipate mechanical energy as heat.",
+    "Conservation of mechanical energy: E = K + U = constant when only conservative forces act.",
+    "Power: P = F·v = dW/dt; instantaneous power is dot product of force and velocity.",
+    "Efficiency: η = useful output energy / total input energy × 100%; always < 100% due to energy losses.",
+    "Real-world application: vehicle braking, roller coasters, renewable energy systems and industrial machinery."
+  ],
+  "examFocus": [
+    "Calculate work done by constant and variable forces, including graphical methods.",
+    "Apply the work-energy theorem to find changes in kinetic energy.",
+    "Distinguish conservative and non-conservative forces and use conservation of mechanical energy.",
+    "Solve problems involving elastic and inelastic collisions in one dimension.",
+    "Calculate power and efficiency in mechanical systems.",
+    "Calculate work done by a force at an angle and decide whether the work is positive, zero or negative.",
+    "Apply the work-energy theorem and conservation of mechanical energy to motion problems.",
+    "Use momentum conservation and energy loss to analyse elastic and inelastic collisions."
+  ],
+  "vocabulary": [
+    {
+      "word": "work",
+      "meaning": "transfer of energy when a force moves a body; W = Fd cosθ"
+    },
+    {
+      "word": "kinetic energy",
+      "meaning": "energy due to motion; K = ½mv²"
+    },
+    {
+      "word": "potential energy",
+      "meaning": "energy stored due to position or configuration; U = mgh near Earth"
+    },
+    {
+      "word": "work-energy theorem",
+      "meaning": "net work done on a body equals its change in kinetic energy"
+    },
+    {
+      "word": "conservative force",
+      "meaning": "force whose work is path-independent, such as gravity"
+    },
+    {
+      "word": "power",
+      "meaning": "rate of doing work; P = dW/dt = F·v"
+    },
+    {
+      "word": "efficiency",
+      "meaning": "ratio of useful output energy to total input energy, expressed as a percentage"
+    },
+    {
+      "word": "elastic collision",
+      "meaning": "collision in which total kinetic energy is conserved"
+    },
+    {
+      "word": "mechanical energy",
+      "meaning": "the sum of kinetic energy and potential energy of a body or system"
+    },
+    {
+      "word": "perfectly inelastic collision",
+      "meaning": "a collision in which the bodies stick together after impact and move with a common velocity"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve work-energy problems using fundamental principles",
+    "Derive key results from first principles for work-energy",
+    "Identify and avoid common misconceptions in work-energy"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Work done by a variable force",
+      "description": "Force-displacement graph; work = area under the curve F vs x; positive when force and displacement are in same direction.",
+      "labels": [
+        "force F(x)",
+        "displacement x",
+        "work = area under F-x curve",
+        "positive work",
+        "negative work"
+      ],
+      "image": "/visuals/physics/isc-11-work-energy-and-power-1.svg",
+      "imageAlt": "Figure: Work done by a variable force"
+    },
+    {
+      "caption": "Figure: Conservation of mechanical energy",
+      "description": "Total energy E = K + U constant; at height h: U = mgh max, K = 0; at bottom: K max, U = 0.",
+      "labels": [
+        "height h",
+        "potential energy U = mgh",
+        "kinetic energy K = ½mv²",
+        "total energy E constant",
+        "velocity v at bottom"
+      ],
+      "image": "/visuals/physics/isc-11-work-energy-and-power-2.svg",
+      "imageAlt": "Figure: Conservation of mechanical energy"
+    }
+  ]
+}

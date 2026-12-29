@@ -1,0 +1,424 @@
+A: The direction cosines of the line are cos α, cos β and cos γ, so cos²α + cos²β + cos²γ = 1. Replacing each cosine squared by 1 − sin² of the same angle gives (1 − sin²α) + (1 − sin²β) + (1 − sin²γ) = 1, that is 3 − (sin²α + sin²β + sin²γ) = 1. Hence sin²α + sin²β + sin²γ = 2.
+
+P: Show that the line r = (2i − j + k) + λ(i − k) is parallel to the plane r·(2i − j + 2k) = 3, and find the distance between the line and the plane.
+A: The direction of the line is b = i − k and the normal of the plane is n = 2i − j + 2k. Their dot product is (1)(2) + (0)(−1) + (−1)(2) = 0, so the line is parallel to the plane. To find the distance, take the point (2, −1, 1) on the line and apply the point-to-plane formula: |2(2) − (−1) + 2(1) − 3|/√(4 + 1 + 4) = |4 + 1 + 2 − 3|/3 = 4/3. Since every point of the line is at the same distance from a plane parallel to it, the distance between the line and the plane is 4/3 units.
+
+P: A firm produces two products, A and B. Each unit of A requires 1 hour on machine M₁ and 3 hours on machine M₂, and each unit of B requires 2 hours on M₁ and 1 hour on M₂. Machine M₁ is available for at most 12 hours and M₂ for at most 15 hours. The profit is ₹40 per unit of A and ₹30 per unit of B. Formulate the problem and determine the number of units of each product that maximises the profit.
+A: Let x units of A and y units of B be produced. Maximise Z = 40x + 30y subject to x + 2y ≤ 12, 3x + y ≤ 15, x ≥ 0, y ≥ 0. The corner points are (0, 0), (5, 0), (18/5, 21/5) and (0, 6). The values of Z are 0, 200, 270 and 180. Hence the maximum profit is ₹270 at x = 18/5 and y = 21/5. If only whole units are allowed, the feasible integer points near this vertex must be checked separately; (3, 4) gives Z = 240 and (4, 3) is not feasible because 4 + 6 > 12.
+
+P: Minimise Z = 5x + 7y subject to 2x + y ≥ 8, x + 2y ≥ 10, x ≥ 0, y ≥ 0.
+A: The feasible region is unbounded with corner points (10, 0), (2, 4) and (0, 8). The values of Z at these points are 50, 38 and 56. The smallest corner value is 38 at (2, 4). Because Z = 5x + 7y increases without bound as x or y grows in the open direction of this region, 38 is the overall minimum and there is no maximum. (Equivalently, the open half-plane 5x + 7y < 38 does not meet the feasible region, since the objective level can be decreased only by moving towards the origin, where the constraints fail.)
+
+P: Maximise Z = x + y subject to x + 2y ≤ 10, 2x + y ≤ 12, x − y ≤ 2, x ≥ 0, y ≥ 0.
+A: The corner points of the feasible region are (0, 0), (2, 0), (16/3, 4/3), (14/3, 8/3) and (0, 5). The values of Z = x + y at these points are 0, 2, 20/3, 22/3 and 5. The greatest value is 22/3, attained at (14/3, 8/3), which is the intersection of 2x + y = 12 and x + 2y = 10. This point satisfies all three non-trivial constraints: 28/3 + 8/3 = 12, 14/3 + 16/3 = 10 and x − y = 14/3 − 8/3 = 2 ≤ 2. Therefore the maximum value of Z is 22/3 at (14/3, 8/3).
+
+P: A diet planner must supply at least 8 units of vitamin A and 10 units of vitamin B. Food X provides 2 units of A and 2 units of B per kilogram at a cost of ₹30 per kg, and food Y provides 1 unit of A and 2 units of B per kilogram at a cost of ₹20 per kg. Formulate the problem to minimise cost and find the minimum cost.
+A: Let x kg of X and y kg of Y be used. Minimise Z = 30x + 20y subject to 2x + y ≥ 8 (vitamin A), 2x + 2y ≥ 10 which simplifies to x + y ≥ 5 (vitamin B), and x ≥ 0, y ≥ 0. The feasible region is unbounded with corner points (5, 0), (3, 2) and (0, 8). The costs are 150, 130 and 160. Since Z increases without bound in the open direction of this region, the minimum cost is ₹130 at 3 kg of X and 2 kg of Y.
+
+P: Solve graphically and state the nature of the solution: maximise Z = 3x + 2y subject to x + y ≤ 4, x + y ≥ 6, x ≥ 0, y ≥ 0.
+A: The constraint x + y ≤ 4 requires every feasible point to lie on or below the line x + y = 4, while x + y ≥ 6 requires every feasible point to lie on or above the line x + y = 6. Since a point cannot satisfy y ≤ 4 − x and y ≥ 6 − x at the same time, the two half-planes have no common point. The feasible region is empty, so the problem is infeasible and there is no maximum value of Z.
+
+P: A manufacturer makes two models of lamps, standard and deluxe. Each standard lamp needs 2 hours of assembly and 1 hour of finishing, and each deluxe lamp needs 1 hour of assembly and 2 hours of finishing. There are 100 assembly hours and 80 finishing hours available. The profit is ₹150 on a standard lamp and ₹100 on a deluxe lamp. Determine the production plan that maximises profit and state the maximum profit. If the profit on a deluxe lamp rises to ₹150, describe how the optimal solution changes.
+A: Let x standard and y deluxe lamps be made. The constraints are 2x + y ≤ 100, x + 2y ≤ 80, x ≥ 0, y ≥ 0. For Z = 150x + 100y, the corner points are (0, 0), (50, 0), (40, 20) and (0, 40), with Z values 0, 7500, 8000 and 4000, so the maximum profit is ₹8000 at (40, 20). If the profit on a deluxe lamp becomes ₹150, the objective is Z = 150x + 150y. The values at the same corner points are 0, 7500, 9000 and 6000, so the maximum is now ₹9000 at (40, 20). The optimal point is unchanged here because (40, 20) still gives the largest total of 150(x + y), but in general a change in coefficients can move the optimum to a different vertex or create multiple optimal solutions along an edge.
+
+P: Maximise Z = 2x + 4y subject to x + 2y ≤ 5, x + y ≤ 4, x ≥ 0, y ≥ 0. Show that the problem has multiple optimal solutions and describe them.
+A: The corner points of the feasible region are (0, 0), (4, 0), (3, 1) and (0, 5/2). The values of Z = 2x + 4y are 0, 8, 10 and 10. The maximum value 10 occurs at (3, 1) and at (0, 5/2). These two points are adjacent vertices joined by the boundary line x + 2y = 5, and on that entire edge Z = 2x + 4y = 2(x + 2y) = 10. Therefore every point on the segment joining (3, 1) and (0, 5/2) that lies in the feasible region is an optimal solution, and the maximum value of Z is 10.
+
+P: Bag I contains 3 white and 4 black balls, and Bag II contains 4 white and 5 black balls. One bag is chosen at random and a ball is drawn from it. Find the probability that the ball drawn is white.
+A: Let E₁ be the event that Bag I is chosen and E₂ that Bag II is chosen, so P(E₁) = P(E₂) = 1/2. The probability of drawing a white ball from Bag I is P(W|E₁) = 3/7, and from Bag II is P(W|E₂) = 4/9. By the theorem of total probability, P(W) = P(E₁)P(W|E₁) + P(E₂)P(W|E₂) = (1/2)(3/7) + (1/2)(4/9) = 3/14 + 2/9 = (27 + 28)/126 = 55/126.
+
+P: A fair coin is tossed three times. Let X be the number of heads obtained. Find the probability distribution of X and hence find its mean.
+A: The sample space has 2³ = 8 equally likely outcomes. The number of heads is 0 in 1 outcome (TTT), 1 in 3 outcomes, 2 in 3 outcomes and 3 in 1 outcome (HHH). Therefore the distribution is P(X=0)=1/8, P(X=1)=3/8, P(X=2)=3/8 and P(X=3)=1/8. The probabilities add to 1. The mean is E(X)=0×(1/8)+1×(3/8)+2×(3/8)+3×(1/8)=(0 + 3 + 6 + 3)/8 = 12/8 = 3/2.
+
+P: There are three identical boxes. Box I contains 2 gold and 3 silver coins, Box II contains 3 gold and 2 silver coins, and Box III contains 4 gold and 1 silver coin. A box is chosen at random and a coin drawn from it is found to be gold. Find the probability that it was drawn from Box III.
+A: Let E₁, E₂ and E₃ denote choosing Box I, II and III, so P(E₁)=P(E₂)=P(E₃)=1/3. The probabilities of drawing a gold coin are P(G|E₁)=2/5, P(G|E₂)=3/5 and P(G|E₃)=4/5. By total probability, P(G)=(1/3)(2/5)+(1/3)(3/5)+(1/3)(4/5)=(2+3+4)/15=9/15=3/5. By Bayes' theorem, P(E₃|G)=[(1/3)(4/5)]/(3/5)=(4/15)/(3/5)=4/9.
+
+P: A speaks the truth in 70% of cases and B in 80% of cases. In what percentage of cases are they likely to contradict each other in stating the same fact?
+A: Let T_A and T_B be the events that A and B speak the truth. Assuming their statements are independent, P(T_A)=0.7, P(T_A′)=0.3, P(T_B)=0.8 and P(T_B′)=0.2. They contradict each other when one speaks the truth and the other does not: P(contradiction)=P(T_A ∩ T_B′)+P(T_A′ ∩ T_B)=0.7×0.2 + 0.3×0.8 = 0.14 + 0.24 = 0.38. Therefore they contradict each other in 38% of cases.
+
+P: In a college, 60% of the students are boys and 40% are girls. It is known that 5% of boys and 10% of girls wear spectacles. A student is selected at random and is found to wear spectacles. Find the probability that the student is a girl.
+A: Let B be the event that the student is a boy, G that the student is a girl, and S that the student wears spectacles. Then P(B)=0.60, P(G)=0.40, P(S|B)=0.05 and P(S|G)=0.10. By total probability, P(S)=P(B)P(S|B)+P(G)P(S|G)=0.60×0.05 + 0.40×0.10 = 0.03 + 0.04 = 0.07. By Bayes' theorem, P(G|S)=P(G)P(S|G)/P(S)=0.04/0.07 = 4/7.
+
+P: A random variable X has the following probability distribution: P(X=0)=1/6, P(X=1)=1/2, P(X=2)=3/10 and P(X=3)=1/30. Verify that this is a valid probability distribution and find the mean of X.
+A: Each probability is non-negative. Their sum is 1/6 + 1/2 + 3/10 + 1/30 = (5 + 15 + 9 + 1)/30 = 30/30 = 1, so the distribution is valid. The mean is E(X)=0×(1/6)+1×(1/2)+2×(3/10)+3×(1/30)=0 + 1/2 + 3/5 + 1/10 = (5 + 6 + 1)/10 = 12/10 = 6/5.
+
+P: A purse contains 2 silver and 4 copper coins. A second purse contains 4 silver and 3 copper coins. If a coin is drawn at random from one of the two purses, find the probability that it is a silver coin. If the coin drawn is silver, find the probability that it came from the second purse.
+A: Let E₁ and E₂ be the events that the coin is drawn from the first and second purse respectively, so P(E₁)=P(E₂)=1/2. Let S be drawing a silver coin. Then P(S|E₁)=2/6=1/3 and P(S|E₂)=4/7. By the theorem of total probability, P(S)=P(E₁)P(S|E₁)+P(E₂)P(S|E₂)=(1/2)(1/3)+(1/2)(4/7)=1/6 + 2/7=(7 + 12)/42=19/42. By Bayes' theorem, P(E₂|S)=P(E₂)P(S|E₂)/P(S)=(2/7)/(19/42)=(2/7)×(42/19)=12/19.
+
+P: A trader buys goods of taxable value 15000 rupees from another state at 18 per cent and sells them intra-state for a taxable value of 18000 rupees. Find the net GST payable.
+A: 540 rupees
+
+P: A list price of 12000 rupees carries a trade discount of 25 per cent and GST at 12 per cent. A cash discount of 10 per cent on the invoice is allowed for prompt payment. Find the transaction value, the GST, the invoice amount and the net amount paid.
+A: Transaction value 9000 rupees, GST 1080 rupees, invoice 10080 rupees, net paid 9072 rupees
+
+P: Explain why, in a supply chain ending in a consumer, the total GST collected equals the tax on the final sale alone.
+A: Each stage's output tax becomes the next stage's input tax credit, so all intermediate amounts cancel and only the last stage, which has no credit to claim, pays the government.
+
+P: A shopkeeper buys an article for 2400 rupees, marks it up by 25 per cent and then allows a discount of 10 per cent on the marked price. Find the profit before tax, the profit percentage, and the invoice amount when GST is charged at 12 per cent on the selling price.
+A: Profit 300 rupees, profit 12.5 per cent, invoice 3024 rupees
+
+P: A price of 5880 rupees is inclusive of GST at 20 per cent. Find the taxable value, the GST, and the central and state shares if the supply is intra-state, then verify your answer.
+A: Taxable value 4900 rupees, GST 980 rupees, CGST 490 rupees and SGST 490 rupees
+
+P: A wholesaler sells to a retailer for a taxable value of 7000 rupees at 18 per cent, and the retailer sells to a consumer for 10620 rupees inclusive of tax. Verify that the retailer's net GST payable is 360 rupees.
+A: The retailer's taxable value is 9000 rupees, its output tax is 1620 rupees, and 1620 minus the credit of 1260 gives 360 rupees
+
+P: State the two taxes charged on an intra-state supply and give their rates when the GST rate is 18 per cent.
+A: CGST at 9 per cent and SGST at 9 per cent
+
+P: A depositor pays 500 rupees every month for 24 months at 8 per cent per annum. Find the interest and the maturity value, showing each step.
+A: Interest = 1000 rupees and maturity value = 13000 rupees
+
+P: A recurring deposit of 12 months at 10 per cent per annum matures at 15180 rupees. Find the monthly instalment and verify your answer.
+A: 1200 rupees
+
+P: An instalment of 1000 rupees at 8 per cent per annum matures at 15800 rupees. Find the number of months for which the account was held, and verify by substitution.
+A: 15 months
+
+P: A fixed deposit of 24000 rupees is placed for one year at 8 per cent per annum, while a recurring deposit of 2000 rupees per month is held for twelve months at the same rate. Find the interest earned by each and explain the difference.
+A: Fixed deposit earns 1920 rupees and recurring deposit earns 1040 rupees, a difference of 880 rupees
+
+P: Find the maturity value of a recurring deposit of 1000 rupees per month for 18 months at 6 per cent per annum, and confirm the interest by summing the holding periods directly.
+A: 18855 rupees
+
+P: Two accounts each receive 24000 rupees in total at 8 per cent per annum: one as a 12 month recurring deposit of 2000 rupees per month, the other as a lump sum fixed deposit for twelve months. Find the maturity value of each and comment on the average amount held with the bank.
+A: Recurring deposit matures at 25040 rupees and fixed deposit at 25920 rupees
+
+P: A recurring deposit of 800 rupees per month at 6 per cent per annum gives a maturity value of 12480 rupees. Find the term in months, and explain how you know your answer is the correct root.
+A: The term is 15 months
+
+P: A man invests 11520 rupees in 10 rupee shares quoted at 12 rupees paying 15 per cent dividend. Find the number of shares, his annual income and his yield.
+A: 960 shares, income 1440 rupees, yield 12.5 per cent
+
+P: Find the yield on 100 rupee shares bought at 80 rupees and paying 10 per cent dividend, and compare it with the yield on 100 rupee shares bought at 120 rupees paying 15 per cent.
+A: Both yield 12.5 per cent, so the two investments are equally attractive on income grounds
+
+P: A man invests 1720 rupees, partly in 10 rupee shares quoted at 12 rupees paying 12 per cent, and partly in 20 rupee shares quoted at 25 rupees paying 9 per cent. If the incomes from the two investments are equal, find the amount invested in each.
+A: 720 rupees in the first and 1000 rupees in the second
+
+P: Compare the yields of three shares: A, of nominal value 100 rupees at a market value of 125 rupees paying 15 per cent; B, of nominal value 100 rupees at a market value of 100 rupees paying 10 per cent; and C, of nominal value 50 rupees at a market value of 40 rupees paying 12 per cent. Rank them and state which is the best investment.
+A: C yields 15 per cent, A yields 12 per cent, B yields 10 per cent; C is the best investment
+
+P: A man invests 48000 rupees in 50 rupee shares quoted at 60 rupees paying 15 per cent dividend. Find his annual income and his yield.
+A: Annual income 6000 rupees and yield 12.5 per cent
+
+P: A man buys 400 shares of nominal value 25 rupees each at 20 rupees each, the shares paying 15 per cent dividend. Find his total annual income, his yield, and the market value at which he would have had to buy the same shares to obtain a yield of exactly 10 per cent.
+A: Income 1500 rupees, yield 18.75 per cent, required market value 37.5 rupees
+
+P: An investor wants an annual income of 2100 rupees from 100 rupee shares quoted at 120 rupees paying 14 per cent dividend. How much capital is required, and what yield does it give?
+A: Capital 18000 rupees, yield 11.666... per cent, that is 11 and 2 over 3 per cent
+
+P: Solve the compound inequation -3 < 2x + 1 <= 7, give the answer in set notation, and state its integer solutions.
+A: All real x with -2 < x <= 3; integer solutions -1, 0, 1, 2, 3
+
+P: Solve -12 < -4x <= 8 and justify each step.
+A: All real x with -2 <= x < 3
+
+P: Find all integers x satisfying both x/2 - 3 < 2 and x > 0, and state how many there are.
+A: The integers 1 through 9, nine in all
+
+P: Solve -6 <= 3x - 9 < 3, write the solution in set notation, and draw an accurate description of its representation on a number line.
+A: All real x with 1 <= x < 4; solid dot at 1, hollow dot at 4, segment between
+
+P: The breadth of a rectangle must be positive and its perimeter must be at most 60 cm, given a length of 8 cm. Form an inequation, solve it, and state the number of whole-number values the breadth can take in centimetres.
+A: 0 < b <= 22, giving 22 whole-number values
+
+P: Solve 4x + 9 >= 5 and 3x - 1 < 8 separately, then find the set of integers satisfying both, and draw the overlapping region.
+A: First gives x >= -1, second gives x < 3, so the common integers are -1, 0, 1, 2
+
+P: Solve (2x - 1)/3 + 1 <= (x + 5)/2 for real x, showing every step.
+A: All real x less than or equal to 11
+
+P: Solve 3x squared plus 2x minus 1 equals zero using the quadratic formula, showing every step.
+A: x = 1/3 or x = -1
+
+P: Solve 2x squared minus 7x plus 3 equals zero using the quadratic formula and verify both roots.
+A: x = 3 or x = 1/2
+
+P: If alpha and beta are the roots of x squared minus 5x plus 3 equals zero, find alpha squared plus beta squared, and also find one over alpha plus one over beta.
+A: alpha squared plus beta squared = 19, and one over alpha plus one over beta = 5/3
+
+P: The product of two consecutive positive integers is 306. Form a quadratic equation, solve it, and state the integers, rejecting any inadmissible root.
+A: The integers are 17 and 18
+
+P: The perimeter of a rectangle is 34 cm and its area is 60 square cm. Form a quadratic equation for its sides, solve it, and verify both given conditions.
+A: The sides are 5 cm and 12 cm
+
+P: Determine the value of c for which x squared plus 4x plus c equals zero has equal roots, and then write down both roots.
+A: c = 4, giving the repeated root x = -2
+
+P: Explain how the discriminant tells you in advance whether an equation can be solved by factorisation, and apply your answer to x squared minus 2x minus 4 equals zero and to x squared minus 4x plus 4 equals zero.
+A: The first has discriminant 20, positive but not a perfect square, so its roots are irrational and it does not factorise rationally; the second has discriminant 0 and factors as a perfect square
+
+P: Given that (x squared + 3 y squared) / (x squared - 3 y squared) = 5 / 2, find x squared : y squared, and hence the ratio x : y taking positive values.
+A: x squared : y squared = 7 : 1, so x : y = 7 : 1 under square root, that is x : y = root 7 : 1
+
+P: If a : b = c : d = 3 : 4, find (a + c) : (b + d).
+A: 3 : 4
+
+P: y varies directly as x and inversely as z. Given that y = 4 when x = 10 and z = 5, find y when x = 15 and z = 6.
+A: y = 5
+
+P: Fifteen identical machines produce 450 articles in 6 hours. Find how many articles twenty five such machines make in 4 hours, and state the type of variation involved.
+A: 500 articles, by joint variation
+
+P: Show that if a : b = c : d then (a + c) : (b + d) equals the common ratio, and state the hypothesis your proof requires.
+A: (a + c) : (b + d) = a : b, provided the two ratios are equal
+
+P: Explain why the product xy is constant when y varies inversely as x. For y = 8 when x = 6, state the constant and find y when x = 12.
+A: If y varies inversely as x, y = k/x so xy = k (constant). Here k = 6×8 = 48, and when x = 12, y = 48/12 = 4.
+
+P: If y varies directly as x and y = 20 when x = 5, find the constant of proportionality, the value of y when x = 10, and the value of x when y = 32.
+A: The constant is 4 and y becomes 40 when x doubles
+
+P: Factorise x cubed minus 6x squared plus 11x minus 6 completely, showing how you find the first factor.
+A: (x - 1)(x - 2)(x - 3)
+
+P: Find k if x plus 1 is a factor of x cubed plus 3x squared plus kx plus 4.
+A: k = 6
+
+P: Given that x cubed plus a x squared plus b x plus 6 is divisible by both x minus 1 and x minus 3, find a and b.
+A: a = -2 and b = -5
+
+P: Find the remainder when x cubed minus 2x plus 5 is divided by 3x plus 2.
+A: 163/27
+
+P: Given that x cubed minus 3x squared plus 4x minus 4 equals zero has x = 2 as a root, use the factor theorem to factorise as far as possible over the real numbers and state the number of real roots.
+A: (x - 2)(x squared - x + 2), with exactly one real root
+
+P: Factorise x cubed minus 4x squared plus 5x minus 2 completely and state the multiplicity of each factor.
+A: (x - 1) squared (x - 2), with x - 1 of multiplicity two and x - 2 of multiplicity one
+
+P: Given that x minus 1 and x plus 2 are both factors of x cubed plus a x squared plus b x minus 4, find a and b.
+A: a = 3 and b = 0
+
+P: For A with rows 2 1 and 3 4 and B with rows 1 5 and 6 2, compute both A B and B A and state what you conclude about matrix multiplication.
+A: A B = rows 8 12 / 27 23 and B A = rows 17 21 / 18 14, so matrix multiplication is not commutative
+
+P: Compute A squared for A with rows 2 1 and 3 4, and hence verify that A squared is not equal to twice A.
+A: A squared has rows 7 6 and 18 19, and twice A has rows 4 2 and 6 8, so they differ
+
+P: Two matrices are declared equal: rows x 3 / 2 y equals rows 5 3 / 2 7. Find x and y, and explain why the remaining entries do not give equations.
+A: x = 5 and y = 7
+
+P: Compute the product of A with rows 2 1 / 3 4 and the matrix C with rows 1 0 2 / 0 1 0, and state the order of the result.
+A: The product has rows 2 1 4 and 3 4 6, of order 2 by 3
+
+P: Compute the column sums of A and of B for A = rows 2 1 / 3 4 and B = rows 1 5 / 6 2, and hence predict the sum of all entries of A B without forming the product. Then confirm your prediction.
+A: A has column sums 5 and 5, B has column sums 7 and 7, so the sum of the entries of A B is 5 x 7 + 5 x 7 = 70
+
+P: Show that adding a 2×2 zero matrix to A = [[2,1],[3,4]] leaves A unchanged, and explain why the zero matrix is the additive identity.
+A: A itself
+
+P: A non-zero matrix times the zero matrix gives the zero matrix. Explain why this means one cannot cancel a matrix from a product, and illustrate with A and C of orders 2 by 2 and 2 by 3.
+A: Neither factor is zero yet the product is zero, so from A C equals zero one cannot infer C equals zero
+
+P: Find the twentieth term of the progression with a equal to 7 and d equal to minus 3, and state its sum to twenty terms.
+A: Twentieth term -50 and sum to twenty terms -430
+
+P: A man deposits 50 rupees in the first month and increases the deposit by 10 rupees each month for a year. Find his twelfth deposit and his total saving.
+A: Twelfth deposit 160 rupees and total saving 1260 rupees
+
+P: A stack of bricks has 10 bricks in the top row and 2 more in each row below it. Find the number of bricks in the twentieth row and the total number of bricks in 20 rows.
+A: Twentieth row has 48 bricks and the stack holds 580 bricks
+
+P: Three numbers are in arithmetic progression and their sum is 24. Their product is 440. Find the three numbers.
+A: 5, 8 and 11
+
+P: The third term of an arithmetic progression is 12 and the seventh term is 36. Find the first term, the common difference, and the tenth term.
+A: First term 0, common difference 6, tenth term 54
+
+P: Insert two arithmetic means between 5 and 20, and state how many terms the resulting progression has and what its common difference is.
+A: The means are 10 and 15, giving four terms with common difference 5
+
+P: Find the sum of the integers from 1 to 100, and hence find the sum of the integers from 1 to 100 that are not multiples of 3.
+A: Sum to 100 is 5050 and the sum of those not divisible by 3 is 3367
+
+P: Reflect the point minus three, four in the x-axis, then in the y-axis, then in the origin, and state the image under each reflection separately.
+A: In the x-axis: minus three, minus four. In the y-axis: three, four. In the origin: three, minus four
+
+P: Find the two points of trisection of the segment joining two, six and eight, twelve, and verify that all four points are collinear.
+A: Four, eight and six, ten, all lying on the line y = x + 4
+
+P: Find the equation of the line through one, two and four, eleven, and check that both points satisfy it.
+A: y = 3x - 1
+
+P: The points one, two, four, six and seven, ten are claimed to be collinear. Verify this in two different ways.
+A: The mid-point of the first and third is exactly the second, and the gradients of both segments are equal at 4/3
+
+P: A point P lies on the segment joining minus one, two and four, minus three and divides it in the ratio two to three. Give its coordinates and state the image of P under reflection in the x-axis.
+A: P is one, zero and its reflection in the x-axis is one, zero, since P lies on that axis
+
+P: Reflect the point three, four in the x-axis and call the image A. Find the mid-point of A and the point eight, six, and then find the equation of the line through those two points.
+A: A is three, minus four; the mid-point is five point five, one; and the line through them has equation y = 2x - 10
+
+P: State the section formula for a point dividing the segment joining x1, y1 and x2, y2 in the ratio m to n, and verify it by putting m equal to n.
+A: P = ((m x2 + n x1) / (m + n), (m y2 + n y1) / (m + n)); with m = n it reduces to the mid-point formula
+
+P: Prove that a line parallel to one side of a triangle divides the other two sides proportionally.
+A: AD/DB = AE/EC, proved by showing the small triangle is similar to the whole and cross-multiplying
+
+P: In triangle PQR, MN is parallel to QR with M on PQ and N on PR. Given PM = 3, MQ = 6 and PN = 5, find NR, state the scale factor of triangle PMN to triangle PQR, and find the ratio of their areas.
+A: NR = 10, the scale factor is one third, and the area ratio is one to nine
+
+P: Triangles ABC and DEF are similar with AB to DE equal to two to five and the area of triangle ABC equal to forty-eight square centimetres. Find the area of triangle DEF and state the scale factor from ABC to DEF.
+A: Three hundred square centimetres, with a scale factor of five halves
+
+P: Three parallel lines cut one transversal into segments of four centimetres and six centimetres. A second transversal is cut by the same lines with its first segment measuring nine centimetres. Find the second segment, and state what happens to the second transversal if the parallel lines are equally spaced.
+A: Thirteen point five centimetres; with equally spaced parallels the second transversal is also cut into equal segments
+
+P: State the three conditions under which two triangles are similar, and say which condition is the natural one to use when a line inside a triangle is given as parallel to the base.
+A: Angle-angle, side-side-side proportionality, and side-angle-side with the included angle equal; the angle-angle condition is the natural one for a parallel line
+
+P: A triangle with sides three, four and five is compared with a triangle with sides six, eight and ten. Prove the two are similar, give the scale factor, find the ratio of their perimeters and the ratio of their areas, and verify the area ratio by computing both areas.
+A: Similar by side-side-side with scale factor two; perimeter ratio two to one and area ratio four to one, confirmed by areas six and twenty-four
+
+P: Two transversals are cut by three parallel lines, dividing one transversal into four centimetres and six centimetres and the other into six centimetres and nine centimetres. Verify that the intercepts are proportional, and use a triangle construction to explain why they must be.
+A: Both ratios reduce to two to three, so the intercepts are proportional; the proof extends the basic proportionality theorem to a triangle formed by meeting the transversals
+
+P: A point P moves so that its distance from point A(2, 3) is always equal to its distance from point B(–4, –1). Find the equation of the locus of P, and describe it geometrically.
+A: The locus is the perpendicular bisector of AB. Its equation is 3x + 2y = –1 (that is, 3x + 2y + 1 = 0). Geometrically, it is a straight line perpendicular to AB and passing through the midpoint of AB, which is (–1, 1).
+
+P: Describe and justify the locus of a point P which moves so that it is equidistant from two intersecting lines l and m.
+A: The locus is the pair of bisectors of the angles formed by lines l and m.
+
+P: Points A and B are 6 cm apart. Construct and describe the locus of points P such that PA = PB and also the locus of points Q such that QA = 4 cm. State how many points satisfy both conditions and why.
+A: Locus of P is the perpendicular bisector of AB. Locus of Q is a circle with centre A and radius 4 cm. They intersect at two points.
+
+P: A student says the locus of points equidistant from two parallel lines is one line midway between them. Analyse and refine this statement, and compare with the case of two intersecting lines.
+A: The statement is correct for two parallel lines: the locus is a single line parallel to both and midway between them, since every point on it has equal perpendicular distance to each line. For two intersecting lines, however, the locus is a pair of angle bisectors (two lines) because equal perpendicular distances occur along both bisectors of the vertical angle pairs.
+
+P: A moving point P in a plane satisfies PA = PB where A and B are fixed. Another student claims P must be the midpoint of AB. Analyse this claim.
+A: The claim is incorrect. PA = PB means P is equidistant from A and B, so P lies on the perpendicular bisector of AB. The midpoint is only one point on this locus; infinitely many other points (on the perpendicular bisector) also satisfy PA = PB.
+
+P: In coordinate geometry, a point P(x, y) moves so that its distance from (0, 0) equals its distance from (4, 0). Derive the locus and analyse its geometric meaning.
+A: Distance condition: x² + y² = (x − 4)² + y², giving x² = x² − 8x + 16, so 8x = 16 and x = 2. The locus is the straight line x = 2.
+
+P: A gardener wants to place a tap equidistant from two corners A and B of a rectangular lawn and also equidistant from two adjacent sides meeting at corner A. Analyse which loci must be constructed and whether the position is unique.
+A: Equidistant from A and B gives the perpendicular bisector of AB. Equidistant from two adjacent sides meeting at A gives the angle bisector of that right angle. The required tap position is the intersection of these two loci (within the lawn). It is unique if the two loci intersect at exactly one point inside the lawn.
+
+P: In the diagram, ABCD is a cyclic quadrilateral with AB ∥ DC. If ∠B = 70°, find ∠D. Give a reason for your answer.
+A: ∠D = 110°. Reason: In a cyclic quadrilateral, opposite angles sum to 180°. Since AB ∥ DC, interior angles on the same side of transversal BC are supplementary, so ∠B + ∠C = 180°. Combining, ∠D = ∠C = 110°.
+
+P: Two chords AB and CD of a circle intersect at P inside the circle. If ∠APC = 80° and arc AC subtends 50° at the centre, find the angle subtended by arc BD at the centre. Give reasons.
+A: 110°.
+
+P: From an external point P, two tangents PA and PB are drawn to a circle with centre O. If ∠APB = 60°, find ∠AOB and justify your steps.
+A: 120°.
+
+P: A student claims that any parallelogram inscribed in a circle must be a rectangle. Analyse this claim and justify whether it is true, stating the theorem used.
+A: The claim is true. In a cyclic quadrilateral, opposite angles are supplementary. In a parallelogram, opposite angles are equal. Therefore each pair of opposite angles is both equal and supplementary, so each angle is 90°. A parallelogram with all right angles is a rectangle.
+
+P: In a circle, chord AB is longer than chord CD. A student concludes that AB is closer to the centre than CD. Analyse the reasoning and state the correct relationship with justification.
+A: The conclusion is correct. The perpendicular distance d of a chord of length l from the centre of a circle of radius r satisfies d² = r² − (l/2)². A longer chord has larger l/2, so smaller d² and hence smaller distance from the centre. Therefore the longer chord AB is nearer to the centre than CD.
+
+P: Points A, B, C, D lie on a circle in order and ∠ABC + ∠ADC = 190°. Analyse whether ABCD can be a cyclic quadrilateral and explain the result.
+A: ABCD cannot satisfy the cyclic quadrilateral angle property as stated, because for a cyclic quadrilateral opposite angles must sum to exactly 180°. A sum of 190° contradicts this theorem, so either the given measures are inconsistent or the points as described cannot all lie on the same circle with that angle sum.
+
+P: A tangent is drawn at point A of a circle and a chord AB is drawn. A student measures the angle between the tangent and chord AB and finds it equals the angle in the alternate segment. Analyse why this equality holds.
+A: This is the alternate segment theorem: the angle between a tangent and a chord through the point of contact equals the angle subtended by the chord in the alternate segment. It follows from the tangent-radius perpendicularity and the angle-at-centre/angle-at-circumference relationship, which together show both angles are equal (each related to half the measure of the intercepted arc).
+
+P: Describe the steps to construct the perpendicular bisector of a given line segment AB and justify why the line obtained is perpendicular to AB and bisects it.
+A: Steps: (1) With centre A and radius greater than half AB, draw arcs above and below AB. (2) With centre B and the same radius, draw arcs intersecting the previous arcs at P and Q. (3) Join PQ to meet AB at M. Justification: PA = PB and QA = QB (equal radii). In triangles PAQ and PBQ, PA = PB, QA = QB and PQ is common, so ΔPAQ ≅ ΔPBQ (SSS) and ∠APQ = ∠BPQ. In triangles APM and BPM, PA = PB, PM common and included angles equal, so ΔAPM ≅ ΔBPM (SAS). Hence AM = MB and ∠AMP = ∠BMP = 90°, so PQ is the perpendicular bisector of AB.
+
+P: Explain how to construct a triangle ABC given BC = 7 cm, ∠B = 60° and AB + AC = 10 cm. Include the main justification.
+A: Steps: (1) Draw BC = 7 cm. (2) At B construct ∠CBX = 60°. (3) On BX mark D such that BD = 10 cm. (4) Join DC. (5) Construct the perpendicular bisector of DC to meet BX at A. (6) Join AC. Triangle ABC is required. Justification: A lies on the perpendicular bisector of DC, so AD = AC. Thus AB + AC = AB + AD = BD = 10 cm, and ∠B and base BC are as given.
+
+P: Explain how to construct a triangle ABC given BC = 6 cm, ∠B = 45° and AB − AC = 2 cm (AB > AC). State the essential justification.
+A: Steps: (1) Draw BC = 6 cm. (2) At B construct ∠CBX = 45°. (3) On ray BX mark D such that BD = 2 cm. (4) Join DC. (5) Construct the perpendicular bisector of DC to meet BX produced beyond D at A. (6) Join AC. Triangle ABC is required. Justification: A lies on the perpendicular bisector of DC, so AD = AC. Since A is beyond D on BX, AB = AD + DB = AC + 2 cm, hence AB − AC = 2 cm with base BC and ∠B as given.
+
+P: A student draws arcs of radius 2 cm from ends of a segment AB of length 6 cm to construct its perpendicular bisector, but the arcs do not intersect. Analyse the error and state the correct condition with reasoning.
+A: The error is choosing radius 2 cm, which is not greater than half of AB (half of 6 cm is 3 cm). With centres 6 cm apart and equal radii 2 cm, the circles do not meet because 2 + 2 < 6. The correct condition is radius r > AB/2 (for equal radii), for example r = 4 cm, so that arcs intersect at two points and the line joining them is the perpendicular bisector.
+
+P: While constructing an angle equal to a given angle, a student transfers the first arc radius correctly but takes a different compass opening (not equal to the chord EF) in the next step. Analyse what goes wrong and identify the correct equalities needed.
+A: If the second opening is not equal to chord EF, the point R obtained will not make QR = EF, so triangles BEF and PQR will not satisfy SSS congruence and ∠RPQ will not equal ∠EBF. The correct construction requires BE = PQ, BF = PR (same arc radius) and EF = QR (transferred chord length), ensuring ΔBEF ≅ ΔPQR and equality of the angles at B and P.
+
+P: For constructing triangle ABC with base BC, angle B, and difference of the other two sides given as AC − AB (with AC > AB), a student marks the difference on ray BX as in the AB > AC case and cannot locate A correctly. Analyse the mistake and describe the correct placement.
+A: When AC > AB, point D must be marked on the extension of XB backwards through B (on the side opposite to ray BX) such that BD = AC − AB. Marking D on BX gives the AB > AC configuration. With D correctly placed opposite, joining DC and constructing its perpendicular bisector to meet ray BX at A gives AD = AC and AD = AB + BD, hence AC − AB = BD as required.
+
+P: After constructing the perpendicular bisector of AB, a student claims it is correct because it 'looks perpendicular'. Evaluate this claim and state a geometric justification that should accompany the construction.
+A: Visual appearance is not a proof. The construction is justified because arcs of equal radius give PA = PB and QA = QB; with PQ common, triangles PAQ and PBQ are congruent (SSS), leading to congruent adjacent triangles at M and hence AM = MB and ∠AMP = ∠BMP = 90°. The line is the perpendicular bisector because it satisfies both midpoint and perpendicularity by congruence, not by appearance.
+
+P: A solid toy is in the form of a hemisphere surmounted on a right circular cone. The height of the cone is 4 cm and the diameter of the base is 6 cm. Determine (i) the volume of the solid toy, (ii) the surface area of the solid toy.
+A: (i) Volume = volume of cone + volume of hemisphere. Cone: r = 3 cm, h = 4 cm, l = √(3² + 4²) = 5 cm. V_cone = (1/3)πr²h = (1/3)π × 9 × 4 = 12π cm³. Hemisphere: V_hemisphere = (2/3)πr³ = (2/3)π × 27 = 18π cm³. Total V = 12π + 18π = 30π cm³ ≈ 94.2 cm³. (ii) Surface area = CSA of cone + CSA of hemisphere. CSA of cone = πrl = π × 3 × 5 = 15π cm². CSA of hemisphere = 2πr² = 2π × 9 = 18π cm². Total SA = 15π + 18π = 33π cm² ≈ 103.7 cm².
+
+P: A solid cylinder of radius 6 cm and height 14 cm is melted and recast into solid spheres of radius 3 cm. Find the number of spheres formed (use π = 22/7).
+A: 14 spheres.
+
+P: Find the curved surface area and total surface area of a cone with radius 7 cm and slant height 25 cm (use π = 22/7).
+A: Curved surface area = 550 cm², total surface area = 704 cm².
+
+P: A student calculates the total surface area of a solid hemisphere of radius r as 2πr². Analyse the error and give the correct result with reasoning.
+A: The student found only the curved surface area (2πr²) and omitted the flat circular base. A solid hemisphere has both surfaces, so TSA = curved surface area + area of circular base = 2πr² + πr² = 3πr².
+
+P: Two cylinders have equal volumes. Cylinder A has twice the radius of cylinder B. Analyse how their heights compare.
+A: Height of cylinder A is one-fourth the height of cylinder B.
+
+P: When a cone and a cylinder have the same base radius and same height, a student claims their curved surface areas are equal. Analyse this claim.
+A: The claim is generally false. Cylinder CSA = 2πrh, while cone CSA = πrl where l = √(r²+h²) is the slant height. These are equal only in special cases, not in general (for example r=3,h=4 gives cylinder CSA 24π but cone CSA 15π).
+
+P: A metal sphere of radius 6 cm is melted and recast into a wire of radius 0.2 cm. Analyse the method to find the length of the wire and state the key principle.
+A: Use conservation of volume: volume of sphere = volume of wire (cylinder). (4/3)π(6)³ = π(0.2)²×L, so L = (4/3×216)/(0.04) = 288/0.04 = 7200 cm (72 m). The key principle is that melting and recasting preserves volume (neglecting wastage).
+
+P: The angle of elevation of the top of a tower from point A is 30°. Moving 20 m towards the tower to point B, the angle of elevation becomes 60°. Find the height of the tower and the distance of point A from the tower.
+A: Height = 10√3 ≈ 17.32 m. Distance of A from tower = 30 m.
+
+P: Prove the identity: (1 + tan²θ) cos²θ = 1.
+A: LHS = (1 + tan²θ)cos²θ = sec²θ × cos²θ = (1/cos²θ) × cos²θ = 1 = RHS.
+
+P: From a point on the ground 20 m away from the foot of a vertical tower, the angle of elevation of the top is 45°. Find the height of the tower.
+A: 20 m.
+
+P: A student writes sin(60° − 30°) = sin 60° − sin 30°. Analyse this statement and give the correct evaluation.
+A: The statement is false because trigonometric ratios are not distributive over subtraction. sin(60° − 30°) = sin 30° = 1/2, whereas sin 60° − sin 30° = √3/2 − 1/2 = (√3 − 1)/2, which is different.
+
+P: A ladder leans against a wall making angle θ with the ground. A student uses sin θ to find the distance of the foot of the ladder from the wall when the ladder length is known. Analyse the choice of ratio.
+A: The choice is incorrect. The distance from the foot of the ladder to the wall is the side adjacent to θ, and the ladder is the hypotenuse, so cos θ = adjacent/hypotenuse is appropriate. sin θ would give the height on the wall (opposite side).
+
+P: If sin A = cos B for acute angles A and B, a student concludes A = B. Analyse and state the correct relationship.
+A: The conclusion is not necessarily true. Since cos B = sin(90° − B), sin A = cos B implies sin A = sin(90° − B). For acute angles this gives A = 90° − B, i.e. A + B = 90°. A equals B only in the special case A = B = 45°.
+
+P: A student claims the angle of elevation is always greater than the angle of depression in the same diagram. Analyse this claim.
+A: The claim is false. When two points are viewed from each other along the same line of sight with horizontal reference lines, the angle of depression from the higher point equals the angle of elevation from the lower point (alternate angles). Neither is inherently greater; they are equal in that configuration.
+
+P: The following distribution gives the marks of 100 students in a test:
+A: (i) Mean = 33. (ii) Median = 35. (iii) Mode = 41.25. (iv) 3 × 35 – 2 × 33 = 39, which is reasonably close to the mode 41.25, so the relation holds approximately.
+
+P: Find the mean of the following data: values 5, 10, 15, 20 with frequencies 3, 5, 8, 4 respectively.
+A: 13.25.
+
+P: The marks obtained by 7 students are 12, 15, 13, 18, 15, 16, 15. Find the mean, median and mode of the data.
+A: Mean = 104/7 ≈ 14.86, Median = 15, Mode = 15.
+
+P: A student uses the highest class limit instead of class mark to calculate mean for grouped data. Analyse the effect on the result.
+A: Using upper class limits instead of class marks will generally overestimate the mean (for positive data), because each class is represented by a value higher than its midpoint. The class mark (midpoint) better represents the average of values within the interval under the grouping assumption.
+
+P: Two data sets have the same mean but different ranges. Analyse what this indicates about the data.
+A: The same mean indicates similar average values, but different ranges show different spread/variability. The set with larger range has values more widely dispersed, while the one with smaller range is more consistent around the mean.
+
+P: In drawing a 'less than' ogive, a student plots cumulative frequencies against lower class limits. Analyse the mistake and state the correct procedure.
+A: For a 'less than' ogive, cumulative frequencies must be plotted against upper class boundaries (or upper limits, as appropriate for continuous classes) because each cumulative frequency represents the number of observations less than that upper boundary. Plotting against lower limits misplaces points and gives an incorrect curve/median.
+
+P: A data set has mode 20 and median 18. A student concludes the mean must be 16. Analyse this conclusion using the empirical relationship.
+A: The conclusion is not certain as an exact value, but the empirical relationship for moderately skewed distributions is Mode ≈ 3 Median − 2 Mean. Substituting gives 20 ≈ 3(18) − 2 Mean = 54 − 2 Mean, so 2 Mean ≈ 34 and Mean ≈ 17. The student's value 16 is an incorrect application; moreover the relationship is approximate, not a proof for all data sets.
+
+P: A bag contains 5 white, 7 red, and 3 black balls. Two balls are drawn at random without replacement. Find the probability that (i) both are red, (ii) one is white and one is red, (iii) at least one is black.
+A: (i) P(both red) = (7/15) × (6/14) = 42/210 = 1/5. (ii) P(one white and one red) = (5/15) × (7/14) + (7/15) × (5/14) = 35/210 + 35/210 = 70/210 = 1/3. (iii) P(at least one black) = 1 − P(no black) = 1 − [(5+7)/15 × (5+6)/14] = 1 − (12/15) × (11/14) = 1 − 132/210 = 78/210 = 13/35.
+
+P: Two fair coins are tossed together. List the sample space and find the probability of getting (i) exactly one head, (ii) at least one tail.
+A: (i) 1/2 (ii) 3/4.
+
+P: A bag contains 5 red, 3 blue and 2 green balls, identical except for colour. One ball is drawn at random. Find the probability that it is (i) red, (ii) not blue, (iii) red or green.
+A: (i) 1/2 (ii) 7/10 (iii) 7/10.
+
+P: A student says that when a die is thrown, getting an even number and getting a number less than 4 are mutually exclusive. Analyse this claim with reasons.
+A: The claim is false. Even numbers are {2,4,6} and numbers less than 4 are {1,2,3}; the outcome 2 is common to both events, so they can occur together and are not mutually exclusive.
+
+P: In 50 trials, a drawing pin lands point up 18 times. A student predicts it will land point up exactly 36 times in 100 trials. Analyse this prediction.
+A: The prediction is not guaranteed. Experimental probability is 18/50=0.36, suggesting about 36 times in 100 trials as an estimate, but actual outcomes may vary due to randomness. Probability gives expected tendency, not certainty for a fixed number of trials.
+
+P: A box has 4 defective and 16 good bulbs. One bulb is drawn, found defective, and not replaced. Analyse how the probability of drawing a defective bulb changes for the second draw.
+A: Initially P(defective)=4/20=1/5. After removing one defective bulb without replacement, 3 defective and 16 good remain (19 total), so P(defective on second draw, given first defective)=3/19, which is less than 1/5 (since 3/19≈0.158 < 0.2). The probability decreases because one defective item has been removed.
+
+P: A student calculates the probability of getting a prime number on a fair die as 4/6 because 1,2,3,5 are primes. Analyse the error and give the correct probability.
+A: The error is including 1 as a prime number; 1 is neither prime nor composite. The prime numbers on a die are 2, 3 and 5 (3 outcomes), so the correct probability is 3/6 = 1/2.

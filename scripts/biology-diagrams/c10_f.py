@@ -41,13 +41,13 @@ def w2():
     steps = [('Prevention', '#15803d'), ('Reduction', '#16a34a'), ('Reuse', '#22c55e'),
              ('Recycling', '#84cc16'), ('Recovery', '#eab308'), ('Disposal', '#ef4444')]
     for i,(name, col) in enumerate(steps):
-        y = 430 + i*28
+        y = 420 + i*28
         w = 600 - i*60
         x = 480 - w//2
         e.append(rect(x, y, w, 24, col, col, 1.5, 6, ' fill-opacity="0.85"'))
         e.append(t(480, y+17, name, 13, 'middle', 600, '#ffffff'))
     e.append(t(480, 600, 'Landfill is the last resort; reduce, reuse and recycle come first.', 13, 'middle', 400, '#475569'))
-    return wrap('Waste management and the 3 Rs', 'Reduce, reuse, recycle plus the waste hierarchy from prevention to disposal.', e)
+    return wrap('Waste management and the 3 Rs', 'Reduce, reuse, recycle plus the waste hierarchy from prevention to disposal.', e, height=620)
 
 def q1():
     e = []
@@ -57,7 +57,7 @@ def q1():
     pts = [(120,480),(200,470),(280,450),(360,410),(440,340),(520,260),(600,210),(680,190),(760,185),(840,185)]
     for i in range(len(pts)-1):
         e.append(line(pts[i][0], pts[i][1], pts[i+1][0], pts[i+1][1], '#1d4ed8', 4))
-    e.append(t(850, 185, 'carrying capacity', 12, 'start', 600, '#dc2626'))
+    e.append(t(840, 185, 'carrying capacity', 12, 'start', 600, '#dc2626'))
     e.append(line(120, 185, 840, 185, '#dc2626', 2, ' stroke-dasharray="6 4"'))
     e.append(t(480, 510, 'Carrying capacity: the maximum population an environment can support.', 13, 'middle', 400, '#475569'))
     e.append(t(480, 534, 'Limiting factors: food, space, water, disease, predators.', 13, 'middle', 400, '#475569'))

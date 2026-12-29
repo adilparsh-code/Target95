@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-bulk-matter",
+  "title": "Properties of Bulk Matter",
+  "kind": "physics",
+  "tagline": "Elasticity, viscosity, surface tension and fluid mechanics",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Properties of Bulk Matter, examination year 2027)."
+  },
+  "overview": {
+    "intro": "This chapter deals with the mechanical properties of solids and fluids. It covers elasticity (stress, strain, Young's modulus), pressure in fluids, viscosity, surface tension and Bernoulli's principle. These concepts explain how materials deform and how fluids flow.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Properties of Bulk Matter"
+      },
+      {
+        "label": "Key topics",
+        "value": "Elasticity, pressure, viscosity, surface tension, Bernoulli's principle"
+      },
+      {
+        "label": "Key formula",
+        "value": "Stress = F/A; Strain = ΔL/L"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "elasticity",
+      "title": "Elasticity",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Stress: force per unit area (F/A); unit: N/m² or Pa.",
+            "Strain: fractional change in dimension (ΔL/L); dimensionless.",
+            "Young's modulus: Y = stress/strain = FL/(AΔL).",
+            "Bulk modulus: B = -P/(ΔV/V).",
+            "Shear modulus: η = shear stress/shear strain.",
+            "Hooke's law: stress ∝ strain (within elastic limit)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Elasticity is the property by which a body returns to its original size and shape after the deforming force is removed. Stress is the internal restoring force per unit area, and strain is the fractional change in dimension. Hooke's law states that stress is directly proportional to strain within the elastic limit. The ratio of stress to strain is called a modulus of elasticity; its value depends on the material, not on the size of the specimen."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A wire of length 2.0 m and cross-sectional area 1.0 × 10⁻⁶ m² stretches by 1.0 mm under a load of 100 N. Find Young's modulus.",
+              "note": "Stress = F/A = 100 / 1.0 × 10⁻⁶ = 1.0 × 10⁸ Pa. Strain = ΔL/L = 1.0 × 10⁻³ / 2.0 = 5.0 × 10⁻⁴. Y = stress/strain = 1.0 × 10⁸ / 5.0 × 10⁻⁴ = 2.0 × 10¹¹ Pa."
+            },
+            {
+              "text": "Why does a steel wire stretch less than a rubber cord of the same length and area under the same load?",
+              "note": "Steel has a much larger Young's modulus than rubber, so for the same stress it develops a much smaller strain."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Elastic moduli",
+          "columns": [
+            "Modulus",
+            "Ratio",
+            "What it measures"
+          ],
+          "rows": [
+            [
+              "Young's modulus Y",
+              "Longitudinal stress / longitudinal strain",
+              "Stiffness against stretching"
+            ],
+            [
+              "Bulk modulus B",
+              "Volume stress / volume strain",
+              "Resistance to compression"
+            ],
+            [
+              "Shear modulus η",
+              "Shear stress / shear strain",
+              "Resistance to change of shape"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluid-pressure",
+      "title": "Pressure in fluids",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Pressure: P = F/A; unit: pascal (Pa).",
+            "Hydrostatic pressure: P = ρgh.",
+            "Pascal's law: pressure applied to a confined fluid is transmitted equally in all directions.",
+            "Archimedes' principle: buoyant force = weight of displaced fluid.",
+            "Equation of continuity: A₁v₁ = A₂v₂."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Pressure in a fluid acts in all directions and increases with depth because deeper layers support the weight of the fluid above them. Gauge pressure at depth h is P = ρgh; absolute pressure adds atmospheric pressure. Pascal's law says that a pressure applied to an enclosed fluid is transmitted equally to every part, which is the basis of hydraulic lifts. Archimedes' principle says that the buoyant force on a body equals the weight of the fluid it displaces."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the gauge pressure at a depth of 10 m in water. Use ρ = 1000 kg/m³ and g = 10 m/s².",
+              "note": "P = ρgh = 1000 × 10 × 10 = 1.0 × 10⁵ Pa. This is about one atmosphere above the outside air pressure."
+            },
+            {
+              "text": "A body floats with half its volume under water. What fraction of its density is the density of water?",
+              "note": "For floating, buoyant force equals weight: ρ_water × (V/2) × g = ρ_body × V × g. So ρ_body = ρ_water / 2 = 500 kg/m³."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Pressure and buoyancy relations",
+          "columns": [
+            "Quantity",
+            "Formula",
+            "Condition or meaning"
+          ],
+          "rows": [
+            [
+              "Hydrostatic pressure",
+              "P = ρgh",
+              "Gauge pressure at depth h"
+            ],
+            [
+              "Buoyant force",
+              "F_b = ρ_fluid V_displaced g",
+              "Fluid pushes up on an immersed body"
+            ],
+            [
+              "Floating condition",
+              "Weight = buoyant force",
+              "Body rests partly submerged"
+            ],
+            [
+              "Equation of continuity",
+              "A₁v₁ = A₂v₂",
+              "Incompressible fluid in steady flow"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viscosity",
+      "title": "Viscosity",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Viscosity: internal friction in fluids; η = F/(A dv/dx).",
+            "Stokes' law: F = 6πηrv (drag on a sphere).",
+            "Terminal velocity: v_t = 2r²(ρ-σ)g/(9η).",
+            "Viscosity decreases with temperature for liquids; increases for gases."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Viscosity is the internal friction between layers of a fluid moving past one another. The viscous force depends on the area of the layer, the velocity gradient and the coefficient of viscosity η. Stokes' law gives the drag on a small sphere moving slowly through a fluid as F = 6πηrv. When this drag plus buoyancy balances the weight, the sphere falls at a constant terminal velocity, which is proportional to the square of its radius. Liquids become less viscous on heating, while gases become more viscous."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A small sphere falls through a liquid at terminal velocity. What happens to the terminal velocity if its radius is doubled?",
+              "note": "Terminal velocity is proportional to r², so doubling the radius makes it four times larger, provided the density difference and viscosity stay the same."
+            },
+            {
+              "text": "Explain why pouring oil is slower than pouring water at room temperature.",
+              "note": "Oil has a much larger coefficient of viscosity than water, so its layers resist sliding past one another and it flows more slowly under the same pressure."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Viscosity and temperature",
+          "columns": [
+            "Fluid",
+            "Effect of heating on η",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "Liquid",
+              "Viscosity decreases",
+              "Molecules move more freely as cohesion weakens"
+            ],
+            [
+              "Gas",
+              "Viscosity increases",
+              "Faster molecules transfer momentum between layers more often"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surface-tension",
+      "title": "Surface tension",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Surface tension: force per unit length (T = F/L); unit: N/m.",
+            "Surface energy: energy per unit area.",
+            "Capillary rise: h = 2T cos θ/(ρgr).",
+            "Excess pressure in a bubble: ΔP = 2T/r (single surface) or 4T/r (double surface)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Surface tension arises because molecules at a liquid surface have a net inward pull, so the surface behaves like a stretched membrane. Surface tension T is the force per unit length along the surface, measured in N/m. It also equals the surface energy per unit area. Capillary rise happens when a liquid wets a tube: h = 2T cos θ/(ρgr). A soap bubble has two surfaces, so the excess pressure inside is 4T/r; an air bubble inside a liquid has one surface and excess pressure 2T/r."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the capillary rise of water in a tube of radius 0.50 mm. Use T = 0.072 N/m, θ = 0° and g = 10 m/s².",
+              "note": "h = 2T cos θ/(ρgr) = (2 × 0.072 × 1)/(1000 × 10 × 0.50 × 10⁻³) = 0.144/5.0 = 0.0288 m ≈ 2.9 cm."
+            },
+            {
+              "text": "Compare the excess pressure inside a soap bubble and an air bubble of the same radius.",
+              "note": "The soap bubble has two liquid surfaces, so ΔP = 4T/r. The air bubble has one surface, so ΔP = 2T/r. The soap bubble has twice the excess pressure."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Surface tension and excess pressure",
+          "columns": [
+            "Situation",
+            "Formula",
+            "Number of surfaces"
+          ],
+          "rows": [
+            [
+              "Force along a surface",
+              "T = F/L",
+              "One surface"
+            ],
+            [
+              "Capillary rise",
+              "h = 2T cos θ/(ρgr)",
+              "Curved meniscus"
+            ],
+            [
+              "Air bubble in a liquid",
+              "ΔP = 2T/r",
+              "One"
+            ],
+            [
+              "Soap bubble in air",
+              "ΔP = 4T/r",
+              "Two"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bernoulli",
+      "title": "Bernoulli's principle",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Bernoulli's equation: P + ½ρv² + ρgh = constant.",
+            "Along a streamline in an ideal fluid, pressure decreases where velocity increases.",
+            "Applications: aeroplane lift, Venturi meter, spray guns.",
+            "Torricelli's theorem: v = √(2gh)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bernoulli's principle is conservation of energy for a steady, streamline flow of an ideal fluid. It states that P + ½ρv² + ρgh is constant along a streamline. Where the speed is larger, the pressure is smaller, and where the fluid is higher, the pressure is also smaller. The equation of continuity A₁v₁ = A₂v₂ shows that the speed increases when the pipe narrows. Together these relations explain aerofoil lift, the Venturi meter and the action of spray guns."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Water flows steadily through a pipe that narrows from 4.0 cm² to 1.0 cm². If the speed in the wide part is 2.0 m/s, find the speed in the narrow part.",
+              "note": "By continuity, A₁v₁ = A₂v₂, so v₂ = (4.0 × 2.0)/1.0 = 8.0 m/s. The narrower section has four times the speed."
+            },
+            {
+              "text": "Water leaves a small hole at depth h below the surface of a tank. Find its speed. Use g = 10 m/s² and h = 1.8 m.",
+              "note": "By Torricelli's theorem, v = √(2gh) = √(2 × 10 × 1.8) = √36 = 6.0 m/s."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Applications of fluid flow principles",
+          "columns": [
+            "Device or effect",
+            "Principle",
+            "How it works"
+          ],
+          "rows": [
+            [
+              "Hydraulic lift",
+              "Pascal's law",
+              "Pressure transmitted equally; larger area gives larger force"
+            ],
+            [
+              "Aerofoil lift",
+              "Bernoulli's principle",
+              "Faster air above gives lower pressure and lifts the wing"
+            ],
+            [
+              "Venturi meter",
+              "Continuity and Bernoulli",
+              "Narrow throat has lower pressure, which measures flow speed"
+            ],
+            [
+              "Spray gun",
+              "Bernoulli's principle",
+              "Fast air lowers pressure and draws liquid up a tube"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-bulk-matter-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Define Young's modulus.",
+      "answer": "Young's modulus is the ratio of stress to strain within the elastic limit: Y = (F/A)/(ΔL/L) = FL/(AΔL).",
+      "explanation": "Young's modulus Y = stress/strain = (F/A)/(ΔL/L), valid within the elastic limit.",
+      "commonMistake": "Confusing stress with force or strain with extension.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-matter-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "State Archimedes' principle.",
+      "answer": "The buoyant force on a body immersed in a fluid equals the weight of the fluid displaced by the body.",
+      "explanation": "Buoyant force equals the weight of fluid displaced: F_b = ρ_fluid V_displaced g.",
+      "commonMistake": "Equating buoyant force to weight of the body.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-matter-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Bernoulli's principle is based on:",
+      "options": [
+        "Conservation of mass",
+        "Conservation of energy",
+        "Conservation of momentum",
+        "Newton's third law"
+      ],
+      "correctIndex": 1,
+      "answer": "Conservation of energy",
+      "explanation": "Bernoulli's equation is an expression of conservation of energy for flowing fluids.",
+      "commonMistake": "Confusing with conservation of momentum or mass.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-matter-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Surface tension has the dimension:",
+      "options": [
+        "[MT⁻²]",
+        "[MLT⁻²]",
+        "[MT⁻¹]",
+        "[ML⁰T⁻²]"
+      ],
+      "correctIndex": 0,
+      "answer": "[MT⁻²]",
+      "explanation": "Surface tension = force/length, so its dimensions are [MT⁻²].",
+      "commonMistake": "Giving dimensions of force or energy instead.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Young's modulus is defined as:",
+      "answer": "Stress/Strain",
+      "explanation": "Y = (F/A)/(ΔL/L) = FL/(AΔL).",
+      "commonMistake": "Confusing it with bulk modulus.",
+      "origin": "practice",
+      "options": [
+        "Stress/Strain",
+        "Strain/Stress",
+        "Force/Area",
+        "Change in length/Original length"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-bulk-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which has the highest viscosity at room temperature?",
+      "answer": "Glycerine",
+      "explanation": "Glycerine is much more viscous than water or air.",
+      "commonMistake": "Choosing water.",
+      "origin": "practice",
+      "options": [
+        "Glycerine",
+        "Water",
+        "Air",
+        "Mercury"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-bulk-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Surface tension has dimensions of ______ per unit length, i.e. force per unit length.",
+      "answer": "energy",
+      "explanation": "Surface tension = energy/area = force/length, units N/m or J/m^2.",
+      "commonMistake": "Writing 'pressure'.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State Hooke's law and define elastic limit.",
+      "answer": "Hooke's law: stress ∝ strain within the elastic limit. The elastic limit is the maximum stress beyond which the body does not return to its original shape.",
+      "explanation": "Beyond the elastic limit, deformation becomes permanent.",
+      "commonMistake": "Ignoring the elastic limit condition.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Explain why small mercury drops are spherical.",
+      "answer": "Surface tension minimises surface area for a given volume, and a sphere has the smallest surface area, so drops become spherical.",
+      "explanation": "Surface tension acts to reduce surface area.",
+      "commonMistake": "Attributing it only to gravity.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A wire of length 2 m and cross-section 10^-6 m^2 stretches by 2 mm under a load of 100 N. Find Young's modulus.",
+      "answer": "1×10^11 N/m^2",
+      "explanation": "Y = FL/(AΔL) = 100*2/(10^-6*2×10^-3) = 1×10^11 N/m^2.",
+      "commonMistake": "Using ΔL in cm without conversion.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A capillary tube of radius 0.5 mm is dipped in water. Find the height of rise (surface tension 0.072 N/m, density 1000 kg/m^3, g = 10 m/s^2).",
+      "answer": "0.0288 m",
+      "explanation": "h = 2T/(ρgr) = 2*0.072/(1000*10*5×10^-4) = 0.0288 m.",
+      "commonMistake": "Using diameter instead of radius.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-bulk-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain Stokes' law and the concept of terminal velocity.",
+      "answer": "Stokes' law: viscous drag F = 6πηrv. Terminal velocity is reached when drag plus buoyancy balance weight, so the body falls at constant speed.",
+      "explanation": "At terminal velocity net force is zero.",
+      "commonMistake": "Ignoring buoyancy.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Elasticity: Hooke's law F = -kx; stress (F/A) and strain (ΔL/L); Young's modulus Y = stress/strain.",
+    "Pressure in fluids: P = F/A; in a liquid at depth h: P = P₀ + ρgh (hydrostatic pressure).",
+    "Pascal's law: pressure applied to an enclosed fluid transmits undiminished to every portion of the fluid and to the walls of the container.",
+    "Archimedes' principle: buoyancy force = weight of displaced fluid; determines whether objects float or sink.",
+    "Bernoulli's equation: P + ½ρv² + ρgh = constant along a streamline; explains lift and atomizers.",
+    "Viscosity: internal friction in fluids; Poiseuille's law for flow rate in cylindrical pipes.",
+    "Surface tension: cohesive force at liquid surfaces; explains capillary rise and insect walking on water.",
+    "Temperature scales: Celsius, Kelvin (K = °C + 273.15); ideal gas law PV = nRT.",
+    "Kinetic theory: gas pressure arises from molecular collisions; temperature relates to mean kinetic energy.",
+    "Real-world application: hydraulic systems, aircraft design, weather patterns and engineering materials."
+  ],
+  "examFocus": [
+    "Apply Hooke's law and Young's modulus to problems on stress and strain.",
+    "Calculate pressure at a depth in a fluid and apply Pascal's law to hydraulic machines.",
+    "Use Archimedes' principle to find buoyant force and determine floating conditions.",
+    "Apply Bernoulli's equation and the continuity equation to fluid flow.",
+    "Explain viscosity, Poiseuille's law, surface tension and capillary rise.",
+    "Calculate stress, strain and Young's modulus and interpret stress-strain behaviour.",
+    "Solve pressure, buoyancy, capillary rise and terminal velocity numericals with correct units.",
+    "Apply Bernoulli's equation and the equation of continuity to pipes, nozzles and aerofoils."
+  ],
+  "vocabulary": [
+    {
+      "word": "elasticity",
+      "meaning": "property of a body to regain its original shape after the deforming force is removed"
+    },
+    {
+      "word": "stress",
+      "meaning": "internal restoring force per unit area; stress = F/A"
+    },
+    {
+      "word": "strain",
+      "meaning": "ratio of change in dimension to original dimension"
+    },
+    {
+      "word": "Young's modulus",
+      "meaning": "ratio of tensile stress to tensile strain; Y = stress/strain"
+    },
+    {
+      "word": "Pascal's law",
+      "meaning": "pressure applied to an enclosed fluid is transmitted equally in all directions"
+    },
+    {
+      "word": "Archimedes' principle",
+      "meaning": "buoyant force on a body equals the weight of the fluid displaced by it"
+    },
+    {
+      "word": "Bernoulli's principle",
+      "meaning": "P + ½ρv² + ρgh stays constant along a streamline for steady, non-viscous flow"
+    },
+    {
+      "word": "surface tension",
+      "meaning": "force per unit length acting along the surface of a liquid; causes capillary rise"
+    },
+    {
+      "word": "viscosity",
+      "meaning": "internal friction between layers of a fluid in motion"
+    },
+    {
+      "word": "terminal velocity",
+      "meaning": "the constant speed reached by a falling body when drag and buoyancy balance its weight"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve bulk-matter problems using fundamental principles",
+    "Derive key results from first principles for bulk-matter",
+    "Identify and avoid common misconceptions in bulk-matter"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Pressure-depth relationship in a liquid",
+      "description": "P = P₀ + ρgh; pressure increases linearly with depth; P₀ is atmospheric pressure at surface.",
+      "labels": [
+        "liquid surface",
+        "depth h",
+        "pressure P",
+        "atmospheric pressure P₀",
+        "ρ = density"
+      ],
+      "image": "/visuals/physics/isc-11-properties-of-bulk-matter-1.svg",
+      "imageAlt": "Figure: Pressure-depth relationship in a liquid"
+    },
+    {
+      "caption": "Figure: Buoyant force on a submerged object",
+      "description": "Weight of object in air vs apparent weight in fluid; buoyancy equals weight of displaced fluid (Archimedes).",
+      "labels": [
+        "object",
+        "apparent weight in fluid",
+        "displaced fluid weight",
+        "upthrust (buoyancy)"
+      ],
+      "image": "/visuals/physics/isc-11-properties-of-bulk-matter-2.svg",
+      "imageAlt": "Figure: Buoyant force on a submerged object"
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-thermodynamics",
+  "title": "Heat and Thermodynamics",
+  "kind": "physics",
+  "tagline": "Temperature, heat transfer, first and second laws of thermodynamics",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Heat and Thermodynamics, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Thermodynamics studies heat, temperature and the interconversion of heat and work. This chapter covers temperature scales, thermal expansion, the first law of thermodynamics (conservation of energy), the second law (entropy) and heat engines. These concepts apply to engines, refrigerators and the limits of energy conversion.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Heat and Thermodynamics"
+      },
+      {
+        "label": "Key topics",
+        "value": "Temperature, heat, first and second laws, entropy, heat engines"
+      },
+      {
+        "label": "Key formula",
+        "value": "First law: ΔU = Q - W; Second law: η = W/Q₁"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "temperature-heat",
+      "title": "Temperature and heat",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Temperature: measure of average kinetic energy of particles.",
+            "Heat: energy transferred due to temperature difference.",
+            "Specific heat: Q = mcΔT; heat needed to change temperature.",
+            "Latent heat: Q = mL (phase change at constant temperature).",
+            "Heat capacity: C = Q/ΔT; molar heat capacity per mole."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Temperature measures the average kinetic energy of the particles in a body; heat is energy transferred because of a temperature difference. The quantity of heat needed to change the temperature of a body is Q = mcΔT, where c is the specific heat capacity. During a change of state, the temperature stays constant while heat is absorbed or released; this is Q = mL, where L is the latent heat. Heat capacity C = Q/ΔT is the heat needed to raise the whole body's temperature by one kelvin."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the heat needed to raise the temperature of 2 kg of water from 20°C to 70°C. Use c = 4200 J kg⁻¹ K⁻¹.",
+              "note": "ΔT = 70 - 20 = 50 K. Q = mcΔT = 2 × 4200 × 50 = 4.2 × 10⁵ J = 420 kJ."
+            },
+            {
+              "text": "Find the heat needed to melt 0.50 kg of ice at 0°C. Use L_f = 3.34 × 10⁵ J/kg.",
+              "note": "Q = mL_f = 0.50 × 3.34 × 10⁵ = 1.67 × 10⁵ J = 167 kJ. The temperature remains 0°C during melting."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Specific heat and latent heat values",
+          "columns": [
+            "Substance or change",
+            "Value",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Water",
+              "c ≈ 4200 J kg⁻¹ K⁻¹",
+              "Needs much heat for a small temperature rise"
+            ],
+            [
+              "Aluminium",
+              "c ≈ 900 J kg⁻¹ K⁻¹",
+              "Warms faster than the same mass of water"
+            ],
+            [
+              "Ice to water at 0°C",
+              "L_f ≈ 3.34 × 10⁵ J/kg",
+              "Heat needed per kilogram to melt ice"
+            ],
+            [
+              "Water to steam at 100°C",
+              "L_v ≈ 2.26 × 10⁶ J/kg",
+              "Heat needed per kilogram to boil water"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "first-law",
+      "title": "First law of thermodynamics",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "ΔU = Q - W: change in internal energy equals heat added minus work done.",
+            "ΔU: internal energy change; state function.",
+            "Q: heat added to the system.",
+            "W: work done by the system.",
+            "Isothermal: T constant; ΔU = 0; Q = W.",
+            "Adiabatic: Q = 0; ΔU = -W."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The first law of thermodynamics is the law of conservation of energy applied to heat and work. It states that ΔU = Q - W, where ΔU is the change in internal energy, Q is heat added to the system and W is work done by the system. Internal energy is a state function: it depends only on the state of the system, not on the path taken. For an isothermal process ΔU = 0, for an adiabatic process Q = 0, and for a constant-volume process W = 0."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A gas absorbs 500 J of heat and does 200 J of work on its surroundings. Find the change in internal energy.",
+              "note": "ΔU = Q - W = 500 - 200 = 300 J. The internal energy increases by 300 J."
+            },
+            {
+              "text": "An ideal gas expands isothermally and absorbs 400 J of heat. Find the work done by the gas.",
+              "note": "For an isothermal process of an ideal gas, ΔU = 0. So Q = W and the gas does 400 J of work."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Thermodynamic processes and the first law",
+          "columns": [
+            "Process",
+            "Condition",
+            "First law becomes",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Isothermal",
+              "Constant temperature",
+              "Q = W, ΔU = 0",
+              "Slow expansion at constant temperature"
+            ],
+            [
+              "Adiabatic",
+              "No heat exchange",
+              "ΔU = -W",
+              "Rapid compression in a pump"
+            ],
+            [
+              "Isochoric",
+              "Constant volume",
+              "ΔU = Q, W = 0",
+              "Heating gas in a rigid container"
+            ],
+            [
+              "Isobaric",
+              "Constant pressure",
+              "ΔU = Q - PΔV",
+              "Heating gas in a movable piston"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-law",
+      "title": "Second law of thermodynamics",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Heat cannot flow from cold to hot without work input.",
+            "No process can convert heat entirely into work.",
+            "Efficiency of heat engine: η = W/Q₁ = 1 - Q₂/Q₁.",
+            "Entropy: measure of disorder; dS ≥ 0 for spontaneous processes.",
+            "The second law gives the direction of natural processes."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The first law allows many processes that never happen in nature; the second law gives the direction. Heat flows naturally from a hot body to a cold body, never the reverse without work input. No heat engine can convert all the heat it absorbs into work; some heat must be rejected to a colder sink. Entropy is a measure of disorder, and the entropy of an isolated system never decreases in a spontaneous process."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A heat engine absorbs 500 J from a hot source and rejects 300 J to a cold sink. Find the work done and efficiency.",
+              "note": "W = Q₁ - Q₂ = 500 - 300 = 200 J. Efficiency η = W/Q₁ = 200/500 = 0.40 = 40%."
+            },
+            {
+              "text": "A Carnot engine works between 600 K and 300 K. Find its maximum possible efficiency.",
+              "note": "η = 1 - T₂/T₁ = 1 - 300/600 = 0.50 = 50%. No real engine between these temperatures can do better."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Statements of the second law",
+          "columns": [
+            "Statement",
+            "What it says",
+            "Consequence"
+          ],
+          "rows": [
+            [
+              "Clausius statement",
+              "Heat cannot flow from cold to hot without work input",
+              "A refrigerator needs a compressor"
+            ],
+            [
+              "Kelvin-Planck statement",
+              "No engine can convert all absorbed heat into work",
+              "Efficiency is always less than 100%"
+            ],
+            [
+              "Entropy statement",
+              "Entropy of an isolated system increases in a spontaneous change",
+              "Natural processes have a direction"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heat-engines",
+      "title": "Heat engines and refrigerators",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Heat engine: takes heat from source, does work, rejects heat to sink.",
+            "Efficiency: η = W/Q₁; always η < 1.",
+            "Carnot engine: ideal engine with maximum efficiency η = 1 - T₂/T₁.",
+            "Refrigerator: work done to transfer heat from cold to hot reservoir.",
+            "Coefficient of performance: COP = Q₂/W."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A heat engine takes heat Q₁ from a hot reservoir, converts part of it into work W, and rejects the rest Q₂ to a cold reservoir. Its efficiency is η = W/Q₁ = 1 - Q₂/Q₁. The Carnot engine is an ideal engine whose efficiency depends only on the absolute temperatures of the two reservoirs: η = 1 - T₂/T₁. A refrigerator is a heat engine run in reverse: work is done to remove heat Q₂ from a cold space and reject Q₁ to a warmer place. Its performance is measured by the coefficient of performance, COP = Q₂/W."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A refrigerator removes 400 J of heat from its cold compartment using 100 J of work. Find its COP.",
+              "note": "COP = Q₂/W = 400/100 = 4. It removes four joules of heat for every joule of electrical work."
+            },
+            {
+              "text": "Why can a heat engine never have 100% efficiency?",
+              "note": "Some heat must be rejected to a colder sink to complete the cycle, and in real engines friction and other losses also convert useful energy into heat. The second law forbids complete conversion of heat into work."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Heat engine and refrigerator compared",
+          "columns": [
+            "Feature",
+            "Heat engine",
+            "Refrigerator"
+          ],
+          "rows": [
+            [
+              "Purpose",
+              "Convert heat into work",
+              "Move heat from cold to hot"
+            ],
+            [
+              "Energy directions",
+              "Q₁ in, W out, Q₂ out",
+              "Q₂ in, W in, Q₁ out"
+            ],
+            [
+              "Performance measure",
+              "Efficiency η = W/Q₁",
+              "COP = Q₂/W"
+            ],
+            [
+              "Carnot limit",
+              "η = 1 - T₂/T₁",
+              "COP = T₂/(T₁ - T₂)"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-thermodynamics-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "State the first law of thermodynamics.",
+      "answer": "ΔU = Q - W; change in internal energy equals heat added minus work done.",
+      "explanation": "The first law is energy conservation for a thermodynamic system: ΔU = Q - W.",
+      "commonMistake": "Mixing up the sign convention for work.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-thermodynamics-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the efficiency of a Carnot engine?",
+      "answer": "η = 1 - T₂/T₁, where T₁ is the source temperature and T₂ is the sink temperature (in kelvin).",
+      "explanation": "Carnot efficiency depends only on the absolute temperatures of source and sink: η = 1 - T_cold/T_hot.",
+      "commonMistake": "Using Celsius instead of kelvin.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-thermodynamics-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In an isothermal process, what happens to internal energy?",
+      "options": [
+        "Increases",
+        "Decreases",
+        "Remains constant",
+        "Becomes zero"
+      ],
+      "correctIndex": 2,
+      "answer": "Remains constant",
+      "explanation": "For an ideal gas, internal energy depends only on temperature; in an isothermal process ΔT = 0, so ΔU = 0.",
+      "commonMistake": "Thinking heat added changes internal energy at constant temperature.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-thermodynamics-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The efficiency of a real heat engine is always:",
+      "options": [
+        "1",
+        "Greater than 1",
+        "Less than 1",
+        "Zero"
+      ],
+      "correctIndex": 2,
+      "answer": "Less than 1",
+      "explanation": "No real engine can be 100% efficient because some heat must be rejected to a sink (second law).",
+      "commonMistake": "Believing a perfect engine is possible.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-heat-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The first law of thermodynamics is:",
+      "answer": "ΔQ = ΔU + ΔW",
+      "explanation": "Heat supplied equals change in internal energy plus work done by the system.",
+      "commonMistake": "Writing ΔQ = ΔU - ΔW with wrong sign.",
+      "origin": "practice",
+      "options": [
+        "ΔQ = ΔU + ΔW",
+        "ΔQ = ΔU - ΔW",
+        "ΔU = ΔQ + ΔW",
+        "ΔW = ΔQ + ΔU"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-heat-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "In an adiabatic process:",
+      "answer": "No heat is exchanged (Q = 0)",
+      "explanation": "The system is thermally insulated, so ΔQ = 0.",
+      "commonMistake": "Confusing adiabatic with isothermal.",
+      "origin": "practice",
+      "options": [
+        "No heat is exchanged (Q = 0)",
+        "Temperature is constant",
+        "Pressure is constant",
+        "Volume is constant"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-heat-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The efficiency of a Carnot engine depends only on the temperatures of the ______ reservoirs.",
+      "answer": "hot and cold",
+      "explanation": "η = 1 - T_cold/T_hot.",
+      "commonMistake": "Writing 'working substance'.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-heat-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Distinguish between isothermal and adiabatic processes.",
+      "answer": "Isothermal: temperature constant, heat is exchanged. Adiabatic: no heat exchange, temperature changes.",
+      "explanation": "Isothermal keeps T fixed; adiabatic keeps Q = 0.",
+      "commonMistake": "Swapping the definitions.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-heat-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State the second law of thermodynamics (Kelvin-Planck statement).",
+      "answer": "It is impossible to construct a heat engine that converts heat entirely into work in a cyclic process.",
+      "explanation": "Some heat must always be rejected to a cold reservoir.",
+      "commonMistake": "Confusing with the Clausius statement.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-heat-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "An ideal gas expands isothermally at 300 K from 2 L to 4 L. Find the work done (n = 1 mol, R = 8.314).",
+      "answer": "1729 J",
+      "explanation": "W = nRT ln(V2/V1) = 1*8.314*300*ln(2) ≈ 1729 J.",
+      "commonMistake": "Using W = PΔV with constant pressure.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-heat-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A Carnot engine operates between 400 K and 300 K. Find its efficiency.",
+      "answer": "25%",
+      "explanation": "η = 1 - T_c/T_h = 1 - 300/400 = 0.25 = 25%.",
+      "commonMistake": "Using temperatures in Celsius.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-heat-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain why a refrigerator is a heat pump and state its coefficient of performance.",
+      "answer": "A refrigerator extracts heat from a cold space and rejects it to a warmer space, using work. COP = Q_cold/W = T_cold/(T_hot - T_cold).",
+      "explanation": "Work is needed to move heat against the temperature gradient.",
+      "commonMistake": "Thinking heat flows spontaneously from cold to hot.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "The zeroth law of thermodynamics defines thermal equilibrium and forms the basis of temperature measurement.",
+    "The first law (conservation of energy) states that ΔU = Q - W, where internal energy changes from heat and work.",
+    "The second law introduces entropy: heat spontaneously flows from hot to cold, and no process is 100% efficient.",
+    "A Carnot engine operates between two temperatures and has maximum efficiency η = 1 - T_cold/T_hot.",
+    "Entropy measures disorder: isolated systems evolve toward maximum entropy, explaining the arrow of time.",
+    "Thermal efficiency of real engines is always less than Carnot efficiency due to friction and other irreversibilities.",
+    "Enthalpy (H = U + PV) is useful for constant-pressure processes like combustion and phase changes.",
+    "Phase transitions (melting, boiling) occur at constant temperature and involve latent heat without temperature change.",
+    "Heat engines and refrigerators are thermodynamic cycles that move energy as heat and work.",
+    "Real-world application: steam power cycles, refrigeration, and understanding climate change."
+  ],
+  "examFocus": [
+    "State the zeroth law and use thermal equilibrium to explain temperature measurement.",
+    "Apply the first law of thermodynamics, ΔU = Q − W, to isothermal, adiabatic and cyclic processes.",
+    "Calculate the efficiency of a Carnot engine and compare it with real heat engines.",
+    "Explain entropy, reversible and irreversible processes and the direction of heat flow.",
+    "Solve numerical problems on specific heat, latent heat and phase changes.",
+    "Use Q = mcΔT and Q = mL to calculate heat in temperature-change and state-change problems.",
+    "Apply the first law to isothermal, adiabatic, isochoric and isobaric processes.",
+    "Calculate engine efficiency, Carnot efficiency and refrigerator COP with correct temperature units."
+  ],
+  "vocabulary": [
+    {
+      "word": "thermodynamics",
+      "meaning": "branch of physics that studies heat, work and internal energy of systems"
+    },
+    {
+      "word": "zeroth law",
+      "meaning": "two systems in thermal equilibrium with a third are in equilibrium with each other; basis of thermometry"
+    },
+    {
+      "word": "first law of thermodynamics",
+      "meaning": "ΔU = Q − W; internal energy changes by heat added minus work done by the system"
+    },
+    {
+      "word": "entropy",
+      "meaning": "measure of disorder of a system; increases in irreversible processes"
+    },
+    {
+      "word": "Carnot engine",
+      "meaning": "ideal reversible heat engine with maximum efficiency η = 1 − T_cold/T_hot"
+    },
+    {
+      "word": "latent heat",
+      "meaning": "heat absorbed or released during a phase change at constant temperature"
+    },
+    {
+      "word": "reversible process",
+      "meaning": "process that can be reversed without leaving a net change in the system and surroundings"
+    },
+    {
+      "word": "second law of thermodynamics",
+      "meaning": "heat cannot flow spontaneously from a colder body to a hotter body; no engine is 100% efficient"
+    },
+    {
+      "word": "internal energy",
+      "meaning": "the total kinetic and potential energy of the particles inside a system"
+    },
+    {
+      "word": "coefficient of performance",
+      "meaning": "the ratio of heat removed from a cold space to the work input in a refrigerator, COP = Q₂/W"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve thermodynamics problems using fundamental principles",
+    "Derive key results from first principles for thermodynamics",
+    "Identify and avoid common misconceptions in thermodynamics"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: P-V diagram for a Carnot cycle",
+      "description": "Isothermal expansion at T_hot, adiabatic expansion to T_cold, isothermal compression at T_cold, adiabatic compression back to T_hot.",
+      "labels": [
+        "isothermal expansion",
+        "adiabatic expansion",
+        "isothermal compression",
+        "adiabatic compression"
+      ],
+      "image": "/visuals/physics/isc-11-heat-and-thermodynamics-1.svg",
+      "imageAlt": "Figure: P-V diagram for a Carnot cycle"
+    },
+    {
+      "caption": "Figure: PV = nRT isotherms",
+      "description": "Hyperbolic curves; temperature constant, PV constant; steeper curves at higher temperatures.",
+      "labels": [
+        "T = constant (T₁)",
+        "T = constant (T₂ > T₁)",
+        "PV = nRT curves"
+      ],
+      "image": "/visuals/physics/isc-11-heat-and-thermodynamics-2.svg",
+      "imageAlt": "Figure: PV = nRT isotherms"
+    }
+  ]
+}

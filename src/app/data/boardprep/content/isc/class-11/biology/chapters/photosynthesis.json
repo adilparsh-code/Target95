@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-bio-photosynthesis",
+  "title": "Photosynthesis",
+  "kind": "biology",
+  "tagline": "Light reactions, Calvin cycle and C4 pathway",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Biology syllabus (Photosynthesis, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Photosynthesis is the process by which green plants convert light energy into chemical energy. This chapter covers the light-dependent reactions (photosystems, electron transport, ATP synthesis) and the light-independent reactions (Calvin cycle). It also covers the C4 pathway and photorespiration.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Biology — Plant Physiology"
+      },
+      {
+        "label": "Key topics",
+        "value": "Light reactions, Calvin cycle, C4 pathway, photorespiration"
+      },
+      {
+        "label": "Key equation",
+        "value": "6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "overview",
+      "title": "Overview of photosynthesis",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Site: chloroplasts (thylakoids and stroma).",
+            "Reactants: CO₂ + H₂O + light energy.",
+            "Products: glucose + O₂.",
+            "Two stages: light reactions (thylakoids) and dark reactions (stroma).",
+            "Pigments: chlorophyll a, chlorophyll b, carotenoids."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Photosynthesis is the process by which green plants use light energy to make glucose from carbon dioxide and water. It occurs in chloroplasts. The overall equation is 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂. It has two stages: the light reactions on the thylakoid membranes and the Calvin cycle in the stroma. Chlorophyll a is the main pigment and absorbs mainly red and blue light. Accessory pigments such as chlorophyll b and carotenoids absorb other wavelengths and pass energy to chlorophyll a."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Why do most leaves look green?",
+              "note": "Chlorophyll absorbs red and blue light strongly but reflects and transmits more green light. The reflected green light reaches our eyes, so leaves appear green."
+            },
+            {
+              "text": "A plant is kept in light but given no carbon dioxide. Will it still release oxygen for long?",
+              "note": "The light reactions may run briefly and split water, releasing oxygen. But without carbon dioxide, the Calvin cycle cannot use ATP and NADPH, and the products build up and slow the light reactions. Net oxygen release soon stops."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Photosynthetic pigments",
+          "columns": [
+            "Pigment",
+            "Colour",
+            "Main role"
+          ],
+          "rows": [
+            [
+              "Chlorophyll a",
+              "Blue-green",
+              "Primary pigment; reaction centre in photosystems"
+            ],
+            [
+              "Chlorophyll b",
+              "Yellow-green",
+              "Accessory pigment; transfers energy to chlorophyll a"
+            ],
+            [
+              "Carotenoids",
+              "Yellow to orange",
+              "Accessory pigment; protects against excess light"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "light-reactions",
+      "title": "Light reactions",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Photosystem II (PSII): absorbs light at 680 nm (P680).",
+            "Photosystem I (PSI): absorbs light at 700 nm (P700).",
+            "Photolysis of water: 2H₂O → 4H⁺ + 4e⁻ + O₂.",
+            "Electron transport chain: PSII → plastoquinone → cytochrome b6f → PSI → ferredoxin → NADP⁺ reductase.",
+            "Chemiosmosis: proton gradient drives ATP synthesis (ATP synthase).",
+            "Products: ATP, NADPH, O₂."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The light reactions take place on the thylakoid membranes. Photosystem II absorbs light at 680 nm (P680) and splits water into protons, electrons and oxygen. The electrons pass through an electron transport chain to photosystem I, which absorbs light at 700 nm (P700). Electrons finally reduce NADP⁺ to NADPH. As electrons move through the chain, protons are pumped into the thylakoid space. The resulting proton gradient drives ATP synthase to make ATP from ADP and phosphate. This process is called chemiosmosis."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "In which photosystem does the splitting of water occur, and what is released?",
+              "note": "Water is split in photosystem II, on the inner side of the thylakoid membrane. The reaction releases electrons, protons and oxygen: 2H₂O → 4H⁺ + 4e⁻ + O₂."
+            },
+            {
+              "text": "What happens to the proton gradient if a substance makes the thylakoid membrane leaky to protons?",
+              "note": "Protons move back without passing through ATP synthase, so the gradient is reduced. ATP production falls even if light still drives electron transport."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Light reactions at a glance",
+          "columns": [
+            "Process",
+            "Location",
+            "Inputs",
+            "Outputs"
+          ],
+          "rows": [
+            [
+              "Photolysis of water",
+              "Photosystem II",
+              "Water and light",
+              "Electrons, protons and oxygen"
+            ],
+            [
+              "Electron transport",
+              "Thylakoid membrane",
+              "Electrons from PSII",
+              "Reduced NADP⁺ and proton gradient"
+            ],
+            [
+              "Chemiosmosis",
+              "ATP synthase in thylakoid",
+              "Proton gradient",
+              "ATP"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calvin-cycle",
+      "title": "Calvin cycle (dark reactions)",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Carbon fixation: CO₂ + RuBP → 3-PGA (via RuBisCO).",
+            "Reduction: 3-PGA → G3P (using ATP and NADPH).",
+            "Regeneration: G3P → RuBP (using ATP).",
+            "For 3 CO₂ fixed: 1 G3P produced (net).",
+            "6 turns of cycle produce 1 glucose."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Calvin cycle takes place in the stroma and does not need light directly, but it uses the ATP and NADPH made in the light reactions. In carbon fixation, RuBisCO attaches CO₂ to a five-carbon sugar, RuBP, and the unstable product splits into two molecules of 3-phosphoglycerate (3-PGA). In reduction, ATP and NADPH convert 3-PGA into glyceraldehyde-3-phosphate (G3P). In regeneration, most G3P molecules are used with ATP to rebuild RuBP, while a small amount leaves the cycle to form glucose and other sugars."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "How many ATP and NADPH molecules are needed to fix six CO₂ molecules into one glucose molecule?",
+              "note": "Three CO₂ are needed to produce one net G3P, using 9 ATP and 6 NADPH. Two G3P molecules make one glucose, so six CO₂ require 18 ATP and 12 NADPH."
+            },
+            {
+              "text": "Why does the Calvin cycle stop soon after the light is switched off, even though it does not use light directly?",
+              "note": "The Calvin cycle depends on ATP and NADPH from the light reactions. When the light goes off, these supplies run out, so carbon fixation and reduction soon stop."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Three phases of the Calvin cycle",
+          "columns": [
+            "Phase",
+            "What happens",
+            "Inputs used",
+            "Product"
+          ],
+          "rows": [
+            [
+              "Carbon fixation",
+              "CO₂ joins RuBP using RuBisCO",
+              "CO₂ and RuBP",
+              "Two molecules of 3-PGA"
+            ],
+            [
+              "Reduction",
+              "3-PGA is converted to G3P",
+              "ATP and NADPH",
+              "G3P (sugar precursor)"
+            ],
+            [
+              "Regeneration",
+              "G3P is used to rebuild RuBP",
+              "ATP",
+              "RuBP for the next turn"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c4-pathway",
+      "title": "C4 pathway and photorespiration",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "C4 plants: spatial separation; initial fixation in mesophyll (PEP carboxylase), Calvin cycle in bundle sheath.",
+            "Examples: maize, sugarcane, sorghum.",
+            "Advantage: reduces photorespiration in hot, dry conditions.",
+            "Photorespiration: RuBisCO binds O₂ instead of CO₂; wastes energy.",
+            "C3 plants: direct fixation by RuBisCO (wheat, rice)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "C4 plants separate carbon fixation from the Calvin cycle in space. CO₂ is first fixed in mesophyll cells into a four-carbon acid, oxaloacetate, by PEP carboxylase. The acid moves to bundle sheath cells, where it releases CO₂ for RuBisCO. This keeps CO₂ concentration high around RuBisCO and reduces photorespiration, which occurs when RuBisCO binds oxygen instead of carbon dioxide. C4 plants such as maize, sugarcane and sorghum therefore do well in hot, dry and bright conditions. C3 plants fix CO₂ directly by RuBisCO and are more affected by photorespiration."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Why are C4 plants more productive than C3 plants in hot climates?",
+              "note": "In C4 plants, PEP carboxylase fixes CO₂ first in mesophyll cells, and the concentrated CO₂ is delivered to RuBisCO in bundle sheath cells. This suppresses the wasteful oxygenase reaction of RuBisCO, so less energy is lost through photorespiration."
+            },
+            {
+              "text": "Name the first CO₂ acceptor and the first stable product in a C4 plant.",
+              "note": "The first acceptor is phosphoenolpyruvate (PEP), and the first stable product is the four-carbon acid oxaloacetate. The reaction is catalysed by PEP carboxylase."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: C3, C4 and CAM plants compared",
+          "columns": [
+            "Feature",
+            "C3 plants",
+            "C4 plants",
+            "CAM plants"
+          ],
+          "rows": [
+            [
+              "First CO₂ acceptor",
+              "RuBP",
+              "PEP",
+              "PEP at night"
+            ],
+            [
+              "First stable product",
+              "3-PGA (3 carbons)",
+              "Oxaloacetate (4 carbons)",
+              "Oxaloacetate at night"
+            ],
+            [
+              "Site of Calvin cycle",
+              "Mesophyll",
+              "Bundle sheath",
+              "Mesophyll"
+            ],
+            [
+              "Photorespiration",
+              "Significant in hot weather",
+              "Greatly reduced",
+              "Reduced"
+            ],
+            [
+              "Example",
+              "Rice, wheat",
+              "Maize, sugarcane",
+              "Cactus, pineapple"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-bio-photosynthesis-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What are the two stages of photosynthesis?",
+      "answer": "Light reactions (in thylakoids) and dark reactions/Calvin cycle (in stroma).",
+      "explanation": "Light reactions occur in thylakoids; dark reactions (Calvin cycle) occur in the stroma.",
+      "commonMistake": "Omitting the Calvin cycle.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is photorespiration?",
+      "answer": "A wasteful process where RuBisCO binds O₂ instead of CO₂, consuming energy without producing sugar.",
+      "explanation": "Photorespiration occurs when RuBisCO fixes O2 instead of CO2, wasting energy.",
+      "commonMistake": "Confusing photorespiration with normal respiration.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Which enzyme fixes CO₂ in the Calvin cycle?",
+      "options": [
+        "PEP carboxylase",
+        "RuBisCO",
+        "ATP synthase",
+        "Nitrogenase"
+      ],
+      "correctIndex": 1,
+      "answer": "RuBisCO",
+      "explanation": "RuBisCO catalyses the first step of carbon fixation in the Calvin cycle.",
+      "commonMistake": "Naming PEP carboxylase instead.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "C4 plants have an advantage in:",
+      "options": [
+        "Cold, wet conditions",
+        "Hot, dry conditions",
+        "Low light",
+        "High CO₂ only"
+      ],
+      "correctIndex": 1,
+      "answer": "Hot, dry conditions",
+      "explanation": "C4 plants fix CO2 efficiently in hot, dry conditions with less photorespiration.",
+      "commonMistake": "Thinking C4 plants do better in cool, wet conditions.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The primary CO2 acceptor in C3 plants is:",
+      "answer": "RuBP",
+      "explanation": "RuBisCO fixes CO2 onto ribulose bisphosphate (RuBP).",
+      "commonMistake": "Choosing PEP.",
+      "origin": "practice",
+      "options": [
+        "RuBP",
+        "PEP",
+        "OAA",
+        "PGA"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which pigment absorbs red and blue light?",
+      "answer": "Chlorophyll a",
+      "explanation": "Chlorophyll a absorbs mainly blue-violet and red light.",
+      "commonMistake": "Choosing carotenoids.",
+      "origin": "practice",
+      "options": [
+        "Chlorophyll a",
+        "Chlorophyll b",
+        "Carotenoids",
+        "Xanthophyll"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The light-dependent reactions occur in the ______ membranes.",
+      "answer": "thylakoid",
+      "explanation": "Thylakoid membranes contain photosystems and electron transport chains.",
+      "commonMistake": "Writing 'stroma'.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Distinguish between cyclic and non-cyclic photophosphorylation.",
+      "answer": "Cyclic produces only ATP; non-cyclic produces ATP and NADPH and releases O2.",
+      "explanation": "Non-cyclic involves both photosystems.",
+      "commonMistake": "Thinking cyclic produces NADPH.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Define photorespiration and state when it is favoured.",
+      "answer": "Photorespiration is a wasteful process where RuBisCO binds O2 instead of CO2; it is favoured under high O2 and low CO2 conditions.",
+      "explanation": "It occurs in C3 plants and reduces photosynthetic efficiency.",
+      "commonMistake": "Confusing with respiration.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Why are C4 plants more efficient in hot climates?",
+      "answer": "They concentrate CO2 in bundle sheath cells, reducing photorespiration.",
+      "explanation": "PEP carboxylase has high affinity for CO2.",
+      "commonMistake": "Thinking they use less water only.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-photosynthesis-q11",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Outline the Calvin cycle.",
+      "answer": "CO2 fixation by RuBisCO, reduction using ATP and NADPH, and regeneration of RuBP.",
+      "explanation": "It occurs in the stroma.",
+      "commonMistake": "Omitting regeneration.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Photosynthesis: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂; converts light energy to chemical energy.",
+    "Light reactions (thylakoid membrane): photosystems I and II absorb light, split water (photolysis), produce ATP and NADPH.",
+    "Calvin cycle (stroma): fixes CO₂ into glucose using ATP and NADPH; RuBisCO catalyses the first step.",
+    "Chlorophyll a is the primary pigment; chlorophyll b and carotenoids are accessory pigments broadening absorption.",
+    "C3 plants: CO₂ fixed directly by RuBisCO; C4 plants: CO₂ first fixed into 4-carbon oxaloacetate (PEP carboxylase).",
+    "CAM plants: stomata open at night to fix CO₂; efficient in arid conditions (e.g., cacti, pineapple).",
+    "Photorespiration: RuBisCO binds O₂ instead of CO₂, wasting energy; more common in C3 plants at high temperature.",
+    "Factors affecting photosynthesis: light intensity, CO₂ concentration, temperature, water availability.",
+    "Light compensation point: light intensity where photosynthesis equals respiration (net CO₂ exchange zero).",
+    "Real-world application: photosynthesis research informs crop improvement and biofuel development."
+  ],
+  "examFocus": [
+    "Write the overall equation for photosynthesis and locate the light and dark reactions.",
+    "Explain the light reactions, photolysis of water and photophosphorylation.",
+    "Describe the Calvin cycle and the role of RuBisCO.",
+    "Compare the C3, C4 and CAM pathways.",
+    "Explain photorespiration and the factors that affect the rate of photosynthesis.",
+    "Explain the light reactions, photolysis of water and chemiosmosis in ATP production.",
+    "Describe the Calvin cycle and compare C3, C4 and CAM pathways."
+  ],
+  "vocabulary": [
+    {
+      "word": "photosynthesis",
+      "meaning": "process by which green plants use light energy to make glucose from CO₂ and water"
+    },
+    {
+      "word": "thylakoid",
+      "meaning": "membrane stack in the chloroplast where the light reactions take place"
+    },
+    {
+      "word": "stroma",
+      "meaning": "fluid space of the chloroplast where the Calvin cycle occurs"
+    },
+    {
+      "word": "RuBisCO",
+      "meaning": "enzyme that catalyses CO₂ fixation in the Calvin cycle"
+    },
+    {
+      "word": "photolysis",
+      "meaning": "splitting of water molecules by light into oxygen, protons and electrons"
+    },
+    {
+      "word": "C4 pathway",
+      "meaning": "photosynthetic pathway that first fixes CO₂ into a four-carbon acid using PEP carboxylase"
+    },
+    {
+      "word": "photorespiration",
+      "meaning": "wasteful reaction where RuBisCO binds oxygen instead of carbon dioxide"
+    },
+    {
+      "word": "chlorophyll a",
+      "meaning": "primary photosynthetic pigment that absorbs light energy"
+    },
+    {
+      "word": "chemiosmosis",
+      "meaning": "the movement of protons down a gradient through ATP synthase to make ATP"
+    },
+    {
+      "word": "light compensation point",
+      "meaning": "the light intensity at which the rate of photosynthesis equals the rate of respiration, so net gas exchange is zero"
+    }
+  ],
+  "learningOutcomes": [
+    "Explain the principles of photosynthesis",
+    "Compare and contrast structures and processes in photosynthesis",
+    "Apply photosynthesis concepts to biological problems"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Photosynthesis: Two Stages",
+      "description": "Light reactions and Calvin cycle in photosynthesis.",
+      "labels": [
+        "Light Reactions",
+        "Calvin Cycle",
+        "ATP, NADPH",
+        "Glucose"
+      ],
+      "image": "/visuals/biology/isc-11-photosynthesis-1.svg",
+      "imageAlt": "Figure: Photosynthesis: Two Stages"
+    },
+    {
+      "caption": "Figure: C3 vs C4 vs CAM Plants",
+      "description": "Three photosynthetic pathways and their key differences.",
+      "labels": [
+        "C3: RuBisCO direct",
+        "C4: 4-carbon compound first",
+        "CAM: night CO₂ fixation"
+      ],
+      "image": "/visuals/biology/isc-11-photosynthesis-2.svg",
+      "imageAlt": "Figure: C3 vs C4 vs CAM Plants"
+    }
+  ]
+}

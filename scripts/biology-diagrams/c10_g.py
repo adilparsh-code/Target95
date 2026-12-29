@@ -126,7 +126,7 @@ def s2():
 def t1():
     e = []
     e.append(t(480, 100, 'Transpiration: pathway of water', 20, 'middle', 700))
-    e.append(t(480, 132, 'Water moves from soil to air through the plant.', 14, 'middle', 400, '#475569'))
+    e.append(t(480, 156, 'Water moves from soil to air through the plant.', 14, 'middle', 400, '#475569'))
     # plant
     # roots
     e.append(rect(440, 460, 80, 60, '#dcfce7', '#15803d', 3, 12))
@@ -154,7 +154,7 @@ def t1():
     e.append(t(480, 260, 'stomata on leaf surface', 12, 'middle', 400, '#475569'))
     e.append(t(480, 590, 'Transpiration pull draws water up the xylem from roots to leaves.', 13, 'middle', 400, '#475569'))
     e.append(t(480, 614, 'It cools the plant and helps mineral transport.', 13, 'middle', 400, '#475569'))
-    return wrap('Transpiration', 'Pathway of water from soil through roots and xylem to leaves, then lost as vapour through stomata.', e)
+    return wrap('Transpiration', 'Pathway of water from soil through roots and xylem to leaves, then lost as vapour through stomata.', e, height=640)
 
 def t2():
     e = []

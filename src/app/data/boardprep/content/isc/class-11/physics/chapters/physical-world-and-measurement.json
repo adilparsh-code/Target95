@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-measurement",
+  "title": "Physical World and Measurement",
+  "kind": "physics",
+  "tagline": "Understanding physical quantities, units and measurement",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Physical World and Measurement, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Physics begins with measurement. Every physical quantity must be measured and expressed in standard units. This chapter covers the nature of physical quantities, the SI system of units, dimensions, significant figures and error analysis. These skills underpin all later physics topics.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Physical World and Measurement"
+      },
+      {
+        "label": "Key topics",
+        "value": "SI units, dimensions, significant figures, errors"
+      },
+      {
+        "label": "Fundamental quantities",
+        "value": "Mass, length, time, temperature, current, amount of substance, luminous intensity"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "physical-quantities",
+      "title": "Physical quantities and units",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Physical quantity: a measurable property of a body or phenomenon (mass, length, time).",
+            "Unit: a standard used to express the magnitude of a quantity.",
+            "Fundamental quantities: independent quantities (mass, length, time, etc.).",
+            "Derived quantities: formed from fundamental quantities (velocity, force, energy).",
+            "SI system: the International System of Units, used worldwide in science."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A physical quantity has a numerical value and a unit. The SI system has seven base units: metre, kilogram, second, ampere, kelvin, mole and candela. Derived units come from these base units; for example, the newton is one kilogram metre per second squared. Always write the unit with the number, because a value without a unit has no physical meaning."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Convert 72 km/h into m/s.",
+              "note": "Multiply by 1000/3600, or divide by 3.6. So 72 km/h = 72 / 3.6 = 20 m/s."
+            },
+            {
+              "text": "The density of a liquid is 800 kg/m³. Express it in g/cm³.",
+              "note": "1 kg/m³ = 1000 g / 10⁶ cm³ = 10⁻³ g/cm³. So 800 kg/m³ = 0.80 g/cm³."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dimensions",
+      "title": "Dimensions and dimensional analysis",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Dimension: the physical nature of a quantity, expressed in fundamental units.",
+            "Dimensional formula: [M^a L^b T^c] for mass, length, time.",
+            "Dimensional analysis: checking equations for dimensional consistency.",
+            "Principle of homogeneity: both sides of an equation must have the same dimensions.",
+            "Limitation: cannot determine dimensionless constants."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Dimensions describe the physical nature of a quantity without fixing its unit. The principle of homogeneity says that every term in a correct equation must have the same dimensions. Use dimensional analysis to check an equation or to convert units, but not to find numerical constants or to handle sums of quantities with different dimensions."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the dimensional formula of force.",
+              "note": "Force = mass × acceleration = [M] × [L T⁻²] = [M L T⁻²]. The SI unit is the newton, or kg m s⁻²."
+            },
+            {
+              "text": "Check the equation v² = u² + 2as by dimensions.",
+              "note": "v² and u² have dimensions [L² T⁻²]. Also as = [L T⁻²][L] = [L² T⁻²]. Both sides match, so the equation is dimensionally consistent."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Dimensions of common mechanics quantities",
+          "columns": [
+            "Quantity",
+            "Relation",
+            "Dimensional formula"
+          ],
+          "rows": [
+            [
+              "Velocity",
+              "displacement / time",
+              "[L T⁻¹]"
+            ],
+            [
+              "Acceleration",
+              "velocity / time",
+              "[L T⁻²]"
+            ],
+            [
+              "Work or energy",
+              "force × displacement",
+              "[M L² T⁻²]"
+            ],
+            [
+              "Power",
+              "work / time",
+              "[M L² T⁻³]"
+            ],
+            [
+              "Pressure",
+              "force / area",
+              "[M L⁻¹ T⁻²]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "significant-figures",
+      "title": "Significant figures",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Significant figures: digits that carry meaningful information about precision.",
+            "Rules: non-zero digits are significant; zeros between non-zeros are significant; leading zeros are not; trailing zeros after decimal are significant.",
+            "Addition/subtraction: result has the same number of decimal places as the least precise term.",
+            "Multiplication/division: result has the same number of significant figures as the least precise factor."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Significant figures show the precision of a measurement. All non-zero digits are significant. Zeros between non-zero digits are significant, leading zeros are not, and trailing zeros after a decimal point are significant. In addition and subtraction, keep the least number of decimal places. In multiplication and division, keep the least number of significant figures."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Multiply 2.4 by 1.25 and round correctly.",
+              "note": "The least precise factor, 2.4, has two significant figures. The product is 3.00, which rounds to 3.0 (two significant figures)."
+            },
+            {
+              "text": "Add 12.52 and 0.3.",
+              "note": "The second value has one decimal place, so the answer must have one decimal place: 12.52 + 0.3 = 12.8."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Rules for significant figures and rounding",
+          "columns": [
+            "Operation or rule",
+            "What to keep",
+            "Example"
+          ],
+          "rows": [
+            [
+              "Multiplication or division",
+              "Least number of significant figures",
+              "2.4 × 1.25 = 3.0"
+            ],
+            [
+              "Addition or subtraction",
+              "Least number of decimal places",
+              "12.52 + 0.3 = 12.8"
+            ],
+            [
+              "Leading zeros",
+              "Not significant",
+              "0.0045 has two significant figures"
+            ],
+            [
+              "Trailing zeros after a decimal",
+              "Significant",
+              "2.500 has four significant figures"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "title": "Errors in measurement",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Absolute error: the difference between measured and true value.",
+            "Relative error: absolute error divided by true value.",
+            "Percentage error: relative error × 100.",
+            "Systematic errors: consistent bias from faulty instruments or method.",
+            "Random errors: unpredictable variations from environmental factors.",
+            "Least count: the smallest division on a measuring instrument."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Every measurement has some error. Absolute error is the size of the difference between the measured value and the true value. The mean absolute error is the average of these differences. Relative error is the absolute error divided by the true value, and percentage error is relative error multiplied by 100. Systematic errors push results in one direction; random errors scatter results around the true value."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A length is 5.0 cm but the measured value is 4.9 cm. Find the percentage error.",
+              "note": "Absolute error = |4.9 - 5.0| = 0.1 cm. Percentage error = (0.1 / 5.0) × 100 = 2%."
+            },
+            {
+              "text": "A stopwatch starts 0.2 s late every time. What kind of error is this?",
+              "note": "The error has the same sign and size in every trial, so it is a systematic error. Correct it by adjusting the instrument or by applying a zero correction."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Comparing systematic and random errors",
+          "columns": [
+            "Feature",
+            "Systematic error",
+            "Random error"
+          ],
+          "rows": [
+            [
+              "Cause",
+              "Faulty instrument or method",
+              "Uncontrolled changes in conditions"
+            ],
+            [
+              "Direction",
+              "Usually the same in every trial",
+              "May be too high or too low"
+            ],
+            [
+              "Remedy",
+              "Calibrate or correct the method",
+              "Repeat and take the mean"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Tips for the examination",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Always write units with numerical answers.",
+            "Check dimensional consistency in equations.",
+            "Use the correct number of significant figures.",
+            "Distinguish between systematic and random errors.",
+            "Practice dimensional analysis problems."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In the examination, show the formula, substitute values with units, and round the final answer to the correct number of significant figures. Write dimensions in square brackets and check each term of an equation separately. A neat one-line check often earns method marks even when the final value is wrong."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Check whether T = 2π√(l/g) is dimensionally correct.",
+              "note": "Inside the square root, l/g has dimensions [L] / [L T⁻²] = [T²]. The square root gives [T], which matches the time period T on the left. The equation is dimensionally correct."
+            },
+            {
+              "text": "A student writes that density = mass × volume. Explain the mistake.",
+              "note": "Volume must divide mass, not multiply it. Since volume has dimensions [L³], mass × volume gives [M L³], while density has dimensions [M L⁻³]. The units confirm the error."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Exam check-list for measurement numericals",
+          "columns": [
+            "Step",
+            "What to do",
+            "Why it matters"
+          ],
+          "rows": [
+            [
+              "Convert units first",
+              "Use SI units before substituting",
+              "Prevents wrong powers of ten"
+            ],
+            [
+              "Keep one extra digit",
+              "Round only at the final step",
+              "Avoids rounding errors"
+            ],
+            [
+              "Attach the unit",
+              "Write N, m/s, J or Pa",
+              "A number alone is incomplete"
+            ],
+            [
+              "State the error type",
+              "Name systematic or random",
+              "Shows understanding, not guesswork"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-measurement-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What are the seven fundamental quantities in the SI system?",
+      "answer": "Mass, length, time, temperature, electric current, amount of substance, and luminous intensity.",
+      "explanation": "The seven SI base quantities are mass, length, time, temperature, electric current, amount of substance and luminous intensity.",
+      "commonMistake": "Listing derived quantities such as force or energy.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the principle of homogeneity?",
+      "answer": "Both sides of a physical equation must have the same dimensions.",
+      "explanation": "Homogeneity means both sides of an equation have identical dimensions.",
+      "commonMistake": "Confusing dimensional correctness with numerical correctness.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "How many significant figures are in 0.00450?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 1,
+      "answer": "3",
+      "explanation": "Leading zeros are not significant; trailing zeros after a decimal are. 0.00450 has three significant figures: 4, 5, 0.",
+      "commonMistake": "Counting leading zeros as significant.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Which of the following is a derived quantity?",
+      "options": [
+        "Mass",
+        "Length",
+        "Velocity",
+        "Time"
+      ],
+      "correctIndex": 2,
+      "answer": "Velocity",
+      "explanation": "Velocity is derived from length and time; it is not a base quantity.",
+      "commonMistake": "Confusing base and derived quantities.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The dimensional formula of torque is:",
+      "answer": "[M L^2 T^-2]",
+      "explanation": "Torque = force x perpendicular distance = [M L T^-2][L] = [M L^2 T^-2].",
+      "commonMistake": "Confusing torque with work, which has the same dimensions but different physical meaning.",
+      "origin": "practice",
+      "options": [
+        "[M L T^-2]",
+        "[M L^2 T^-2]",
+        "[M L^2 T^-1]",
+        "[M L^-1 T^-2]"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "isc-11-phy-measurement-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Which of these equations is dimensionally incorrect?",
+      "answer": "v = u + at^2",
+      "explanation": "Left side [L T^-1]; right side first term [L T^-1], second term [L T^-2][T^2]=[L], dimensions do not match.",
+      "commonMistake": "Forgetting to check each term separately for homogeneity.",
+      "origin": "practice",
+      "options": [
+        "v = u + at",
+        "s = ut + (1/2)at^2",
+        "v = u + at^2",
+        "v^2 = u^2 + 2as"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "isc-11-phy-measurement-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The SI base unit of luminous intensity is the ______.",
+      "answer": "candela",
+      "explanation": "The seven SI base units include candela (cd) for luminous intensity.",
+      "commonMistake": "Writing 'lumen', which is a derived unit for luminous flux.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Distinguish between a fundamental quantity and a derived quantity, giving one example of each.",
+      "answer": "A fundamental quantity is independent and cannot be expressed in terms of other quantities (e.g. mass). A derived quantity is formed from fundamental quantities (e.g. velocity = length/time).",
+      "explanation": "Fundamental quantities are the building blocks; derived quantities combine them by multiplication or division.",
+      "commonMistake": "Calling a derived quantity fundamental because it is commonly used.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State the rule for significant figures in multiplication and division.",
+      "answer": "The result should have the same number of significant figures as the factor with the fewest significant figures.",
+      "explanation": "Multiplication and division propagate relative precision, so the least precise factor limits the result.",
+      "commonMistake": "Applying the addition rule (decimal places) to multiplication.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A student measures the side of a cube as 2.5 cm. Find the volume and state it with the correct number of significant figures.",
+      "answer": "15.625 cm^3 rounds to 16 cm^3 (two significant figures).",
+      "explanation": "Volume = (2.5)^3 = 15.625 cm^3. Since 2.5 has two significant figures, the result is reported as 16 cm^3.",
+      "commonMistake": "Reporting 15.625 cm^3 without rounding to two significant figures.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "The period of a simple pendulum is T = 2π√(l/g). Check this equation by dimensions.",
+      "answer": "Dimensionally correct: [T] = √([L]/[L T^-2]) = √([T^2]) = [T].",
+      "explanation": "Inside the square root, l/g has dimensions [L]/[L T^-2] = [T^2]; the square root gives [T], matching the period.",
+      "commonMistake": "Concluding the equation is wrong because of the constant 2π.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-measurement-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain the difference between systematic and random errors and describe how each is reduced.",
+      "answer": "Systematic errors are consistent biases from faulty instruments or methods; they are reduced by calibration or correction. Random errors are unpredictable scatter; they are reduced by repeating measurements and taking the mean.",
+      "explanation": "Systematic errors shift results in one direction; random errors scatter them around the true value.",
+      "commonMistake": "Treating random errors as systematic and averaging without calibration.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "SI base units: metre (m), kilogram (kg), second (s), ampere (A), kelvin (K), mole (mol), candela (cd).",
+    "Dimensional analysis: checking consistency of equations and deriving relations between physical quantities.",
+    "Significant figures: state precision appropriately; combine measurements considering their uncertainties.",
+    "Error analysis: absolute error, relative error, percentage error, and propagation of errors in addition, multiplication.",
+    "Least count of measuring instruments: vernier calipers (0.01 mm), screw gauge (0.001 mm), stopwatch human reaction ~0.2 s.",
+    "Order-of-magnitude estimates: approximate calculations using powers of 10 to get a sense of scale.",
+    "Vernier calipers measure external dimensions, internal dimensions and depth with 0.01 mm precision.",
+    "Screw gauge (micrometer) measures thickness/wire diameter with 0.001 mm precision.",
+    "Physical constants: speed of light c = 3×10⁸ m/s, gravitational constant G ≈ 6.67×10⁻¹¹ N·m²/kg².",
+    "Real-world application: precision manufacturing, metrology, and scientific reproducibility."
+  ],
+  "examFocus": [
+    "Identify SI base units and express derived quantities in terms of them.",
+    "Use dimensional analysis to check equations and derive relations between quantities.",
+    "Compute absolute, relative and percentage errors and propagate them through calculations.",
+    "Read vernier calipers and screw gauges and state their least counts.",
+    "Apply rules for significant figures and round results correctly.",
+    "Convert between units and express derived units in terms of SI base units.",
+    "Use dimensional analysis to check equations and identify the dimensions of constants.",
+    "Apply significant-figure rules in calculations and explain systematic and random errors."
+  ],
+  "vocabulary": [
+    {
+      "word": "unit",
+      "meaning": "standard reference quantity used to measure a physical quantity"
+    },
+    {
+      "word": "dimensional formula",
+      "meaning": "expression of a quantity in terms of base dimensions M, L and T"
+    },
+    {
+      "word": "significant figures",
+      "meaning": "digits in a measurement that carry reliable information about its precision"
+    },
+    {
+      "word": "least count",
+      "meaning": "smallest measurement an instrument can read"
+    },
+    {
+      "word": "absolute error",
+      "meaning": "difference between the measured value and the accepted value"
+    },
+    {
+      "word": "relative error",
+      "meaning": "absolute error divided by the accepted value"
+    },
+    {
+      "word": "vernier calipers",
+      "meaning": "instrument with an auxiliary vernier scale used to measure length with 0.01 mm precision"
+    },
+    {
+      "word": "screw gauge",
+      "meaning": "micrometer instrument used to measure small thicknesses with 0.001 mm precision"
+    },
+    {
+      "word": "SI base unit",
+      "meaning": "one of the seven independent units from which all other SI units are formed, such as the metre or kilogram"
+    },
+    {
+      "word": "percentage error",
+      "meaning": "the relative error expressed as a percentage of the true or accepted value"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve measurement problems using fundamental principles",
+    "Derive key results from first principles for measurement",
+    "Identify and avoid common misconceptions in measurement"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Vernier calipers measuring external dimension",
+      "description": "Main scale reading + Vernier scale coincidence gives precise measurement; least count 0.01 cm.",
+      "labels": [
+        "main scale reading",
+        "Vernier coincidence",
+        "external jaw measurement",
+        "least count"
+      ],
+      "image": "/visuals/physics/isc-11-physical-world-and-measurement-1.svg",
+      "imageAlt": "Figure: Vernier calipers measuring external dimension"
+    },
+    {
+      "caption": "Figure: Screw gauge measuring wire diameter",
+      "description": "Pitch scale reading + head scale coincidence; thimble rotates to advance screw; least count 0.001 cm.",
+      "labels": [
+        "pitch scale reading",
+        "head scale coincidence",
+        "thimble rotation",
+        "least count"
+      ],
+      "image": "/visuals/physics/isc-11-physical-world-and-measurement-2.svg",
+      "imageAlt": "Figure: Screw gauge measuring wire diameter"
+    }
+  ]
+}

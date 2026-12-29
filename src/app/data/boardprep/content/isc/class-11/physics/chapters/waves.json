@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-waves",
+  "title": "Waves",
+  "kind": "physics",
+  "tagline": "Wave motion, sound waves and the Doppler effect",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Waves, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Waves transfer energy without transferring matter. This chapter covers wave motion, the wave equation, sound waves, superposition, standing waves and the Doppler effect. These concepts apply to sound, light and all wave phenomena.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Waves"
+      },
+      {
+        "label": "Key topics",
+        "value": "Wave equation, sound waves, superposition, standing waves, Doppler effect"
+      },
+      {
+        "label": "Key formula",
+        "value": "v = fλ; Doppler: f' = f(v ± v₀)/(v ∓ vₛ)"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "wave-basics",
+      "title": "Wave basics",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Wave: disturbance that propagates through a medium.",
+            "Transverse wave: particle displacement perpendicular to propagation (light).",
+            "Longitudinal wave: particle displacement parallel to propagation (sound).",
+            "Wave equation: v = fλ (velocity = frequency × wavelength).",
+            "Amplitude: maximum displacement; frequency: cycles per second (Hz)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A wave is a disturbance that transfers energy from one place to another without transferring matter. In a transverse wave the particles oscillate perpendicular to the direction of travel; in a longitudinal wave they oscillate along the direction of travel. The main quantities are amplitude, wavelength λ, frequency f, period T and wave speed v. They are linked by v = fλ and f = 1/T."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A wave has frequency 50 Hz and wavelength 0.68 m. Find its speed and period.",
+              "note": "v = fλ = 50 × 0.68 = 34 m/s. Period T = 1/f = 1/50 = 0.02 s."
+            },
+            {
+              "text": "A wave travels 12 m in 4 s. If its wavelength is 1.5 m, find its frequency.",
+              "note": "Speed v = 12/4 = 3 m/s. Frequency f = v/λ = 3/1.5 = 2 Hz."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Transverse and longitudinal waves",
+          "columns": [
+            "Feature",
+            "Transverse wave",
+            "Longitudinal wave"
+          ],
+          "rows": [
+            [
+              "Particle vibration",
+              "Perpendicular to wave direction",
+              "Parallel to wave direction"
+            ],
+            [
+              "Examples",
+              "Light, waves on a string",
+              "Sound in air, compression waves in a spring"
+            ],
+            [
+              "Medium needed",
+              "No for light; yes for mechanical waves",
+              "Yes for mechanical waves"
+            ],
+            [
+              "Polarisation",
+              "Possible",
+              "Not possible"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sound-waves",
+      "title": "Sound waves",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Sound is a longitudinal mechanical wave.",
+            "Speed of sound in air: v = 331 + 0.6T (m/s), where T is in °C.",
+            "Intensity: I = P/A; unit: W/m².",
+            "Sound level: β = 10 log(I/I₀) dB, where I₀ = 10⁻¹² W/m².",
+            "Human hearing range: 20 Hz to 20 kHz."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Sound is a longitudinal mechanical wave produced by a vibrating source. It needs a material medium and cannot travel through a vacuum. The speed of sound depends mainly on the medium and its temperature; in air at room temperature it is about 340 m/s. Sound in air spreads as compressions and rarefactions. The human ear hears frequencies from about 20 Hz to 20 kHz; frequencies above this range are ultrasound, and those below are infrasound."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A person claps and hears an echo from a cliff after 0.60 s. Find the distance to the cliff. Take the speed of sound as 340 m/s.",
+              "note": "The sound travels to the cliff and back, so distance = v × t / 2 = 340 × 0.60 / 2 = 102 m."
+            },
+            {
+              "text": "Why can astronauts not talk to each other directly in outer space?",
+              "note": "Space is nearly a vacuum, and sound needs particles in a medium to carry compressions and rarefactions. Astronauts use radio waves, which can travel through a vacuum."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Speed of sound in common media",
+          "columns": [
+            "Medium",
+            "Approximate speed",
+            "Comment"
+          ],
+          "rows": [
+            [
+              "Air at room temperature",
+              "340 m/s",
+              "Used in standard numerical problems"
+            ],
+            [
+              "Water",
+              "About 1500 m/s",
+              "Much faster than in air"
+            ],
+            [
+              "Steel",
+              "About 5000 m/s",
+              "Solids transmit sound fastest"
+            ],
+            [
+              "Vacuum",
+              "No sound",
+              "No particles to carry the wave"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "superposition",
+      "title": "Superposition and interference",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Superposition: when two waves meet, the resultant displacement is the sum.",
+            "Constructive interference: waves in phase; amplitude increases.",
+            "Destructive interference: waves out of phase; amplitude decreases.",
+            "Stationary waves: formed by superposition of two waves of same frequency travelling in opposite directions.",
+            "Nodes: points of zero displacement; antinodes: points of maximum displacement."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The principle of superposition states that when two or more waves overlap, the resultant displacement at each point is the sum of the displacements of the individual waves. If the waves arrive in phase, they interfere constructively and the amplitude increases. If they arrive exactly out of phase, they interfere destructively and the amplitude decreases. Two identical waves travelling in opposite directions form a stationary wave, with nodes of zero displacement and antinodes of maximum displacement."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Two waves of amplitudes 3 cm and 4 cm meet at a point. Find the resultant amplitude for maximum and minimum interference.",
+              "note": "In phase: amplitude = 3 + 4 = 7 cm (constructive). Exactly out of phase: amplitude = |4 - 3| = 1 cm (destructive)."
+            },
+            {
+              "text": "What is the distance between two neighbouring nodes of a stationary wave?",
+              "note": "Neighbouring nodes are half a wavelength apart, so the distance is λ/2. The distance between a node and the next antinode is λ/4."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Constructive and destructive interference",
+          "columns": [
+            "Feature",
+            "Constructive interference",
+            "Destructive interference"
+          ],
+          "rows": [
+            [
+              "Phase difference",
+              "Even multiples of π (in phase)",
+              "Odd multiples of π (out of phase)"
+            ],
+            [
+              "Resultant amplitude",
+              "Sum of amplitudes",
+              "Difference of amplitudes"
+            ],
+            [
+              "Path difference",
+              "nλ",
+              "(n + ½)λ"
+            ],
+            [
+              "Example",
+              "Bright band in Young's experiment",
+              "Dark band in Young's experiment"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doppler",
+      "title": "Doppler effect",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Doppler effect: change in frequency due to relative motion between source and observer.",
+            "Source moving towards observer: frequency increases.",
+            "Source moving away: frequency decreases.",
+            "Formula: f' = f(v ± v₀)/(v ∓ vₛ).",
+            "Applications: radar, medical ultrasound, astronomy."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Doppler effect is the apparent change in the frequency of a wave when the source or the observer moves relative to the medium. When a source moves towards a stationary observer, the observer hears a higher frequency; when it moves away, the frequency is lower. The general formula is f' = f(v ± v₀)/(v ∓ vₛ), where v is the speed of sound, v₀ is the observer speed and vₛ is the source speed. Choose the signs so that motion towards the other increases the frequency."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "An ambulance siren has frequency 340 Hz. The ambulance moves at 20 m/s towards a stationary observer. Find the heard frequency. Take v = 340 m/s.",
+              "note": "Source moves towards observer, so f' = f v/(v - vₛ) = 340 × 340/(340 - 20) = 340 × 340/320 ≈ 361 Hz. The pitch is higher than the true frequency."
+            },
+            {
+              "text": "What does a stationary observer hear as the ambulance passes and moves away?",
+              "note": "Before passing, the observer hears a higher frequency. After it passes, the source moves away and the heard frequency drops below 340 Hz. The sudden fall in pitch is the Doppler shift."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Doppler effect sign guide",
+          "columns": [
+            "Situation",
+            "Change in frequency",
+            "Formula for stationary observer"
+          ],
+          "rows": [
+            [
+              "Source moves towards observer",
+              "Increases",
+              "f' = f v/(v - vₛ)"
+            ],
+            [
+              "Source moves away from observer",
+              "Decreases",
+              "f' = f v/(v + vₛ)"
+            ],
+            [
+              "Observer moves towards stationary source",
+              "Increases",
+              "f' = f(v + v₀)/v"
+            ],
+            [
+              "Observer moves away from stationary source",
+              "Decreases",
+              "f' = f(v - v₀)/v"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-waves-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the wave equation?",
+      "answer": "v = fλ, where v is wave velocity, f is frequency, and λ is wavelength.",
+      "explanation": "Wave speed v equals frequency times wavelength: v = fλ.",
+      "commonMistake": "Confusing frequency with angular frequency.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the Doppler effect?",
+      "answer": "The change in frequency of a wave due to relative motion between the source and the observer.",
+      "explanation": "Doppler shift arises from relative motion between source and observer changing the perceived frequency.",
+      "commonMistake": "Thinking it changes the source frequency.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In a stationary wave, nodes are points of:",
+      "options": [
+        "Maximum displacement",
+        "Zero displacement",
+        "Maximum velocity",
+        "Maximum acceleration"
+      ],
+      "correctIndex": 1,
+      "answer": "Zero displacement",
+      "explanation": "Nodes are points of zero displacement in a stationary wave; antinodes have maximum displacement.",
+      "commonMistake": "Swapping nodes and antinodes.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Sound is a:",
+      "options": [
+        "Transverse wave",
+        "Longitudinal wave",
+        "Electromagnetic wave",
+        "Surface wave"
+      ],
+      "correctIndex": 1,
+      "answer": "Longitudinal wave",
+      "explanation": "Sound is a mechanical longitudinal wave requiring a medium.",
+      "commonMistake": "Calling sound a transverse or electromagnetic wave.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "In a transverse wave, the particle vibration is:",
+      "answer": "Perpendicular to the direction of propagation",
+      "explanation": "Particles move up and down while the wave travels horizontally.",
+      "commonMistake": "Confusing with longitudinal waves.",
+      "origin": "practice",
+      "options": [
+        "Perpendicular to the direction of propagation",
+        "Parallel to the direction of propagation",
+        "In a circle",
+        "Random"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-waves-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The speed of sound in air increases with:",
+      "answer": "Temperature",
+      "explanation": "v ∝ √T; warmer air transmits sound faster.",
+      "commonMistake": "Thinking it decreases with temperature.",
+      "origin": "practice",
+      "options": [
+        "Temperature",
+        "Pressure",
+        "Humidity only",
+        "Density"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-waves-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The distance between two consecutive compressions in a longitudinal wave is the ______.",
+      "answer": "wavelength",
+      "explanation": "One wavelength spans one compression and one rarefaction.",
+      "commonMistake": "Writing 'amplitude'.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Distinguish between transverse and longitudinal waves with examples.",
+      "answer": "Transverse: particle vibration perpendicular to propagation (light, waves on a string). Longitudinal: vibration parallel (sound in air).",
+      "explanation": "The direction of particle motion relative to propagation distinguishes them.",
+      "commonMistake": "Reversing the examples.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State the principle of superposition.",
+      "answer": "When two or more waves overlap, the resultant displacement is the algebraic sum of the individual displacements.",
+      "explanation": "Superposition leads to interference and standing waves.",
+      "commonMistake": "Confusing with reflection.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A string of length 1 m fixed at both ends vibrates in its fundamental mode. Find the wavelength and frequency if wave speed is 200 m/s.",
+      "answer": "Wavelength = 2 m, frequency = 100 Hz",
+      "explanation": "Fundamental: λ = 2L = 2 m; f = v/λ = 200/2 = 100 Hz.",
+      "commonMistake": "Using λ = L instead of 2L.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Two sound sources of frequencies 256 Hz and 260 Hz are sounded together. Find the beat frequency.",
+      "answer": "4 Hz",
+      "explanation": "Beat frequency = |f1 - f2| = |256 - 260| = 4 Hz.",
+      "commonMistake": "Adding the frequencies instead of subtracting.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-waves-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain standing waves on a string fixed at both ends and derive the allowed frequencies.",
+      "answer": "Standing waves form from superposition of incident and reflected waves. Fixed ends are nodes, so L = nλ/2. Thus f_n = n v/(2L), n = 1,2,3,...",
+      "explanation": "The boundary conditions (nodes at ends) quantise the wavelengths.",
+      "commonMistake": "Forgetting the fixed-end node condition.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Wave motion transfers energy without net particle displacement; medium particles oscillate about equilibrium positions.",
+    "Transverse waves: particle displacement perpendicular to wave direction (e.g., light, waves on string).",
+    "Longitudinal waves: particle displacement parallel to wave direction (e.g., sound in air).",
+    "Wave equation: v = fλ where v is wave speed, f is frequency and λ is wavelength.",
+    "Superposition principle: when two waves overlap, resultant displacement is the algebraic sum of individual displacements.",
+    "Interference: constructive (amplitudes add) and destructive (amplitudes cancel) depend on path difference.",
+    "Standing waves: nodes (zero amplitude) and antinodes (maximum amplitude) from fixed-end reflections.",
+    "Doppler effect: observed frequency f' = f(v ± v_o)/(v ± v_s) for source/observer motion relative to medium.",
+    "Sound intensity level β = 10log₁₀(I/I₀) decibels; I₀ = 10⁻¹² W/m² is the threshold of hearing.",
+    "Real-world application: musical instruments, architectural acoustics, noise control and medical ultrasound."
+  ],
+  "examFocus": [
+    "Distinguish transverse and longitudinal waves and use v = fλ to solve wave problems.",
+    "Explain the superposition principle and the conditions for constructive and destructive interference.",
+    "Describe standing waves and find node and antinode positions for strings and pipes.",
+    "Derive and apply the Doppler effect formula for a moving source or observer.",
+    "Calculate sound intensity level in decibels and relate it to the threshold of hearing.",
+    "Use v = fλ and the wave equation to solve wave speed, frequency and wavelength problems.",
+    "Explain echo, audible range and the dependence of sound speed on the medium.",
+    "Apply superposition, stationary wave conditions and the Doppler formula to numerical problems."
+  ],
+  "vocabulary": [
+    {
+      "word": "wave",
+      "meaning": "disturbance that transfers energy through a medium without net transport of matter"
+    },
+    {
+      "word": "wavelength",
+      "meaning": "distance between two consecutive in-phase points on a wave; λ = v/f"
+    },
+    {
+      "word": "frequency",
+      "meaning": "number of oscillations per second; measured in hertz"
+    },
+    {
+      "word": "transverse wave",
+      "meaning": "wave in which particles oscillate perpendicular to the direction of propagation"
+    },
+    {
+      "word": "longitudinal wave",
+      "meaning": "wave in which particles oscillate parallel to the direction of propagation"
+    },
+    {
+      "word": "superposition",
+      "meaning": "resultant displacement is the algebraic sum of displacements of overlapping waves"
+    },
+    {
+      "word": "standing wave",
+      "meaning": "wave formed by reflection where nodes and antinodes stay fixed in position"
+    },
+    {
+      "word": "Doppler effect",
+      "meaning": "apparent change in frequency when the source or observer moves relative to the medium"
+    },
+    {
+      "word": "decibel",
+      "meaning": "unit of sound intensity level; β = 10 log(I/I₀)"
+    },
+    {
+      "word": "echo",
+      "meaning": "a sound heard again after reflection from a surface, used to measure distance from the time delay"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve waves problems using fundamental principles",
+    "Derive key results from first principles for waves",
+    "Identify and avoid common misconceptions in waves"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Transverse wave on a string",
+      "description": "Particles oscillate vertically while wave travels horizontally; label amplitude, wavelength, frequency.",
+      "labels": [
+        "wave direction",
+        "particle oscillation (vertical)",
+        "amplitude A",
+        "wavelength λ",
+        "crest",
+        "trough"
+      ],
+      "image": "/visuals/physics/isc-11-waves-1.svg",
+      "imageAlt": "Figure: Transverse wave on a string"
+    },
+    {
+      "caption": "Figure: Standing wave on a string fixed at both ends",
+      "description": "Nodes (zero displacement) and antinodes (maximum displacement); harmonics for integer multiples of λ/2.",
+      "labels": [
+        "node (zero amplitude)",
+        "antinode (max amplitude)",
+        "fundamental (λ/2)",
+        "first overtone (λ)",
+        "second overtone (3λ/2)"
+      ],
+      "image": "/visuals/physics/isc-11-waves-2.svg",
+      "imageAlt": "Figure: Standing wave on a string fixed at both ends"
+    }
+  ]
+}

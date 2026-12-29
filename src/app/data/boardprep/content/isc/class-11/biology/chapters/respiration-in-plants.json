@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-bio-respiration-plants",
+  "title": "Respiration in Plants",
+  "kind": "biology",
+  "tagline": "Glycolysis, Krebs cycle and electron transport chain",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Biology syllabus (Respiration in Plants, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Respiration is the process by which cells break down glucose to release energy (ATP). This chapter covers aerobic respiration (glycolysis, Krebs cycle, electron transport chain) and anaerobic respiration (fermentation). It explains how energy is stored and released in living cells.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Biology — Plant Physiology"
+      },
+      {
+        "label": "Key topics",
+        "value": "Glycolysis, Krebs cycle, ETC, anaerobic respiration"
+      },
+      {
+        "label": "Net ATP",
+        "value": "38 ATP (prokaryotes) or 36 ATP (eukaryotes) per glucose"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "glycolysis",
+      "title": "Glycolysis",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Occurs in cytoplasm (both aerobic and anaerobic).",
+            "Glucose → 2 pyruvate.",
+            "Net: 2 ATP + 2 NADH + 2 pyruvate.",
+            "Key enzymes: hexokinase, phosphofructokinase.",
+            "Substrate-level phosphorylation produces ATP."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Glycolysis is the first step of respiration and occurs in the cytoplasm. It does not need oxygen. One six-carbon glucose molecule is split into two three-carbon pyruvate molecules through a series of enzyme-controlled steps. The net gain is two ATP and two NADH per glucose. ATP is made directly by substrate-level phosphorylation, in which a phosphate group is transferred from a substrate to ADP. The key enzymes include hexokinase and phosphofructokinase, and the pathway is controlled by the cell's energy needs."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Starting with one glucose molecule, how many pyruvate molecules and how much net ATP are formed in glycolysis?",
+              "note": "Two pyruvate molecules are formed, with a net gain of two ATP and two NADH. Four ATP are made, but two ATP are used in the early steps."
+            },
+            {
+              "text": "Why can glycolysis continue in a muscle cell during hard exercise when oxygen is low?",
+              "note": "Glycolysis occurs in the cytoplasm and does not need oxygen. The cell can keep making a small amount of ATP by glycolysis, with pyruvate later converted to lactate to regenerate NAD⁺."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Energy accounting in glycolysis",
+          "columns": [
+            "Stage",
+            "ATP used",
+            "ATP made",
+            "Net ATP"
+          ],
+          "rows": [
+            [
+              "Energy investment",
+              "2",
+              "0",
+              "-2"
+            ],
+            [
+              "Energy payoff",
+              "0",
+              "4",
+              "+4"
+            ],
+            [
+              "Net per glucose",
+              "2",
+              "4",
+              "2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "krebs-cycle",
+      "title": "Krebs cycle (citric acid cycle)",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Occurs in mitochondrial matrix.",
+            "Pyruvate → acetyl-CoA (transition step; releases CO₂ and NADH).",
+            "Acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C).",
+            "Per turn: 3 NADH, 1 FADH₂, 1 GTP, 2 CO₂.",
+            "Per glucose (2 turns): 6 NADH, 2 FADH₂, 2 GTP, 4 CO₂."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The Krebs cycle, also called the citric acid cycle, takes place in the mitochondrial matrix. Pyruvate first loses carbon dioxide and is converted to acetyl-CoA, producing NADH. Acetyl-CoA, a two-carbon compound, joins four-carbon oxaloacetate to form six-carbon citrate. In each turn, two carbons leave as CO₂, three NADH and one FADH₂ are formed, and one GTP is made by substrate-level phosphorylation. Because one glucose gives two acetyl-CoA, the cycle turns twice per glucose."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "How many NADH, FADH₂, GTP and CO₂ are produced from one glucose through the Krebs cycle?",
+              "note": "Two turns occur per glucose. Each turn gives 3 NADH, 1 FADH₂ and 1 GTP and releases 2 CO₂. So the total is 6 NADH, 2 FADH₂, 2 GTP and 4 CO₂."
+            },
+            {
+              "text": "Why is the Krebs cycle called an aerobic pathway even though oxygen is not used directly in the cycle?",
+              "note": "The cycle itself uses NAD⁺ and FAD, which must be regenerated by the electron transport chain. That chain needs oxygen as the final electron acceptor. Without oxygen, the cycle soon stops."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Products of the Krebs cycle",
+          "columns": [
+            "Product",
+            "Per turn (1 acetyl-CoA)",
+            "Per glucose (2 turns)"
+          ],
+          "rows": [
+            [
+              "NADH",
+              "3",
+              "6"
+            ],
+            [
+              "FADH₂",
+              "1",
+              "2"
+            ],
+            [
+              "GTP (or ATP)",
+              "1",
+              "2"
+            ],
+            [
+              "CO₂",
+              "2",
+              "4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "etc",
+      "title": "Electron transport chain and oxidative phosphorylation",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Occurs on inner mitochondrial membrane.",
+            "NADH and FADH₂ donate electrons.",
+            "Electrons pass through complexes I-IV to O₂ (final acceptor).",
+            "Proton gradient drives ATP synthase (chemiosmosis).",
+            "NADH yields ~3 ATP; FADH₂ yields ~2 ATP.",
+            "Total: ~38 ATP (prokaryotes) or ~36 ATP (eukaryotes)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The electron transport chain lies on the inner mitochondrial membrane. NADH and FADH₂ deliver electrons to protein complexes. The electrons pass along the chain to oxygen, the final acceptor, which combines with protons to form water. Energy released by electron transfer pumps protons into the intermembrane space. The proton gradient drives ATP synthase, making ATP by oxidative phosphorylation. Under the usual textbook accounting, each NADH yields about 3 ATP and each FADH₂ about 2 ATP, giving a total of about 38 ATP in prokaryotes and 36 ATP in eukaryotes."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Why does cyanide stop aerobic respiration even when oxygen is present?",
+              "note": "Cyanide blocks the final protein complex of the electron transport chain. Electrons cannot pass to oxygen, the proton gradient falls and ATP synthase stops. NADH and FADH₂ also build up, so the Krebs cycle stops."
+            },
+            {
+              "text": "Why is the ATP yield in eukaryotes often stated as 36 rather than 38?",
+              "note": "In eukaryotes, NADH made in the cytoplasm during glycolysis must be moved into the mitochondrion. This transport uses energy, so the usual textbook count loses about two ATP equivalents and gives about 36 ATP per glucose."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Electron transport chain and ATP yield",
+          "columns": [
+            "Source",
+            "Electron carrier",
+            "Usual ATP yield"
+          ],
+          "rows": [
+            [
+              "Glycolysis",
+              "2 NADH",
+              "About 6 ATP (or 4 after transport in eukaryotes)"
+            ],
+            [
+              "Pyruvate oxidation",
+              "2 NADH",
+              "About 6 ATP"
+            ],
+            [
+              "Krebs cycle",
+              "6 NADH",
+              "About 18 ATP"
+            ],
+            [
+              "Krebs cycle",
+              "2 FADH₂",
+              "About 4 ATP"
+            ],
+            [
+              "Substrate-level phosphorylation",
+              "2 ATP from glycolysis + 2 GTP",
+              "4 ATP"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anaerobic",
+      "title": "Anaerobic respiration",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Occurs without oxygen.",
+            "Alcoholic fermentation: glucose → 2 ethanol + 2 CO₂ + 2 ATP (yeast).",
+            "Lactic acid fermentation: glucose → 2 lactate + 2 ATP (muscle cells).",
+            "Less ATP produced than aerobic respiration.",
+            "In plants, alcoholic fermentation is common."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Anaerobic respiration occurs without oxygen. It starts with glycolysis and then uses fermentation to regenerate NAD⁺ so that glycolysis can continue. In alcoholic fermentation, pyruvate is converted to ethanol and carbon dioxide, as in yeast. In lactic acid fermentation, pyruvate is converted to lactate, as in hard-working muscle cells and some bacteria. Only the two net ATP from glycolysis are gained, so anaerobic respiration releases much less energy per glucose than aerobic respiration."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Why does yeast produce ethanol and carbon dioxide in the absence of oxygen, but not in the presence of oxygen?",
+              "note": "Without oxygen, yeast cannot run the electron transport chain. It converts pyruvate to ethanol and CO₂ to regenerate NAD⁺ for glycolysis. With oxygen, pyruvate enters the Krebs cycle and respiration becomes aerobic, so ethanol is not formed."
+            },
+            {
+              "text": "Compare the ATP yield from one glucose molecule in aerobic respiration and lactic acid fermentation.",
+              "note": "Aerobic respiration yields about 36 ATP in eukaryotes, while lactic acid fermentation yields only 2 ATP. Aerobic respiration releases far more energy, but fermentation provides quick ATP when oxygen is short."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Fermentation pathways",
+          "columns": [
+            "Pathway",
+            "Organism or tissue",
+            "Products per glucose",
+            "ATP yield"
+          ],
+          "rows": [
+            [
+              "Alcoholic fermentation",
+              "Yeast, some plant tissues",
+              "2 ethanol + 2 CO₂",
+              "2 ATP"
+            ],
+            [
+              "Lactic acid fermentation",
+              "Muscle cells, lactic acid bacteria",
+              "2 lactate",
+              "2 ATP"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-bio-respiration-plants-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Where does glycolysis occur?",
+      "answer": "In the cytoplasm of the cell.",
+      "explanation": "Glycolysis, the first step of respiration, occurs in the cytoplasm.",
+      "commonMistake": "Placing glycolysis in mitochondria.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-plants-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the net ATP yield from aerobic respiration of one glucose molecule?",
+      "answer": "Approximately 36 ATP in eukaryotes (38 in prokaryotes).",
+      "explanation": "Aerobic respiration of one glucose yields about 36 ATP in eukaryotes.",
+      "commonMistake": "Using the prokaryote yield for eukaryotes.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-plants-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The Krebs cycle occurs in:",
+      "options": [
+        "Cytoplasm",
+        "Mitochondrial matrix",
+        "Inner mitochondrial membrane",
+        "Nucleus"
+      ],
+      "correctIndex": 1,
+      "answer": "Mitochondrial matrix",
+      "explanation": "The Krebs cycle takes place in the mitochondrial matrix.",
+      "commonMistake": "Placing Krebs cycle in cytoplasm.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-plants-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In anaerobic respiration in yeast, the end product is:",
+      "options": [
+        "Lactic acid",
+        "Ethanol and CO₂",
+        "Pyruvate",
+        "Acetyl-CoA"
+      ],
+      "correctIndex": 1,
+      "answer": "Ethanol and CO₂",
+      "explanation": "Yeast performs alcoholic fermentation, producing ethanol and CO2.",
+      "commonMistake": "Naming lactic acid instead of ethanol.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The first step of aerobic respiration is:",
+      "answer": "Glycolysis",
+      "explanation": "Glycolysis breaks glucose into pyruvate in the cytoplasm.",
+      "commonMistake": "Confusing with Krebs cycle.",
+      "origin": "practice",
+      "options": [
+        "Glycolysis",
+        "Krebs cycle",
+        "Electron transport",
+        "Fermentation"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-bio-respiration-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Where does the Krebs cycle take place in the cell?",
+      "answer": "Mitochondrial matrix",
+      "explanation": "The Krebs cycle takes place in the matrix of mitochondria.",
+      "commonMistake": "Choosing cytoplasm.",
+      "origin": "practice",
+      "options": [
+        "Mitochondrial matrix",
+        "Cytoplasm",
+        "Chloroplast",
+        "Nucleus"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-bio-respiration-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The final electron acceptor in aerobic respiration is ______.",
+      "answer": "oxygen",
+      "explanation": "Oxygen accepts electrons and protons to form water.",
+      "commonMistake": "Writing 'NAD+'.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Distinguish between aerobic and anaerobic respiration.",
+      "answer": "Aerobic uses oxygen and yields ~38 ATP; anaerobic lacks oxygen and yields 2 ATP.",
+      "explanation": "Aerobic is more efficient.",
+      "commonMistake": "Thinking anaerobic yields more ATP.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "What is fermentation?",
+      "answer": "Anaerobic breakdown of glucose producing alcohol or lactic acid and 2 ATP.",
+      "explanation": "It regenerates NAD+ for glycolysis.",
+      "commonMistake": "Confusing with aerobic respiration.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Why is the Krebs cycle called amphibolic?",
+      "answer": "It serves both catabolic (energy release) and anabolic (biosynthesis) roles.",
+      "explanation": "Intermediates feed biosynthesis.",
+      "commonMistake": "Thinking it only releases energy.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-bio-respiration-q11",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain the role of the electron transport chain.",
+      "answer": "It transfers electrons from NADH/FADH2 to oxygen, creating a proton gradient that drives ATP synthesis.",
+      "explanation": "It produces most of the ATP.",
+      "commonMistake": "Ignoring chemiosmosis.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Cellular respiration: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP (energy); occurs in mitochondria.",
+    "Glycolysis: glucose → 2 pyruvate in cytoplasm; yields 2 ATP and 2 NADH; does not require oxygen.",
+    "Krebs cycle (mitochondrial matrix): pyruvate → CO₂; produces NADH, FADH₂ and 1 ATP per turn.",
+    "Electron transport chain (inner mitochondrial membrane): NADH and FADH₂ donate electrons; O₂ is final acceptor; produces ~34 ATP.",
+    "Total ATP per glucose: ~36-38 (aerobic); only 2 ATP (anaerobic fermentation).",
+    "Anaerobic respiration: fermentation produces ethanol (plants/yeast) or lactic acid (animals); regenerates NAD⁺.",
+    "Respiratory quotient (RQ) = CO₂ produced / O₂ consumed; RQ = 1 for carbohydrates, ~0.9 for proteins, ~0.7 for fats.",
+    "Aerobic respiration requires oxygen; anaerobic occurs without oxygen and is less efficient.",
+    "Amphibolic pathway: Krebs cycle intermediates can be used for biosynthesis (amino acids, fats).",
+    "Real-world application: respiration knowledge supports bioenergy, food preservation and metabolic disorders."
+  ],
+  "examFocus": [
+    "Write the overall equation for aerobic respiration and name its stages with their locations.",
+    "Describe glycolysis, the Krebs cycle and the electron transport chain.",
+    "Compare aerobic respiration with fermentation and state the ATP yield of each.",
+    "Calculate the respiratory quotient for carbohydrates, proteins and fats.",
+    "Explain the amphibolic role of the Krebs cycle.",
+    "Explain glycolysis, the Krebs cycle and oxidative phosphorylation with their locations and products.",
+    "Compare aerobic respiration with alcoholic and lactic acid fermentation in ATP yield and end products."
+  ],
+  "vocabulary": [
+    {
+      "word": "cellular respiration",
+      "meaning": "breakdown of glucose to release energy in the form of ATP"
+    },
+    {
+      "word": "glycolysis",
+      "meaning": "first stage of respiration in the cytoplasm; breaks glucose into two pyruvate molecules"
+    },
+    {
+      "word": "Krebs cycle",
+      "meaning": "cycle in the mitochondrial matrix that releases CO₂ and produces NADH, FADH₂ and ATP"
+    },
+    {
+      "word": "electron transport chain",
+      "meaning": "series of carriers in the inner mitochondrial membrane that produces most of the ATP"
+    },
+    {
+      "word": "anaerobic respiration",
+      "meaning": "respiration without oxygen; yields only 2 ATP by fermentation"
+    },
+    {
+      "word": "respiratory quotient",
+      "meaning": "ratio of CO₂ produced to O₂ consumed in respiration"
+    },
+    {
+      "word": "ATP",
+      "meaning": "adenosine triphosphate, the energy currency of the cell"
+    },
+    {
+      "word": "fermentation",
+      "meaning": "anaerobic pathway that regenerates NAD⁺ and produces ethanol or lactic acid"
+    },
+    {
+      "word": "oxidative phosphorylation",
+      "meaning": "ATP production driven by the proton gradient that forms as electrons pass along the electron transport chain"
+    },
+    {
+      "word": "substrate-level phosphorylation",
+      "meaning": "ATP production in which a phosphate group is transferred directly from a substrate to ADP"
+    }
+  ],
+  "learningOutcomes": [
+    "Explain the principles of respiration-plants",
+    "Compare and contrast structures and processes in respiration-plants",
+    "Apply respiration-plants concepts to biological problems"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Cellular Respiration: Three Stages",
+      "description": "Glycolysis, Krebs cycle and electron transport chain.",
+      "labels": [
+        "Glycolysis",
+        "Krebs Cycle",
+        "ETC",
+        "ATP production"
+      ],
+      "image": "/visuals/biology/isc-11-respiration-in-plants-1.svg",
+      "imageAlt": "Figure: Cellular Respiration: Three Stages"
+    },
+    {
+      "caption": "Figure: Aerobic vs Anaerobic Respiration",
+      "description": "Comparison of aerobic and anaerobic respiration.",
+      "labels": [
+        "Aerobic: 36-38 ATP",
+        "Anaerobic: 2 ATP",
+        "O₂ required",
+        "No O₂ required"
+      ],
+      "image": "/visuals/biology/isc-11-respiration-in-plants-2.svg",
+      "imageAlt": "Figure: Aerobic vs Anaerobic Respiration"
+    }
+  ]
+}

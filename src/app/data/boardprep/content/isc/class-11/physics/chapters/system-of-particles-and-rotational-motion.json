@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-rotational",
+  "title": "System of Particles and Rotational Motion",
+  "kind": "physics",
+  "tagline": "Centre of mass, torque, angular momentum and rotational dynamics",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (System of Particles and Rotational Motion, examination year 2027)."
+  },
+  "overview": {
+    "intro": "This chapter extends mechanics from single particles to systems of particles and rigid bodies. It introduces the centre of mass, torque, moment of inertia, angular momentum and the equations of rotational motion. These concepts parallel linear motion and are essential for understanding rotating bodies.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — System of Particles and Rotational Motion"
+      },
+      {
+        "label": "Key topics",
+        "value": "Centre of mass, torque, moment of inertia, angular momentum, rolling motion"
+      },
+      {
+        "label": "Key formula",
+        "value": "τ = Iα (rotational analogue of F = ma)"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "centre-of-mass",
+      "title": "Centre of mass",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Centre of mass: the point where the entire mass of a system can be considered concentrated.",
+            "For two particles: x_cm = (m₁x₁ + m₂x₂)/(m₁ + m₂).",
+            "For a rigid body: x_cm = (1/M)∫x dm.",
+            "The centre of mass moves as if all external forces act on it.",
+            "Internal forces do not affect the motion of the centre of mass."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The centre of mass is the single point at which the whole mass of a system may be taken to be concentrated for describing its translational motion. For two masses on a line, it is the mass-weighted average of their positions. The centre of mass moves as if the net external force acts on the total mass there. Internal forces do not change its motion, because they occur in equal and opposite pairs."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Two masses of 2 kg and 3 kg lie on a line at x = 0 and x = 10 cm. Find the centre of mass.",
+              "note": "x_cm = (2 × 0 + 3 × 10)/(2 + 3) = 30/5 = 6 cm from the 2 kg mass, closer to the heavier mass."
+            },
+            {
+              "text": "A uniform metre rule is balanced on a pivot at 50 cm. Where is its centre of mass?",
+              "note": "For a uniform rule the mass is spread evenly, so the centre of mass is at the midpoint, 50 cm from either end."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Centre of mass of simple uniform bodies",
+          "columns": [
+            "Body",
+            "Position of centre of mass"
+          ],
+          "rows": [
+            [
+              "Uniform rod",
+              "Midpoint of the rod"
+            ],
+            [
+              "Uniform disc or ring",
+              "Centre of the circle"
+            ],
+            [
+              "Uniform solid sphere",
+              "Centre of the sphere"
+            ],
+            [
+              "Uniform triangular lamina",
+              "Centroid, where the medians meet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torque",
+      "title": "Torque and angular momentum",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Torque: τ = r × F; the rotational effect of a force.",
+            "Angular momentum: L = r × p = Iω.",
+            "Conservation of angular momentum: if τ_net = 0, L is constant.",
+            "Torque is the rate of change of angular momentum: τ = dL/dt.",
+            "Moment of inertia: I = Σmᵢrᵢ²; depends on mass distribution and axis."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Torque measures the turning effect of a force about an axis. It is the vector product τ = r × F, so its magnitude is rF sin θ, where θ is the angle between the position vector and the force. The perpendicular distance from the axis to the line of action is called the moment arm. A force through the axis or parallel to the position vector produces no torque. Net torque equals the rate of change of angular momentum."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A force of 20 N acts perpendicular to a spanner at 0.5 m from the nut. Find the torque.",
+              "note": "τ = rF sin 90° = 0.5 × 20 × 1 = 10 N m."
+            },
+            {
+              "text": "Why is it easier to open a door by pushing near the handle?",
+              "note": "A push near the handle gives a larger moment arm r, so the same force produces a larger torque τ = rF sin θ about the hinges."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Torque and force compared",
+          "columns": [
+            "Feature",
+            "Force",
+            "Torque"
+          ],
+          "rows": [
+            [
+              "Cause of",
+              "Linear acceleration",
+              "Angular acceleration"
+            ],
+            [
+              "Formula",
+              "F = ma",
+              "τ = Iα"
+            ],
+            [
+              "Depends on distance from axis",
+              "No",
+              "Yes, through the moment arm"
+            ],
+            [
+              "Unit",
+              "newton (N)",
+              "newton metre (N m)"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moment-of-inertia",
+      "title": "Moment of inertia",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Moment of inertia: I = Σmᵢrᵢ²; the rotational analogue of mass.",
+            "Depends on the axis of rotation and mass distribution.",
+            "Parallel axis theorem: I = I_cm + Md².",
+            "Perpendicular axis theorem (for planar bodies): I_z = I_x + I_y.",
+            "Standard results: rod (ML²/12), disc (MR²/2), sphere (2MR²/5), ring (MR²)."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Moment of inertia is the rotational analogue of mass. For discrete masses, I = Σmᵢrᵢ², where each rᵢ is the perpendicular distance from the axis. It depends on the total mass, how that mass is distributed, and the chosen axis. Mass farther from the axis contributes more, so a ring has a larger moment of inertia than a disc of the same mass and radius about the central axis."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Two 2 kg masses are fixed to a light rod at 0.5 m on either side of the centre. Find the moment of inertia about the centre.",
+              "note": "Each mass is 0.5 m from the axis: I = 2 × (2 × 0.5²) = 2 × 0.5 = 1.0 kg m²."
+            },
+            {
+              "text": "Which has the larger moment of inertia about its centre: a solid disc or a ring of the same mass and radius?",
+              "note": "The ring, because all its mass lies at the maximum distance R from the axis. I_ring = MR², while I_disc = ½MR²."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Moments of inertia of common bodies",
+          "columns": [
+            "Body and axis",
+            "Moment of inertia"
+          ],
+          "rows": [
+            [
+              "Thin rod of length L, about its centre",
+              "ML²/12"
+            ],
+            [
+              "Thin ring or hoop of radius R, about its centre",
+              "MR²"
+            ],
+            [
+              "Solid disc of radius R, about its centre",
+              "½MR²"
+            ],
+            [
+              "Solid sphere of radius R, about a diameter",
+              "(2/5)MR²"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rotational-motion",
+      "title": "Equations of rotational motion",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "ω = ω₀ + αt",
+            "θ = ω₀t + ½αt²",
+            "ω² = ω₀² + 2αθ",
+            "These are the rotational analogues of linear equations of motion.",
+            "Rolling motion: v_cm = Rω; kinetic energy = ½mv² + ½Iω²."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The equations of rotational motion have the same form as the linear equations, with torque replacing force, moment of inertia replacing mass, angular acceleration replacing acceleration and angular displacement replacing displacement. Rotational kinetic energy is ½Iω², and angular momentum is L = Iω. When the net external torque is zero, angular momentum is conserved: a skater who pulls in her arms spins faster because her moment of inertia falls."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A wheel starts from rest with angular acceleration 2 rad/s². Find its angular speed and angular displacement after 5 s.",
+              "note": "ω = ω₀ + αt = 0 + 2 × 5 = 10 rad/s. θ = ω₀t + ½αt² = 0 + ½ × 2 × 25 = 25 rad."
+            },
+            {
+              "text": "A solid disc of mass 2 kg and radius 0.5 m spins at 4 rad/s. Find its rotational kinetic energy.",
+              "note": "I = ½MR² = ½ × 2 × 0.25 = 0.25 kg m². Rotational K = ½Iω² = ½ × 0.25 × 16 = 2.0 J."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Linear and rotational motion compared",
+          "columns": [
+            "Linear quantity",
+            "Rotational quantity",
+            "Connection"
+          ],
+          "rows": [
+            [
+              "Force F",
+              "Torque τ",
+              "τ = Iα"
+            ],
+            [
+              "Mass m",
+              "Moment of inertia I",
+              "I = Σmr²"
+            ],
+            [
+              "Velocity v",
+              "Angular velocity ω",
+              "v = ωr"
+            ],
+            [
+              "Kinetic energy ½mv²",
+              "Rotational kinetic energy ½Iω²",
+              "Same form"
+            ],
+            [
+              "Momentum p = mv",
+              "Angular momentum L = Iω",
+              "τ = dL/dt"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-rotational-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the centre of mass?",
+      "answer": "The point where the entire mass of a system can be considered concentrated; it moves as if all external forces act on it.",
+      "explanation": "The centre of mass is the weighted average position of all mass in the system.",
+      "commonMistake": "Confusing centre of mass with centre of gravity.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rotational-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "State the parallel axis theorem.",
+      "answer": "I = I_cm + Md², where I_cm is the moment of inertia about the centre of mass axis, M is the mass, and d is the distance between the axes.",
+      "explanation": "Parallel axis theorem: I = I_cm + Md², where d is the distance between parallel axes.",
+      "commonMistake": "Using perpendicular axis theorem instead.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rotational-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The rotational analogue of force is:",
+      "options": [
+        "Angular momentum",
+        "Torque",
+        "Moment of inertia",
+        "Angular velocity"
+      ],
+      "correctIndex": 1,
+      "answer": "Torque",
+      "explanation": "Torque τ = r × F is the rotational analogue of force.",
+      "commonMistake": "Confusing torque with angular momentum or velocity.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rotational-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The moment of inertia of a solid sphere about its diameter is:",
+      "options": [
+        "MR²",
+        "½MR²",
+        "⅖MR²",
+        "⅔MR²"
+      ],
+      "correctIndex": 2,
+      "answer": "⅖MR²",
+      "explanation": "For a solid sphere about a diameter, I = (2/5)MR².",
+      "commonMistake": "Using shell or disc formula instead.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rot-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The centre of mass of a system moves as if:",
+      "answer": "All mass were concentrated there and external forces acted on it",
+      "explanation": "The motion of the CM is governed only by external forces: F_ext = M a_cm.",
+      "commonMistake": "Thinking internal forces affect CM motion.",
+      "origin": "practice",
+      "options": [
+        "All mass were concentrated there and external forces acted on it",
+        "Internal forces determine its motion",
+        "It is at rest",
+        "Mass is zero"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-rot-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Torque is the rotational analogue of:",
+      "answer": "Force",
+      "explanation": "Torque τ = r × F causes angular acceleration, just as force causes linear acceleration.",
+      "commonMistake": "Confusing torque with angular momentum.",
+      "origin": "practice",
+      "options": [
+        "Force",
+        "Angular momentum",
+        "Moment of inertia",
+        "Angular velocity"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-rot-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The moment of inertia of a point mass m at distance r from the axis is ______.",
+      "answer": "m r^2",
+      "explanation": "I = m r^2 for a point mass.",
+      "commonMistake": "Writing m/r^2.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rot-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Define radius of gyration and relate it to moment of inertia.",
+      "answer": "Radius of gyration k is the distance from the axis at which the whole mass could be concentrated to give the same moment of inertia: I = M k^2.",
+      "explanation": "It is a measure of how mass is distributed relative to the axis; a larger k means mass is farther from the axis.",
+      "commonMistake": "Confusing radius of gyration with the actual radius of the body.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rot-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Define angular momentum and state its conservation condition.",
+      "answer": "Angular momentum L = Iω (or r × p). It is conserved when the net external torque on the system is zero.",
+      "explanation": "Conservation follows from τ = dL/dt.",
+      "commonMistake": "Forgetting the zero-torque condition.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rot-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A solid cylinder of mass 2 kg and radius 0.1 m rolls down an incline without slipping. Find its linear acceleration (g = 10 m/s^2, sin θ = 0.5).",
+      "answer": "3.33 m/s^2",
+      "explanation": "For rolling, a = g sin θ / (1 + I/(mR^2)) = g sin θ/(1+1/2) = (10*0.5)/1.5 = 3.33 m/s^2.",
+      "commonMistake": "Using a = g sin θ ignoring rotation.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rot-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A spinning ice skater pulls her arms in, reducing her moment of inertia to half. By what factor does her angular speed change?",
+      "answer": "It doubles.",
+      "explanation": "Conservation of angular momentum: I1ω1 = I2ω2; if I2 = I1/2, then ω2 = 2ω1.",
+      "commonMistake": "Thinking angular speed stays the same.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-rot-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Explain the perpendicular axis theorem and state when it applies.",
+      "answer": "For a planar body, I_z = I_x + I_y, where z is perpendicular to the plane. It applies only to flat (lamina) bodies.",
+      "explanation": "The theorem relates moments of inertia about three mutually perpendicular axes through the same point.",
+      "commonMistake": "Applying it to 3D bodies.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Angular displacement θ, angular velocity ω = dθ/dt, angular acceleration α = dω/dt are rotational analogues of linear motion.",
+    "Moment of inertia I = Σm_i r_i² depends on mass distribution about the axis; parallel axis theorem: I = I_cm + Md².",
+    "Torque τ = r × F = Iα; rotational analogue of F = ma, where moment of inertia replaces mass.",
+    "Rotational kinetic energy: K_rot = ½Iω²; total kinetic energy includes translational + rotational components.",
+    "Angular momentum L = Iω; conserved when net external torque is zero (e.g., ice skater pulling in arms).",
+    "Rolling without slipping: v = ωR combines translational and rotational motion; energy splits between both.",
+    "Centre of mass: R_cm = (Σm_i r_i)/(Σm_i); for symmetrical bodies it's at the geometric centre.",
+    "Moment of inertia for common shapes: solid sphere (⅖MR²), hollow sphere (⅔MR²), solid cylinder (½MR²), thin rod (⅛ML² about end).",
+    "Work-energy theorem for rotation: work = τθ; power = τω in rotational systems.",
+    "Real-world application: flywheels, vehicle transmissions, rotating machinery and aerospace dynamics."
+  ],
+  "examFocus": [
+    "Locate the centre of mass of systems of particles and uniform bodies.",
+    "Use torque, moment of inertia and the parallel axis theorem in rotational problems.",
+    "Apply the rotational equations of motion and the work-energy theorem for rotation.",
+    "Explain conservation of angular momentum with examples such as an ice skater.",
+    "Analyse rolling without slipping and the division of energy between translation and rotation.",
+    "Locate the centre of mass for two-particle systems and simple uniform bodies.",
+    "Calculate torque and moment of inertia about a given axis and apply rotational equations.",
+    "Use conservation of angular momentum to explain changes in spin when mass distribution changes."
+  ],
+  "vocabulary": [
+    {
+      "word": "centre of mass",
+      "meaning": "point where the whole mass of a system may be taken to act for translational motion"
+    },
+    {
+      "word": "torque",
+      "meaning": "turning effect of a force; τ = r × F = Iα"
+    },
+    {
+      "word": "moment of inertia",
+      "meaning": "measure of resistance to rotational change; I = Σm_i r_i²"
+    },
+    {
+      "word": "angular momentum",
+      "meaning": "product of moment of inertia and angular velocity; L = Iω"
+    },
+    {
+      "word": "radius of gyration",
+      "meaning": "distance from the axis where the whole mass could be placed to give the same moment of inertia"
+    },
+    {
+      "word": "parallel axis theorem",
+      "meaning": "I = I_cm + Md² connects moments of inertia about parallel axes"
+    },
+    {
+      "word": "rolling motion",
+      "meaning": "combined translation and rotation without slipping; v = ωR"
+    },
+    {
+      "word": "rotational kinetic energy",
+      "meaning": "energy due to rotation; K = ½Iω²"
+    },
+    {
+      "word": "moment arm",
+      "meaning": "the perpendicular distance from the axis of rotation to the line of action of a force"
+    },
+    {
+      "word": "angular acceleration",
+      "meaning": "the rate of change of angular velocity, measured in rad/s² and related to torque by τ = Iα"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve rotational problems using fundamental principles",
+    "Derive key results from first principles for rotational",
+    "Identify and avoid common misconceptions in rotational"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Moment of inertia for a solid cylinder",
+      "description": "Mass M, radius R, axis through centre; I = ½MR²; torque τ = Iα produces angular acceleration.",
+      "labels": [
+        "mass M",
+        "radius R",
+        "axis of rotation",
+        "moment of inertia I = ½MR²",
+        "angular acceleration α"
+      ],
+      "image": "/visuals/physics/isc-11-system-of-particles-and-rotational-motion-1.svg",
+      "imageAlt": "Figure: Moment of inertia for a solid cylinder"
+    },
+    {
+      "caption": "Figure: Angular momentum conservation (ice skater)",
+      "description": " arms extended: large I, small ω; arms pulled in: small I, large ω; L = Iω conserved.",
+      "labels": [
+        "extended arms: large I, small ω",
+        "pulled-in arms: small I, large ω",
+        "angular momentum L conserved"
+      ],
+      "image": "/visuals/physics/isc-11-system-of-particles-and-rotational-motion-2.svg",
+      "imageAlt": "Figure: Angular momentum conservation (ice skater)"
+    }
+  ]
+}

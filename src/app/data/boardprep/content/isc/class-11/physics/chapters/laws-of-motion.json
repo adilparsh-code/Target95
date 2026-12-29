@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-phy-laws-of-motion",
+  "title": "Laws of Motion",
+  "kind": "physics",
+  "tagline": "Newton's three laws and their applications",
+  "reviewStatus": "reviewed",
+  "reviewNote": "Checked on 28 December 2026: content structure, answer keys, question fields and syllabus mapping were checked automatically; external subject-expert sign-off has not been recorded.",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep for the CISCE ISC Class XI Physics syllabus (Laws of Motion, examination year 2027)."
+  },
+  "overview": {
+    "intro": "Newton's three laws of motion form the foundation of classical mechanics. This chapter covers the laws, friction, circular motion dynamics and the concept of inertia. Problem-solving strategies for force analysis are included.",
+    "facts": [
+      {
+        "label": "Syllabus area",
+        "value": "Physics — Laws of Motion"
+      },
+      {
+        "label": "Key laws",
+        "value": "Newton's first, second and third laws"
+      },
+      {
+        "label": "Key topics",
+        "value": "Inertia, friction, circular motion, conservation of momentum"
+      },
+      {
+        "label": "Examination year",
+        "value": "2027"
+      }
+    ]
+  },
+  "learn": [
+    {
+      "id": "newtons-laws",
+      "title": "Newton's laws of motion",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "First law (inertia): a body remains at rest or in uniform motion unless acted upon by a net external force.",
+            "Second law: F = ma; force equals mass times acceleration.",
+            "Third law: for every action there is an equal and opposite reaction.",
+            "Inertia: the tendency of a body to resist change in its state of motion.",
+            "Momentum: p = mv; the product of mass and velocity."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Newton's first law defines inertia: a body keeps its state of rest or uniform motion unless a net external force acts. The second law gives the quantitative relation F_net = ma, or more generally F_net = dp/dt. The third law says that forces come in pairs: if A pushes B, then B pushes A with an equal force in the opposite direction. The two forces act on different bodies, so they never cancel each other."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A net force of 20 N acts on a 5 kg block. Find its acceleration.",
+              "note": "Use F = ma: a = F/m = 20/5 = 4 m/s² in the direction of the net force."
+            },
+            {
+              "text": "A book rests on a table. Identify the action-reaction pairs.",
+              "note": "The Earth pulls the book down with its weight, and the book pulls the Earth up with an equal force. The table pushes the book up, and the book pushes the table down. Each pair acts on two different bodies."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Newton's three laws at a glance",
+          "columns": [
+            "Law",
+            "Statement",
+            "Everyday example"
+          ],
+          "rows": [
+            [
+              "First law",
+              "A body keeps its velocity unless a net external force acts",
+              "A passenger jerks forward when a bus stops"
+            ],
+            [
+              "Second law",
+              "F_net = ma = rate of change of momentum",
+              "A heavier cart needs more force for the same acceleration"
+            ],
+            [
+              "Third law",
+              "Every action has an equal and opposite reaction",
+              "A rocket pushes gas backwards and moves forwards"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "friction",
+      "title": "Friction",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Static friction: prevents motion from starting; fs ≤ μsN.",
+            "Kinetic friction: opposes motion; fk = μkN.",
+            "Rolling friction: friction in rolling motion; generally less than sliding friction.",
+            "Angle of friction: tan θ = μ.",
+            "Angle of repose: the angle at which a body just begins to slide."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Friction acts along the contact surface and opposes relative motion or the tendency of motion. Static friction is self-adjusting: it equals the applied force until it reaches a maximum value μsN. Once the body starts to slide, kinetic friction acts with a nearly constant value μkN. Rolling friction is much smaller than sliding friction, which is why wheels reduce effort."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A 2 kg block on a floor has μs = 0.5 and μk = 0.4. A horizontal force of 8 N is applied. Does the block move?",
+              "note": "N = mg = 2 × 10 = 20 N. Maximum static friction = 0.5 × 20 = 10 N. The applied force 8 N is less than 10 N, so the block does not move and friction equals 8 N."
+            },
+            {
+              "text": "In the same example, what happens when the applied force rises to 12 N?",
+              "note": "Now 12 N exceeds the 10 N limit, so the block slides. Kinetic friction = 0.4 × 20 = 8 N. Net force = 12 - 8 = 4 N, so a = 4/2 = 2 m/s²."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Types of friction",
+          "columns": [
+            "Type",
+            "When it acts",
+            "Formula or feature"
+          ],
+          "rows": [
+            [
+              "Static friction",
+              "Before sliding starts",
+              "fs ≤ μsN; self-adjusting up to a limit"
+            ],
+            [
+              "Kinetic friction",
+              "During sliding",
+              "fk = μkN; nearly constant"
+            ],
+            [
+              "Rolling friction",
+              "During rolling",
+              "Much smaller than sliding friction"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circular-dynamics",
+      "title": "Circular motion dynamics",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Centripetal force: F = mv²/r, directed towards the centre.",
+            "In a banked road, the normal force provides the centripetal component.",
+            "For a conical pendulum, tension provides centripetal force.",
+            "Centrifugal force is a pseudo-force in the rotating frame."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For circular motion, the net force towards the centre must equal mv²/r. This centripetal force is not a new kind of force; it is supplied by tension, gravity, friction, the normal force or a combination of them. On a banked road, the horizontal component of the normal force provides centripetal force, so a car can turn without depending only on friction. Centrifugal force is a pseudo-force that appears only in a rotating frame."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A 1000 kg car takes a circular turn of radius 50 m at 10 m/s. Find the centripetal force.",
+              "note": "F = mv²/r = 1000 × 10² / 50 = 2000 N towards the centre of the turn."
+            },
+            {
+              "text": "Find the ideal banking angle for a turn of radius 50 m at 10 m/s. Use g = 10 m/s².",
+              "note": "tan θ = v²/(rg) = 100/(50 × 10) = 0.2, so θ = tan⁻¹(0.2) ≈ 11.3°."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "momentum",
+      "title": "Conservation of momentum",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Total momentum of an isolated system is conserved.",
+            "Impulse: J = FΔt = Δp.",
+            "In collisions, momentum is always conserved; kinetic energy may or may not be.",
+            "Elastic collision: both momentum and kinetic energy conserved.",
+            "Inelastic collision: only momentum conserved."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Linear momentum is p = mv. Newton's second law in its general form says that the net force equals the rate of change of momentum. Impulse is the product of force and time, and it equals the change in momentum. In an isolated system, total momentum stays constant before and after a collision or explosion. Kinetic energy is conserved only in elastic collisions."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "A 0.2 kg ball hits a wall at 10 m/s and rebounds at 8 m/s. Find the impulse on the ball.",
+              "note": "Take the direction towards the wall as positive. Initial momentum = 0.2 × 10 = 2 kg m/s. Final momentum = 0.2 × (-8) = -1.6 kg m/s. Change = -1.6 - 2 = -3.6 kg m/s, so the impulse has magnitude 3.6 N s away from the wall."
+            },
+            {
+              "text": "A 2 kg cart moving at 6 m/s collides and sticks to a 3 kg cart at rest. Find their common velocity.",
+              "note": "Momentum before = 2 × 6 = 12 kg m/s. Momentum after = (2 + 3)v = 5v. So v = 12/5 = 2.4 m/s in the original direction."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Table: Elastic and inelastic collisions",
+          "columns": [
+            "Feature",
+            "Elastic collision",
+            "Inelastic collision"
+          ],
+          "rows": [
+            [
+              "Momentum",
+              "Conserved",
+              "Conserved"
+            ],
+            [
+              "Kinetic energy",
+              "Conserved",
+              "Not conserved"
+            ],
+            [
+              "Objects after collision",
+              "Separate",
+              "May separate or stick together"
+            ],
+            [
+              "Example",
+              "Collision between gas molecules",
+              "A lump of clay hitting the floor"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-phy-laws-of-motion-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "State Newton's second law of motion.",
+      "answer": "The acceleration of a body is directly proportional to the net force acting on it and inversely proportional to its mass: F = ma.",
+      "explanation": "Newton's second law: net force equals mass times acceleration, F = ma.",
+      "commonMistake": "Confusing force with momentum or mass.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-of-motion-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "What is the difference between static and kinetic friction?",
+      "answer": "Static friction prevents motion from starting (fs ≤ μsN). Kinetic friction opposes motion already in progress (fk = μkN).",
+      "explanation": "Static friction acts before motion starts and can vary up to μsN; kinetic friction acts during motion and is constant μkN.",
+      "commonMistake": "Ignoring the threshold nature of static friction.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-of-motion-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "In an elastic collision, which quantity is conserved?",
+      "options": [
+        "Momentum only",
+        "Kinetic energy only",
+        "Both momentum and kinetic energy",
+        "Neither"
+      ],
+      "correctIndex": 2,
+      "answer": "Both momentum and kinetic energy",
+      "explanation": "In an elastic collision, both momentum and kinetic energy are conserved; in inelastic, only momentum is.",
+      "commonMistake": "Assuming kinetic energy is conserved in all collisions.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-of-motion-q04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "The impulse-momentum theorem states that impulse equals:",
+      "options": [
+        "Force",
+        "Change in momentum",
+        "Acceleration",
+        "Velocity"
+      ],
+      "correctIndex": 1,
+      "answer": "Change in momentum",
+      "explanation": "Impulse J = FΔt equals the change in momentum Δp.",
+      "commonMistake": "Equating impulse with force or momentum alone.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Newton's first law is also called the law of:",
+      "answer": "Inertia",
+      "explanation": "A body continues in its state of rest or uniform motion unless acted upon by a net external force.",
+      "commonMistake": "Calling it the law of force.",
+      "origin": "practice",
+      "options": [
+        "Inertia",
+        "Force",
+        "Momentum",
+        "Acceleration"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-laws-q06",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "The SI unit of force is:",
+      "answer": "Newton",
+      "explanation": "1 N = 1 kg m s^-2, the force needed to accelerate a mass of 1 kg at 1 m/s^2.",
+      "commonMistake": "Using kg m/s as the unit of force.",
+      "origin": "practice",
+      "options": [
+        "Newton",
+        "Joule",
+        "Pascal",
+        "Watt"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "isc-11-phy-laws-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "Friction that acts between surfaces at rest relative to each other is called ______ friction.",
+      "answer": "static",
+      "explanation": "Static friction prevents relative motion between surfaces in contact at rest.",
+      "commonMistake": "Writing 'kinetic' for surfaces at rest.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "State Newton's second law and give its mathematical form.",
+      "answer": "The rate of change of momentum of a body is proportional to the applied force: F = ma (for constant mass).",
+      "explanation": "Force equals mass times acceleration; momentum change form is F = dp/dt.",
+      "commonMistake": "Writing F = mv instead of ma.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "prompt": "Explain why a passenger lurches forward when a bus stops suddenly.",
+      "answer": "Due to inertia of motion: the passenger's body tends to continue moving forward while the bus decelerates.",
+      "explanation": "Newton's first law: the body resists the change in its state of motion.",
+      "commonMistake": "Attributing it to a forward force.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "A 5 kg block on a horizontal surface is pulled by 20 N. If the coefficient of kinetic friction is 0.2, find the acceleration (g = 10 m/s^2).",
+      "answer": "2 m/s^2",
+      "explanation": "Friction = μmg = 0.2*5*10 = 10 N. Net force = 20 - 10 = 10 N. a = 10/5 = 2 m/s^2.",
+      "commonMistake": "Ignoring friction and using a = F/m = 4 m/s^2.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 3,
+      "prompt": "Two masses 3 kg and 2 kg are connected by a light string over a frictionless pulley. Find the acceleration of the system (g = 10 m/s^2).",
+      "answer": "2 m/s^2",
+      "explanation": "a = (m1-m2)g/(m1+m2) = (3-2)*10/(3+2) = 2 m/s^2.",
+      "commonMistake": "Using a = g without considering both masses.",
+      "origin": "practice"
+    },
+    {
+      "id": "isc-11-phy-laws-q12",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Derive the expression for the acceleration of a body sliding down a rough inclined plane of angle θ.",
+      "answer": "a = g(sin θ - μ cos θ), where μ is the coefficient of kinetic friction.",
+      "explanation": "Along the plane: mg sin θ - μ mg cos θ = ma, so a = g(sin θ - μ cos θ).",
+      "commonMistake": "Forgetting the normal force mg cos θ in friction.",
+      "origin": "practice"
+    }
+  ],
+  "keyPoints": [
+    "Newton's first law (inertia): an object at rest stays at rest, and in motion stays in motion unless acted upon by a net force.",
+    "Newton's second law: F = dp/dt = ma (for constant mass); net force equals mass times acceleration.",
+    "Newton's third law: for every action there is an equal and opposite reaction; forces always occur in pairs.",
+    "Free-body diagrams are essential for identifying all forces acting on a body before applying F = ma.",
+    "Frictional force: f ≤ μN (static) or f = μ_kN (kinetic); friction opposes relative motion or attempted motion.",
+    "Apparent weight in elevators: W_app = m(g + a) for upward acceleration, W_app = m(g - a) for downward.",
+    "Uniform circular motion requires centripetal force: F_c = mv²/r directed toward the center.",
+    "Tension in strings, normal forces, and constraint problems are solved using F = ma and geometry.",
+    "Pseudo forces appear in non-inertial frames: e.g., centrifugal force in rotating reference frames.",
+    "Real-world application: vehicle dynamics, satellite orbits, and structural engineering."
+  ],
+  "examFocus": [
+    "State Newton's three laws and apply them to solve problems using free-body diagrams.",
+    "Analyse motion on rough surfaces using static and kinetic friction.",
+    "Find apparent weight in an accelerating lift and explain inertia and pseudo forces.",
+    "Derive the expression for centripetal force and apply it to circular motion and banked roads.",
+    "Apply the law of conservation of momentum to collisions and recoil problems.",
+    "Draw a free-body diagram and apply F_net = ma along suitable axes.",
+    "Solve friction problems by checking whether the applied force exceeds limiting friction.",
+    "Use impulse and conservation of momentum in collision and recoil problems."
+  ],
+  "vocabulary": [
+    {
+      "word": "inertia",
+      "meaning": "tendency of a body to resist change in its state of rest or uniform motion"
+    },
+    {
+      "word": "Newton's second law",
+      "meaning": "net force equals rate of change of momentum; F = ma for constant mass"
+    },
+    {
+      "word": "free-body diagram",
+      "meaning": "diagram showing all forces acting on a body"
+    },
+    {
+      "word": "friction",
+      "meaning": "force opposing relative motion or attempted motion between surfaces; f ≤ μN"
+    },
+    {
+      "word": "coefficient of friction",
+      "meaning": "ratio of frictional force to normal force; μ = f/N"
+    },
+    {
+      "word": "centripetal force",
+      "meaning": "net inward force needed for circular motion; F = mv²/r"
+    },
+    {
+      "word": "momentum",
+      "meaning": "product of mass and velocity; a vector quantity conserved when net external force is zero"
+    },
+    {
+      "word": "impulse",
+      "meaning": "product of force and time; equals the change in momentum"
+    },
+    {
+      "word": "limiting friction",
+      "meaning": "the maximum static friction just before a body begins to slide, equal to μsN"
+    },
+    {
+      "word": "angle of repose",
+      "meaning": "the maximum angle of an inclined plane at which a body can stay at rest without sliding"
+    }
+  ],
+  "learningOutcomes": [
+    "Solve laws-of-motion problems using fundamental principles",
+    "Derive key results from first principles for laws-of-motion",
+    "Identify and avoid common misconceptions in laws-of-motion"
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Free-body diagram for a block on an incline",
+      "description": "Weight mg resolved into components: mg sinθ down the slope, mg cosθ into the surface; normal reaction N.",
+      "labels": [
+        "weight mg",
+        "component mg sinθ (down slope)",
+        "component mg cosθ (into surface)",
+        "normal reaction N",
+        "friction f"
+      ],
+      "image": "/visuals/physics/isc-11-laws-of-motion-1.svg",
+      "imageAlt": "Figure: Free-body diagram for a block on an incline"
+    },
+    {
+      "caption": "Figure: Newton's third law action-reaction pair",
+      "description": "Book on table: book pushes down on table (action), table pushes up on book (reaction).",
+      "labels": [
+        "action: book on table",
+        "reaction: table on book",
+        "forces are equal and opposite"
+      ],
+      "image": "/visuals/physics/isc-11-laws-of-motion-2.svg",
+      "imageAlt": "Figure: Newton's third law action-reaction pair"
+    }
+  ]
+}

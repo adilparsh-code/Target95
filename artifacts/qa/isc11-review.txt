@@ -1,0 +1,1845 @@
+
+
+######## sets :: Sets
+
+== Writing a set: roster form, set-builder form and the special sets
+* Roster form lists the elements: A = {1, 3, 5, 7}.
+* Set-builder form states the rule: A = {x : x is an odd natural number, x < 8}.
+* The symbol ∈ means 'is an element of', and ∉ means 'is not an element of'. So 3 ∈ A and 4 ∉ A.
+* The empty set ∅ has no elements. The set {0} is not empty: it contains the number zero.
+* A finite set has a countable number of elements; an infinite set does not. The set of natural numbers is infinite.
+* Two sets are equal when they have exactly the same elements. Order and repetition do not matter.
+T: Universal set (U) = The set of all objects under discussion; every other set in the problem is a subset of it.
+T: Subset (A ⊆ B) = Every element of A is also an element of B. The empty set is a subset of every set.
+T: Proper subset (A ⊂ B) = A is a subset of B and A is not equal to B.
+T: Interval = A subset of the real line written with brackets: (a, b) excludes the ends, [a, b] includes them.
+TABLE Interval notation on the real line: [["(a, b)","a < x < b","No","No"],["[a, b]","a ≤ x ≤ b","Yes","Yes"],["[a, b)","a ≤ x < b","Yes","No"],["(a, ∞)","x > a","No","Not applicable"],["(−∞, b]","x ≤ b","Not applicable","Yes"]]
+EX: Write the set of positive integers that divide 12 in roster form. || The divisors are 1, 2, 3, 4, 6 and 12, so the set is {1, 2, 3, 4, 6, 12}. Negative divisors are excluded because the set asks for positive integers only.
+EX: Write B = {x : x is a real number and x² = 4} in roster form. || Both 2 and −2 satisfy the equation, so B = {−2, 2}. Solving the equation is part of reading the set-builder notation.
+
+== Subsets, the power set and counting them
+* ∅ ⊆ A and A ⊆ A for every set A.
+* If A ⊆ B and B ⊆ A then A = B. This is the standard way to prove two sets equal.
+* If A has n elements, P(A) has 2^n elements, so P(A) is always larger than A.
+* The number of proper subsets of an n-element set is 2^n − 1, because A itself is excluded.
+* The number of subsets of A that contain a particular element is 2^(n−1): fix that element as 'in' and choose the rest freely.
+EX: List all subsets of A = {a, b, c}. || First the empty set ∅; then the singletons {a}, {b}, {c}; then the pairs {a, b}, {a, c}, {b, c}; then the whole set {a, b, c}. That is 1 + 3 + 3 + 1 = 8 = 2³ subsets.
+EX: How many subsets of {1, 2, 3, 4, 5} contain the element 3? || Fix 3 in the subset. The other four elements may each be in or out, which gives 2⁴ = 16 subsets. Check by the formula: 2^(5−1) = 16.
+
+== Union, intersection, difference and complement
+* A ∪ B = {x : x ∈ A or x ∈ B}, where 'or' includes both.
+* A ∩ B = {x : x ∈ A and x ∈ B}.
+* A − B = {x : x ∈ A and x ∉ B} = A ∩ B′.
+* A′ = U − A, so (A′)′ = A.
+* De Morgan's laws: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′.
+* Distributive laws: A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C), and A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C).
+* A − (B ∪ C) = (A − B) ∩ (A − C), and A − (B ∩ C) = (A − B) ∪ (A − C).
+EX: U = {1, 2, 3, 4, 5, 6, 7, 8}, A = {2, 4, 6, 8}, B = {3, 4, 5, 6}. Find A ∪ B, A ∩ B, A − B and (A ∪ B)′. || A ∪ B = {2, 3, 4, 5, 6, 8}; A ∩ B = {4, 6}; A − B = {2, 8}; A ∪ B misses 1 and 7, so (A ∪ B)′ = {1, 7}.
+EX: Simplify (A ∩ B) ∪ (A ∩ B′). || Factor out A: the expression is A ∩ (B ∪ B′). Since B ∪ B′ = U, the answer is A ∩ U = A. This is a quick illustration of the distributive law.
+EX: Use intervals: A = [1, 4] and B = (2, 6]. Find A ∩ B and A ∪ B. || The overlap is (2, 4], because 2 is excluded by B and 4 is included by both. The union is [1, 6], since every number from 1 to 6 lies in at least one interval and both endpoints are included.
+
+== Inclusion–exclusion and survey problems
+* Always draw the three circles and fill the centre region first, then the pairwise-only regions, then the single-only regions.
+* The region 'A only' equals n(A) − n(A ∩ B) − n(A ∩ C) + n(A ∩ B ∩ C).
+* The number in exactly one set is the sum of the three 'only' regions.
+* The number in exactly two sets is n(A ∩ B) + n(B ∩ C) + n(A ∩ C) − 3n(A ∩ B ∩ C).
+* Check your answer: the eight regions of a three-set diagram must add to n(U).
+EX: In a class of 40 students, 25 study Physics, 20 study Chemistry and 10 study both. How many study at least one, and how many study neither? || At least one is 25 + 20 − 10 = 35. Neither is 40 − 35 = 5.
+EX: In a survey of 100 people, 60 read newspaper A, 45 read B and 25 read both. How many read exactly one newspaper? || A only is 60 − 25 = 35 and B only is 45 − 25 = 20, so exactly one is 55. The number reading at least one is 60 + 45 − 25 = 80, and 20 read neither.
+
+KEY: ["A set is determined by its elements only; order and repetition do not matter.","∅ is a subset of every set, and every set is a subset of itself.","An n-element set has 2^n subsets and 2^n − 1 proper subsets.","A ∪ B collects everything in either set; A ∩ B keeps only the shared elements.","A − B is not the same as B − A, and A − B = A ∩ B′.","De Morgan's laws turn the complement of a union into an intersection of complements.","n(A ∪ B) = n(A) + n(B) − n(A ∩ B), and the three-set version adds back the triple overlap.","Elements in none of the sets equal n(U) minus the size of the union."]
+
+[isc-11-math-q-sets-01] mcq/easy/1m
+Q: The number of subsets of the set {1, 2, 3} is:
+O: ["3 subsets","6 subsets","8 subsets","9 subsets"] key=2
+A: 8 subsets
+E: A set with n elements has 2^n subsets. Here n = 3, so there are 2³ = 8 subsets: ∅, three singletons, three pairs and the whole set.
+
+[isc-11-math-q-sets-02] mcq/easy/1m
+Q: If A = {1, 2, 3} and B = {3, 4}, then A − B equals:
+O: ["{1, 2}","{3}","{4}","{1, 2, 3, 4}"] key=0
+A: {1, 2}
+E: A − B keeps the elements of A that are not in B. Both 3 is in B, so it is removed, leaving 1 and 2. The element 4 is not in A, so it never enters the answer.
+
+[isc-11-math-q-sets-03] mcq/medium/1m
+Q: In a group of students, n(A) = 12, n(B) = 15 and n(A ∩ B) = 7. Then n(A ∪ B) is:
+O: ["27","20","19","34"] key=1
+A: 20
+E: n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 12 + 15 − 7 = 20. The subtraction removes the double count of the seven students who are in both sets.
+
+[isc-11-math-q-sets-04] mcq/medium/1m
+Q: A set A has 4 elements. The number of elements in its power set P(A) is:
+O: ["4","8","16","32"] key=2
+A: 16
+E: The power set contains every subset of A, and a 4-element set has 2⁴ = 16 subsets, so P(A) has 16 elements.
+
+[isc-11-math-q-sets-05] mcq/medium/1m
+Q: For any two sets A and B, (A ∪ B)′ is equal to:
+O: ["A′ ∪ B′","A′ ∩ B′","A ∩ B","A′ − B′"] key=1
+A: A′ ∩ B′
+E: This is one of De Morgan's laws. An element is outside A ∪ B exactly when it is outside A and outside B, which is the definition of A′ ∩ B′.
+
+[isc-11-math-q-sets-06] mcq/hard/1m
+Q: U = {1, 2, 3, …, 10}, A is the set of even numbers in U and B is the set of multiples of 3 in U. The number of elements in (A ∪ B)′ is:
+O: ["2 elements","3 elements","4 elements","5 elements"] key=1
+A: 3 elements
+E: A = {2, 4, 6, 8, 10} and B = {3, 6, 9}, with A ∩ B = {6}. So n(A ∪ B) = 5 + 3 − 1 = 7, and the complement has 10 − 7 = 3 elements. They are 1, 5 and 7.
+
+[isc-11-math-q-sets-07] fill-blank/easy/1m
+Q: Fill in the blank: a set that has no elements at all is called the ________ set.
+A: empty (or null, or void)
+E: The empty set is written ∅ and is a subset of every set. It is not the same as {0}, which contains one element.
+
+[isc-11-math-q-sets-08] fill-blank/medium/1m
+Q: Fill in the blank: if A ⊆ B and B ⊆ A, then A and B are ________ sets.
+A: equal
+E: Two mutual inclusions force the two sets to have exactly the same elements, which is the definition of equality. This is the standard structure of a proof that two sets are equal.
+
+[isc-11-math-q-sets-09] fill-blank/medium/1m
+Q: Fill in the blank: the number of subsets of a set with n elements is ________.
+A: 2^n
+E: Each of the n elements is either included or excluded, independently, which gives 2 × 2 × … × 2 (n times) = 2^n choices.
+
+[isc-11-math-q-sets-10] short/easy/2m
+Q: List all subsets of the set {a, b} and state how many there are.
+A: ∅, {a}, {b}, {a, b}. There are 4 subsets.
+E: The empty set and the whole set are always subsets, and the two singletons complete the list. The count agrees with 2² = 4.
+
+[isc-11-math-q-sets-11] short/medium/2m
+Q: A = {1, 2, 3, 4, 5} and B = {2, 4, 6}. Find A ∩ B and A − B.
+A: A ∩ B = {2, 4} and A − B = {1, 3, 5}.
+E: The common elements are 2 and 4. Removing those from A leaves 1, 3 and 5. The element 6 is in B but not in A, so it does not affect either answer.
+
+[isc-11-math-q-sets-12] short/medium/3m
+Q: In a class of 40 students, 25 like cricket, 20 like football and 10 like both games. Find the number who like at least one game and the number who like neither.
+A: At least one: 25 + 20 − 10 = 35. Neither: 40 − 35 = 5.
+E: The ten students who like both are counted once in each of the two totals, so they must be subtracted once. The five remaining students like no game.
+
+[isc-11-math-q-sets-13] long/hard/4m
+Q: In a survey of 100 students, 45 read magazine A, 55 read magazine B and 30 read magazine C. Also 20 read both A and B, 15 read both B and C, 10 read both A and C, and 5 read all three. Find (i) the number who read at least one magazine, (ii) the number who read exactly one magazine, (iii) the number who read none.
+A: (i) 45 + 55 + 30 − 20 − 15 − 10 + 5 = 90. (ii) A only = 45 − 20 − 10 + 5 = 20; B only = 55 − 20 − 15 + 5 = 25; C only = 30 − 15 − 10 + 5 = 10; exactly one = 55. (iii) None = 100 − 90 = 10.
+E: The triple overlap is subtracted three times by the pairwise terms and must be added back once. For each 'only' region, remove the two overlaps that touch it and add back the triple region that was removed twice.
+
+[isc-11-math-q-sets-14] analytical/hard/4m
+Q: Prove that A − (B ∪ C) = (A − B) ∩ (A − C), then verify the result for A = {1, 2, 3, 4, 5, 6}, B = {2, 4} and C = {4, 5}.
+A: Let x ∈ A − (B ∪ C). Then x ∈ A and x ∉ B ∪ C, so x ∉ B and x ∉ C. Hence x ∈ A − B and x ∈ A − C, so x ∈ (A − B) ∩ (A − C). Each step reverses, giving the other inclusion, so the sets are equal. Verification: B ∪ C = {2, 4, 5}, so A − (B ∪ C) = {1, 3, 6}. Also A − B = {1, 3, 5, 6} and A − C = {1, 2, 3, 6}, whose intersection is {1, 3, 6}.
+E: The proof is a chain of equivalences on a single arbitrary element. The numerical check confirms the identity but cannot replace the proof, because a check covers only one choice of sets.
+
+
+######## relations-and-functions :: Relations and Functions
+
+== Ordered pairs, Cartesian products and what a relation is
+T: Ordered pair = Two objects written in a fixed order, so (a, b) differs from (b, a) unless a = b.
+T: Cartesian product = A × B, the set of all ordered pairs with first element in A and second in B.
+T: Relation = Any subset of a Cartesian product; a rule that links some elements of A to some elements of B.
+T: Empty relation = The relation containing no pairs; it is a legal relation on every set.
+T: Universal relation = The relation A × A, containing every possible pair.
+T: Inverse relation = The relation obtained by swapping every pair, written R⁻¹.
+EX: A = {1, 2} and B = {x, y}. List A × B and B × A. || A × B = {(1, x), (1, y), (2, x), (2, y)} and B × A = {(x, 1), (y, 1), (x, 2), (y, 2)}. The two sets have the same four pairs only in the trivial case A = B, so the product is not commutative.
+EX: On A = {1, 2, 3, 4}, let R = {(a, b) : a + b = 5}. List R and state its domain and range. || The pairs are (1, 4), (2, 3), (3, 2) and (4, 1). The domain is {1, 2, 3, 4} and the range is also {1, 2, 3, 4}, although individual elements appear in only one role.
+
+== Reflexive, symmetric and transitive relations
+* Reflexive: the diagonal pairs (a, a) must all be present. One missing diagonal pair is enough to fail.
+* Symmetric: a single pair without its reverse is enough to fail. The empty relation is symmetric and transitive but not reflexive.
+* Transitive: look for chains (a, b) followed by (b, c). If no such chain exists, transitivity holds vacuously.
+* A relation can be reflexive and transitive but not symmetric, as with 'divides' on the positive integers.
+* A relation can be symmetric and transitive but not reflexive, as with {(1, 2), (2, 1)} on {1, 2, 3}.
+* An equivalence relation partitions the set into disjoint classes; the class of a is the set of all elements related to a.
+TABLE Testing three relations on A = {1, 2, 3}: [["{(1,1), (2,2), (3,3), (1,2), (2,1)}","Yes","Yes","Yes","Equivalence relation"],["{(1,1), (2,2), (3,3), (1,2)}","Yes","No","Yes","Reflexive and transitive only"],["{(1,2), (2,1)}","No","Yes","No","Fails on reflexivity and transitivity"],["A × A","Yes","Yes","Yes","Universal relation, an equivalence relation"]]
+EX: Show that 'a − b is divisible by 5' is an equivalence relation on the integers. || Reflexive: a − a = 0 is divisible by 5. Symmetric: if a − b = 5k then b − a = −5k, also divisible by 5. Transitive: if a − b = 5k and b − c = 5m then a − c = 5(k + m). The classes are the five residue classes modulo 5.
+EX: On A = {1, 2, 3}, test R = {(1, 2), (2, 3), (1, 3)}. || R is not reflexive because (1,1) is missing; it is not symmetric because (1,2) has no reverse; it is transitive because the only chains are (1,2) with (2,3), which gives (1,3), and that pair is present.
+
+== Functions, co-domain and range
+* One to one (injective): f(a) = f(b) forces a = b. Equivalently, different inputs give different outputs.
+* Onto (surjective): every element of the co-domain is the image of at least one element of the domain.
+* Bijective: one to one and onto together; only a bijection has an inverse function.
+* The vertical line test decides whether a curve is a function; the horizontal line test decides whether it is one to one.
+* For finite sets of the same size, one to one and onto are equivalent: each implies the other.
+* Common kinds: constant, identity, polynomial, rational, modulus, signum and greatest integer functions.
+TABLE Domain and range of standard functions: [["f(x) = x²","All real numbers","[0, ∞)"],["f(x) = 1/x","All real numbers except 0","All real numbers except 0"],["f(x) = √x","[0, ∞)","[0, ∞)"],["f(x) = |x|","All real numbers","[0, ∞)"],["f(x) = x³","All real numbers","All real numbers"],["f(x) = 1/(x² + 1)","All real numbers","(0, 1]"]]
+EX: Find the domain and range of f(x) = 1/(x² − 9). || The denominator vanishes at x = 3 and x = −3, so the domain is R − {−3, 3}. The denominator can take any value except 0, so 1/(x² − 9) can take any value except 0; the range is R − {0}.
+EX: Decide whether f : R → R, f(x) = x² + 1 is one to one or onto. || f(1) = f(−1) = 2, so f is not one to one. Also f(x) ≥ 1 for every real x, so no negative number is attained and f is not onto. Changing the co-domain to [1, ∞) makes it onto but still not one to one.
+
+== Composite functions and the order of operations
+* (f ∘ g)(x) means f(g(x)), not f(x) × g(x).
+* The domain of g ∘ f is the set of x in the domain of f for which f(x) lies in the domain of g.
+* Composition is associative: (h ∘ g) ∘ f = h ∘ (g ∘ f).
+* If f and g are both one to one, then g ∘ f is one to one; if both are onto (with matching sets), so is the composite.
+* The identity function I(x) = x satisfies I ∘ f = f ∘ I = f.
+EX: f(x) = x + 1 and g(x) = x². Find (g ∘ f)(x) and (f ∘ g)(x). || (g ∘ f)(x) = g(x + 1) = (x + 1)². (f ∘ g)(x) = f(x²) = x² + 1. The two results differ, which shows that composition is not commutative.
+EX: f(x) = √x and g(x) = x − 4. Find the domain of f ∘ g. || The inside function g is defined everywhere, and the outside function f needs a non-negative input, so x − 4 ≥ 0. The domain is [4, ∞).
+
+KEY: ["A × B contains mn ordered pairs when A has m elements and B has n elements.","A relation from A to B is a subset of A × B, and a relation on A is a subset of A × A.","Reflexive needs every diagonal pair; symmetric needs every reverse pair; transitive needs every chain to close.","An equivalence relation is reflexive, symmetric and transitive, and it partitions the set into classes.","A function assigns exactly one output to each input; the range is the set of outputs actually attained.","One to one means f(a) = f(b) forces a = b; onto means the range equals the co-domain.","Only a bijection has an inverse function.","g ∘ f means g(f(x)) and is defined only when the range of f lies in the domain of g."]
+
+[isc-11-math-q-relfun-01] mcq/easy/1m
+Q: If A = {1, 2} and B = {a, b}, the number of elements in A × B is:
+O: ["2 ordered pairs","3 ordered pairs","4 ordered pairs","8 ordered pairs"] key=2
+A: 4 ordered pairs
+E: A × B has m × n elements when A has m elements and B has n elements. Here 2 × 2 = 4: the pairs are (1, a), (1, b), (2, a) and (2, b).
+
+[isc-11-math-q-relfun-02] mcq/medium/1m
+Q: If n(A) = 3 and n(B) = 2, the number of relations from A to B is:
+O: ["6","8","32","64"] key=3
+A: 64
+E: A × B has 3 × 2 = 6 elements, and a relation is any subset of A × B. A six-element set has 2⁶ = 64 subsets, so there are 64 relations.
+
+[isc-11-math-q-relfun-03] mcq/medium/1m
+Q: On A = {1, 2, 3}, the relation R = {(1,1), (2,2), (3,3), (1,2)} is:
+O: ["an equivalence relation","reflexive and transitive but not symmetric","symmetric but not reflexive","only reflexive"] key=1
+A: reflexive and transitive but not symmetric
+E: All three diagonal pairs are present, so R is reflexive. The pair (1,2) has no reverse (2,1), so R is not symmetric. The only chain is (1,2) followed by (2,2), which gives (1,2), already present, so R is transitive.
+
+[isc-11-math-q-relfun-04] mcq/medium/1m
+Q: The domain of f(x) = 1/(x² − 9) is:
+O: ["R","R − {3}","R − {−3, 3}","R − {9}"] key=2
+A: R − {−3, 3}
+E: The function is undefined where the denominator is zero. x² − 9 = 0 gives x = 3 or x = −3, so both values must be removed from the domain.
+
+[isc-11-math-q-relfun-05] mcq/easy/1m
+Q: The range of f(x) = x² + 1, where x is real, is:
+O: ["[0, ∞)","[1, ∞)","(1, ∞)","R"] key=1
+A: [1, ∞)
+E: A square is never negative, so x² + 1 ≥ 1. The value 1 occurs at x = 0, and every larger value occurs for some x, so the range is [1, ∞).
+
+[isc-11-math-q-relfun-06] mcq/medium/1m
+Q: If f(x) = 2x + 1 and g(x) = x − 3, then (f ∘ g)(2) equals:
+O: ["−1","1","2","−2"] key=0
+A: −1
+E: Work from the inside out: g(2) = 2 − 3 = −1, then f(−1) = 2(−1) + 1 = −1. Applying f first gives a different value, which is why the order matters.
+
+[isc-11-math-q-relfun-07] fill-blank/easy/1m
+Q: Fill in the blank: the set of all first elements of the ordered pairs in a relation is called its ________.
+A: domain
+E: The first coordinates form the domain and the second coordinates form the range. Either may be a proper subset of the sets from which the relation was built.
+
+[isc-11-math-q-relfun-08] fill-blank/medium/1m
+Q: Fill in the blank: a function f is one to one if f(x₁) = f(x₂) implies ________.
+A: x₁ = x₂
+E: This is the standard working form of injectivity: equal outputs may only come from equal inputs. It is usually easier to use in a proof than the phrase 'different inputs give different outputs'.
+
+[isc-11-math-q-relfun-09] fill-blank/easy/1m
+Q: Fill in the blank: the graph of the identity function f(x) = x on the real numbers is the straight line ________.
+A: y = x
+E: Every point of the graph has equal coordinates, so the graph is the line through the origin at 45 degrees to both axes.
+
+[isc-11-math-q-relfun-10] short/easy/2m
+Q: On A = {1, 2, 3}, write the relation R = {(a, b) : a + b = 5} and state its domain and range.
+A: R = {(2, 3), (3, 2)}. Domain = {2, 3} and range = {2, 3}.
+E: The pairs from A × A with sum 5 are (2, 3) and (3, 2). No other pair from {1, 2, 3} adds to 5, because 1 would need 4, which is not in A.
+
+[isc-11-math-q-relfun-11] short/medium/2m
+Q: Find the domain and range of f(x) = √(4 − x²).
+A: Domain = [−2, 2] and range = [0, 2].
+E: The expression under the root must be non-negative: 4 − x² ≥ 0 gives −2 ≤ x ≤ 2. On that interval 4 − x² runs from 0 up to 4, so the root runs from 0 up to 2.
+
+[isc-11-math-q-relfun-12] short/hard/3m
+Q: f(x) = x² and g(x) = √x. Find (f ∘ g)(x) and (g ∘ f)(x), and state the domain of each composite.
+A: (f ∘ g)(x) = (√x)² = x for x ≥ 0. (g ∘ f)(x) = √(x²) = |x| for all real x.
+E: The first composite requires x ≥ 0 because the inside function g needs a non-negative input. The second is defined for every real x, but the root returns the non-negative value, so the result is the modulus of x, not x itself.
+
+[isc-11-math-q-relfun-13] long/hard/4m
+Q: On A = {1, 2, 3, 4}, let R = {(a, b) : a divides b}. List R and test it for reflexivity, symmetry and transitivity.
+A: R = {(1,1), (1,2), (1,3), (1,4), (2,2), (2,4), (3,3), (4,4)}. R is reflexive because every (a, a) is present. R is not symmetric because (1, 2) is present but (2, 1) is not. R is transitive: if a divides b and b divides c then a divides c, so every chain closes.
+E: Every positive integer divides itself, which gives reflexivity. The pair (1, 2) is the quickest symmetry counterexample. Transitivity is a property of divisibility itself, so it can be proved once for all elements rather than checked pair by pair.
+
+[isc-11-math-q-relfun-14] analytical/hard/4m
+Q: Find the range of f(x) = (x² − 1)/(x² + 1) for real x.
+A: Write y = (x² − 1)/(x² + 1). Then y(x² + 1) = x² − 1, so x²(y − 1) = −1 − y and x² = (1 + y)/(1 − y). A real x exists only when this fraction is non-negative, which happens for −1 ≤ y < 1. Every such y is attained, so the range is [−1, 1).
+E: The value y = 1 is excluded because it would require 1 − y = 0 while the numerator is 2. The value y = −1 is included because it gives x = 0. Checking the two ends separately is what fixes the brackets.
+
+
+######## trigonometric-functions :: Trigonometric Functions
+
+== Radians, arc length and sector area
+* Arc length: s = rθ, where θ is in radians.
+* Sector area: A = ½r²θ, where θ is in radians.
+* Perimeter of a sector: P = 2r + rθ, because both radii count.
+* 30° = π/6, 45° = π/4, 60° = π/3, 90° = π/2, 180° = π, 360° = 2π.
+* One radian is approximately 57°17′45″, which is why a radians answer is usually left in terms of π.
+EX: Convert 150° to radians. || 150 × π/180 = 5π/6. Dividing numerator and denominator by 30 gives the simplest form.
+EX: A sector has radius 6 cm and angle 2π/3. Find its arc length and area. || s = 6 × 2π/3 = 4π cm. Area = ½ × 36 × 2π/3 = 12π cm². The perimeter is 12 + 4π cm because the two radii are straight edges.
+
+== The unit circle, signs and standard angles
+TABLE Values of the trigonometric ratios at standard angles: [["0°","0","0","1","0"],["30°","π/6","1/2","√3/2","1/√3"],["45°","π/4","1/√2","1/√2","1"],["60°","π/3","√3/2","1/2","√3"],["90°","π/2","1","0","Not defined"],["180°","π","0","−1","0"]]
+* sin(−θ) = −sin θ and cos(−θ) = cos θ, so sine is odd and cosine is even.
+* sin(π − θ) = sin θ and cos(π − θ) = −cos θ.
+* sin(π + θ) = −sin θ and cos(π + θ) = −cos θ.
+* sin(2π − θ) = −sin θ, and adding 2π leaves both sine and cosine unchanged.
+* Pythagorean identities: sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ and 1 + cot²θ = cosec²θ.
+* Sine and cosine lie between −1 and 1; sec and cosec lie outside (−1, 1); tan takes every real value.
+EX: Find sin(5π/6) and cos(5π/6). || 5π/6 = π − π/6, so sin(5π/6) = sin(π/6) = 1/2 and cos(5π/6) = −cos(π/6) = −√3/2. The angle is in the second quadrant, where sine is positive and cosine is negative.
+EX: Find sec(7π/4). || 7π/4 = 2π − π/4, so cos(7π/4) = cos(π/4) = 1/√2. Hence sec(7π/4) = √2, positive because the angle is in the fourth quadrant.
+
+== Compound angles, double angles and triple angles
+* sin(A + B) = sin A cos B + cos A sin B, and sin(A − B) = sin A cos B − cos A sin B.
+* cos(A + B) = cos A cos B − sin A sin B, and cos(A − B) = cos A cos B + sin A sin B.
+* tan(A + B) = (tan A + tan B)/(1 − tan A tan B) for values where the expression is defined.
+* sin 2A = 2 sin A cos A.
+* cos 2A = cos²A − sin²A = 1 − 2sin²A = 2cos²A − 1.
+* tan 2A = 2 tan A/(1 − tan²A).
+* sin 3A = 3 sin A − 4 sin³A and cos 3A = 4 cos³A − 3 cos A.
+EX: Find the exact value of sin 75°. || Write 75° = 45° + 30°. Then sin 75° = sin45 cos30 + cos45 sin30 = (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2) = (√6 + √2)/4.
+EX: Simplify (1 − cos 2x)/sin 2x. || Use 1 − cos 2x = 2sin²x and sin 2x = 2 sin x cos x. The ratio becomes 2sin²x/(2 sin x cos x) = sin x/cos x = tan x, valid where sin x ≠ 0.
+
+== General solutions of trigonometric equations
+* sin θ = sin α gives θ = nπ + (−1)^n α, which alternates the sign of α as n changes.
+* cos θ = cos α gives θ = 2nπ ± α, which is symmetric about the x-axis.
+* tan θ = tan α gives θ = nπ + α, because tangent has period π rather than 2π.
+* Equations of the form a sin θ + b cos θ = c are solved by writing the left side as R sin(θ + φ).
+* Always check whether the equation lost solutions when both sides were divided by a trigonometric factor.
+* State the integer parameter explicitly: an answer such as 'x = π/3' is incomplete for a general solution.
+EX: Solve 2cos²x − 3cos x + 1 = 0. || Factor as (2cos x − 1)(cos x − 1) = 0. So cos x = 1/2 gives x = 2nπ ± π/3, and cos x = 1 gives x = 2nπ. Both families must be listed.
+EX: Solve sin 2x = sin x for all real x. || Either 2x = nπ + (−1)^n x, or use sin 2x − sin x = 0, which gives 2 cos(3x/2) sin(x/2) = 0. The second form is safer: sin(x/2) = 0 gives x = 2nπ, and cos(3x/2) = 0 gives 3x/2 = (2n + 1)π/2, so x = (2n + 1)π/3.
+
+KEY: ["π radians equal 180°, and all calculus formulae assume radian measure.","Arc length is rθ and sector area is ½r²θ, with θ in radians.","The point (cos θ, sin θ) on the unit circle defines both functions for every real θ.","sin²θ + cos²θ = 1, and its two rearrangements give the sec and cosec identities.","cos(A + B) = cos A cos B − sin A sin B, with the minus sign that the sine formula does not have.","cos 2A has three equivalent forms, and the choice between them depends on the other terms in the expression.","General solutions repeat with nπ or 2nπ and must include the integer parameter.","Never divide both sides of an equation by a trigonometric factor without first checking where that factor is zero."]
+
+[isc-11-math-q-trig-01] mcq/easy/1m
+Q: One radian is approximately equal to:
+O: ["45°","57°18′","60°","90°"] key=1
+A: 57°18′
+E: Since π radians equal 180°, one radian is 180/π degrees, which is approximately 57.2958°, that is 57°17′45″. It is not a standard angle in degrees.
+
+[isc-11-math-q-trig-02] mcq/easy/1m
+Q: The value of sin(5π/6) is:
+O: ["−1/2","1/2","√3/2","−√3/2"] key=1
+A: 1/2
+E: 5π/6 lies in the second quadrant, where sine is positive. Also 5π/6 = π − π/6, so sin(5π/6) = sin(π/6) = 1/2.
+
+[isc-11-math-q-trig-03] mcq/medium/1m
+Q: For any angle x, cos 2x is equal to:
+O: ["1 − 2sin²x","2sin²x − 1","1 + 2cos²x","2sin x cos x"] key=0
+A: 1 − 2sin²x
+E: cos 2x = cos²x − sin²x = (1 − sin²x) − sin²x = 1 − 2sin²x. The option 2sin²x − 1 is its negative, and 2sin x cos x is sin 2x.
+
+[isc-11-math-q-trig-04] mcq/medium/1m
+Q: The general solution of sin x = 0 is:
+O: ["x = 2nπ","x = nπ","x = (2n + 1)π/2","x = nπ/2"] key=1
+A: x = nπ
+E: Sine is zero at 0, π, 2π and also at −π, −2π, so the solutions are all integer multiples of π. The option 2nπ gives only the even multiples and misses π.
+
+[isc-11-math-q-trig-05] mcq/medium/1m
+Q: The denominator in the formula for tan(A + B) is:
+O: ["1 + tan A tan B","1 − tan A tan B","tan A + tan B","1 + tan A + tan B"] key=1
+A: 1 − tan A tan B
+E: tan(A + B) = (tan A + tan B)/(1 − tan A tan B). The minus sign in the denominator mirrors the sign reversal in the cosine formula.
+
+[isc-11-math-q-trig-06] mcq/hard/1m
+Q: The exact value of sin 75° is:
+O: ["(√6 − √2)/4","(√6 + √2)/4","(√3 + 1)/2","(√3 − 1)/2"] key=1
+A: (√6 + √2)/4
+E: sin 75° = sin(45° + 30°) = sin45 cos30 + cos45 sin30 = (√3 + 1)/(2√2). Multiplying numerator and denominator by √2 gives (√6 + √2)/4.
+
+[isc-11-math-q-trig-07] fill-blank/easy/1m
+Q: Fill in the blank: the length of an arc of a circle of radius r subtending an angle θ at the centre is ________, where θ is in radians.
+A: rθ
+E: In radians the arc length is the radius multiplied by the angle. The formula fails if θ is given in degrees, so convert first.
+
+[isc-11-math-q-trig-08] fill-blank/easy/1m
+Q: Fill in the blank: for every angle x, sin²x + cos²x = ________.
+A: 1 (unity)
+E: This is the Pythagorean identity. On the unit circle it says that the point (cos x, sin x) lies on a circle of radius one, so the sum of the squares of its coordinates is 1.
+
+[isc-11-math-q-trig-09] fill-blank/medium/1m
+Q: Fill in the blank: cos(A − B) = cos A cos B ________ sin A sin B.
+A: + (plus)
+E: The cosine of a difference adds the product of the sines, while the cosine of a sum subtracts it. The reversal is easy to remember by checking A = B = 0, where cos 0 = 1.
+
+[isc-11-math-q-trig-10] short/easy/2m
+Q: Convert 120° to radians and find the arc length it subtends in a circle of radius 9 cm.
+A: 120° = 120 × π/180 = 2π/3 radians. Arc length = 9 × 2π/3 = 6π cm, approximately 18.85 cm.
+E: The conversion must come first, because the arc length formula needs radians. Multiplying 9 by 2π/3 cancels a factor of 3 and leaves 6π.
+
+[isc-11-math-q-trig-11] short/medium/3m
+Q: Using a compound angle formula, find the exact value of sin 75° and simplify the result to the form (√a + √b)/c.
+A: sin 75° = sin(45° + 30°) = (1/√2)(√3/2) + (1/√2)(1/2) = (√3 + 1)/(2√2) = (√6 + √2)/4.
+E: The last step multiplies numerator and denominator by √2 to clear the surd in the denominator. Both forms are exact; the second is the usual answer.
+
+[isc-11-math-q-trig-12] short/medium/3m
+Q: Prove that (1 − cos 2x)/sin 2x = tan x, stating any restriction on x.
+A: Using 1 − cos 2x = 2sin²x and sin 2x = 2 sin x cos x, the left side becomes 2sin²x/(2 sin x cos x) = sin x/cos x = tan x. The result holds where sin 2x ≠ 0, that is where x is not a multiple of π/2, and where cos x ≠ 0.
+E: The identity is proved by rewriting the numerator and denominator with double angle formulae, then cancelling the common factor 2 sin x.
+
+[isc-11-math-q-trig-13] long/hard/4m
+Q: Solve 2cos²x − 3cos x + 1 = 0 and give the general solution.
+A: Let t = cos x. Then 2t² − 3t + 1 = 0, so (2t − 1)(t − 1) = 0 and t = 1/2 or t = 1. From cos x = 1/2, x = 2nπ ± π/3. From cos x = 1, x = 2nπ. The general solution is x = 2nπ ± π/3 or x = 2nπ, with n an integer.
+E: The equation is a quadratic in cos x. Each root then supplies its own family of solutions, and both families are needed because both roots are valid cosines.
+
+[isc-11-math-q-trig-14] analytical/hard/4m
+Q: Prove that cos 20° cos 40° cos 80° = 1/8.
+A: Multiply both sides by sin 20°. By the double angle formula, sin 20° cos 20° = ½ sin 40°, then ½ sin 40° cos 40° = ¼ sin 80°, and ¼ sin 80° cos 80° = ⅛ sin 160°. Since sin 160° = sin 20°, the product sin 20° × (cos 20° cos 40° cos 80°) equals ⅛ sin 20°. Dividing by sin 20°, which is not zero, gives the product equal to 1/8.
+E: The trick is to create a chain of double angle applications by multiplying by a sine that cancels at the end. The final step uses sin(180° − θ) = sin θ.
+
+
+######## mathematical-induction :: Principle of Mathematical Induction
+
+== The principle and the shape of a proof
+* Write down P(n) explicitly before doing anything else; an unclear P(n) makes both steps unclear.
+* The base case is a direct verification, not an assumption.
+* In the induction step, state the induction hypothesis and label where you use it.
+* The target is P(k + 1), obtained by replacing every n in P(n) with k + 1.
+* If the statement begins at n = 2 or n = 3, the base case is that value, not n = 1.
+* End by invoking the principle, so the proof has a clear conclusion.
+EX: Prove that 1 + 2 + … + n = n(n + 1)/2 for every natural number n. || Base: for n = 1, the left side is 1 and the right side is 1 × 2/2 = 1. Step: assume 1 + 2 + … + k = k(k + 1)/2. Then 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, which is the formula with n = k + 1. Hence the statement holds for all n.
+EX: Explain why 'n² + n + 41 is prime' cannot be settled by checking n = 1 to 40. || The statement is true for those forty values, but at n = 41 the expression is 41² + 41 + 41 = 41 × 43, which is composite. Checking finitely many cases never proves a statement about all natural numbers.
+
+== Proving summation formulae
+* 1 + 2 + … + n = n(n + 1)/2.
+* 1² + 2² + … + n² = n(n + 1)(2n + 1)/6.
+* 1³ + 2³ + … + n³ = [n(n + 1)/2]².
+* 1 + 3 + 5 + … + (2n − 1) = n².
+* For a geometric sum, 1 + r + r² + … + r^(n−1) = (rⁿ − 1)/(r − 1) when r ≠ 1.
+* The sum of the first n terms of an arithmetic progression is (n/2)[2a + (n − 1)d].
+EX: Prove that 1² + 2² + … + n² = n(n + 1)(2n + 1)/6. || Base n = 1: both sides are 1. Assume the formula for k. Then the sum to k + 1 is k(k + 1)(2k + 1)/6 + (k + 1)² = (k + 1)[k(2k + 1) + 6(k + 1)]/6 = (k + 1)(2k² + 7k + 6)/6 = (k + 1)(k + 2)(2k + 3)/6, which is the formula with k + 1 in place of n.
+EX: Prove that 1 + 3 + 5 + … + (2n − 1) = n². || Base: for n = 1 the only term is 1 and 1² = 1. Assume the sum of the first k odd numbers is k². Adding the next odd number gives k² + (2k + 1) = (k + 1)², which completes the step.
+
+== Divisibility statements
+* Write the induction hypothesis as an equation with an integer quotient: A(k) = mq.
+* For a power expression, factor out the base so that A(k) appears: a^(k+1) = a · a^k.
+* Add and subtract a term to create A(k): 9^(k+1) − 1 = 9(9^k − 1) + 8.
+* For a product of consecutive integers, compare P(k + 1) − P(k) and show that the difference is divisible.
+* State the quotient at the end, so the conclusion is explicit.
+EX: Prove that 3^(2n) − 1 is divisible by 8 for every natural number n. || Base: 3² − 1 = 8, divisible by 8. Assume 3^(2k) − 1 = 8m. Then 3^(2k+2) − 1 = 9 · 3^(2k) − 1 = 9(3^(2k) − 1) + 8 = 72m + 8 = 8(9m + 1), which is divisible by 8.
+EX: Prove that n(n + 1)(n + 2) is divisible by 6 for every natural number n. || Base: for n = 1 the product is 6. Assume the product for k is 6m. The product for k + 1 differs from it by 3(k + 1)(k + 2), and among k + 1 and k + 2 one is even, so the difference is 6 times an integer. Hence the new product is a sum of two multiples of 6.
+
+== Inequalities and common errors
+* To prove 2ⁿ > n for n ≥ 1, use 2^(k+1) = 2 · 2^k > 2k ≥ k + 1 for k ≥ 1.
+* To prove 2ⁿ > 2n for n ≥ 3, start at n = 3, because the statement fails at n = 1 and n = 2.
+* Replace a factor by a larger one only when the inequality points the right way.
+* A base case that fails means the statement is not true on the stated range, not that the method has failed.
+* Common error: assuming P(k) and then using P(k + 1) somewhere in the middle of the proof.
+* Common error: proving only the step and omitting the base case, which leaves the chain unstarted.
+EX: Prove that 2ⁿ > n for every natural number n. || Base: 2¹ = 2 > 1. Assume 2^k > k. Then 2^(k+1) = 2 · 2^k > 2k. Since k ≥ 1, 2k ≥ k + 1, so 2^(k+1) > k + 1. The statement holds for all n.
+EX: Find the flaw: 'Claim: n² < 2ⁿ for all n ≥ 1. Step: assume k² < 2^k; then (k + 1)² < 2^(k+1).' || The step is asserted rather than proved, and the claim is actually false at n = 2, where 4 is not less than 4. The base case n = 1 is true, which shows that a true base case cannot rescue a false statement.
+
+KEY: ["Induction proves a statement for all natural numbers from a starting value, using a base case and a step.","The base case is verified directly and is not an assumption.","The induction hypothesis assumes P(k) for one fixed k, not for all k.","In a sum proof, split off the last term and substitute the hypothesis for the rest.","In a divisibility proof, rewrite the k + 1 expression so that the k expression appears.","In an inequality proof, replace a part by a larger quantity and check the direction of the inequality.","A false statement can have a true base case, so both steps are required.","State the conclusion by naming the principle, so the proof is complete."]
+
+[isc-11-math-q-ind-01] mcq/easy/1m
+Q: In a proof by induction of the statement P(n) for n ≥ 1, the base case is:
+O: ["assume P(k) is true","verify P(1) directly","prove P(k + 1)","assume P(n) for all n"] key=1
+A: verify P(1) directly
+E: The base case is a direct check of the smallest value, here n = 1. Assuming P(k) belongs to the induction step, not the base case.
+
+[isc-11-math-q-ind-02] mcq/medium/1m
+Q: The sum 1 + 3 + 5 + … + (2n − 1) equals:
+O: ["n(n + 1)/2","n²","n(n + 1)","2n − 1"] key=1
+A: n²
+E: The sum of the first n odd numbers is n². For example, 1 + 3 + 5 = 9 = 3². The induction step confirms it: k² + (2k + 1) = (k + 1)².
+
+[isc-11-math-q-ind-03] mcq/medium/1m
+Q: To prove that 2ⁿ > n for all n ≥ 1, the induction step uses:
+O: ["2^(k+1) = 2 · 2^k > 2k ≥ k + 1","2^(k+1) = 2^k + 1","2^(k+1) = 2^k + k","2^(k+1) = (k + 1)²"] key=0
+A: 2^(k+1) = 2 · 2^k > 2k ≥ k + 1
+E: The first inequality applies the hypothesis 2^k > k. The second uses k ≥ 1, so 2k ≥ k + 1. Together they give 2^(k+1) > k + 1.
+
+[isc-11-math-q-ind-04] mcq/hard/1m
+Q: For every natural number n, 3^(2n) − 1 is divisible by:
+O: ["5 divides it","6 divides it","8 divides it","9 divides it"] key=2
+A: 8 divides it
+E: For n = 1, 3² − 1 = 8. The induction step gives 3^(2k+2) − 1 = 9(3^(2k) − 1) + 8, which is a sum of two multiples of 8. Testing n = 2 gives 81 − 1 = 80, also divisible by 8.
+
+[isc-11-math-q-ind-05] mcq/medium/1m
+Q: A statement is proved true for n = 1, and the induction step is proved for every k ≥ 1. The conclusion is that the statement is true for:
+O: ["n = 1 only","all natural numbers","all integers","all even numbers"] key=1
+A: all natural numbers
+E: The base case starts the chain at 1 and the step carries it to 2, then 3, and so on. Nothing is claimed about 0 or negative integers unless the base case and the range include them.
+
+[isc-11-math-q-ind-06] mcq/hard/1m
+Q: Which statement about mathematical induction is correct?
+O: ["A true base case alone proves the statement","The induction step alone proves the statement","Both a base case and an induction step are needed","Induction proves only finitely many cases"] key=2
+A: Both a base case and an induction step are needed
+E: The base case starts the chain and the step extends it. Without the base case the chain never starts, and without the step the chain never continues beyond the first value.
+
+[isc-11-math-q-ind-07] fill-blank/easy/1m
+Q: Fill in the blank: the first step of an induction proof, in which the statement is checked for the smallest value, is called the ________ case.
+A: base
+E: The base case is a direct verification. It supplies the starting point for the chain of implications.
+
+[isc-11-math-q-ind-08] fill-blank/medium/1m
+Q: Fill in the blank: the sum of the first n natural numbers is ________.
+A: n(n + 1)/2
+E: Adding the sum to itself in reverse pairs each term with n + 1, giving n pairs of total n + 1, so twice the sum is n(n + 1).
+
+[isc-11-math-q-ind-09] fill-blank/medium/1m
+Q: Fill in the blank: in the induction step, the assumption that P(k) is true for a fixed k is called the induction ________.
+A: hypothesis
+E: The hypothesis is used once, to replace the case k inside the expression for k + 1. It is not a claim that P(n) holds for all n.
+
+[isc-11-math-q-ind-10] short/easy/2m
+Q: Prove by induction that 1 + 2 + … + n = n(n + 1)/2 for every natural number n.
+A: For n = 1, both sides equal 1. Assume the formula for k. Then 1 + 2 + … + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k + 1)(k + 2)/2, which is the formula for k + 1. By induction it holds for all n.
+E: The key algebra is factoring (k + 1) out of the two terms. The result matches the formula with n replaced by k + 1.
+
+[isc-11-math-q-ind-11] short/medium/2m
+Q: Prove by induction that 1 + 3 + 5 + … + (2n − 1) = n².
+A: For n = 1, the left side is 1 and 1² = 1. Assume the sum of the first k odd numbers is k². Adding the next odd number 2k + 1 gives k² + 2k + 1 = (k + 1)², which is the formula for k + 1.
+E: The new last term is 2(k + 1) − 1 = 2k + 1, and adding it produces a perfect square.
+
+[isc-11-math-q-ind-12] short/hard/3m
+Q: Prove that n(n + 1)(n + 2) is divisible by 6 for every natural number n.
+A: For n = 1 the product is 6. Assume k(k + 1)(k + 2) = 6m. The product for k + 1 is (k + 1)(k + 2)(k + 3), and its difference from the product for k is (k + 1)(k + 2)[(k + 3) − k] = 3(k + 1)(k + 2). Among the consecutive integers k + 1 and k + 2 one is even, so 3(k + 1)(k + 2) is a multiple of 6. Hence the new product is 6m plus a multiple of 6.
+E: The difference is easier to handle than the product itself. The even factor supplies the missing 2 that pairs with the explicit 3.
+
+[isc-11-math-q-ind-13] long/hard/4m
+Q: Prove by induction that 1² + 2² + … + n² = n(n + 1)(2n + 1)/6 for every natural number n.
+A: Base: for n = 1, the left side is 1 and the right side is 1 × 2 × 3/6 = 1. Assume the formula for k. Then the sum to k + 1 is k(k + 1)(2k + 1)/6 + (k + 1)². Taking (k + 1)/6 as a factor gives (k + 1)[k(2k + 1) + 6(k + 1)]/6 = (k + 1)(2k² + 7k + 6)/6. Since 2k² + 7k + 6 = (k + 2)(2k + 3), the sum is (k + 1)(k + 2)(2k + 3)/6, which is the formula with k + 1 in place of n.
+E: The step needs two pieces of algebra: factoring (k + 1)/6 and factorising the resulting quadratic. Both should be shown, because the conclusion depends on the factorisation being correct.
+
+[isc-11-math-q-ind-14] analytical/hard/4m
+Q: Prove that 3^(2n) − 1 is divisible by 8 for every natural number n. Then explain why the same argument does not prove divisibility by 16.
+A: Base: 3² − 1 = 8. Assume 3^(2k) − 1 = 8m. Then 3^(2k+2) − 1 = 9 · 3^(2k) − 1 = 9(3^(2k) − 1) + 8 = 72m + 8 = 8(9m + 1), so the statement holds for k + 1. The argument gives only a factor 8: the term 8(9m + 1) is a multiple of 16 only when 9m + 1 is even, which is not guaranteed. In fact n = 2 gives 80, which is divisible by 16, but the induction step as written does not keep that extra factor.
+E: Writing the new expression as 8(9m + 1) isolates exactly the factor that the method proves. Divisibility by a higher power needs its own argument, because the induction step must preserve the stronger factor at every stage.
+
+
+######## complex-numbers :: Complex Numbers
+
+== The imaginary unit and the algebra of a + bi
+* Addition and subtraction work component by component: (a + bi) ± (c + di) = (a ± c) + (b ± d)i.
+* Multiplication uses the distributive law and then replaces i² by −1.
+* The powers of i repeat with period 4: i¹ = i, i² = −1, i³ = −i, i⁴ = 1.
+* To divide, multiply numerator and denominator by the conjugate of the denominator.
+* The conjugate of a + bi is a − bi, and z · z̄ = a² + b² is always real and non-negative.
+* 0 is the only complex number that is both real and purely imaginary, because the imaginary part must be 0 and non-zero at the same time.
+TABLE Powers of i repeat every four steps: [["i¹","i","Definition"],["i²","−1","Definition"],["i³","−i","i² × i = −i"],["i⁴","1","i² × i² = (−1)(−1)"],["i^(4k)","1","Four steps return to the start"],["i^(4k+3)","−i","Same as i³"]]
+EX: Express (1 + 2i)(3 − i) in the form a + bi. || Multiply out: 3 − i + 6i − 2i² = 3 + 5i + 2 = 5 + 5i, because −2i² = +2. The result is 5 + 5i.
+EX: Express (1 + i)/(1 − i) in the form a + bi. || Multiply above and below by 1 + i: numerator (1 + i)² = 2i, denominator (1 − i)(1 + i) = 2. The quotient is i.
+
+== The Argand plane: modulus and argument
+* |z| is a non-negative real number, and |z| = 0 only for z = 0.
+* |z₁z₂| = |z₁||z₂| and |z₁/z₂| = |z₁|/|z₂| for z₂ ≠ 0.
+* |z|² = z · z̄, which is often the quickest way to compute a modulus.
+* For a point in the first quadrant, θ = arctan(b/a).
+* For other quadrants, find the reference angle first and then adjust: second quadrant θ = π − α, third quadrant θ = −π + α, fourth quadrant θ = −α.
+* Multiplication multiplies moduli and adds arguments; division divides moduli and subtracts arguments.
+EX: Find the modulus and principal argument of −√3 + i. || The modulus is √(3 + 1) = 2. The point lies in the second quadrant with reference angle arctan(1/√3) = π/6, so the argument is π − π/6 = 5π/6.
+EX: Describe the locus |z − 2| = 3. || The distance from z to the point 2 is 3, so the locus is the circle with centre 2 and radius 3. On the Argand plane that is the circle with centre (2, 0) and radius 3.
+
+== Polar form and multiplication as rotation
+* To convert to polar form, compute r = √(a² + b²) and θ from the quadrant of (a, b).
+* To convert back, use a = r cos θ and b = r sin θ.
+* The product rule: r₁(cos θ₁ + i sin θ₁) × r₂(cos θ₂ + i sin θ₂) = r₁r₂(cos(θ₁ + θ₂) + i sin(θ₁ + θ₂)).
+* Repeated multiplication gives De Moivre's pattern: [r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ) for a positive integer n.
+* The reciprocal of z = r(cos θ + i sin θ) is (1/r)(cos θ − i sin θ).
+* The n-th roots of a complex number are equally spaced around a circle in the Argand plane.
+EX: Write z = 1 + i in polar form. || r = √2 and the point is in the first quadrant with θ = π/4, so z = √2(cos π/4 + i sin π/4).
+EX: Use polar form to compute (1 + i)⁴. || From the polar form, (1 + i)⁴ has modulus (√2)⁴ = 4 and argument 4 × π/4 = π, so the value is 4(cos π + i sin π) = −4. Direct multiplication gives the same result.
+
+== Square roots of a complex number and the cube roots of unity
+* The cube roots of unity are the solutions of z³ = 1: one is 1, and the other two are ω = (−1 + i√3)/2 and ω² = (−1 − i√3)/2.
+* The three cube roots of unity sum to zero: 1 + ω + ω² = 0.
+* Their product is 1, because ω · ω² = ω³ = 1.
+* ω³ = 1 and (ω²)³ = 1, so every integer power of ω reduces to one of 1, ω, ω².
+* The three roots are equally spaced at angles 0, 2π/3 and 4π/3 on the unit circle.
+* The identity 1 + ω + ω² = 0 lets you replace 1 + ω by −ω² whenever it appears.
+EX: Find the square roots of 3 + 4i. || Let (x + yi)² = 3 + 4i. Then x² − y² = 3, 2xy = 4 and x² + y² = 5. Adding the first and third gives 2x² = 8, so x² = 4 and x = ±2. Then y² = 1 and the sign of xy matches the positive b, so x and y have the same sign. The roots are 2 + i and −2 − i.
+EX: Simplify (1 + ω − ω²)³. || From 1 + ω + ω² = 0, we get 1 + ω = −ω². So 1 + ω − ω² = −2ω², and its cube is (−2)³(ω²)³ = −8ω⁶ = −8, because ω⁶ = (ω³)² = 1.
+
+KEY: ["i² = −1, and the powers of i repeat in the cycle i, −1, −i, 1.","Two complex numbers are equal only when their real parts and imaginary parts both agree.","The conjugate of a + bi is a − bi, and z · z̄ = |z|² is real and non-negative.","To divide by a complex number, multiply above and below by its conjugate.","|z| is the distance from the origin on the Argand plane, and arg z is the angle from the positive real axis.","Polar form is z = r(cos θ + i sin θ); multiplication multiplies moduli and adds arguments.","The square roots of a complex number are found by comparing real and imaginary parts.","The cube roots of unity satisfy 1 + ω + ω² = 0 and ω³ = 1."]
+
+[isc-11-math-q-complex-01] mcq/easy/1m
+Q: The value of i³⁷ is:
+O: ["the imaginary unit i","the imaginary unit −i","the real number 1","the real number −1"] key=0
+A: the imaginary unit i
+E: The powers of i repeat every four steps. Since 37 = 4 × 9 + 1, i³⁷ = i¹ = i.
+
+[isc-11-math-q-complex-02] mcq/easy/1m
+Q: The modulus of 3 − 4i is:
+O: ["1 unit","5 units","7 units","25 units"] key=1
+A: 5 units
+E: |3 − 4i| = √(3² + (−4)²) = √(9 + 16) = √25 = 5. The square of the modulus is 25, which is a common wrong answer.
+
+[isc-11-math-q-complex-03] mcq/medium/1m
+Q: The value of (1 + i)/(1 − i) is:
+O: ["the real number 1","the real number −1","the imaginary unit i","the imaginary unit −i"] key=2
+A: the imaginary unit i
+E: Multiply above and below by 1 + i. The numerator becomes (1 + i)² = 2i and the denominator becomes 1² + 1² = 2, so the quotient is i.
+
+[isc-11-math-q-complex-04] mcq/medium/1m
+Q: The principal argument of −1 + i√3 is:
+O: ["π/3","2π/3","5π/6","−π/3"] key=1
+A: 2π/3
+E: The point lies in the second quadrant. Its reference angle is arctan(√3/1) = π/3, so the argument is π − π/3 = 2π/3.
+
+[isc-11-math-q-complex-05] mcq/easy/1m
+Q: If z = 1 + i, then z² is:
+O: ["2","2i","1 + 2i","−2i"] key=1
+A: 2i
+E: (1 + i)² = 1 + 2i + i² = 1 + 2i − 1 = 2i. The real parts cancel exactly.
+
+[isc-11-math-q-complex-06] mcq/hard/1m
+Q: The square roots of 3 + 4i are:
+O: ["2 + i and −2 − i","2 − i and −2 + i","1 + 2i and −1 − 2i","3 + 2i and −3 − 2i"] key=0
+A: 2 + i and −2 − i
+E: Check (2 + i)² = 4 + 4i + i² = 3 + 4i. The negative of a square root is also a square root, giving −2 − i. The other options square to 3 − 4i or to other values.
+
+[isc-11-math-q-complex-07] fill-blank/easy/1m
+Q: Fill in the blank: the imaginary unit i is defined by i² = ________.
+A: −1 (minus one)
+E: This definition is what makes the complex numbers larger than the real numbers: the equation x² = −1 now has the solutions i and −i.
+
+[isc-11-math-q-complex-08] fill-blank/medium/1m
+Q: Fill in the blank: for z = a + bi, the modulus |z| equals ________.
+A: √(a² + b²)
+E: The modulus is the distance from the origin to the point (a, b), so the Pythagorean theorem gives the square root of the sum of the squares.
+
+[isc-11-math-q-complex-09] fill-blank/medium/1m
+Q: Fill in the blank: the polar form of a non-zero complex number with modulus r and argument θ is z = ________.
+A: r(cos θ + i sin θ)
+E: The real part is r cos θ and the imaginary part is r sin θ, so the point with distance r and angle θ is exactly r(cos θ + i sin θ).
+
+[isc-11-math-q-complex-10] short/easy/2m
+Q: Express (1 + 2i)(3 − i) in the form a + bi.
+A: (1 + 2i)(3 − i) = 3 − i + 6i − 2i² = 3 + 5i + 2 = 5 + 5i.
+E: The term −2i² becomes +2 because i² = −1. Collecting the real parts gives 5 and the imaginary parts give 5i.
+
+[isc-11-math-q-complex-11] short/medium/3m
+Q: Find the modulus and the principal argument of z = −√3 + i.
+A: |z| = √(3 + 1) = 2. The point is in the second quadrant with reference angle arctan(1/√3) = π/6, so the principal argument is π − π/6 = 5π/6.
+E: The reference angle is calculated from the positive real axis, then reflected into the second quadrant by subtracting it from π.
+
+[isc-11-math-q-complex-12] short/medium/2m
+Q: If z = 2 − 3i, find z⁻¹ in the form a + bi and verify that z · z⁻¹ = 1.
+A: z⁻¹ = 1/(2 − 3i) = (2 + 3i)/((2 − 3i)(2 + 3i)) = (2 + 3i)/13 = 2/13 + 3i/13. Check: (2 − 3i)(2 + 3i)/13 = (4 + 9)/13 = 1.
+E: Multiplying by the conjugate turns the denominator into the real number |z|² = 13. The verification uses z · z̄ = |z|².
+
+[isc-11-math-q-complex-13] long/hard/4m
+Q: Write z = 1 + i in polar form, use it to compute (1 + i)⁶, and confirm the result by expanding directly.
+A: r = √2 and θ = π/4, so z = √2(cos π/4 + i sin π/4). Then z⁶ has modulus (√2)⁶ = 8 and argument 6 × π/4 = 3π/2, so z⁶ = 8(cos 3π/2 + i sin 3π/2) = −8i. Directly, (1 + i)² = 2i, so (1 + i)⁶ = (2i)³ = 8i³ = −8i.
+E: The polar route multiplies the modulus to the sixth power and multiplies the argument by six. The direct route cubes 2i, which is quicker here but does not generalise as easily.
+
+[isc-11-math-q-complex-14] analytical/hard/4m
+Q: If ω is a non-real cube root of unity, prove that (1 + ω − ω²)³ = −8.
+A: The cube roots of unity satisfy 1 + ω + ω² = 0, so 1 + ω = −ω². Then 1 + ω − ω² = −ω² − ω² = −2ω². Cubing gives (−2)³(ω²)³ = −8ω⁶. Since ω³ = 1, ω⁶ = (ω³)² = 1, so the value is −8.
+E: The whole calculation rests on two facts: the sum of the three cube roots is zero and ω³ = 1. Both come from the equation z³ − 1 = 0, whose roots are 1, ω and ω².
+
+
+######## quadratic-equations :: Quadratic Equations
+
+== Two reliable methods and when to use each
+* Always arrange the equation in the form ax² + bx + c = 0 before applying a formula.
+* Write a, b and c with their signs; a missed minus sign is the commonest error.
+* The formula gives both roots through the ± sign.
+* If the discriminant is negative, write √(negative) as i√(positive) before simplifying.
+* Check each root by substituting it back into the original equation.
+* A quadratic in disguise, such as x⁴ − 5x² + 4 = 0, is solved by substituting t = x².
+EX: Solve x² − 4x − 5 = 0 by factorisation. || We need two numbers with product −5 and sum −4: they are −5 and 1. So (x − 5)(x + 1) = 0 and the roots are 5 and −1.
+EX: Solve 2x² + 3x + 2 = 0. || Here a = 2, b = 3 and c = 2, so D = 9 − 16 = −7. The roots are x = (−3 ± √−7)/4 = (−3 ± i√7)/4, a pair of complex conjugates.
+
+== The discriminant and the nature of the roots
+TABLE Nature of the roots from the discriminant: [["D > 0 and a perfect square","Two distinct rational roots","x² − 5x + 6 = 0"],["D > 0 and not a perfect square","Two distinct irrational roots","x² − 3 = 0"],["D = 0","One repeated real root","x² − 4x + 4 = 0"],["D < 0","Two complex conjugate roots","x² + x + 1 = 0"]]
+* Equal roots means D = 0; it does not mean the equation has only one root, but that the two roots coincide.
+* Real roots means D ≥ 0, which includes the repeated case.
+* If a and c have opposite signs, then ac < 0 and D = b² − 4ac > 0, so the roots are always real.
+* For a perfect square discriminant with integer coefficients, the roots are rational.
+* The graph of y = ax² + bx + c touches the x-axis once when D = 0, crosses it twice when D > 0 and never meets it when D < 0.
+EX: Find the nature of the roots of 2x² − 3x + 5 = 0. || D = (−3)² − 4 × 2 × 5 = 9 − 40 = −31. Since D < 0, the roots are complex conjugates. Nothing needs to be solved to answer the question.
+EX: Find k so that x² + kx + 16 = 0 has equal roots. || Equal roots need D = 0, so k² − 64 = 0 and k = ±8. Both values are valid, and each gives the repeated root −k/2, that is −4 or 4.
+
+== Sum and product of the roots
+* α² + β² = (α + β)² − 2αβ.
+* α³ + β³ = (α + β)³ − 3αβ(α + β), or (α + β)(α² − αβ + β²).
+* 1/α + 1/β = (α + β)/(αβ), provided αβ ≠ 0.
+* (α − β)² = (α + β)² − 4αβ, which is also D/a².
+* An equation with roots α and β is x² − (α + β)x + αβ = 0.
+* If the roots are in a stated ratio, write them as m and n and use both relations.
+EX: If α and β are the roots of x² − 7x + 10 = 0, find α² + β². || α + β = 7 and αβ = 10, so α² + β² = 49 − 20 = 29. Solving the equation would give 2 and 5, and 4 + 25 also gives 29, which confirms the method.
+EX: Form the equation whose roots are 2 and −3. || The sum is −1 and the product is −6, so the equation is x² − (−1)x + (−6) = 0, that is x² + x − 6 = 0.
+
+KEY: ["A quadratic equation has at most two roots, and the formula gives both at once.","The discriminant D = b² − 4ac decides whether the roots are real, repeated or complex.","D = 0 gives equal roots; D < 0 gives a conjugate pair; D > 0 gives distinct real roots.","The sum of the roots is −b/a and the product is c/a.","Symmetric expressions in the roots should be rewritten in terms of the sum and product.","An equation with roots α and β is x² − (α + β)x + αβ = 0.","A negative discriminant is handled by writing √(−k) = i√k.","Check a root by substitution; it catches most sign errors."]
+
+[isc-11-math-q-quad-01] mcq/easy/1m
+Q: The discriminant of 2x² − 3x + 5 = 0 is:
+O: ["−31","31","−41","49"] key=0
+A: −31
+E: D = b² − 4ac = (−3)² − 4 × 2 × 5 = 9 − 40 = −31. The negative value means the roots are complex conjugates.
+
+[isc-11-math-q-quad-02] mcq/easy/1m
+Q: The roots of x² − 5x + 6 = 0 are:
+O: ["2 and 3","−2 and −3","1 and 6","−1 and −6"] key=0
+A: 2 and 3
+E: The numbers 2 and 3 add to 5 and multiply to 6, so x² − 5x + 6 = (x − 2)(x − 3) and the roots are 2 and 3.
+
+[isc-11-math-q-quad-03] mcq/medium/1m
+Q: If α and β are the roots of x² − 7x + 10 = 0, then α² + β² equals:
+O: ["29","39","21","9"] key=0
+A: 29
+E: α + β = 7 and αβ = 10, so α² + β² = (α + β)² − 2αβ = 49 − 20 = 29.
+
+[isc-11-math-q-quad-04] mcq/medium/1m
+Q: The quadratic equation whose roots are 2 and −3 is:
+O: ["x² + x − 6 = 0","x² − x − 6 = 0","x² + x + 6 = 0","x² − 5x + 6 = 0"] key=0
+A: x² + x − 6 = 0
+E: The sum of the roots is −1 and the product is −6, so the equation is x² − (−1)x + (−6) = 0, which is x² + x − 6 = 0.
+
+[isc-11-math-q-quad-05] mcq/medium/1m
+Q: The values of k for which x² + kx + 9 = 0 has equal roots are:
+O: ["±6","6 only","±3","±9"] key=0
+A: ±6
+E: Equal roots need D = 0, so k² − 36 = 0 and k = ±6. Both values are valid, because the discriminant depends on k².
+
+[isc-11-math-q-quad-06] mcq/easy/1m
+Q: The product of the roots of 3x² − 5x + 2 = 0 is:
+O: ["2/3","5/3","−2/3","3/2"] key=0
+A: 2/3
+E: The product of the roots is c/a = 2/3. The sum would be 5/3, which is the other common choice.
+
+[isc-11-math-q-quad-07] fill-blank/easy/1m
+Q: Fill in the blank: the discriminant of ax² + bx + c = 0 is ________.
+A: b² − 4ac
+E: The discriminant is the expression under the square root in the quadratic formula, and its sign decides the nature of the roots.
+
+[isc-11-math-q-quad-08] fill-blank/medium/1m
+Q: Fill in the blank: if the discriminant of a quadratic equation with real coefficients is negative, its roots are ________.
+A: not real (a pair of complex conjugates)
+E: A negative number has no real square root, so the formula produces an imaginary part. With real coefficients the two roots differ only in the sign of that part.
+
+[isc-11-math-q-quad-09] fill-blank/medium/1m
+Q: Fill in the blank: if α and β are the roots of ax² + bx + c = 0, then α + β = ________.
+A: −b/a
+E: The sum of the roots is always −b/a. The minus sign is part of the relation and is the most frequently dropped sign in this topic.
+
+[isc-11-math-q-quad-10] short/easy/2m
+Q: Solve x² − 4x − 5 = 0 by factorisation.
+A: (x − 5)(x + 1) = 0, so x = 5 or x = −1.
+E: The two numbers with product −5 and sum −4 are −5 and 1. Setting each factor to zero gives the two roots.
+
+[isc-11-math-q-quad-11] short/medium/3m
+Q: Find the value of k for which x² + kx + 16 = 0 has equal roots, and state the repeated root in each case.
+A: Equal roots require k² − 64 = 0, so k = 8 or k = −8. When k = 8 the repeated root is −4; when k = −8 it is 4.
+E: The repeated root is −b/(2a) = −k/2. Substituting each value of k gives the two possibilities, and both satisfy the original condition.
+
+[isc-11-math-q-quad-12] short/medium/2m
+Q: If α and β are the roots of 2x² − 3x + 1 = 0, find 1/α + 1/β.
+A: α + β = 3/2 and αβ = 1/2, so 1/α + 1/β = (α + β)/(αβ) = (3/2)/(1/2) = 3.
+E: Combining the two reciprocals over a common denominator turns the expression into the ratio of the sum to the product, both of which come from the coefficients.
+
+[isc-11-math-q-quad-13] long/hard/4m
+Q: Solve 2x² + 3x + 2 = 0 and write the roots in the form a + bi.
+A: a = 2, b = 3, c = 2, so D = 9 − 16 = −7. The roots are x = (−3 ± √−7)/4 = (−3 ± i√7)/4, that is −3/4 + (√7/4)i and −3/4 − (√7/4)i.
+E: The negative discriminant is split as √−7 = i√7. The two roots are conjugates, with the same real part and opposite imaginary parts.
+
+[isc-11-math-q-quad-14] analytical/hard/4m
+Q: If α and β are the roots of x² − 6x + 4 = 0, find α³ + β³ without solving the equation.
+A: α + β = 6 and αβ = 4. Using α³ + β³ = (α + β)³ − 3αβ(α + β), we get 216 − 3 × 4 × 6 = 216 − 72 = 144. Alternatively, α² + β² = 36 − 8 = 28, and α³ + β³ = (α + β)(α² − αβ + β²) = 6(28 − 4) = 144.
+E: Both routes use only the sum and the product of the roots. The agreement of the two calculations is a useful check on the algebra.
+
+
+######## linear-and-quadratic-inequalities :: Linear and Quadratic Inequalities
+
+== Linear inequalities and the reversal rule
+* If a < b then a + c < b + c for every real c.
+* If a < b and c > 0 then ac < bc.
+* If a < b and c < 0 then ac > bc, so the sign flips.
+* A strict inequality (< or >) excludes its endpoint; a non-strict one (≤ or ≥) includes it.
+* The solution of a linear inequality is always a single interval, possibly unbounded.
+* Moving a term across the inequality changes its sign, exactly as in an equation.
+EX: Solve 5 − 2x ≥ 1. || Subtract 5: −2x ≥ −4. Divide by −2 and reverse: x ≤ 2. The solution is (−∞, 2], and x = 2 is included because the inequality is non-strict.
+EX: Solve −3 < 2x + 1 ≤ 7. || Subtract 1 from all three parts: −4 < 2x ≤ 6. Divide by 2, which is positive, so the signs stay: −2 < x ≤ 3. The solution is (−2, 3].
+
+== Quadratic inequalities and the sign chart
+TABLE Sign of ax² + bx + c when a > 0 and the roots are α < β: [["x < α","Positive","Both factors (x − α) and (x − β) are negative"],["x = α or x = β","Zero","One factor is zero"],["α < x < β","Negative","One factor is negative and the other positive"],["x > β","Positive","Both factors are positive"]]
+* x² < k with k > 0 gives −√k < x < √k, an interval.
+* x² > k with k > 0 gives x < −√k or x > √k, a union of two rays.
+* Always put the inequality in the form expression < 0 or expression > 0 before reading off intervals.
+* If the two roots are equal, the expression does not change sign, so the answer is either one point or everything except it.
+* If D < 0 and a > 0, the quadratic is positive for all real x and has no real roots.
+* Write the final answer in interval notation and mark included endpoints with square brackets.
+EX: Solve x² − 5x + 6 < 0. || The roots are 2 and 3, and the leading coefficient is positive, so the expression is negative between the roots. The solution is (2, 3). Testing x = 2.5 gives 6.25 − 12.5 + 6 = −0.25, which confirms the interval.
+EX: Solve 2x² + x − 3 ≥ 0. || Factorise as (2x + 3)(x − 1) ≥ 0, so the roots are −3/2 and 1. The parabola opens upward, so the expression is non-negative outside the roots: x ≤ −3/2 or x ≥ 1, that is (−∞, −3/2] ∪ [1, ∞).
+
+== Rational inequalities and modulus inequalities
+* Never multiply a rational inequality by an expression whose sign is unknown.
+* Zeros of the denominator are excluded from the solution set with round brackets.
+* |x| < a with a > 0 is equivalent to −a < x < a.
+* |x| > a with a > 0 is equivalent to x < −a or x > a.
+* |x − c| < a describes the interval (c − a, c + a).
+* A sign chart with all critical values marked is the safest method for any rational inequality.
+EX: Solve (x − 3)/(x + 1) ≤ 0. || The numerator is zero at 3 and the denominator at −1, which is excluded. For x < −1 both parts are negative, so the quotient is positive; for −1 < x < 3 the quotient is negative; for x > 3 it is positive. The solution is (−1, 3], with 3 included because the numerator may be zero and −1 excluded because the denominator may not.
+EX: Solve |2x − 1| < 5. || This becomes −5 < 2x − 1 < 5. Adding 1 gives −4 < 2x < 6, and dividing by 2 gives −2 < x < 3, that is (−2, 3).
+
+KEY: ["Multiplying or dividing an inequality by a negative number reverses the sign.","A strict inequality excludes its endpoint; a non-strict inequality includes it.","Quadratic inequalities are solved by finding the roots and testing one point in each interval.","For a > 0, the quadratic is negative between the roots and positive outside them.","A denominator zero is never part of a solution set.","|x| < a gives one interval; |x| > a gives two rays.","Write the answer as a solution set in interval notation, not as a single number.","A test point in each interval catches sign-chart errors quickly."]
+
+[isc-11-math-q-ineq-01] mcq/easy/1m
+Q: The solution of 3x − 5 < 7 is:
+O: ["x < 4","x > 4","x < 2","x > 2"] key=0
+A: x < 4
+E: Add 5 to both sides to get 3x < 12, then divide by the positive number 3 to get x < 4. No sign reversal is needed.
+
+[isc-11-math-q-ineq-02] mcq/easy/1m
+Q: If −2x ≥ 8, then:
+O: ["x ≥ −4","x ≤ −4","x ≥ 4","x ≤ 4"] key=1
+A: x ≤ −4
+E: Divide both sides by −2, which is negative, so the inequality reverses: x ≤ −4. Check with x = −5: −2(−5) = 10, which is indeed at least 8.
+
+[isc-11-math-q-ineq-03] mcq/medium/1m
+Q: The solution set of x² − 5x + 6 < 0 is:
+O: ["(2, 3)","[2, 3]","(−∞, 2) ∪ (3, ∞)","(−3, −2)"] key=0
+A: (2, 3)
+E: The roots are 2 and 3 and the leading coefficient is positive, so the expression is negative strictly between the roots. Both endpoints make the expression zero, so they are excluded.
+
+[isc-11-math-q-ineq-04] mcq/medium/1m
+Q: The solution set of x² − 4 ≥ 0 is:
+O: ["[−2, 2]","(−2, 2)","(−∞, −2] ∪ [2, ∞)","(−∞, −2) ∪ (2, ∞)"] key=2
+A: (−∞, −2] ∪ [2, ∞)
+E: x² − 4 = (x − 2)(x + 2) ≥ 0, and the positive parabola is non-negative outside its roots. Both roots are included because the inequality allows equality.
+
+[isc-11-math-q-ineq-05] mcq/easy/1m
+Q: Which operation reverses the direction of an inequality?
+O: ["Adding a negative number","Subtracting a positive number","Multiplying by a negative number","Multiplying by a positive number"] key=2
+A: Multiplying by a negative number
+E: Multiplication or division by a negative number reverses the order, because it reflects the number line. Addition and subtraction never reverse it, and multiplication by a positive number preserves it.
+
+[isc-11-math-q-ineq-06] mcq/hard/1m
+Q: The solution set of (x − 1)/(x + 2) > 0 is:
+O: ["(−2, 1)","(−∞, −2) ∪ (1, ∞)","(−1, 2)","(−∞, −1) ∪ (2, ∞)"] key=1
+A: (−∞, −2) ∪ (1, ∞)
+E: The critical values are 1, where the numerator is zero, and −2, where the denominator is zero and the expression is undefined. The quotient is positive when both factors have the same sign, which happens outside the interval between them.
+
+[isc-11-math-q-ineq-07] fill-blank/medium/1m
+Q: Fill in the blank: if a < b and c < 0, then ac ________ bc.
+A: > (is greater than)
+E: Multiplying by a negative number reverses the order. For example, 2 < 3 but −2 > −3.
+
+[isc-11-math-q-ineq-08] fill-blank/easy/1m
+Q: Fill in the blank: the inequality |x| < 3 is equivalent to ________.
+A: −3 < x < 3
+E: The modulus measures distance from zero, so the values within 3 units of zero form the interval from −3 to 3, with both ends excluded.
+
+[isc-11-math-q-ineq-09] fill-blank/medium/1m
+Q: Fill in the blank: if a quadratic ax² + bx + c has a > 0 and a negative discriminant, then the expression is ________ for every real x.
+A: positive
+E: A negative discriminant means the parabola does not meet the x-axis. With a > 0 it opens upward, so the whole curve lies above the axis and every value is positive.
+
+[isc-11-math-q-ineq-10] short/easy/2m
+Q: Solve 5 − 2x ≥ 1 and write the solution as an interval.
+A: −2x ≥ −4, so x ≤ 2. The solution is (−∞, 2].
+E: Dividing by −2 reverses the inequality. The endpoint 2 is included because the original inequality is non-strict.
+
+[isc-11-math-q-ineq-11] short/medium/2m
+Q: Solve x² − 9 ≤ 0.
+A: (x − 3)(x + 3) ≤ 0, so the solution is [−3, 3].
+E: The roots are −3 and 3, and the upward parabola is non-positive between them. Both endpoints are included because equality is allowed.
+
+[isc-11-math-q-ineq-12] short/medium/3m
+Q: Solve 2x² + x − 3 ≥ 0.
+A: 2x² + x − 3 = (2x + 3)(x − 1), so the roots are −3/2 and 1. The parabola opens upward, so the solution is x ≤ −3/2 or x ≥ 1, that is (−∞, −3/2] ∪ [1, ∞).
+E: Factorising gives the roots directly. The sign chart has a plus sign outside the roots and a minus sign between them, and the required direction is non-negative.
+
+[isc-11-math-q-ineq-13] long/hard/4m
+Q: Solve (x − 3)/(x + 1) ≤ 0 and explain why each endpoint is included or excluded.
+A: Critical values are 3 from the numerator and −1 from the denominator. The quotient is positive for x < −1, negative for −1 < x < 3, and positive for x > 3. The solution is (−1, 3]. The value 3 is included because the numerator may be zero, and −1 is excluded because the denominator may not be zero.
+E: The sign of a quotient is the sign of the product of its parts. Marking both critical values and testing one point in each of the three intervals gives the pattern without guessing.
+
+[isc-11-math-q-ineq-14] analytical/hard/4m
+Q: Find the range of k for which x² + kx + 1 > 0 for every real x.
+A: The quadratic has a = 1 > 0, so it is positive for every real x exactly when it has no real roots, that is when the discriminant is negative. D = k² − 4 < 0 gives k² < 4, so −2 < k < 2. At k = ±2 the expression becomes a perfect square and is zero at one point, so those endpoints must be excluded.
+E: A negative discriminant with a positive leading coefficient means the parabola lies entirely above the axis. The strict inequality in the question is what forces the strict inequalities on k.
+
+
+######## permutations-and-combinations :: Permutations and Combinations
+
+== The fundamental principle and factorials
+* Factorial: n! = n × (n − 1) × … × 2 × 1 for n ≥ 1, and 0! = 1 by definition.
+* The number of arrangements of n distinct objects in a row is n!.
+* The number of ways to arrange r objects chosen from n distinct objects is nPr = n!/(n − r)!.
+* The number of ways to choose r objects from n distinct objects is nCr = n!/(r!(n − r)!).
+* nCr = nC(n − r), because choosing r objects is the same as leaving out n − r.
+* nPr = r! × nCr, because each selection of r objects can be arranged in r! orders.
+* nC0 = nCn = 1 and nC1 = n.
+EX: A menu offers 4 starters, 6 main courses and 3 desserts. How many different three-course meals are possible? || The choices are successive and independent, so multiply: 4 × 6 × 3 = 72 meals.
+EX: Evaluate 7P3 and 7C3. || 7P3 = 7 × 6 × 5 = 210, using three descending factors. 7C3 = 7P3/3! = 210/6 = 35. The difference is that the 6 orders of each chosen triple count separately in 7P3.
+
+== Arrangements when some objects are identical
+* The denominator contains one factorial for each set of repeated objects.
+* The formula counts distinct strings, not distinct letters.
+* If all objects are distinct, the denominator is 1 and the formula reduces to n!.
+* For a circular arrangement of n distinct objects, the number of arrangements is (n − 1)!.
+* A necklace or a garland can be turned over, so its count is (n − 1)!/2 for n ≥ 3.
+* For 'always together', tie the group into one block, arrange the blocks, then arrange inside the block.
+* For 'never together', subtract the 'always together' count from the total.
+EX: How many distinct arrangements are there of the letters of LEVEL? || The word has 5 letters with L twice and E twice, so the count is 5!/(2! 2!) = 120/4 = 30.
+EX: In how many ways can 5 people sit around a round table? || Fix one person to remove the rotational symmetry, then arrange the other four: (5 − 1)! = 24. Without fixing a reference point, every seating would be counted five times.
+
+== Restrictions, committees and 'at least' questions
+* Selecting a committee is a combination question; assigning posts is a permutation question.
+* 'At least one' is usually quickest as total minus 'none'.
+* 'At least two' often needs several cases, or the complement of zero and one.
+* When a committee must contain a particular person, reserve that place and choose the rest.
+* When two people refuse to serve together, subtract the committees containing both.
+* Check that each case is counted once and that no case is missing.
+EX: From 6 men and 4 women, how many committees of 4 contain exactly 2 women? || Choose 2 women from 4 and 2 men from 6: 4C2 × 6C2 = 6 × 15 = 90.
+EX: From 6 men and 4 women, how many committees of 4 contain at least 1 woman? || Total committees are 10C4 = 210. Committees with no woman are 6C4 = 15. So at least one woman gives 210 − 15 = 195.
+
+KEY: ["Multiply the number of choices at each independent stage; add the counts of alternative cases.","0! = 1, and n! counts the arrangements of n distinct objects.","nPr counts arrangements and nCr counts selections of the same r objects.","nPr = r! × nCr, because each selection has r! orders.","nCr = nC(n − r), which often simplifies a calculation.","Divide by the factorials of repeated objects when some objects are identical.","'Always together' uses a block; 'never together' subtracts from the total.","'At least one' is usually fastest as the total minus the case with none."]
+
+[isc-11-math-q-pnc-01] mcq/easy/1m
+Q: The value of 5! is:
+O: ["120","60","25","24"] key=0
+A: 120
+E: 5! = 5 × 4 × 3 × 2 × 1 = 120. The value 24 is 4!, and 25 is the square of 5.
+
+[isc-11-math-q-pnc-02] mcq/easy/1m
+Q: The value of 5P2 is:
+O: ["20","10","25","120"] key=0
+A: 20
+E: 5P2 = 5!/(5 − 2)! = 5 × 4 = 20. There are five choices for the first place and four for the second.
+
+[isc-11-math-q-pnc-03] mcq/easy/1m
+Q: The value of 6C2 is:
+O: ["15","30","12","20"] key=0
+A: 15
+E: 6C2 = 6!/(2! 4!) = (6 × 5)/2 = 15. The division by 2 removes the double counting of the two orders of each pair.
+
+[isc-11-math-q-pnc-04] mcq/medium/1m
+Q: The number of distinct arrangements of the letters of the word LEVEL is:
+O: ["30","60","120","20"] key=0
+A: 30
+E: There are 5 letters with L repeated twice and E repeated twice, so the count is 5!/(2! × 2!) = 120/4 = 30.
+
+[isc-11-math-q-pnc-05] mcq/medium/1m
+Q: The number of diagonals of a regular octagon is:
+O: ["20","16","28","8"] key=0
+A: 20
+E: Every pair of the 8 vertices determines a segment, giving 8C2 = 28 segments. Eight of these are sides, so the diagonals number 28 − 8 = 20.
+
+[isc-11-math-q-pnc-06] mcq/medium/1m
+Q: The number of ways to choose 3 books from 7 different books is:
+O: ["35","210","21","343"] key=0
+A: 35
+E: The order of the chosen books does not matter, so the count is 7C3 = (7 × 6 × 5)/6 = 35.
+
+[isc-11-math-q-pnc-07] fill-blank/easy/1m
+Q: Fill in the blank: by definition, 0! equals ________.
+A: 1 (one)
+E: The empty arrangement is counted once, and defining 0! = 1 keeps formulae such as nCr valid when r = 0 or r = n.
+
+[isc-11-math-q-pnc-08] fill-blank/medium/1m
+Q: Fill in the blank: nCr = n! divided by ________.
+A: r!(n − r)!
+E: The numerator counts ordered arrangements, and the denominator removes the r! orders of the chosen objects and the (n − r)! orders of the objects left out.
+
+[isc-11-math-q-pnc-09] fill-blank/easy/1m
+Q: Fill in the blank: the number of permutations of n distinct objects taken all at a time is ________.
+A: n!
+E: The first place has n choices, the second n − 1, and so on down to 1, so the product is n!.
+
+[isc-11-math-q-pnc-10] short/easy/2m
+Q: Evaluate 7P3.
+A: 7P3 = 7 × 6 × 5 = 210.
+E: There are 7 choices for the first position, 6 for the second and 5 for the third, and the product is 210.
+
+[isc-11-math-q-pnc-11] short/medium/2m
+Q: How many four-letter words can be formed from the letters of the word TRIANGLE if no letter is repeated?
+A: The word has 8 distinct letters, so the count is 8P4 = 8 × 7 × 6 × 5 = 1680.
+E: Order matters because different orders form different words, and repetition is not allowed, so each position reduces the pool by one.
+
+[isc-11-math-q-pnc-12] short/medium/3m
+Q: From 6 men and 4 women, how many committees of 4 can be formed with exactly 2 women?
+A: Choose 2 women from 4 and 2 men from 6: 4C2 × 6C2 = 6 × 15 = 90 committees.
+E: The two choices are independent, so their counts multiply. Each committee is counted once because the order within each group is irrelevant.
+
+[isc-11-math-q-pnc-13] long/hard/4m
+Q: Find the number of distinct arrangements of the letters of the word STATISTICS.
+A: The word has 10 letters: S appears 3 times, T 3 times, I 2 times, and A and C once each. The number of distinct arrangements is 10!/(3! 3! 2!) = 3628800/(6 × 6 × 2) = 3628800/72 = 50400.
+E: Each group of identical letters must be divided out. The single A and C contribute a factor of one and do not change the count.
+
+[isc-11-math-q-pnc-14] analytical/hard/4m
+Q: Prove that nCr + nC(r−1) = (n+1)Cr, and use it to evaluate 10C4 + 10C3.
+A: Write both terms over the common denominator r!(n − r + 1)!: nCr = n!/(r!(n − r)!) = n!(n − r + 1)/(r!(n − r + 1)!) and nC(r−1) = n!/((r − 1)!(n − r + 1)!) = n! r/(r!(n − r + 1)!). Adding gives n!(n + 1)/(r!(n + 1 − r)!) = (n+1)!/(r!(n + 1 − r)!) = (n+1)Cr. Hence 10C4 + 10C3 = 11C4 = (11 × 10 × 9 × 8)/24 = 330.
+E: The identity is Pascal's rule written with combinations. The numerical check is 210 + 120 = 330, which agrees.
+
+
+######## binomial-theorem :: Binomial Theorem
+
+== The expansion and why the coefficients are nCr
+* The powers of a and b in every term add to n.
+* The binomial coefficients are symmetric: nCr = nC(n−r), so the expansion reads the same forwards and backwards when a = b = 1.
+* The general term is T(r+1) = nCr a^(n−r) b^r, where r runs from 0 to n.
+* The middle term exists once when n is even and twice when n is odd.
+* Setting a = 1 and b = x gives (1 + x)^n, whose coefficients are nC0, nC1, …, nCn.
+* Setting a = 1 and b = −x alternates the signs of the coefficients.
+EX: Expand (x + 2)³. || The coefficients are 1, 3, 3, 1, so the expansion is x³ + 3x²(2) + 3x(2²) + 2³ = x³ + 6x² + 12x + 8.
+EX: Expand (1 − x)⁴. || The coefficients are 1, 4, 6, 4, 1 and the signs alternate, giving 1 − 4x + 6x² − 4x³ + x⁴.
+
+== The general term and a stated coefficient
+* Collect the powers of x before solving for r; do not compare the exponent inside a bracket.
+* A negative power contributes a negative exponent, so subtract it when combining.
+* Check that the value of r is a whole number between 0 and n. If it is not, the requested term does not exist.
+* The coefficient includes the binomial coefficient and any numerical factor raised to the power r.
+* A term independent of x is also called the constant term.
+* For (x + k/x)^n, the power of x is n − 2r, so a constant term exists only when n is even.
+EX: Find the coefficient of x⁵ in (1 + 2x)⁷. || The general term is 7Cr (2x)^r = 7Cr 2^r x^r, so x⁵ corresponds to r = 5. The coefficient is 7C5 × 2⁵ = 21 × 32 = 672.
+EX: Find the term independent of x in (x + 2/x)⁴. || The general term is 4Cr x^(4−r) (2/x)^r = 4Cr 2^r x^(4−2r). Setting 4 − 2r = 0 gives r = 2, so the constant term is 4C2 × 2² = 6 × 4 = 24.
+
+== Middle terms and sums of coefficients
+* n even: one middle term, T(n/2 + 1).
+* n odd: two middle terms, T((n+1)/2) and T((n+3)/2).
+* Sum of all coefficients: set a = b = 1, giving 2^n.
+* Alternating sum: set a = 1 and b = −1, giving 0 for n ≥ 1.
+* nC0 + nC2 + nC4 + … = 2^(n−1) for n ≥ 1.
+* nC1 + nC3 + nC5 + … = 2^(n−1) for n ≥ 1.
+* The sum of the coefficients of the even powers of x in (1 + x)^n is the first of these two sums.
+EX: Find the middle term in the expansion of (x + 3)⁶. || Here n = 6, so the middle term is the 4th term, with r = 3. It is 6C3 x³ 3³ = 20 × 27 x³ = 540x³.
+EX: Find the sum of the coefficients in (2x − 1)⁵. || Set x = 1, which gives (2 − 1)⁵ = 1. The sum of the coefficients is 1, not 2⁵, because the coefficient of x is 2 rather than 1.
+
+KEY: ["(a + b)^n has n + 1 terms, with powers of a and b adding to n in every term.","The general term is T(r+1) = nCr a^(n−r) b^r.","To find a stated term, collect the power of x and solve for r.","The constant term exists only when the resulting r is a whole number in the allowed range.","For even n there is one middle term; for odd n there are two.","The sum of all coefficients comes from setting every variable equal to 1.","Setting b = −1 gives the alternating sum, which separates even and odd coefficients.","nCr = nC(n−r) explains the symmetry of the coefficients."]
+
+[isc-11-math-q-binom-01] mcq/easy/1m
+Q: The number of terms in the expansion of (a + b)^n is:
+O: ["n","n + 1","n − 1","2n"] key=1
+A: n + 1
+E: The exponent of b runs from 0 to n inclusive, which gives n + 1 different terms. For example, (a + b)³ has four terms.
+
+[isc-11-math-q-binom-02] mcq/medium/1m
+Q: The coefficient of x⁵ in the expansion of (1 + x)⁸ is:
+O: ["56","8","28","70"] key=0
+A: 56
+E: The general term is 8Cr x^r, so the coefficient of x⁵ is 8C5 = 8!/(5! 3!) = 56.
+
+[isc-11-math-q-binom-03] mcq/easy/1m
+Q: The general term in the expansion of (a + b)^n is:
+O: ["nCr a^(n−r) b^r","nCr a^r b^(n−r) only","nPr a^(n−r) b^r","nCr a^n b^n"] key=0
+A: nCr a^(n−r) b^r
+E: The coefficient is a combination because the order in which the brackets are chosen does not matter. The exponents of a and b add to n in every term.
+
+[isc-11-math-q-binom-04] mcq/medium/1m
+Q: In the expansion of (a + b)^7, the number of middle terms is:
+O: ["1 middle term","2 middle terms","3 middle terms","0 middle terms"] key=1
+A: 2 middle terms
+E: There are 8 terms, so two terms stand in the middle: the 4th and the 5th. A single middle term occurs only when n is even.
+
+[isc-11-math-q-binom-05] mcq/medium/1m
+Q: The coefficient of x² in the expansion of (1 + 2x)⁵ is:
+O: ["40","10","80","20"] key=0
+A: 40
+E: The term with x² has r = 2 and is 5C2 (2x)² = 10 × 4x² = 40x². The factor 2 must also be squared.
+
+[isc-11-math-q-binom-06] mcq/medium/1m
+Q: The sum of all the coefficients in the expansion of (1 + x)^n is:
+O: ["2^n","n","n²","1"] key=0
+A: 2^n
+E: Setting x = 1 turns every term into its coefficient, so the sum is (1 + 1)^n = 2^n. For example, the coefficients 1, 3, 3, 1 of (1 + x)³ add to 8.
+
+[isc-11-math-q-binom-07] fill-blank/easy/1m
+Q: Fill in the blank: the expansion of (a + b)^n contains ________ terms.
+A: n + 1
+E: The power of b takes each value from 0 to n, and each value produces one term, so there are n + 1 terms.
+
+[isc-11-math-q-binom-08] fill-blank/medium/1m
+Q: Fill in the blank: in the expansion of (a + b)^n, the term T(r+1) equals ________.
+A: nCr a^(n−r) b^r
+E: The index r counts how many times b is chosen, so b has power r, a has the remaining power n − r, and the coefficient is the number of ways to make that choice.
+
+[isc-11-math-q-binom-09] fill-blank/medium/1m
+Q: Fill in the blank: when n is even, the middle term of (a + b)^n is the ________th term.
+A: (n/2 + 1)
+E: There are n + 1 terms, so the middle one has position (n + 2)/2, which is n/2 + 1. For n = 6 the middle term is the 4th.
+
+[isc-11-math-q-binom-10] short/easy/2m
+Q: Expand (x + 2)³.
+A: x³ + 6x² + 12x + 8.
+E: Using the coefficients 1, 3, 3, 1: x³ + 3x²(2) + 3x(2²) + 2³ = x³ + 6x² + 12x + 8.
+
+[isc-11-math-q-binom-11] short/medium/2m
+Q: Find the coefficient of x⁴ in the expansion of (1 − x)⁷.
+A: The term is 7C4 (−x)⁴ = 35x⁴, so the coefficient is 35.
+E: The fourth power of −x is positive, so the coefficient is +35. The general term is 7Cr (−1)^r x^r.
+
+[isc-11-math-q-binom-12] short/hard/3m
+Q: Find the term independent of x in the expansion of (x + 2/x)⁴.
+A: The general term is 4Cr x^(4−r) (2/x)^r = 4Cr 2^r x^(4−2r). Setting 4 − 2r = 0 gives r = 2, so the constant term is 4C2 × 2² = 6 × 4 = 24.
+E: The power of x in the second factor is −r, so the exponents combine as 4 − r − r = 4 − 2r. The constant term occurs where this exponent is zero.
+
+[isc-11-math-q-binom-13] long/hard/4m
+Q: Find the term independent of x in the expansion of (2x² − 1/x)⁹.
+A: The general term is 9Cr (2x²)^(9−r) (−1/x)^r = 9Cr 2^(9−r) (−1)^r x^(18−3r). Setting 18 − 3r = 0 gives r = 6. The term is 9C6 × 2³ × (−1)⁶ = 84 × 8 = 672.
+E: The exponent of x is 2(9 − r) − r = 18 − 3r, and the sign is positive because r is even. The coefficient also includes 2^(9−6) = 8.
+
+[isc-11-math-q-binom-14] analytical/hard/4m
+Q: Prove that nC0 + nC2 + nC4 + … = 2^(n−1) for n ≥ 1.
+A: Put a = b = 1 in (a + b)^n. This gives nC0 + nC1 + nC2 + … + nCn = 2^n. Put a = 1 and b = −1, which gives nC0 − nC1 + nC2 − … = 0. Adding the two equations cancels every odd-index coefficient and leaves 2(nC0 + nC2 + …) = 2^n, so the sum of the even-index coefficients is 2^(n−1).
+E: The two substitutions isolate the even and odd parts of the coefficient sum. Subtracting instead of adding gives the odd-index sum, which is also 2^(n−1).
+
+
+######## sequences-and-series :: Sequences and Series
+
+== Arithmetic progressions
+* Common difference: d = a₂ − a₁ = a₃ − a₂, and it may be negative or zero.
+* nth term from the end: l − (n − 1)d, where l is the last term.
+* Sum: Sₙ = n/2[2a + (n − 1)d] = n/2(a + l).
+* The sum of the first n natural numbers is n(n + 1)/2.
+* If three numbers are in AP, the middle one is the average of the other two: 2b = a + c.
+* A useful trick for three unknown terms in AP is to write them as a − d, a, a + d; their sum is then 3a.
+EX: Find the 15th term of the AP 7, 11, 15, … || Here a = 7 and d = 4, so a₁₅ = 7 + 14 × 4 = 63.
+EX: Find the sum of the first 12 terms of the AP with a = 5 and d = 3. || S₁₂ = 12/2[2 × 5 + 11 × 3] = 6(10 + 33) = 258. The last term would be 5 + 11 × 3 = 38, and 12/2(5 + 38) also gives 258.
+
+== Geometric progressions and their sums
+* Common ratio: r = a₂/a₁, and it may be negative, which makes the signs alternate.
+* Sₙ = a(1 − rⁿ)/(1 − r) for r ≠ 1; for r = 1 the sum is na.
+* S∞ = a/(1 − r) only when |r| < 1.
+* If three numbers are in GP, the middle one squared equals the product of the others: b² = ac.
+* For three unknown terms in GP, write them as a/r, a, ar; their product is then a³.
+* A GP with a negative ratio alternates in sign, so its partial sums oscillate.
+EX: Find the 5th term and the sum of the first 5 terms of 2, 6, 18, … || Here a = 2 and r = 3, so the 5th term is 2 × 3⁴ = 162. The sum is 2(3⁵ − 1)/(3 − 1) = 2(242)/2 = 242.
+EX: Find the sum of the infinite GP 1 + 1/3 + 1/9 + … || a = 1 and r = 1/3, so S∞ = 1/(1 − 1/3) = 1/(2/3) = 3/2.
+
+== Arithmetic, geometric and harmonic means
+* AM = (a + b)/2 and GM = √(ab) for a, b > 0.
+* HM = 2ab/(a + b), and HM ≤ GM ≤ AM.
+* AM × HM = GM², so the three means form a geometric progression.
+* AM = GM only when a = b.
+* To insert n arithmetic means between a and b, the common difference is (b − a)/(n + 1).
+* To insert n geometric means between a and b, the common ratio satisfies r^(n+1) = b/a.
+EX: Insert three arithmetic means between 2 and 18. || There are 5 terms in all, so d = (18 − 2)/4 = 4. The means are 6, 10 and 14, and the sequence is 2, 6, 10, 14, 18.
+EX: The AM of two positive numbers is 10 and their GM is 8. Find the numbers. || a + b = 20 and ab = 64, so a and b are the roots of t² − 20t + 64 = 0. The roots are 16 and 4.
+
+KEY: ["An AP adds a fixed difference; a GP multiplies by a fixed ratio.","AP nth term is a + (n − 1)d and GP nth term is a r^(n−1).","The AP sum is n/2 times the average of the first and last terms.","The GP sum is a(1 − rⁿ)/(1 − r) for r ≠ 1.","An infinite GP has a finite sum only when |r| < 1, and that sum is a/(1 − r).","Three terms in AP satisfy 2b = a + c; three terms in GP satisfy b² = ac.","AM ≥ GM for positive numbers, with equality only when the numbers are equal.","For unknown terms, symmetric choices such as a − d, a, a + d simplify the algebra."]
+
+[isc-11-math-q-seq-01] mcq/easy/1m
+Q: The 10th term of the arithmetic progression 3, 7, 11, … is:
+O: ["39","40","43","36"] key=0
+A: 39
+E: The first term is 3 and the common difference is 4, so the 10th term is 3 + 9 × 4 = 39.
+
+[isc-11-math-q-seq-02] mcq/easy/1m
+Q: The sum of the first 20 natural numbers is:
+O: ["210","190","420","200"] key=0
+A: 210
+E: Using n(n + 1)/2 with n = 20 gives 20 × 21/2 = 210.
+
+[isc-11-math-q-seq-03] mcq/medium/1m
+Q: The 5th term of the geometric progression 2, 6, 18, … is:
+O: ["162","54","486","108"] key=0
+A: 162
+E: The common ratio is 3, so the 5th term is 2 × 3⁴ = 2 × 81 = 162.
+
+[isc-11-math-q-seq-04] mcq/medium/1m
+Q: The sum of the infinite geometric series 4 + 2 + 1 + … is:
+O: ["8 exactly","7 exactly","6 exactly","It does not exist"] key=0
+A: 8 exactly
+E: Here a = 4 and r = 1/2, and |r| < 1, so the sum is 4/(1 − 1/2) = 8.
+
+[isc-11-math-q-seq-05] mcq/easy/1m
+Q: If a, b and c are in arithmetic progression, then:
+O: ["2b = a + c","b² = ac","b = a + c","ab = c"] key=0
+A: 2b = a + c
+E: The middle term of an AP is the average of its neighbours, so b = (a + c)/2 and therefore 2b = a + c.
+
+[isc-11-math-q-seq-06] mcq/medium/1m
+Q: The geometric mean of 4 and 9 is:
+O: ["6 exactly","6.5 exactly","13 exactly","36 exactly"] key=0
+A: 6 exactly
+E: The geometric mean is √(4 × 9) = √36 = 6. The arithmetic mean would be 6.5, which is larger, as AM ≥ GM requires.
+
+[isc-11-math-q-seq-07] fill-blank/easy/1m
+Q: Fill in the blank: the nth term of an arithmetic progression with first term a and common difference d is ________.
+A: a + (n − 1)d
+E: The first term has no difference added, the second has one, and so on, so the nth term has n − 1 differences.
+
+[isc-11-math-q-seq-08] fill-blank/medium/1m
+Q: Fill in the blank: the sum of the first n terms of a geometric progression with first term a and ratio r ≠ 1 is ________.
+A: a(1 − rⁿ)/(1 − r)
+E: Multiplying the sum by r and subtracting removes all the intermediate terms, leaving a − arⁿ, which gives the formula after division by 1 − r.
+
+[isc-11-math-q-seq-09] fill-blank/easy/1m
+Q: Fill in the blank: the arithmetic mean of two numbers a and b is ________.
+A: (a + b)/2
+E: The arithmetic mean is the number exactly halfway between them, so it is half their sum.
+
+[isc-11-math-q-seq-10] short/easy/2m
+Q: Find the 15th term of the arithmetic progression 7, 11, 15, …
+A: a = 7 and d = 4, so a₁₅ = 7 + 14 × 4 = 63.
+E: The 15th term is reached after 14 equal steps of 4 from the first term, so add 56 to 7.
+
+[isc-11-math-q-seq-11] short/medium/3m
+Q: Find the sum of the first 12 terms of the arithmetic progression with first term 5 and common difference 3.
+A: S₁₂ = 12/2[2 × 5 + 11 × 3] = 6(10 + 33) = 258.
+E: The last term is 5 + 11 × 3 = 38, so the average of the first and last terms is 21.5 and twelve times that is 258.
+
+[isc-11-math-q-seq-12] short/medium/2m
+Q: Find the sum of the infinite geometric series 1 + 1/3 + 1/9 + …
+A: a = 1 and r = 1/3, so S∞ = 1/(1 − 1/3) = 1/(2/3) = 3/2.
+E: The ratio is less than one in size, so the sum converges. Simplifying the fraction gives 3/2, not 2/3.
+
+[isc-11-math-q-seq-13] long/hard/4m
+Q: Three positive numbers are in geometric progression, their sum is 26 and their product is 216. Find the numbers.
+A: Write the numbers as a/r, a and ar. Their product is a³ = 216, so a = 6. Their sum gives 6/r + 6 + 6r = 26, so 6/r + 6r = 20, which multiplies to 3r² − 10r + 3 = 0. Hence r = 3 or r = 1/3. Both give the same set of numbers: 2, 6 and 18.
+E: The symmetric choice of terms makes the product depend only on a. The two values of r simply reverse the order of the same three numbers, which is why both are accepted.
+
+[isc-11-math-q-seq-14] analytical/hard/4m
+Q: The arithmetic mean of two positive numbers is 10 and their geometric mean is 8. Find the numbers and verify the inequality between the means.
+A: Let the numbers be a and b. Then (a + b)/2 = 10, so a + b = 20, and √(ab) = 8, so ab = 64. The numbers are the roots of t² − 20t + 64 = 0, which factorises as (t − 16)(t − 4) = 0, so the numbers are 16 and 4. Their harmonic mean is 2 × 64/20 = 6.4, and indeed 6.4 ≤ 8 ≤ 10.
+E: The sum and product of the two numbers are enough to rebuild them as the roots of a quadratic. The three means of 16 and 4 are 10, 8 and 6.4, which confirms the ordering HM ≤ GM ≤ AM.
+
+
+######## straight-line :: Straight Line
+
+== Slope and the four forms of a line
+* Slope-intercept form: y = mx + c, where c is the y-intercept.
+* Point-slope form: y − y₁ = m(x − x₁).
+* Two-point form: (y − y₁)/(x − x₁) = (y₂ − y₁)/(x₂ − x₁), with the vertical case treated separately.
+* Intercept form: x/a + y/b = 1, where a and b are the intercepts on the axes.
+* General form: ax + by + c = 0, which includes vertical lines that the slope form cannot describe.
+* A line parallel to ax + by + c = 0 has the form ax + by + k = 0 for some k.
+* A line perpendicular to ax + by + c = 0 has the form bx − ay + k = 0.
+EX: Find the equation of the line through (2, −1) and (4, 3). || The slope is (3 + 1)/(4 − 2) = 2. Using the first point, y + 1 = 2(x − 2), so y = 2x − 5.
+EX: Find the intercepts of 2x + 3y = 6. || Setting y = 0 gives x = 3 and setting x = 0 gives y = 2. In intercept form the line is x/3 + y/2 = 1.
+
+== Parallel lines, perpendicular lines and the angle between two lines
+* Parallel: m₁ = m₂, or a₁b₂ = a₂b₁ in general form.
+* Perpendicular: m₁m₂ = −1, or a₁a₂ + b₁b₂ = 0.
+* The tangent of the acute angle is |(m₁ − m₂)/(1 + m₁m₂)|.
+* If m₁m₂ = −1, the denominator is zero, which corresponds to a right angle.
+* A horizontal line has slope 0 and is perpendicular to every vertical line.
+* Three lines are concurrent when the intersection of two of them also lies on the third.
+EX: Find k so that 2x + 3y − 5 = 0 and kx + 6y + 7 = 0 are parallel. || Parallel needs 2 × 6 = 3 × k, so k = 4. The second line is then a multiple of the first, with a different constant.
+EX: Find the angle between the lines y = x and y = −x. || The slopes are 1 and −1, whose product is −1, so the lines are perpendicular and the angle is 90°. The formula would have a zero denominator, which signals the same conclusion.
+
+== Distance from a point to a line
+* The formula gives the shortest distance, measured along the perpendicular.
+* The denominator is the square root of the sum of the squares of the coefficients of x and y.
+* For two parallel lines ax + by + c₁ = 0 and ax + by + c₂ = 0, the distance is |c₁ − c₂|/√(a² + b²).
+* The foot of the perpendicular is found by intersecting the given line with the perpendicular through the point.
+* A point lies on the line exactly when the numerator is zero.
+* Distance is useful for deciding whether a line cuts, touches or misses a circle.
+EX: Find the distance from (3, 4) to 3x + 4y − 5 = 0. || Substitute: |9 + 16 − 5|/√(9 + 16) = 20/5 = 4. The point is 4 units from the line.
+EX: Find the distance between 3x + 4y = 7 and 3x + 4y = 22. || The coefficients already match, so the distance is |22 − 7|/5 = 3. The constant of the second line must be moved to the same side as the first before subtracting.
+
+KEY: ["The slope of a line through two points is the change in y divided by the change in x.","Parallel lines have equal slopes; perpendicular lines have slopes whose product is −1.","Point-slope form is the quickest way to write a line when one point and the slope are known.","The general form ax + by + c = 0 can represent vertical lines, which the slope forms cannot.","The distance from a point to a line uses the absolute value of ax₁ + by₁ + c over √(a² + b²).","The distance between parallel lines is the difference of their constants over the same denominator.","The foot of the perpendicular is the intersection of the given line with the perpendicular through the point.","A zero numerator in the distance formula means the point lies on the line."]
+
+[isc-11-math-q-line-01] mcq/easy/1m
+Q: The slope of the line through (2, 3) and (4, 7) is:
+O: ["2 units","1/2 unit","−2 units","4 units"] key=0
+A: 2 units
+E: The slope is (7 − 3)/(4 − 2) = 4/2 = 2. The line rises two units for every one unit to the right.
+
+[isc-11-math-q-line-02] mcq/easy/1m
+Q: The slope of a line perpendicular to y = 2x + 3 is:
+O: ["−1/2","1/2","2","−2"] key=0
+A: −1/2
+E: The given slope is 2, and perpendicular slopes multiply to −1, so the required slope is −1/2.
+
+[isc-11-math-q-line-03] mcq/medium/1m
+Q: The distance from the point (3, 4) to the line 3x + 4y − 5 = 0 is:
+O: ["4 units","3 units","5 units","20 units"] key=0
+A: 4 units
+E: The distance is |3(3) + 4(4) − 5|/√(9 + 16) = |9 + 16 − 5|/5 = 20/5 = 4.
+
+[isc-11-math-q-line-04] mcq/easy/1m
+Q: The x-intercept of the line 2x + 3y = 6 is:
+O: ["3 units","2 units","6 units","−3 units"] key=0
+A: 3 units
+E: Set y = 0, giving 2x = 6 and x = 3. The y-intercept is 2, found by setting x = 0.
+
+[isc-11-math-q-line-05] mcq/medium/1m
+Q: The equation of the line through (1, 2) with slope 3 is:
+O: ["y = 3x − 1","y = 3x + 1","y = 3x + 2","y = x + 1"] key=0
+A: y = 3x − 1
+E: Point-slope form gives y − 2 = 3(x − 1) = 3x − 3, so y = 3x − 1. Substituting x = 1 gives y = 2 as required.
+
+[isc-11-math-q-line-06] mcq/medium/1m
+Q: The angle between the lines y = x and y = −x is:
+O: ["90°","45°","60°","0°"] key=0
+A: 90°
+E: The slopes are 1 and −1, whose product is −1, so the lines are perpendicular and the angle is 90°.
+
+[isc-11-math-q-line-07] fill-blank/easy/1m
+Q: Fill in the blank: the slope of the line through (x₁, y₁) and (x₂, y₂) is ________, provided x₁ ≠ x₂.
+A: (y₂ − y₁)/(x₂ − x₁)
+E: Slope is the change in the vertical coordinate divided by the change in the horizontal coordinate. The order of subtraction must be the same in the numerator and the denominator.
+
+[isc-11-math-q-line-08] fill-blank/easy/1m
+Q: Fill in the blank: two non-vertical lines are parallel if and only if their slopes are ________.
+A: equal
+E: Parallel lines rise at the same rate, so their slopes agree. The intercepts may differ, which is what keeps the lines apart.
+
+[isc-11-math-q-line-09] fill-blank/medium/1m
+Q: Fill in the blank: the distance from the point (x₁, y₁) to the line ax + by + c = 0 is ________.
+A: |ax₁ + by₁ + c|/√(a² + b²)
+E: The numerator measures how far the point is from satisfying the line equation, and the denominator converts that measure into a true perpendicular distance.
+
+[isc-11-math-q-line-10] short/easy/2m
+Q: Find the equation of the line through (2, −1) and (4, 3).
+A: The slope is (3 + 1)/(4 − 2) = 2, so y + 1 = 2(x − 2) and therefore y = 2x − 5.
+E: Using either point in point-slope form gives the same line. Substituting x = 4 gives y = 3, which checks the second point.
+
+[isc-11-math-q-line-11] short/medium/2m
+Q: Find the distance between the parallel lines 3x + 4y = 7 and 3x + 4y = 22.
+A: The coefficients match, so the distance is |22 − 7|/√(9 + 16) = 15/5 = 3.
+E: Both lines must be written with the same coefficients before the constants can be subtracted. The denominator is the same for both lines.
+
+[isc-11-math-q-line-12] short/medium/3m
+Q: Find the equation of the line whose intercepts on the axes are 3 and −2.
+A: Using x/3 + y/(−2) = 1, multiply by 6 to get 2x − 3y = 6.
+E: The intercept form uses the intercepts directly. Multiplying through by the product of the intercepts clears the fractions and gives the general form.
+
+[isc-11-math-q-line-13] long/hard/4m
+Q: Find the foot of the perpendicular from (1, 1) to the line x + y = 4, and hence the distance from the point to the line.
+A: The given line has slope −1, so the perpendicular has slope 1. Its equation through (1, 1) is y − 1 = x − 1, that is y = x. Solving y = x with x + y = 4 gives x = y = 2, so the foot is (2, 2). The distance is √((2 − 1)² + (2 − 1)²) = √2, which agrees with |1 + 1 − 4|/√2 = 2/√2 = √2.
+E: The foot is found by intersecting the line with the perpendicular through the point. Computing the distance directly from the foot is a useful check on the distance formula.
+
+[isc-11-math-q-line-14] analytical/hard/4m
+Q: Find the values of k for which the lines 2x + 3y − 5 = 0 and kx + 6y + 7 = 0 are (i) parallel and (ii) perpendicular.
+A: (i) Parallel needs 2 × 6 = 3 × k, so k = 4. (ii) Perpendicular needs 2k + 18 = 0, so k = −9. The two conditions give different values, so no single k makes the lines both parallel and perpendicular.
+E: In general form a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0 are parallel when a₁b₂ = a₂b₁ and perpendicular when a₁a₂ + b₁b₂ = 0. Substituting the coefficients and solving each condition separately gives the two answers.
+
+
+######## circles :: Circles
+
+== The standard and general equations
+* The coefficients of x² and y² must both be 1 before the formulae apply.
+* There is no xy term in the equation of a circle.
+* Centre = (−g, −f) and radius = √(g² + f² − c).
+* A real circle needs g² + f² − c > 0. If the expression is zero the circle is a single point; if it is negative there is no real circle.
+* The circle x² + y² = r² has its centre at the origin.
+* A circle through the origin has c = 0 in the general form.
+TABLE Reading a circle from its equation: [["x² + y² = 25","(0, 0)","5"],["(x − 2)² + (y + 3)² = 16","(2, −3)","4"],["x² + y² − 4x + 6y − 12 = 0","(2, −3)","5"],["x² + y² − 6x + 8y − 11 = 0","(3, −4)","6"],["x² + y² + 2x + 2y + 5 = 0","(−1, −1)","No real circle"]]
+EX: Find the centre and radius of x² + y² − 4x + 6y − 12 = 0. || Here 2g = −4 and 2f = 6, so g = −2, f = 3 and c = −12. The centre is (2, −3) and the radius is √(4 + 9 + 12) = √25 = 5.
+EX: Find the equation of the circle with centre (2, −3) passing through (5, 1). || The radius squared is (5 − 2)² + (1 + 3)² = 9 + 16 = 25, so the equation is (x − 2)² + (y + 3)² = 25.
+
+== Circles through given points and with a given diameter
+* Three points: substitute into x² + y² + 2gx + 2fy + c = 0 and solve for g, f, c.
+* A point on the circle satisfies the equation exactly, not approximately.
+* Diameter form: (x − x₁)(x − x₂) + (y − y₁)(y − y₂) = 0 for endpoints (x₁, y₁) and (x₂, y₂).
+* Centre from a diameter: the midpoint of the endpoints.
+* Radius from a diameter: half the distance between the endpoints.
+* Four points lie on a circle only when they are concyclic, which is a separate condition to check.
+EX: Find the circle through (0, 0), (4, 0) and (0, 3). || Since the circle passes through the origin, c = 0. Substituting (4, 0) gives 16 + 8g = 0, so g = −2. Substituting (0, 3) gives 9 + 6f = 0, so f = −3/2. The equation is x² + y² − 4x − 3y = 0, with centre (2, 3/2) and radius 5/2.
+EX: Find the circle with diameter endpoints (1, 2) and (5, 6). || The centre is the midpoint (3, 4). The diameter length is √(16 + 16) = 4√2, so the radius is 2√2 and r² = 8. The equation is (x − 3)² + (y − 4)² = 8.
+
+== Tangents, chords and the distance test
+* Tangent condition: distance from the centre equals the radius.
+* At the point (x₁, y₁) on x² + y² = r², the tangent is x x₁ + y y₁ = r².
+* The radius at the point of contact is perpendicular to the tangent.
+* Tangent length from P: √(PC² − r²), where C is the centre.
+* Two tangents from the same external point have equal lengths.
+* A chord's perpendicular from the centre bisects the chord, which gives a right triangle for chord-length problems.
+EX: Find the tangent to x² + y² = 25 at the point (3, 4). || The point lies on the circle because 9 + 16 = 25. The tangent is 3x + 4y = 25, which is perpendicular to the radius with slope 4/3.
+EX: Find the length of the tangent from (5, 4) to x² + y² = 25. || The distance from the centre to the point is √(25 + 16) = √41, so the tangent length is √(41 − 25) = √16 = 4.
+
+KEY: ["The standard equation of a circle is (x − h)² + (y − k)² = r².","The general equation is x² + y² + 2gx + 2fy + c = 0, with centre (−g, −f) and radius √(g² + f² − c).","The coefficients of x² and y² must both be 1 before reading g, f and c.","Three non-collinear points determine a circle; substitute each into the general equation.","The centre of a circle with a given diameter is the midpoint of the endpoints.","A line is a tangent exactly when its distance from the centre equals the radius.","The tangent at a point is perpendicular to the radius at that point.","The tangent length from an external point is √(PC² − r²)."]
+
+[isc-11-math-q-circle-01] mcq/medium/1m
+Q: The centre and radius of x² + y² − 4x + 6y − 12 = 0 are:
+O: ["(2, −3) and 5","(−2, 3) and 5","(2, −3) and 25","(4, −6) and 5"] key=0
+A: (2, −3) and 5
+E: Here g = −2, f = 3 and c = −12, so the centre is (−g, −f) = (2, −3) and the radius is √(4 + 9 + 12) = 5.
+
+[isc-11-math-q-circle-02] mcq/easy/1m
+Q: The equation of the circle with centre (1, 2) and radius 3 is:
+O: ["(x − 1)² + (y − 2)² = 9","(x + 1)² + (y + 2)² = 9","(x − 1)² + (y − 2)² = 3","(x − 1)² + (y + 2)² = 9"] key=0
+A: (x − 1)² + (y − 2)² = 9
+E: The standard form is (x − h)² + (y − k)² = r² with h = 1, k = 2 and r² = 9.
+
+[isc-11-math-q-circle-03] mcq/medium/1m
+Q: The length of the tangent from (5, 4) to the circle x² + y² = 25 is:
+O: ["4 units","√41 units","3 units","9 units"] key=0
+A: 4 units
+E: The distance from the centre to the point is √(25 + 16) = √41, so the tangent length is √(41 − 25) = √16 = 4.
+
+[isc-11-math-q-circle-04] mcq/medium/1m
+Q: The tangent to x² + y² = 25 at the point (3, 4) is:
+O: ["3x + 4y = 25","4x + 3y = 25","3x − 4y = 25","x + y = 7"] key=0
+A: 3x + 4y = 25
+E: For x² + y² = r², the tangent at (x₁, y₁) is x x₁ + y y₁ = r². Substituting gives 3x + 4y = 25.
+
+[isc-11-math-q-circle-05] mcq/medium/1m
+Q: The circle with diameter endpoints (1, 2) and (5, 6) has equation:
+O: ["(x − 3)² + (y − 4)² = 8","(x − 3)² + (y − 4)² = 16","(x − 2)² + (y − 2)² = 8","(x − 3)² + (y − 4)² = 4"] key=0
+A: (x − 3)² + (y − 4)² = 8
+E: The centre is the midpoint (3, 4). The diameter is √(16 + 16) = 4√2, so the radius is 2√2 and r² = 8.
+
+[isc-11-math-q-circle-06] mcq/hard/1m
+Q: The equation x² + y² + 2x + 2y + 5 = 0 represents:
+O: ["no real circle","a circle of radius 1","a circle of radius √5","a single point"] key=0
+A: no real circle
+E: Here g = 1, f = 1 and c = 5, so g² + f² − c = 1 + 1 − 5 = −3. A negative value has no real square root, so the equation has no real points.
+
+[isc-11-math-q-circle-07] fill-blank/easy/1m
+Q: Fill in the blank: the general equation of a circle is x² + y² + 2gx + 2fy + c = 0, and its centre is ________.
+A: (−g, −f)
+E: Completing the square shows that the centre is the point that makes both squared terms zero, which occurs at x = −g and y = −f.
+
+[isc-11-math-q-circle-08] fill-blank/medium/1m
+Q: Fill in the blank: the radius of x² + y² + 2gx + 2fy + c = 0 is ________.
+A: √(g² + f² − c)
+E: Completing the square produces (x + g)² + (y + f)² = g² + f² − c, so the right side is r² and the radius is its square root.
+
+[isc-11-math-q-circle-09] fill-blank/easy/1m
+Q: Fill in the blank: a line is a tangent to a circle when its perpendicular distance from the centre is ________ the radius.
+A: equal to
+E: If the distance is equal to the radius the line touches the circle at exactly one point. A smaller distance gives a chord and a larger one gives no intersection.
+
+[isc-11-math-q-circle-10] short/easy/2m
+Q: Find the centre and radius of x² + y² − 6x + 8y − 11 = 0.
+A: g = −3, f = 4 and c = −11, so the centre is (3, −4) and the radius is √(9 + 16 + 11) = 6.
+E: The centre is (−g, −f) and the radius is the square root of g² + f² − c. The negative constant increases the radius.
+
+[isc-11-math-q-circle-11] short/medium/2m
+Q: Find the equation of the circle with centre (2, −3) that passes through (5, 1).
+A: The radius squared is (5 − 2)² + (1 + 3)² = 9 + 16 = 25, so the equation is (x − 2)² + (y + 3)² = 25.
+E: The distance from the centre to the given point is the radius. Expand only if the general form is requested.
+
+[isc-11-math-q-circle-12] short/medium/3m
+Q: Show that (3, 4) lies on x² + y² = 25 and find the equation of the tangent at that point.
+A: 9 + 16 = 25, so the point lies on the circle. The tangent is 3x + 4y = 25.
+E: The tangent at (x₁, y₁) on x² + y² = r² is x x₁ + y y₁ = r². The radius has slope 4/3, so the tangent has slope −3/4, which the equation confirms.
+
+[isc-11-math-q-circle-13] long/hard/4m
+Q: Find the equation of the circle passing through (0, 0), (4, 0) and (0, 3), and state its centre and radius.
+A: Write the circle as x² + y² + 2gx + 2fy + c = 0. The point (0, 0) gives c = 0. The point (4, 0) gives 16 + 8g = 0, so g = −2. The point (0, 3) gives 9 + 6f = 0, so f = −3/2. The equation is x² + y² − 4x − 3y = 0, with centre (2, 3/2) and radius √(4 + 9/4) = 5/2.
+E: Each point supplies one linear equation, and the origin immediately fixes c. The three points form a right triangle at the origin, so the hypotenuse is the diameter and its midpoint is the centre.
+
+[isc-11-math-q-circle-14] analytical/hard/4m
+Q: Find the values of k for which the line y = x + k is a tangent to the circle x² + y² = 8.
+A: Write the line as x − y + k = 0. Its distance from the centre (0, 0) is |k|/√2. Tangency requires this distance to equal the radius 2√2, so |k|/√2 = 2√2 and therefore |k| = 4. The values are k = 4 and k = −4.
+E: The distance condition is equivalent to saying the quadratic obtained by substituting the line into the circle has a repeated root. Both signs are valid because the line can be tangent above or below the circle.
+
+
+######## limits :: Limits
+
+== The idea of a limit and the algebra of limits
+* The limit of a sum is the sum of the limits, and similarly for differences and products.
+* The limit of a quotient is the quotient of the limits, provided the limit of the denominator is not zero.
+* The limit of a constant is that constant, and the limit of x as x approaches a is a.
+* A limit exists only when the left-hand limit and the right-hand limit agree.
+* Substituting x = a into a polynomial always works.
+* Substituting into a rational function fails only when the denominator becomes zero.
+* The forms 0/0 and ∞/∞ are called indeterminate, because they do not determine a value on their own.
+EX: Evaluate lim (x → 2) (3x² − 4x + 1). || A polynomial is continuous everywhere, so substitute: 3(4) − 8 + 1 = 5.
+EX: Evaluate lim (x → 1) (x² − 1)/(x − 1). || Substitution gives 0/0. Factor the numerator as (x − 1)(x + 1), cancel the common factor, and the limit is lim (x + 1) = 2.
+
+== Factorising, rationalising and dividing by the highest power
+TABLE Choosing a method from the form of the limit: [["Defined value","Substitute directly","lim (x → 2) x² + 1"],["0/0 with polynomials","Factorise and cancel","lim (x → 3) (x² − 9)/(x − 3)"],["0/0 with a square root","Multiply by the conjugate","lim (x → 0) (√(4 + x) − 2)/x"],["∞/∞ with polynomials","Divide by the highest power","lim (x → ∞) (3x² + 2)/(x² − 1)"],["∞ − ∞ with roots","Multiply by the conjugate","lim (x → ∞) √(x² + x) − x"]]
+* Cancelling a factor is valid because the limit ignores the value at the single point where the factor is zero.
+* For the conjugate method, multiply by the same expression with the sign reversed, above and below.
+* When dividing by the highest power, remember that 1/xⁿ → 0 as x → ∞ for positive n.
+* For a rational function at infinity, compare the degrees: equal degrees give the ratio of leading coefficients.
+* If the numerator has the higher degree, the limit is infinite; if the denominator does, the limit is zero.
+* A limit at infinity is really a limit of a sequence of values, so the same algebra applies.
+EX: Evaluate lim (x → 3) (x² − 9)/(x − 3). || Factorise the numerator as (x − 3)(x + 3). After cancelling, the limit is 3 + 3 = 6.
+EX: Evaluate lim (x → 0) (√(4 + x) − 2)/x. || Multiply above and below by √(4 + x) + 2. The numerator becomes (4 + x) − 4 = x, so the expression simplifies to 1/(√(4 + x) + 2). The limit is 1/4.
+
+== The standard trigonometric limits
+* lim (x → 0) sin x/x = 1, and the angle must be in radians.
+* lim (x → 0) sin(ax)/x = a, by substituting u = ax.
+* lim (x → 0) tan x/x = 1, because tan x = sin x/cos x and cos x → 1.
+* lim (x → 0) (1 − cos x)/x² = 1/2.
+* lim (x → 0) (1 − cos x)/x = 0, because the numerator is of order x² while the denominator is of order x.
+* lim (x → 0) sin x/x² does not exist as a finite number, because the expression grows like 1/x.
+EX: Evaluate lim (x → 0) sin 3x/x. || Write sin 3x/x = 3 · sin 3x/(3x). As x → 0, the fraction tends to 1, so the limit is 3.
+EX: Evaluate lim (x → 0) (1 − cos 2x)/x². || Use 1 − cos 2x = 2sin²x. The expression becomes 2(sin x/x)², whose limit is 2 × 1² = 2.
+
+KEY: ["A limit describes the value a function approaches, not necessarily the value it takes.","Direct substitution works whenever the function is defined and continuous at the point.","An indeterminate form needs algebra before the limit can be found.","Factorising removes a common factor that causes 0/0 in a rational expression.","Multiplying by the conjugate removes a difference of square roots.","Dividing by the highest power handles limits at infinity.","sin x/x → 1 and (1 − cos x)/x² → 1/2 as x → 0, with x in radians.","A two-sided limit exists only when both one-sided limits agree."]
+
+[isc-11-math-q-limits-01] mcq/easy/1m
+Q: The value of lim (x → 2) (x² − 4)/(x − 2) is:
+O: ["4 exactly","2 exactly","0 exactly","It does not exist"] key=0
+A: 4 exactly
+E: Factorise the numerator as (x − 2)(x + 2). After cancelling, the expression is x + 2, whose limit at x = 2 is 4.
+
+[isc-11-math-q-limits-02] mcq/easy/1m
+Q: The value of lim (x → 0) sin x/x is:
+O: ["1 exactly","0 exactly","It does not exist","infinity"] key=0
+A: 1 exactly
+E: This is the fundamental trigonometric limit, valid with x in radians. Near zero, sin x is approximately x, so the ratio approaches 1.
+
+[isc-11-math-q-limits-03] mcq/medium/1m
+Q: The value of lim (x → 0) (1 − cos x)/x² is:
+O: ["1/2","1","0","2"] key=0
+A: 1/2
+E: Write 1 − cos x = 2sin²(x/2). Then the expression is 2 sin²(x/2)/x² = (1/2)[sin(x/2)/(x/2)]², whose limit is 1/2.
+
+[isc-11-math-q-limits-04] mcq/medium/1m
+Q: The value of lim (x → ∞) (3x² + 2)/(x² − 1) is:
+O: ["3 exactly","0 exactly","infinity","2 exactly"] key=0
+A: 3 exactly
+E: Divide numerator and denominator by x². The expression becomes (3 + 2/x²)/(1 − 1/x²), and both small fractions tend to zero, leaving 3.
+
+[isc-11-math-q-limits-05] mcq/easy/1m
+Q: The value of lim (x → 3) (x² − 9)/(x − 3) is:
+O: ["6 exactly","3 exactly","9 exactly","0 exactly"] key=0
+A: 6 exactly
+E: The numerator factors as (x − 3)(x + 3). Cancelling the common factor leaves x + 3, whose value at x = 3 is 6.
+
+[isc-11-math-q-limits-06] mcq/hard/1m
+Q: The value of lim (x → 0) (√(1 + x) − 1)/x is:
+O: ["1/2","1","0","2"] key=0
+A: 1/2
+E: Multiply above and below by √(1 + x) + 1. The numerator becomes (1 + x) − 1 = x, so the expression simplifies to 1/(√(1 + x) + 1), whose limit is 1/2.
+
+[isc-11-math-q-limits-07] fill-blank/easy/1m
+Q: Fill in the blank: lim (x → 0) sin x/x = ________.
+A: 1 (one)
+E: The sine of a small angle is approximately equal to the angle in radians, so the ratio tends to 1. The result fails if the angle is measured in degrees.
+
+[isc-11-math-q-limits-08] fill-blank/medium/1m
+Q: Fill in the blank: lim (x → a) (xⁿ − aⁿ)/(x − a) = ________.
+A: n a^(n−1)
+E: The numerator factors as (x − a) times a sum of n terms, each approaching a^(n−1). The result is the derivative of xⁿ at x = a.
+
+[isc-11-math-q-limits-09] fill-blank/easy/1m
+Q: Fill in the blank: for a constant c, lim (x → a) c = ________.
+A: c (the constant)
+E: A constant function does not change, so it approaches the same value everywhere. The limit is the constant itself.
+
+[isc-11-math-q-limits-10] short/easy/2m
+Q: Evaluate lim (x → 1) (x² − 1)/(x − 1).
+A: Factorise as (x − 1)(x + 1)/(x − 1) = x + 1. The limit is 2.
+E: The cancelled factor is zero only at x = 1, which is exactly the point the limit does not evaluate. The simplified expression is continuous at x = 1.
+
+[isc-11-math-q-limits-11] short/medium/3m
+Q: Evaluate lim (x → 0) (√(4 + x) − 2)/x.
+A: Multiply by the conjugate √(4 + x) + 2. The numerator becomes x and the expression becomes 1/(√(4 + x) + 2). The limit is 1/4.
+E: The conjugate turns the difference of roots into a difference of squares, which cancels the x that caused the 0/0 form.
+
+[isc-11-math-q-limits-12] short/medium/2m
+Q: Evaluate lim (x → 2) (x³ − 8)/(x − 2).
+A: Using the power limit with n = 3 and a = 2, the value is 3 × 2² = 12.
+E: The numerator factors as (x − 2)(x² + 2x + 4), and the remaining quadratic evaluates to 4 + 4 + 4 = 12 at x = 2.
+
+[isc-11-math-q-limits-13] long/hard/4m
+Q: Evaluate lim (x → 0) (1 − cos 2x)/x² and lim (x → 0) (1 − cos x)/sin²x.
+A: For the first, use 1 − cos 2x = 2sin²x, so the expression is 2(sin x/x)² and the limit is 2. For the second, use 1 − cos x = 2sin²(x/2) and sin²x = 4sin²(x/2)cos²(x/2), so the quotient simplifies to 1/(2cos²(x/2)), whose limit is 1/2.
+E: Both limits are reduced to sin u/u by writing the numerator as a square of a sine and matching the angle to the denominator.
+
+[isc-11-math-q-limits-14] analytical/hard/4m
+Q: Evaluate lim (x → ∞) (√(x² + x) − x).
+A: Multiply by the conjugate over itself: (x² + x − x²)/(√(x² + x) + x) = x/(√(x² + x) + x). Divide numerator and denominator by x, giving 1/(√(1 + 1/x) + 1). As x → ∞ the fraction 1/x → 0, so the limit is 1/2.
+E: The expression has the indeterminate form ∞ − ∞. The conjugate converts it into a quotient in which the highest powers can be compared directly.
+
+
+######## derivatives :: Derivatives
+
+== The derivative from first principles
+* Expand f(x + h) carefully; the term f(x) must cancel before dividing by h.
+* After cancelling, h remains in the denominator only if the algebra is incomplete.
+* The derivative of a constant is zero, because a horizontal line has zero slope.
+* The derivative of x is 1, and the derivative of xⁿ is n x^(n−1) for every real n.
+* The derivative of sin x is cos x and the derivative of cos x is −sin x, with x in radians.
+* f′(a) is the slope of the tangent at x = a, so the tangent is y − f(a) = f′(a)(x − a).
+* The normal is perpendicular to the tangent, so its slope is −1/f′(a) when f′(a) ≠ 0.
+EX: Differentiate f(x) = x² from first principles. || f(x + h) − f(x) = (x + h)² − x² = 2xh + h². Dividing by h gives 2x + h, and the limit as h → 0 is 2x.
+EX: Differentiate f(x) = 1/x from first principles, for x ≠ 0. || The difference quotient is [1/(x + h) − 1/x]/h = [(x − (x + h))/(x(x + h))]/h = −1/(x(x + h)). The limit is −1/x².
+
+== The product, quotient and chain rules
+TABLE Standard derivatives used in this chapter: [["xⁿ","n x^(n−1)","Valid for every real n where the power is defined"],["sin x","cos x","x in radians"],["cos x","−sin x","The minus sign is part of the result"],["tan x","sec²x","Where cos x ≠ 0"],["√x","1/(2√x)","The case n = 1/2 of the power rule"],["1/x","−1/x²","The case n = −1 of the power rule"]]
+* Product rule: (uv)′ = u′v + uv′.
+* Quotient rule: (u/v)′ = (u′v − uv′)/v².
+* Chain rule: d/dx f(g(x)) = f′(g(x)) × g′(x).
+* For (ax + b)ⁿ, the derivative is n a (ax + b)^(n−1).
+* For sin(ax), the derivative is a cos(ax).
+* The second derivative is the derivative of the first derivative, written f″(x) or d²y/dx².
+EX: Differentiate y = x² sin x. || With u = x² and v = sin x, the product rule gives 2x sin x + x² cos x.
+EX: Differentiate y = x/(x + 1). || The quotient rule gives [(1)(x + 1) − x(1)]/(x + 1)² = 1/(x + 1)². The derivative is positive everywhere it is defined, so the function is increasing on each side of x = −1.
+
+== Tangents, normals and the second derivative
+* Tangent at (x₁, y₁): y − y₁ = f′(x₁)(x − x₁).
+* Normal at (x₁, y₁): y − y₁ = −(1/f′(x₁))(x − x₁), provided f′(x₁) ≠ 0.
+* A horizontal tangent has f′(x) = 0, which is where stationary points occur.
+* The second derivative of a polynomial is found by differentiating twice.
+* For y = x² sin x, the second derivative contains three terms, because the product rule is applied twice.
+* Differentiability implies continuity, but continuity does not imply differentiability: |x| is continuous at 0 and has no derivative there.
+EX: Find the tangent to y = x² at (2, 4). || The derivative is 2x, so the slope at x = 2 is 4. The tangent is y − 4 = 4(x − 2), that is y = 4x − 4.
+EX: Find the second derivative of y = x² sin x. || The first derivative is 2x sin x + x² cos x. Differentiating again gives 2 sin x + 2x cos x + 2x cos x − x² sin x = (2 − x²) sin x + 4x cos x.
+
+KEY: ["The derivative is the limit of the difference quotient as h tends to zero.","Geometrically the derivative is the slope of the tangent at a point.","The power rule gives d/dx xⁿ = n x^(n−1) for every real n.","The product rule is u′v + uv′ and the quotient rule is (u′v − uv′)/v².","The chain rule multiplies the derivative of the outside by the derivative of the inside.","The tangent at a point uses the derivative as its slope; the normal uses the negative reciprocal.","The second derivative measures how the slope changes.","Differentiability implies continuity, but not the other way round."]
+
+[isc-11-math-q-deriv-01] mcq/easy/1m
+Q: The derivative of x⁵ with respect to x is:
+O: ["5x⁴","x⁴","5x⁶","4x⁵"] key=0
+A: 5x⁴
+E: The power rule gives d/dx xⁿ = n x^(n−1). With n = 5 the derivative is 5x⁴.
+
+[isc-11-math-q-deriv-02] mcq/easy/1m
+Q: The derivative of 3x² + 2x is:
+O: ["6x + 2","3x + 2","6x","6x² + 2"] key=0
+A: 6x + 2
+E: Differentiate term by term: 3x² gives 6x and 2x gives 2, so the derivative is 6x + 2.
+
+[isc-11-math-q-deriv-03] mcq/easy/1m
+Q: The derivative of sin x is:
+O: ["cos x","−cos x","sin x","−sin x"] key=0
+A: cos x
+E: The derivative of sine is cosine, with the angle in radians. The derivative of cosine is the one that carries the minus sign.
+
+[isc-11-math-q-deriv-04] mcq/medium/1m
+Q: The derivative of x² sin x is:
+O: ["2x sin x + x² cos x","2x cos x","x² cos x","2x sin x − x² cos x"] key=0
+A: 2x sin x + x² cos x
+E: By the product rule with u = x² and v = sin x, the derivative is u′v + uv′ = 2x sin x + x² cos x.
+
+[isc-11-math-q-deriv-05] mcq/medium/1m
+Q: The derivative of 1/x, for x ≠ 0, is:
+O: ["−1/x²","1/x²","−1/x","ln x"] key=0
+A: −1/x²
+E: Write 1/x as x⁻¹ and apply the power rule: −1 × x⁻² = −1/x². The function decreases on each side of zero, so the derivative is negative.
+
+[isc-11-math-q-deriv-06] mcq/medium/1m
+Q: The derivative of √x, for x > 0, is:
+O: ["1/(2√x)","2√x","1/√x","√x/2"] key=0
+A: 1/(2√x)
+E: Write √x as x^(1/2). The power rule gives (1/2)x^(−1/2) = 1/(2√x).
+
+[isc-11-math-q-deriv-07] fill-blank/easy/1m
+Q: Fill in the blank: the derivative of a constant function is ________.
+A: 0 (zero)
+E: A constant function has a horizontal graph, so its slope is zero at every point.
+
+[isc-11-math-q-deriv-08] fill-blank/medium/1m
+Q: Fill in the blank: by the chain rule, if y = f(u) and u = g(x), then dy/dx = ________.
+A: dy/du × du/dx
+E: The chain rule multiplies the rate of change of y with respect to u by the rate of change of u with respect to x, so the intermediate variable cancels.
+
+[isc-11-math-q-deriv-09] fill-blank/easy/1m
+Q: Fill in the blank: the derivative of cos x is ________.
+A: −sin x
+E: Cosine decreases where sine is positive, so its derivative is the negative of sine. The minus sign is part of the standard result.
+
+[isc-11-math-q-deriv-10] short/medium/2m
+Q: Differentiate y = (2x + 1)⁵.
+A: By the chain rule, y′ = 5(2x + 1)⁴ × 2 = 10(2x + 1)⁴.
+E: The outside function is the fifth power and the inside function is 2x + 1, whose derivative is 2. Both factors are needed.
+
+[isc-11-math-q-deriv-11] short/medium/3m
+Q: Differentiate y = x/(x + 1).
+A: By the quotient rule, y′ = [(1)(x + 1) − x(1)]/(x + 1)² = 1/(x + 1)².
+E: The numerator simplifies to 1, so the derivative is positive wherever it is defined. The function is increasing on each interval of its domain.
+
+[isc-11-math-q-deriv-12] short/hard/3m
+Q: Find the derivative of x³ from first principles.
+A: f(x + h) − f(x) = (x + h)³ − x³ = 3x²h + 3xh² + h³. Dividing by h gives 3x² + 3xh + h², and the limit as h → 0 is 3x².
+E: The binomial expansion of (x + h)³ supplies the three terms. Every term except the first contains a factor h and vanishes in the limit.
+
+[isc-11-math-q-deriv-13] long/hard/4m
+Q: Find the first and second derivatives of y = x² sin x.
+A: y′ = 2x sin x + x² cos x. Differentiating again, y″ = 2 sin x + 2x cos x + 2x cos x − x² sin x = (2 − x²) sin x + 4x cos x.
+E: The product rule is applied twice. In the second application, each of the two terms of y′ is itself a product, which produces four terms before simplification.
+
+[isc-11-math-q-deriv-14] analytical/hard/4m
+Q: Show that f(x) = |x| is continuous at x = 0 but has no derivative there.
+A: The left-hand limit of |x| as x → 0 is 0 and the right-hand limit is also 0, and f(0) = 0, so f is continuous at 0. For the derivative, the left-hand difference quotient is (|0 + h| − 0)/h = −h/h = −1 for h < 0, while the right-hand quotient is h/h = 1 for h > 0. The two one-sided limits differ, so the derivative at 0 does not exist.
+E: The graph has a corner at the origin. A derivative requires a single tangent slope, and a corner has two different one-sided slopes.
+
+
+######## statistics :: Statistics
+
+== Mean, median and mean deviation
+* Mean of raw data: x̄ = (Σxᵢ)/n.
+* Mean of grouped data: x̄ = (Σfx)/Σf, with x the class midpoint.
+* Mean deviation about the mean: (1/n) Σ|xᵢ − x̄|.
+* Mean deviation about the median: (1/n) Σ|xᵢ − M|.
+* The mean deviation about the median is never larger than the mean deviation about the mean.
+* The sum of the deviations from the mean, without absolute values, is always zero.
+EX: Find the mean deviation about the mean for 2, 4, 6, 8, 10. || The mean is 6. The absolute deviations are 4, 2, 0, 2 and 4, whose sum is 12. Dividing by 5 gives a mean deviation of 2.4.
+EX: Find the mean of the grouped data with classes 0–10, 10–20, 20–30 and frequencies 4, 6, 8. || The midpoints are 5, 15 and 25. Then Σfx = 20 + 90 + 200 = 310 and Σf = 18, so the mean is 310/18 ≈ 17.22.
+
+== Variance and standard deviation
+TABLE Formulae for raw and grouped data: [["Mean","Σx/n","Σfx/Σf"],["Variance","(1/n) Σ(x − x̄)²","(Σfx²/Σf) − x̄²"],["Standard deviation","√variance","√variance"],["Mean deviation","(1/n) Σ|x − x̄|","(Σf|x − x̄|)/Σf"]]
+* Variance is never negative, and it is zero only when every observation equals the mean.
+* Adding a constant to every observation leaves the variance unchanged.
+* Multiplying every observation by k multiplies the variance by k² and the standard deviation by |k|.
+* The shortcut formula σ² = (Σx²/n) − x̄² is usually faster than computing every deviation.
+* The standard deviation has the same units as the data; the variance has squared units.
+* For grouped data, use class midpoints and treat each midpoint as repeated f times.
+EX: Find the variance and standard deviation of 2, 4, 6, 8, 10. || The mean is 6 and the squared deviations are 16, 4, 0, 4 and 16, whose sum is 40. The variance is 40/5 = 8 and the standard deviation is √8 = 2√2 ≈ 2.83.
+EX: Find the variance of 3, 5, 7, 9 using the shortcut formula. || The mean is 6 and Σx² = 9 + 25 + 49 + 81 = 164. So σ² = 164/4 − 36 = 41 − 36 = 5, which agrees with the deviation method.
+
+== Comparing spread: the coefficient of variation
+* CV is unit-free, so it can compare quantities measured in different units.
+* A smaller CV means greater consistency relative to the mean.
+* CV is undefined when the mean is zero.
+* A data set with a larger standard deviation can still have a smaller CV if its mean is much larger.
+* The coefficient of variation is not the same as the variance; one is a percentage and the other has squared units.
+EX: A data set has mean 40 and standard deviation 8. Find its coefficient of variation. || CV = (8/40) × 100 = 20 per cent. A second set with mean 50 and standard deviation 8 would have CV = 16 per cent, so the second set is relatively more consistent.
+EX: Two groups have means 60 and 80 with standard deviations 9 and 10. Which is more consistent? || The first has CV = 15 per cent and the second 12.5 per cent. The second group is more consistent, even though its standard deviation is larger, because its mean is larger still.
+
+KEY: ["The mean locates the centre of the data; the variance and standard deviation measure spread.","Mean deviation uses absolute deviations, so positive and negative distances do not cancel.","Variance is the average of the squared deviations from the mean.","Standard deviation is the positive square root of the variance and has the original units.","Adding a constant to every observation does not change the variance.","Multiplying every observation by k multiplies the variance by k².","For grouped data, use class midpoints and weight each by its frequency.","The coefficient of variation compares spread relative to the mean and is unit-free."]
+
+[isc-11-math-q-stats-01] mcq/easy/1m
+Q: The variance of the data 2, 4, 6, 8, 10 is:
+O: ["8 exactly","4 exactly","10 exactly","2√2 exactly"] key=0
+A: 8 exactly
+E: The mean is 6 and the squared deviations are 16, 4, 0, 4 and 16, whose sum is 40. The variance is 40/5 = 8.
+
+[isc-11-math-q-stats-02] mcq/easy/1m
+Q: The standard deviation of the data 2, 4, 6, 8, 10 is:
+O: ["2√2","8","4","√10"] key=0
+A: 2√2
+E: The variance is 8, so the standard deviation is √8 = 2√2, approximately 2.83.
+
+[isc-11-math-q-stats-03] mcq/medium/1m
+Q: The mean deviation about the mean for 2, 4, 6, 8, 10 is:
+O: ["2.4","2","8","12"] key=0
+A: 2.4
+E: The mean is 6 and the absolute deviations are 4, 2, 0, 2 and 4, whose sum is 12. Dividing by 5 gives 2.4.
+
+[isc-11-math-q-stats-04] mcq/medium/1m
+Q: If 5 is added to every observation of a data set, the variance:
+O: ["stays the same","increases by 5","increases by 25","is multiplied by 5"] key=0
+A: stays the same
+E: Adding a constant shifts every observation and the mean by the same amount, so each deviation from the mean is unchanged. The spread does not change.
+
+[isc-11-math-q-stats-05] mcq/medium/1m
+Q: If every observation is multiplied by 3, the variance is multiplied by:
+O: ["9 times","3 times","6 times","1 time"] key=0
+A: 9 times
+E: Each deviation is multiplied by 3, so each squared deviation is multiplied by 9, and the average of the squared deviations is multiplied by 9.
+
+[isc-11-math-q-stats-06] mcq/easy/1m
+Q: The coefficient of variation of a data set with mean 40 and standard deviation 8 is:
+O: ["20%","5%","32%","80%"] key=0
+A: 20%
+E: CV = (standard deviation/mean) × 100 = (8/40) × 100 = 20 per cent.
+
+[isc-11-math-q-stats-07] fill-blank/easy/1m
+Q: Fill in the blank: the variance of n observations with mean x̄ is ________.
+A: (1/n) Σ(xᵢ − x̄)²
+E: The variance averages the squared distances of the observations from their mean, which is why it is never negative.
+
+[isc-11-math-q-stats-08] fill-blank/easy/1m
+Q: Fill in the blank: the standard deviation is the ________ of the variance.
+A: positive square root
+E: Taking the square root returns the measure to the original units. The positive root is taken because a standard deviation cannot be negative.
+
+[isc-11-math-q-stats-09] fill-blank/medium/1m
+Q: Fill in the blank: the coefficient of variation is calculated as ________.
+A: (standard deviation/mean) × 100
+E: Dividing by the mean removes the units and the scale, so two data sets with different means can be compared directly.
+
+[isc-11-math-q-stats-10] short/easy/2m
+Q: Find the mean and variance of 3, 5, 7, 9.
+A: The mean is 24/4 = 6. The squared deviations are 9, 1, 1 and 9, whose sum is 20, so the variance is 20/4 = 5.
+E: The deviations from 6 are −3, −1, 1 and 3. Squaring removes the signs and the average of the squares is 5.
+
+[isc-11-math-q-stats-11] short/medium/3m
+Q: Find the standard deviation of 5, 10, 15, 20, 25.
+A: The mean is 15. The squared deviations are 100, 25, 0, 25 and 100, whose sum is 250, so the variance is 50 and the standard deviation is √50 = 5√2 ≈ 7.07.
+E: The data are equally spaced around 15, so the deviations come in pairs. Simplifying √50 gives 5√2.
+
+[isc-11-math-q-stats-12] short/easy/2m
+Q: A data set has mean 40 and standard deviation 8. Find its coefficient of variation and state what it measures.
+A: CV = (8/40) × 100 = 20 per cent. It measures the spread of the data as a percentage of the mean, so data sets with different means can be compared.
+E: The coefficient of variation is unit-free. A smaller value indicates that the observations are more tightly clustered relative to their mean.
+
+[isc-11-math-q-stats-13] long/hard/4m
+Q: The classes 0–10, 10–20, 20–30 and 30–40 have frequencies 4, 6, 8 and 2. Find the mean and variance of the grouped data.
+A: The midpoints are 5, 15, 25 and 35, and Σf = 20. Then Σfx = 20 + 90 + 200 + 70 = 380, so the mean is 19. Also Σfx² = 100 + 1350 + 5000 + 2450 = 8900, so the variance is 8900/20 − 19² = 445 − 361 = 84. The standard deviation is √84 = 2√21 ≈ 9.17.
+E: Each midpoint stands for every observation in its class. The shortcut formula subtracts the square of the mean from the mean of the squares.
+
+[isc-11-math-q-stats-14] analytical/hard/4m
+Q: Ten observations have mean 20 and the sum of their squares is 4500. Find the variance and the standard deviation.
+A: The mean of the squares is 4500/10 = 450. The variance is 450 − 20² = 450 − 400 = 50, so the standard deviation is √50 = 5√2 ≈ 7.07.
+E: The shortcut formula σ² = (Σx²/n) − x̄² uses only the sum of squares and the mean, so the individual observations are not needed.
+
+
+######## probability :: Probability
+
+== Sample spaces, events and equally likely outcomes
+* One die: S = {1, 2, 3, 4, 5, 6}, with six equally likely outcomes.
+* Two dice: S has 36 ordered pairs, and the sum 7 occurs in six of them.
+* Three coins: S has 8 outcomes, and exactly two heads occurs in three of them.
+* A sure event has probability 1 and an impossible event has probability 0.
+* The probabilities of all the elementary outcomes add to 1.
+* The event 'A or B' is A ∪ B, and the event 'A and B' is A ∩ B.
+* The complement A′ is the event that A does not occur.
+EX: Two fair dice are thrown. Find the probability that the sum is 7. || There are 36 equally likely ordered pairs. The pairs with sum 7 are (1,6), (2,5), (3,4), (4,3), (5,2) and (6,1), so the probability is 6/36 = 1/6.
+EX: Three fair coins are tossed. Find the probability of exactly two heads. || The sample space has 8 outcomes. Exactly two heads occurs in HHT, HTH and THH, so the probability is 3/8.
+
+== The addition theorem and mutually exclusive events
+* Mutually exclusive means A ∩ B = ∅, so the events cannot occur together.
+* Exhaustive means A ∪ B = S, so at least one of them must occur.
+* Independent is a different idea and is not the same as mutually exclusive.
+* P(A′) = 1 − P(A), which is often the quickest route to an 'at least one' probability.
+* P(A ∩ B′) = P(A) − P(A ∩ B), the part of A that is outside B.
+* P(A′ ∩ B′) = 1 − P(A ∪ B), by De Morgan's law.
+* For three events, add the singles, subtract the pairs and add back the triple intersection.
+EX: One card is drawn from a standard pack. Find the probability that it is a king or a heart. || There are 4 kings and 13 hearts, and the king of hearts is counted in both. The probability is 4/52 + 13/52 − 1/52 = 16/52 = 4/13.
+EX: If P(A) = 0.4, P(B) = 0.3 and A and B are mutually exclusive, find P(A ∪ B) and P(A′ ∩ B′). || P(A ∪ B) = 0.4 + 0.3 = 0.7. Then P(A′ ∩ B′) = 1 − 0.7 = 0.3, which is the probability that neither occurs.
+
+== Selections with and without replacement
+* Without replacement, two objects from n give nC2 possible unordered pairs.
+* With replacement, two draws from n give n² ordered pairs.
+* For 'both of the same kind', add the counts for each kind separately.
+* For 'at least one', subtract the probability of 'none' from 1.
+* Check that the favourable count never exceeds the total count.
+* State whether order matters before choosing between nCr and nPr.
+EX: A bag has 5 red and 3 white balls. Two are drawn without replacement. Find the probability that both are red. || There are 8C2 = 28 pairs in total and 5C2 = 10 red pairs, so the probability is 10/28 = 5/14.
+EX: The same bag is used, but the first ball is replaced before the second draw. Find the probability that both are red. || Each draw is independent with probability 5/8, so the probability is (5/8)² = 25/64. Replacement changes the answer, which is why the wording matters.
+
+KEY: ["Probability is a number between 0 and 1, with 0 for an impossible event and 1 for a sure event.","For equally likely outcomes, P(E) = n(E)/n(S).","The complement rule is P(A′) = 1 − P(A).","The addition theorem is P(A ∪ B) = P(A) + P(B) − P(A ∩ B).","Mutually exclusive events have no common outcome, so their intersection has probability zero.","Exhaustive events together cover the whole sample space.","Mutually exclusive and independent are different ideas and must not be confused.","For selections, fix the sample space size first and then count the favourable outcomes."]
+
+[isc-11-math-q-prob-01] mcq/easy/1m
+Q: For any event A, P(A) + P(A′) equals:
+O: ["1 exactly","0 exactly","2 exactly","P(A) exactly"] key=0
+A: 1 exactly
+E: An event and its complement together cover the whole sample space and do not overlap, so their probabilities add to 1.
+
+[isc-11-math-q-prob-02] mcq/easy/1m
+Q: Two fair dice are thrown. The probability that the sum is 7 is:
+O: ["1/6","1/12","7/36","1/9"] key=0
+A: 1/6
+E: There are 36 equally likely ordered pairs and six of them sum to 7, so the probability is 6/36 = 1/6.
+
+[isc-11-math-q-prob-03] mcq/easy/1m
+Q: For any two events A and B, P(A ∪ B) equals:
+O: ["P(A) + P(B) − P(A ∩ B)","P(A) + P(B)","P(A)P(B)","P(A) + P(B) + P(A ∩ B)"] key=0
+A: P(A) + P(B) − P(A ∩ B)
+E: Adding the two probabilities counts the outcomes in both events twice, so the intersection must be subtracted once.
+
+[isc-11-math-q-prob-04] mcq/medium/1m
+Q: One card is drawn from a standard pack of 52. The probability that it is a king or a heart is:
+O: ["4/13","17/52","1/4","16/52"] key=0
+A: 4/13
+E: There are 4 kings and 13 hearts, and the king of hearts is counted twice, so the count is 4 + 13 − 1 = 16. The probability is 16/52 = 4/13.
+
+[isc-11-math-q-prob-05] mcq/medium/1m
+Q: If P(A) = 0.4, P(B) = 0.3 and A and B are mutually exclusive, then P(A ∪ B) is:
+O: ["0.7","0.12","0.1","1"] key=0
+A: 0.7
+E: Mutually exclusive events have no common outcome, so the probabilities add directly: 0.4 + 0.3 = 0.7.
+
+[isc-11-math-q-prob-06] mcq/medium/1m
+Q: Three fair coins are tossed. The probability of exactly two heads is:
+O: ["3/8","1/2","1/4","2/3"] key=0
+A: 3/8
+E: The sample space has 8 outcomes, and exactly two heads occurs in HHT, HTH and THH, so the probability is 3/8.
+
+[isc-11-math-q-prob-07] fill-blank/easy/1m
+Q: Fill in the blank: for every event E, the value of P(E) lies between ________.
+A: 0 and 1
+E: Probability measures the share of outcomes that favour an event, so it cannot be negative and cannot exceed the whole sample space.
+
+[isc-11-math-q-prob-08] fill-blank/easy/1m
+Q: Fill in the blank: the probability of an impossible event is ________.
+A: 0 (zero)
+E: An impossible event contains no outcomes, so its favourable count is zero and its probability is zero.
+
+[isc-11-math-q-prob-09] fill-blank/medium/1m
+Q: Fill in the blank: two events that cannot occur together are called ________ events.
+A: mutually exclusive
+E: Mutually exclusive events have an empty intersection, so the probability that both occur is zero.
+
+[isc-11-math-q-prob-10] short/easy/2m
+Q: A fair die is thrown once. Find the probability that the result is even or prime.
+A: The even results are {2, 4, 6} and the prime results are {2, 3, 5}. Their union is {2, 3, 4, 5, 6}, which has 5 outcomes, so the probability is 5/6.
+E: The result 2 belongs to both sets and must be counted once. The only result outside the union is 1.
+
+[isc-11-math-q-prob-11] short/medium/2m
+Q: Two fair coins are tossed. Find the probability of at least one head.
+A: The complement of at least one head is no heads, which has probability 1/4. So the required probability is 1 − 1/4 = 3/4.
+E: The complement method is shorter than listing HH, HT and TH. The sample space is {HH, HT, TH, TT}.
+
+[isc-11-math-q-prob-12] short/medium/3m
+Q: One card is drawn from a standard pack of 52. Find the probability that it is red or an ace.
+A: There are 26 red cards and 4 aces, and 2 of the aces are red. The favourable count is 26 + 4 − 2 = 28, so the probability is 28/52 = 7/13.
+E: The two red aces are counted in both groups, so they are subtracted once. Simplifying 28/52 by 4 gives 7/13.
+
+[isc-11-math-q-prob-13] long/hard/4m
+Q: A bag contains 5 red, 3 white and 4 blue balls. Two balls are drawn without replacement. Find the probability that both are of the same colour.
+A: There are 12 balls, so the total number of pairs is 12C2 = 66. Same-colour pairs are 5C2 = 10 red, 3C2 = 3 white and 4C2 = 6 blue, giving 19 favourable pairs. The probability is 19/66.
+E: The three same-colour cases are mutually exclusive, so their counts add. The total uses combinations because the order of the two draws does not matter.
+
+[isc-11-math-q-prob-14] analytical/hard/4m
+Q: If P(A) = 1/3, P(B) = 1/4 and P(A ∩ B) = 1/6, find P(A ∪ B), P(A′ ∩ B′) and P(A ∩ B′).
+A: P(A ∪ B) = 1/3 + 1/4 − 1/6 = 4/12 + 3/12 − 2/12 = 5/12. Then P(A′ ∩ B′) = 1 − P(A ∪ B) = 7/12. Also P(A ∩ B′) = P(A) − P(A ∩ B) = 1/3 − 1/6 = 1/6.
+E: The first result is the addition theorem. The second uses De Morgan's law, and the third removes from A the part that lies in B.

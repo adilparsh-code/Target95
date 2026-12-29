@@ -294,7 +294,7 @@ test("ICSE X Shares and Dividends lesson uses the correct nominal-to-market rati
 test("ICSE X ratio and proportion states absolute temperature for the gas-law example", () => {
   const ratio = readJson("icse/class-10/mathematics/chapters/ratio-and-proportion.json");
   const gas = ratio.learn.flatMap((section) => section.blocks || [])
-    .find((block) => block.text?.includes("For a fixed amount of gas, the pressure varies directly"));
+    .find((block) => (block.items || []).some((item) => item.text?.includes("For a fixed amount of gas, the pressure varies directly")));
   assert.ok(gas, "the gas pressure variation explanation must exist");
   assert.match(gas.text, /absolute temperature \(measured in kelvin\)/i);
   assert.match(gas.text, /fixed amount of gas/i);

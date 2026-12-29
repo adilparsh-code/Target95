@@ -197,7 +197,7 @@ test('the subject page counts agree with the published Geography content', () =>
     return total + countQuestions(chapter);
   }, 0);
   assert.equal(stats.questions, counted);
-  assert.equal(counted, 131);
+  assert.equal(counted, 137);
 });
 
 test('the Geography navigation moves correctly through the sequence', () => {
@@ -271,7 +271,7 @@ test('the Geography question mix is the reviewed mix', () => {
   assert.deepEqual(totals, {
     mcq: 48,
     'fill-blank': 22,
-    short: 34,
+    short: 40,
     long: 15,
     analytical: 12,
   });

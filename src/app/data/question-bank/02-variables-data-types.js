@@ -53,13 +53,8 @@ const chapter2 = {
       chapterId: 2,
       topic: "Data Types",
       question: "Which data type would you use to store a single character in Java?",
-      options: [
-        "A) String",
-        "B) char",
-        "C) varchar",
-        "D) character"
-      ],
-      correctAnswer: "B",
+      options: ["A) String", "B) varchar", "C) character", "D) char"],
+      correctAnswer: "D",
       explanation: "The char data type is used to store a single 16-bit Unicode character. String is for sequences of characters, and varchar is not a Java type.",
       hint: "It starts with 'c' and is a primitive type.",
       estimatedTime: 15,

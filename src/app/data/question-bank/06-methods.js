@@ -33,13 +33,8 @@ const chapter6 = {
       chapterId: 6,
       topic: "Return Types",
       question: "What keyword is used when a method does not return any value?",
-      options: [
-        "A) null",
-        "B) void",
-        "C) empty",
-        "D) none"
-      ],
-      correctAnswer: "B",
+      options: ["A) null", "B) empty", "C) none", "D) void"],
+      correctAnswer: "D",
       explanation: "The 'void' keyword indicates that a method does not return any value. Methods with void cannot use a return statement with a value.",
       hint: "It means 'empty' or 'nothing' in Java.",
       estimatedTime: 10,
@@ -113,13 +108,8 @@ const chapter6 = {
       chapterId: 6,
       topic: "Static Methods",
       question: "Which of the following is true about static methods?",
-      options: [
-        "A) They can access instance variables directly",
-        "B) They belong to the class, not to objects",
-        "C) They must be called using an object",
-        "D) They cannot have parameters"
-      ],
-      correctAnswer: "B",
+      options: ["A) They can access instance variables directly", "B) They must be called using an object", "C) They cannot have parameters", "D) They belong to the class, not to objects"],
+      correctAnswer: "D",
       explanation: "Static methods belong to the class itself, not to instances. They can be called using the class name (e.g., Math.max()) and cannot directly access instance variables.",
       hint: "Do you need an object to call a static method?",
       estimatedTime: 20,

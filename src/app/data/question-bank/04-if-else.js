@@ -33,13 +33,8 @@ const chapter4 = {
       chapterId: 4,
       topic: "if-else",
       question: "What will be the output?\n\nint a = 5, b = 10;\nif (a > b)\n    System.out.println(\"Greater\");\nelse\n    System.out.println(\"Smaller\");",
-      options: [
-        "A) Greater",
-        "B) Smaller",
-        "C) No output",
-        "D) Compilation error"
-      ],
-      correctAnswer: "B",
+      options: ["A) Greater", "B) No output", "C) Compilation error", "D) Smaller"],
+      correctAnswer: "D",
       explanation: "5 > 10 is false, so the if block is skipped and the else block executes, printing 'Smaller'.",
       hint: "Is 5 greater than 10?",
       estimatedTime: 15,
@@ -113,13 +108,8 @@ const chapter4 = {
       chapterId: 4,
       topic: "Switch Case",
       question: "What will be the output?\n\nchar grade = 'B';\nswitch (grade) {\n    case 'A': System.out.print(\"Excellent \");\n    case 'B': System.out.print(\"Good \");\n    case 'C': System.out.print(\"Average \");\n    default: System.out.print(\"Invalid\");\n}",
-      options: [
-        "A) Good",
-        "B) Good Average Invalid",
-        "C) Excellent Good Average Invalid",
-        "D) Good Average"
-      ],
-      correctAnswer: "B",
+      options: ["A) Good", "B) Excellent Good Average Invalid", "C) Good Average", "D) Good Average Invalid"],
+      correctAnswer: "D",
       explanation: "grade = 'B' matches case 'B'. Since there is no break statement, fall-through occurs — all subsequent cases execute. So 'Good Average Invalid' is printed.",
       hint: "What happens when there is no break in a switch case?",
       estimatedTime: 30,
@@ -153,13 +143,8 @@ const chapter4 = {
       chapterId: 4,
       topic: "if-else",
       question: "What is the purpose of the else clause in an if-else statement?",
-      options: [
-        "A) To check another condition",
-        "B) To execute code when the if condition is false",
-        "C) To terminate the program",
-        "D) To repeat a block of code"
-      ],
-      correctAnswer: "B",
+      options: ["A) To check another condition", "B) To terminate the program", "C) To repeat a block of code", "D) To execute code when the if condition is false"],
+      correctAnswer: "D",
       explanation: "The else clause executes a block of code when the if condition evaluates to false. It provides an alternative path of execution.",
       hint: "What happens when the if condition is not true?",
       estimatedTime: 10,

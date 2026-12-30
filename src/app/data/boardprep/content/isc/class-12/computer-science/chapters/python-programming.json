@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-cs-python-programming",
+  "title": "Programming in Python",
+  "kind": "computer-science",
+  "tagline": "Python recapitulation, string methods, lists and tuples with programs",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Python is a trademark of the Python Software Foundation. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material.",
+    "boardprep": "Original Target95 study material for ISC Class XII Computer Science (868), 2028 syllabus Section C: Programming in Python (recapitulation, strings, lists, tuples). Python 3.13 or later is specified by the syllabus."
+  },
+  "overview": {
+    "intro": "Python is a simple, high-level language used in Class XII from 2028 along with Java. This chapter revises basic Python and then covers strings, lists and tuples with their built-in methods and common programs. Sections of code are short and original; all outputs are checked by reasoning.",
+    "facts": [
+      { "label": "Syllabus", "value": "Section C: Programming in Python — recapitulation, Strings, Lists and Tuples with built-in methods" },
+      { "label": "String nature", "value": "Immutable sequence of characters; indexing and slicing work, but characters cannot be changed in place" },
+      { "label": "List nature", "value": "Mutable ordered sequence in square brackets; items can be changed, added or removed" },
+      { "label": "Tuple nature", "value": "Immutable ordered sequence in parentheses; cannot be changed after creation" },
+      { "label": "String methods", "value": "upper, lower, strip, split, join, find, replace, count, startswith, endswith" },
+      { "label": "List methods", "value": "append, insert, extend, remove, pop, sort, reverse, index, count" },
+      { "label": "Tuple methods", "value": "count and index; indexing and slicing work; unpacking is common" }
+    ]
+  },
+  "learningOutcomes": [
+    "Revise Python variables, input, conditionals, loops and functions.",
+    "Use common string methods and slicing correctly.",
+    "Use list methods to modify lists and write simple list programs.",
+    "Explain the difference between lists and tuples and use tuple unpacking."
+  ],
+  "learn": [
+    {
+      "id": "python-strings-lists-tuples",
+      "title": "Strings, lists and tuples",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Python uses indentation for blocks and needs no variable type declaration. A string is written in single or double quotes: s = \"Hello\". Indexing starts at 0, so s[0] is 'H' and s[-1] is 'o'. Slicing s[start:stop:step] includes start and excludes stop; \"Hello\"[1:4] gives 'ell', and \"Hello\"[::-1] reverses the string. Strings are immutable: s[0] = 'h' causes an error. Common methods: upper() and lower() change case; strip() removes outside spaces; split() breaks a string into a list of words; join() joins a list into a string; find() returns the first index or -1; replace() returns a changed copy; and count() counts occurrences."
+        },
+        {
+          "type": "paragraph",
+          "text": "A list is a mutable sequence in square brackets: marks = [78, 92, 65]. Lists can hold items of different types and can grow or shrink. marks[0] is 78; marks[1:3] gives [92, 65]; marks[-1] is the last item. append(x) adds at the end, insert(i, x) inserts at index i, extend(other) adds items from another list, remove(x) removes the first x, pop() removes and returns the last item, sort() arranges in ascending order, reverse() reverses the order, index(x) gives the first position and count(x) counts occurrences. Loops often traverse a list: for m in marks: print(m)."
+        },
+        {
+          "type": "paragraph",
+          "text": "A tuple is an immutable sequence in parentheses: t = (10, 20, 30). Like strings, it supports indexing and slicing, but items cannot be changed after creation. The methods count() and index() work on tuples. Tuple unpacking assigns items to variables: a, b, c = t gives a = 10, b = 20, c = 30. A one-item tuple needs a comma, as in (5,). Tuples are useful for fixed records and as values that should not be changed. The main difference is mutability: lists can be changed, tuples cannot. Lists use more memory for flexibility; tuples are lighter and safer for constant data."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "\"  Data Science  \".strip().upper()", "note": "strip() removes outside spaces, giving \"Data Science\"; upper() gives \"DATA SCIENCE\"." },
+            { "text": "\"a,b,c\".split(\",\")", "note": "Returns the list ['a', 'b', 'c']; \"-\".join(['a', 'b', 'c']) returns \"a-b-c\"." },
+            { "text": "nums = [3, 1, 2]; nums.append(4); nums.sort()", "note": "After both calls, nums is [1, 2, 3, 4]." }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "List versus tuple",
+          "columns": ["Point", "List", "Tuple"],
+          "rows": [
+            ["Brackets", "Square brackets [ ]", "Parentheses ( )"],
+            ["Mutability", "Mutable: can change, add, remove", "Immutable: cannot change after creation"],
+            ["Methods", "append, insert, remove, pop, sort, reverse", "count, index"],
+            ["Use", "Collection that changes", "Fixed record or constant collection"]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Python uses indentation to mark blocks and needs no explicit type declaration.",
+    "Strings are immutable; indexing starts at 0 and negative indices count from the end.",
+    "Slicing s[a:b] includes a and excludes b.",
+    "split() breaks a string into a list; join() combines a list into a string.",
+    "Lists are mutable and support append, insert, extend, remove, pop, sort and reverse.",
+    "Tuples are immutable and support count and index along with indexing and slicing.",
+    "Tuple unpacking assigns each item to a variable.",
+    "Lists can be changed; tuples are fixed and safer for constant records."
+  ],
+  "examFocus": [
+    "Output of string slicing and method chains.",
+    "Output of list method calls.",
+    "Difference between lists and tuples and their methods.",
+    "Short Python programs on strings, lists and tuples.",
+    "Identifying errors from immutability."
+  ],
+  "vocabulary": [
+    { "word": "String", "meaning": "An immutable sequence of characters." },
+    { "word": "List", "meaning": "A mutable ordered sequence of items written in square brackets." },
+    { "word": "Tuple", "meaning": "An immutable ordered sequence written in parentheses." },
+    { "word": "Slicing", "meaning": "Extracting a part of a string or sequence using start, stop and step." },
+    { "word": "Immutability", "meaning": "The property that items cannot be changed after creation." },
+    { "word": "Unpacking", "meaning": "Assigning the items of a tuple or list to several variables at once." },
+    { "word": "append()", "meaning": "A list method that adds one item at the end." },
+    { "word": "join()", "meaning": "A string method that joins a sequence of strings with the given separator." }
+  ],
+  "questions": [
+    { "id": "isc-12-cs-q-py-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What does \"Hello\"[1:4] return in Python?", "options": ["\"Hell\"", "\"ell\"", "\"ello\"", "\"Hel\""], "correctIndex": 1, "answer": "\"ell\"", "explanation": "Indices are H=0, e=1, l=2, l=3, o=4. Slicing [1:4] includes 1, 2 and 3 and excludes 4, giving \"ell\".", "commonMistake": "Including index 4 and answering \"ello\"." },
+    { "id": "isc-12-cs-q-py-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which brackets are used to create a tuple?", "options": ["Square brackets [ ]", "Curly braces { }", "Parentheses ( )", "Angle brackets < >"], "correctIndex": 2, "answer": "Parentheses ( )", "explanation": "A tuple is written in parentheses, such as (10, 20, 30). Square brackets create a list and curly braces create a set or dictionary.", "commonMistake": "Choosing square brackets; those make a list." },
+    { "id": "isc-12-cs-q-py-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the output of nums = [3, 1, 2]; nums.append(4); nums.sort(); print(nums)?", "options": ["[1, 2, 3, 4]", "[4, 3, 2, 1]", "[3, 1, 2, 4]", "[1, 2, 4]"], "correctIndex": 0, "answer": "[1, 2, 3, 4]", "explanation": "append(4) makes the list [3, 1, 2, 4]; sort() arranges it in ascending order as [1, 2, 3, 4].", "commonMistake": "Forgetting that sort() changes the list in place and returns None." },
+    { "id": "isc-12-cs-q-py-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What does \"a,b,c\".split(\",\") return?", "options": ["[\"a\", \"b\", \"c\"]", "\"a b c\"", "(\"a\", \"b\", \"c\")", "[\"a,b,c\"]"], "correctIndex": 0, "answer": "[\"a\", \"b\", \"c\"]", "explanation": "split(\",\") breaks the string at each comma and returns a list of the parts: ['a', 'b', 'c'].", "commonMistake": "Expecting a tuple; split returns a list." },
+    { "id": "isc-12-cs-q-py-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What happens when you run t = (5, 10, 15); t[1] = 20?", "options": ["t becomes (5, 20, 15)", "t becomes (20, 10, 15)", "A TypeError occurs because tuples are immutable", "Nothing changes silently"], "correctIndex": 2, "answer": "A TypeError occurs because tuples are immutable", "explanation": "Tuples cannot be modified after creation, so assigning to t[1] raises a TypeError.", "commonMistake": "Treating tuples like lists and expecting the item to change." },
+    { "id": "isc-12-cs-q-py-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "What is the output of print(\"Python\"[::-1])?", "options": ["\"Python\"", "\"nohtyP\"", "\"nohtyP\" with an error", "\"P\""], "correctIndex": 1, "answer": "\"nohtyP\"", "explanation": "The slice [::-1] starts at the end and steps backward by 1, reversing the string to \"nohtyP\".", "commonMistake": "Thinking negative step is invalid; [::-1] is a standard reversal." },
+    { "id": "isc-12-cs-q-py-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the list method ________ adds one item at the end of a list.", "answer": "append()", "explanation": "append(x) adds the item x at the end of the list. extend() adds all items of another list.", "commonMistake": "Writing 'add()'; Python lists use append()." },
+    { "id": "isc-12-cs-q-py-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the string method ________ removes leading and trailing spaces.", "answer": "strip()", "explanation": "strip() returns a copy of the string with spaces (or given characters) removed from both ends; spaces inside the string are kept.", "commonMistake": "Writing 'trim()'; trim is Java's method name, while Python uses strip()." },
+    { "id": "isc-12-cs-q-py-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write a Python program to count vowels in a given string.", "answer": "s = \"Education\" count = 0 for ch in s.lower(): if ch in \"aeiou\": count += 1 print(\"Vowels:\", count) The loop checks each character of the lowercased string. If the character is in the string \"aeiou\", the count increases by 1. For \"Education\", the vowels are E, u, a, i, o, so the output is Vowels: 5.", "explanation": "Show a loop, membership test, lowercasing and final print.", "commonMistake": "Counting only lowercase vowels without converting the string to lowercase first." },
+    { "id": "isc-12-cs-q-py-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Differentiate between a list and a tuple in Python.", "answer": "A list is written in square brackets and is mutable: items can be changed, added or removed using methods like append, insert and remove. A tuple is written in parentheses and is immutable: after creation its items cannot be changed, and only count and index methods are available. Both are ordered sequences that support indexing and slicing, and both can hold items of different types. Lists are used when the collection must change; tuples are used for fixed records or constant data and are lighter.", "explanation": "Compare syntax, mutability, methods and typical use.", "commonMistake": "Saying tuples cannot be indexed; tuples do support indexing, they just cannot be changed." },
+    { "id": "isc-12-cs-q-py-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain any six list methods with examples.", "answer": "Lists are mutable, so methods can change them in place. append(x) adds x at the end: [1, 2].append(3) gives [1, 2, 3]. insert(i, x) inserts x at index i: [1, 3].insert(1, 2) gives [1, 2, 3]. extend(other) adds all items of another list: [1].extend([2, 3]) gives [1, 2, 3]. remove(x) removes the first occurrence of x: [1, 2, 1].remove(1) gives [2, 1]. pop() removes and returns the last item: for [4, 5], pop() returns 5 and leaves [4]. sort() arranges the list in ascending order: [3, 1, 2].sort() gives [1, 2, 3]. reverse() reverses the order: [1, 2].reverse() gives [2, 1]. index(x) returns the first position of x and count(x) counts how many times x appears. Most of these methods return None and change the list itself.", "explanation": "Name six methods, show their effect and mention in-place change.", "commonMistake": "Writing nums = nums.append(4); append returns None, so this overwrites the list." },
+    { "id": "isc-12-cs-q-py-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "A student creates marks = [85, 72, 90, 60] and wants to find the highest, lowest and average marks. Write the Python code and explain how it works.", "answer": "marks = [85, 72, 90, 60] highest = max(marks) lowest = min(marks) average = sum(marks) / len(marks) print(\"Highest:\", highest) print(\"Lowest:\", lowest) print(\"Average:\", average) max(marks) returns the largest item, 90; min(marks) returns the smallest item, 60. sum(marks) adds all values (85 + 72 + 90 + 60 = 307) and len(marks) gives 4, so average is 307 / 4 = 76.75. These built-in functions work on any list of numbers. The same results can be found with a loop and counters if built-ins are not allowed, and the program should check that the list is not empty before dividing.", "explanation": "Use max, min, sum and len, show the outputs and mention the empty-list check.", "commonMistake": "Dividing by the number of items wrongly or using integer division // and losing the decimal." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ISC Class XII Computer Science syllabus (Section C: Programming in Python); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

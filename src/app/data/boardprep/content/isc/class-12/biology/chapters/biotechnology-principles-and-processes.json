@@ -1,0 +1,493 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-bio-biotechnology-principles-and-processes",
+  "title": "Biotechnology: Principles and Processes",
+  "kind": "biology",
+  "tagline": "Genetic engineering: cutting and joining DNA, cloning vectors, transfer to hosts, PCR, bioreactors and downstream processing",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the CISCE ISC Class XII Biology syllabus (Unit 4 — Biotechnology and its Applications, examination year 2028). The coverage follows the official CISCE 2028 syllabus document, read on 21 December 2026. All explanations, examples, questions and answers were written for this chapter. No textbook, guidebook or previous year question was copied."
+  },
+  "overview": {
+    "intro": "Biotechnology uses living organisms or their parts to make useful products. The main tool is genetic engineering or recombinant DNA (rDNA) technology: a desired gene is cut out, joined to a carrier DNA called a vector, and placed in a host cell that multiplies it and makes its protein. This chapter explains the tools and the steps: restriction enzymes and ligase, vectors and hosts, isolation and cutting of DNA, PCR, selection of recombinants, bioreactors and downstream processing.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Unit 4 — Biotechnology and its Applications (i) Biotechnology: Principles and Processes"
+      },
+      {
+        "label": "Restriction enzymes",
+        "value": "EcoRI (from E. coli RY13) and HindII (from Haemophilus influenzae Rd) cut DNA at specific palindromic sequences"
+      },
+      {
+        "label": "PCR",
+        "value": "Denaturation, annealing and extension; uses thermostable Taq polymerase from Thermus aquaticus"
+      },
+      {
+        "label": "pBR322",
+        "value": "Cloning vector with origin of replication (ori), ampicillin resistance (ampR) and tetracycline resistance (tetR) genes"
+      },
+      {
+        "label": "Bioreactors",
+        "value": "Stirred tank and sparged tank bioreactors; downstream processing follows"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Define biotechnology and genetic engineering and state their principles.",
+    "Explain the role, naming and action of restriction enzymes and ligase.",
+    "Describe the features and examples of cloning vectors and methods of transfer of rDNA into hosts.",
+    "Describe isolation of DNA, electrophoresis, PCR and selection of recombinants.",
+    "Explain bioreactors and downstream processing."
+  ],
+  "learn": [
+    {
+      "id": "tools-of-genetic-engineering",
+      "title": "Principles and tools: restriction enzymes, ligase and vectors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Biotechnology is the use of living organisms or their components to make useful products for people. It rests on two core techniques: genetic engineering, which changes the genetic material of a host to introduce a desired character, and growing microbes in a sterile, controlled environment so that only the desired microbe grows. Genetic engineering, or recombinant DNA technology, involves three basic steps: identifying and isolating a DNA fragment with the desired gene, introducing it into a host, and maintaining the recombinant host so that the gene is multiplied and expressed."
+        },
+        {
+          "type": "paragraph",
+          "text": "The main tools are restriction enzymes, ligase, vectors and the host cell. Restriction enzymes are called molecular scissors because they cut DNA at specific points. Each enzyme recognises a short specific base sequence, usually a palindrome, and cuts the two strands at staggered positions so that short single-stranded ends called sticky ends are left. Sticky ends of the cut DNA can pair with complementary sticky ends of another DNA cut with the same enzyme. Restriction enzymes are named in a standard way: the first letter is the genus, the next two letters are the species, the next letter is the strain, and a Roman number shows the order of discovery. EcoRI, for example, comes from E. coli RY13, and HindII comes from Haemophilus influenzae Rd. Restriction enzymes protect the bacterial cell by cutting the DNA of invading viruses."
+        },
+        {
+          "type": "paragraph",
+          "text": "DNA ligase is the molecular glue. It joins the sticky ends of the desired gene and the vector by forming phosphodiester bonds. A cloning vector is a DNA molecule that carries a foreign gene into a host cell and multiplies there. A good cloning vector should have an origin of replication (ori) so that it can multiply in the host, selectable markers such as antibiotic resistance genes to pick out transformed cells, unique recognition sites for restriction enzymes, and, for cloning into plants or animals, suitable control sequences. Common vectors are plasmids such as pBR322, bacteriophages, cosmids, bacterial artificial chromosomes (BACs) and yeast artificial chromosomes (YACs). Agrobacterium tumefaciens has a Ti plasmid that naturally transfers DNA into plant cells, and retroviruses are used as vectors for animal cells. pBR322 has an ori, ampR (ampicillin resistance) and tetR (tetracycline resistance) genes and several unique restriction sites."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Biotechnology has two core techniques: genetic engineering and sterile microbial growth in large amounts.",
+            "Restriction enzymes cut DNA at specific palindromic sequences and produce sticky ends.",
+            "EcoRI cuts at GAATTC (between G and A); HindII cuts at GTYRAC, where Y is a pyrimidine and R is a purine.",
+            "Naming: EcoRI = E. coli RY13, first enzyme; HindII = Haemophilus influenzae Rd, second enzyme.",
+            "DNA ligase joins DNA fragments by forming phosphodiester bonds.",
+            "A good vector has ori, selectable markers, unique restriction sites and suitable control sequences.",
+            "pBR322 has ori, ampR and tetR genes.",
+            "Examples of vectors: pBR322, bacteriophages, cosmids, BAC, YAC, Agrobacterium Ti plasmid and retroviruses."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Tools of recombinant DNA technology",
+          "columns": [
+            "Tool",
+            "Function"
+          ],
+          "rows": [
+            [
+              "Restriction enzyme",
+              "Cuts DNA at a specific palindrome, producing sticky ends"
+            ],
+            [
+              "DNA ligase",
+              "Joins the desired gene to the vector"
+            ],
+            [
+              "Vector",
+              "Carries foreign DNA into the host and multiplies it"
+            ],
+            [
+              "Host cell",
+              "Takes up the recombinant DNA and expresses the gene"
+            ],
+            [
+              "Competent cells",
+              "Host cells treated (for example with CaCl2) so that they can take up DNA"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steps-of-rdna-technology",
+      "title": "Isolation of DNA, electrophoresis, PCR, ligation and transfer into host",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The first step is isolation of genomic DNA. Cells are broken open using enzymes: lysozyme for bacteria, cellulase for plant cells and chitinase for fungal cells. RNA is removed by ribonuclease and proteins by protease. The DNA is then precipitated with chilled ethanol and appears as fine threads. To get the desired gene, the DNA is cut with a restriction enzyme. The fragments are separated by gel electrophoresis on an agarose gel. DNA is negatively charged, so it moves towards the positive electrode; smaller fragments move faster. After staining with ethidium bromide and viewing under ultraviolet light, the DNA bands appear as bright orange bands. The band of the desired size is cut out and the DNA is extracted from the gel. This is called elution."
+        },
+        {
+          "type": "paragraph",
+          "text": "The desired gene is amplified using the polymerase chain reaction (PCR). A PCR mixture contains the template DNA, two primers that pair with the ends of the target region, free nucleotides (dNTPs) and a thermostable DNA polymerase called Taq polymerase, which is obtained from the bacterium Thermus aquaticus. The reaction has three repeated steps: denaturation at about 94 degrees Celsius separates the DNA strands; annealing at about 50 to 55 degrees Celsius allows the primers to bind; and extension at about 72 degrees Celsius lets Taq polymerase copy the DNA. Each cycle doubles the number of copies, so about 30 cycles make over a billion copies. PCR is used in gene cloning, DNA fingerprinting and diagnosis of diseases."
+        },
+        {
+          "type": "paragraph",
+          "text": "The amplified gene is joined to a vector using DNA ligase, forming recombinant DNA. The next step is transfer of this rDNA into a competent host. Bacterial cells can be made competent by treating them with calcium chloride, which makes their walls porous; the cells take up DNA from the surrounding medium. The mixture is kept on ice, then given a short heat shock at about 42 degrees Celsius, and the cells take up the rDNA. Other methods of transfer are microinjection for animal cells and the gene gun (biolistics), which shoots DNA-coated metal particles into plant cells. Agrobacterium can transfer its Ti plasmid into plant cells naturally."
+        },
+        {
+          "type": "paragraph",
+          "text": "Not every cell takes up the rDNA, so recombinants have to be selected. One method uses antibiotic resistance markers: if the vector has an ampR gene and the insert is placed inside the tetR gene (insertional inactivation), recombinant cells become ampicillin resistant but tetracycline sensitive. They grow on ampicillin but not on tetracycline. In blue-white selection, the vector carries the lacZ gene that makes beta-galactosidase. When an insert is placed inside lacZ, the gene is inactivated; chromogenic substrate gives blue colonies when lacZ is intact (non-recombinant) and white colonies when it is disrupted (recombinant). After selection, the recombinant cells are grown in a bioreactor for mass production. A bioreactor provides optimal temperature, pH and oxygen; stirred tank bioreactors have a mixer, while sparged tank bioreactors blow air through the culture. After growth, the product is extracted and purified. Downstream processing includes separation, purification, formulation with preservatives and quality control, and is followed by clinical trials for medicines."
+        },
+        {
+          "type": "table",
+          "caption": "Steps in rDNA technology",
+          "columns": [
+            "Step",
+            "What happens"
+          ],
+          "rows": [
+            [
+              "Isolation of DNA",
+              "Cell lysis with enzymes; RNA and protein removed; DNA precipitated with ethanol"
+            ],
+            [
+              "Cutting",
+              "Restriction enzyme cuts DNA and vector at specific sites to give sticky ends"
+            ],
+            [
+              "Separation",
+              "Gel electrophoresis separates fragments by size"
+            ],
+            [
+              "Amplification",
+              "PCR copies the desired gene using Taq polymerase"
+            ],
+            [
+              "Ligation",
+              "DNA ligase joins the gene to the vector"
+            ],
+            [
+              "Transfer",
+              "Heat shock with CaCl2, microinjection or gene gun transfers rDNA into the host"
+            ],
+            [
+              "Selection",
+              "Antibiotic resistance, insertional inactivation or blue-white selection picks recombinants"
+            ],
+            [
+              "Mass culture and processing",
+              "Bioreactor produces large amounts; downstream processing purifies the product"
+            ]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Cell lysis enzymes: lysozyme for bacteria, cellulase for plants, chitinase for fungi.",
+            "DNA moves towards the positive electrode in electrophoresis because DNA is negatively charged.",
+            "Ethidium bromide staining and UV light show DNA bands; elution extracts DNA from the gel.",
+            "PCR steps: denaturation (94 degrees C), annealing (50-55 degrees C), extension (72 degrees C).",
+            "Taq polymerase is heat-stable because it comes from Thermus aquaticus.",
+            "Competent bacterial cells are prepared with CaCl2 and take up DNA after a heat shock.",
+            "Blue-white selection: blue colonies have an intact lacZ gene; white colonies have an insert inside lacZ.",
+            "Bioreactors include stirred tank and sparged tank types; downstream processing includes purification and quality control."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exam-technique-biotechnology",
+      "title": "How to write answers in the exam",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Step 1: for restriction enzyme questions, give the full name (restriction endonuclease), the source organism for EcoRI and HindII, the recognition sequence and the result (sticky ends).",
+            "Step 2: for vector questions, list the features of a good vector, then give examples. For pBR322, name the ori, ampR and tetR regions and mention unique restriction sites.",
+            "Step 3: for the steps of rDNA technology, write them in order with the tool used at each step: isolation, cutting, electrophoresis, amplification, ligation, transfer, selection, culture and downstream processing.",
+            "Step 4: for PCR, name and explain each of the three steps with temperatures and mention Taq polymerase from Thermus aquaticus. Mention its uses too.",
+            "Step 5: for selection of recombinants, explain insertional inactivation with an example: insert in tetR makes the cell tetracycline sensitive; insert in lacZ gives white colonies.",
+            "Step 6: for bioreactor and downstream processing, describe the bioreactor's job (temperature, pH, oxygen, mixing) and then the steps after culture: separation, purification, formulation and quality control."
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Common error 1: saying restriction enzymes cut at random points. They cut only at specific recognition sequences.",
+            "Common error 2: calling DNA ligase a restriction enzyme. Ligase joins DNA; restriction enzymes cut it.",
+            "Common error 3: saying PCR uses ordinary DNA polymerase. PCR needs Taq polymerase, which survives the high temperature of denaturation."
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: pBR322 vector",
+      "description": "A circular plasmid showing the origin of replication (ori), ampicillin resistance gene (ampR), tetracycline resistance gene (tetR), rop gene and restriction sites such as EcoRI, BamHI, SalI and PstI.",
+      "labels": [
+        "ori",
+        "ampR",
+        "tetR",
+        "EcoRI site",
+        "BamHI site",
+        "SalI site",
+        "PstI site"
+      ]
+    },
+    {
+      "caption": "Figure: Formation of recombinant DNA",
+      "description": "A restriction enzyme cuts the vector and the DNA containing the desired gene, producing sticky ends. DNA ligase joins the gene into the vector to form recombinant DNA.",
+      "labels": [
+        "desired gene",
+        "vector",
+        "restriction enzyme",
+        "sticky ends",
+        "DNA ligase",
+        "recombinant DNA"
+      ]
+    },
+    {
+      "caption": "Figure: Gel electrophoresis",
+      "description": "DNA fragments placed in wells at the negative end move towards the positive electrode through an agarose gel. Smaller fragments move farther; bands appear after staining under UV light.",
+      "labels": [
+        "wells",
+        "negative electrode",
+        "positive electrode",
+        "agarose gel",
+        "smaller fragment moves farther",
+        "DNA bands"
+      ]
+    },
+    {
+      "caption": "Figure: PCR cycle",
+      "description": "Each cycle has denaturation at 94 degrees C, annealing of primers at 50-55 degrees C and extension at 72 degrees C with Taq polymerase. Copies double every cycle.",
+      "labels": [
+        "denaturation 94 C",
+        "annealing 50-55 C",
+        "extension 72 C",
+        "Taq polymerase",
+        "primers"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Biotechnology uses living organisms or their parts to make useful products; genetic engineering and sterile culture are its two core techniques.",
+    "Restriction enzymes cut DNA at specific palindromic sequences, leaving sticky ends; EcoRI and HindII are examples.",
+    "EcoRI comes from E. coli RY13 and HindII from Haemophilus influenzae Rd.",
+    "DNA ligase joins DNA fragments; DNA polymerase synthesises DNA; both are different enzymes.",
+    "A good cloning vector has ori, selectable markers, unique restriction sites and suitable control sequences.",
+    "pBR322 has ori, ampR and tetR genes; Agrobacterium Ti plasmid and retroviruses are natural vectors.",
+    "Isolation of DNA uses lysozyme, cellulase or chitinase, RNase, protease and chilled ethanol.",
+    "Gel electrophoresis separates DNA fragments towards the positive electrode; ethidium bromide and UV light show the bands.",
+    "PCR has denaturation, annealing and extension steps and uses Taq polymerase from Thermus aquaticus.",
+    "Competent cells are made with CaCl2 and take up DNA after heat shock; microinjection and gene gun are other methods.",
+    "Recombinants are selected by antibiotic resistance, insertional inactivation or blue-white selection.",
+    "Bioreactors provide controlled conditions; downstream processing includes separation, purification, formulation and quality control."
+  ],
+  "examFocus": [
+    "Restriction enzymes with source, naming, recognition sequence and sticky ends.",
+    "Features of cloning vectors and details of pBR322.",
+    "Steps of rDNA technology in the correct order.",
+    "Gel electrophoresis and PCR with steps and temperatures.",
+    "Insertional inactivation and blue-white selection.",
+    "Bioreactors and downstream processing."
+  ],
+  "vocabulary": [
+    {
+      "word": "Genetic engineering",
+      "meaning": "Changing the genetic material of an organism by introducing a desired gene, also called rDNA technology."
+    },
+    {
+      "word": "Restriction endonuclease",
+      "meaning": "An enzyme that cuts DNA at a specific recognition sequence, producing sticky ends."
+    },
+    {
+      "word": "Sticky ends",
+      "meaning": "Short single-stranded overhangs produced by staggered cuts of DNA; they pair with complementary ends."
+    },
+    {
+      "word": "Cloning vector",
+      "meaning": "A DNA molecule that carries foreign DNA into a host cell and multiplies there."
+    },
+    {
+      "word": "Origin of replication",
+      "meaning": "A sequence on a vector where DNA replication starts, allowing it to multiply in the host."
+    },
+    {
+      "word": "Competent cell",
+      "meaning": "A host cell made able to take up DNA from its surroundings, for example by CaCl2 treatment."
+    },
+    {
+      "word": "Electrophoresis",
+      "meaning": "A technique that separates charged molecules such as DNA fragments by size in an electric field."
+    },
+    {
+      "word": "PCR",
+      "meaning": "Polymerase chain reaction: repeated cycles of denaturation, annealing and extension that amplify DNA."
+    },
+    {
+      "word": "Insertional inactivation",
+      "meaning": "Loss of a marker gene's function when foreign DNA is inserted into it, used to select recombinants."
+    },
+    {
+      "word": "Downstream processing",
+      "meaning": "The steps after culture: separation, purification, formulation and quality control of the product."
+    }
+  ],
+  "questions": [
+    {
+      "id": "isc-12-bio-bpp-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The enzyme used to join DNA fragments in recombinant DNA technology is:",
+      "options": [
+        "Restriction endonuclease",
+        "DNA ligase",
+        "Taq polymerase",
+        "Lysozyme"
+      ],
+      "correctIndex": 1,
+      "answer": "DNA ligase",
+      "explanation": "DNA ligase joins the sticky ends of DNA fragments by forming phosphodiester bonds. Restriction enzymes cut DNA, and Taq polymerase synthesises DNA in PCR.",
+      "commonMistake": "Choosing DNA polymerase because both enzymes work on DNA. Only ligase joins two separate fragments."
+    },
+    {
+      "id": "isc-12-bio-bpp-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "EcoRI is obtained from:",
+      "options": [
+        "Escherichia coli RY13",
+        "Haemophilus influenzae Rd",
+        "Thermus aquaticus",
+        "Agrobacterium tumefaciens"
+      ],
+      "correctIndex": 0,
+      "answer": "Escherichia coli RY13",
+      "explanation": "EcoRI is named from Escherichia coli RY13; EcoR comes from the genus, species and strain and I shows it was the first enzyme isolated from that strain.",
+      "commonMistake": "Choosing Haemophilus influenzae Rd, which is the source of HindII."
+    },
+    {
+      "id": "isc-12-bio-bpp-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "In PCR, the step of annealing takes place at about:",
+      "options": [
+        "94 degrees Celsius",
+        "72 degrees Celsius",
+        "50 to 55 degrees Celsius",
+        "37 degrees Celsius"
+      ],
+      "correctIndex": 2,
+      "answer": "50 to 55 degrees Celsius",
+      "explanation": "Denaturation happens at about 94 degrees Celsius, annealing of primers at about 50 to 55 degrees Celsius and extension by Taq polymerase at about 72 degrees Celsius.",
+      "commonMistake": "Mixing up the temperatures of the three PCR steps."
+    },
+    {
+      "id": "isc-12-bio-bpp-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "In blue-white selection, white colonies contain:",
+      "options": [
+        "No plasmid at all",
+        "Plasmid with intact lacZ gene",
+        "Plasmid with an insert inside lacZ gene",
+        "Only chromosomal DNA"
+      ],
+      "correctIndex": 2,
+      "answer": "Plasmid with an insert inside lacZ gene",
+      "explanation": "When the foreign DNA is inserted inside the lacZ gene, the gene is inactivated and beta-galactosidase is not made. The colony stays white, so white colonies are recombinants; blue colonies have an intact lacZ gene.",
+      "commonMistake": "Choosing blue colonies as recombinants. Blue means lacZ is working and there is no insert in that gene."
+    },
+    {
+      "id": "isc-12-bio-bpp-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which of these is NOT a required feature of a good cloning vector?",
+      "options": [
+        "Origin of replication",
+        "Selectable marker",
+        "Unique restriction sites",
+        "A large number of genes for antibiotic resistance to all bacteria"
+      ],
+      "correctIndex": 3,
+      "answer": "A large number of genes for antibiotic resistance to all bacteria",
+      "explanation": "A good vector needs an ori, selectable markers, unique restriction sites and suitable control sequences. It does not need resistance to all antibiotics; only one or two useful markers are used.",
+      "commonMistake": "Marking selectable marker as unnecessary. Without a marker it is hard to pick transformed cells."
+    },
+    {
+      "id": "isc-12-bio-bpp-q06",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the thermostable DNA polymerase used in PCR is called ________, and it comes from the bacterium Thermus aquaticus.",
+      "answer": "Taq polymerase",
+      "explanation": "Taq polymerase is not denatured by the high temperature (about 94 degrees Celsius) used to separate the DNA strands in PCR.",
+      "commonMistake": "Writing 'DNA polymerase' only. The expected name is Taq polymerase."
+    },
+    {
+      "id": "isc-12-bio-bpp-q07",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the plasmid pBR322 has two antibiotic resistance genes, ampR for ampicillin and ________ for tetracycline.",
+      "answer": "tetR",
+      "explanation": "The pBR322 vector carries ampR and tetR genes used as selectable markers, plus an ori and unique restriction sites.",
+      "commonMistake": "Writing 'kanR' or another marker. pBR322 has ampR and tetR."
+    },
+    {
+      "id": "isc-12-bio-bpp-q08",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "What are sticky ends? Why are they useful in genetic engineering?",
+      "answer": "Sticky ends are short single-stranded overhangs at the ends of DNA fragments produced when a restriction enzyme cuts DNA at staggered positions. They are useful because sticky ends from one DNA fragment can pair with complementary sticky ends of another DNA cut with the same enzyme. This lets the desired gene join the vector by base pairing, and DNA ligase then seals the joint.",
+      "explanation": "The single-stranded tails act like matching hooks that hold the two DNA molecules together while ligase joins them.",
+      "commonMistake": "Calling sticky ends double-stranded. They are single-stranded overhangs."
+    },
+    {
+      "id": "isc-12-bio-bpp-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Describe three steps of the polymerase chain reaction and state one use of PCR.",
+      "answer": "PCR has three repeated steps. Denaturation: heating to about 94 degrees Celsius separates the double-stranded DNA into two single strands. Annealing: cooling to about 50 to 55 degrees Celsius allows two short primers to pair with the complementary sequences at the ends of the target region. Extension: heating to about 72 degrees Celsius allows Taq polymerase to add free nucleotides and copy each template strand. Each cycle doubles the number of copies of the target DNA. One use: amplifying a desired gene for cloning (PCR is also used in DNA fingerprinting and diagnosing diseases).",
+      "explanation": "The three steps follow the changing temperature, and Taq polymerase survives the high denaturation temperature so it does not need to be replaced each cycle.",
+      "commonMistake": "Forgetting that PCR needs primers and free nucleotides in the mixture."
+    },
+    {
+      "id": "isc-12-bio-bpp-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "How are competent host cells made, and how is recombinant DNA introduced into them?",
+      "answer": "Bacterial host cells are treated with a divalent cation such as calcium chloride, which makes their cell walls porous so they can take up DNA from the surrounding medium. Such cells are called competent cells. The recombinant DNA is added to the competent cells, the mixture is kept on ice, then given a short heat shock at about 42 degrees Celsius and returned to ice. The cells take up the recombinant DNA. For animal cells, microinjection injects DNA directly into the nucleus, and for plant cells the gene gun shoots DNA-coated metal particles into cells.",
+      "explanation": "The CaCl2 treatment and heat shock make the bacterial wall temporarily permeable to DNA; other methods use direct injection or a gene gun.",
+      "commonMistake": "Writing that the cells take up DNA without any treatment. Competence has to be created by CaCl2 or another method."
+    },
+    {
+      "id": "isc-12-bio-bpp-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "List the steps of recombinant DNA technology in order and explain the role of restriction enzymes, ligase and the host cell in the process.",
+      "answer": "Steps: (1) isolation of genomic DNA by lysing cells with enzymes and precipitating DNA with chilled ethanol; (2) cutting the DNA with a restriction enzyme to obtain the desired gene and cutting the vector with the same enzyme; (3) separating fragments by gel electrophoresis and eluting the desired band; (4) amplifying the gene by PCR if needed; (5) joining the gene with the vector using DNA ligase to form recombinant DNA; (6) transferring the rDNA into a competent host by heat shock, microinjection or gene gun; (7) selecting recombinant cells using antibiotic resistance, insertional inactivation or blue-white selection; (8) culturing the cells in a bioreactor and purifying the product by downstream processing. Restriction enzymes cut DNA at specific sites and create sticky ends. DNA ligase joins the gene and vector by phosphodiester bonds. The host cell provides the machinery (enzymes, ribosomes, energy) to multiply the rDNA and express the gene into protein.",
+      "explanation": "Each tool has a specific job: cut, join and host. The order of steps is important because cutting must come before ligation, and ligation before transfer.",
+      "commonMistake": "Putting selection before transfer or ligation before cutting. Follow the order from DNA isolation to downstream processing."
+    },
+    {
+      "id": "isc-12-bio-bpp-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A scientist uses the same restriction enzyme to cut a gene of interest and a plasmid vector and then ligates them. Only some host cells take up the recombinant plasmid. Explain how the scientist can identify the recombinant cells using blue-white selection.",
+      "answer": "The plasmid vector has a lacZ gene that makes the enzyme beta-galactosidase. The gene of interest is inserted into the lacZ gene, so ligation at the restriction site inside lacZ inactivates the gene. After the plasmid is transferred into host cells, the cells are plated on a medium with ampicillin and a chromogenic substrate. Cells that took up no plasmid have no ampR gene and cannot grow on ampicillin, so they die. Non-recombinant cells with the original plasmid have an intact lacZ gene and make beta-galactosidase, which acts on the chromogenic substrate to give blue colonies. Recombinant cells have an insert inside lacZ, so beta-galactosidase is not made and their colonies remain white. The scientist picks the white colonies, because they contain the recombinant plasmid.",
+      "explanation": "Blue-white selection links the insert in lacZ to loss of beta-galactosidase activity, so colour tells us whether the gene is inside the vector.",
+      "commonMistake": "Picking blue colonies as recombinants. White colonies are the recombinants because lacZ has been inactivated."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 21 December 2026: chapter written for the ISC 2028 syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

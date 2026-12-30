@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-string-handling",
+  "slug": "string-handling",
+  "title": "String Handling in Java",
+  "kind": "computer-applications",
+  "tagline": "The String class, its methods, String arrays and alphabetical order",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 4: String class and its methods, String array, alphabetical ordering and linear search for a string)."
+  },
+  "overview": {
+    "intro": "Text is stored in Java as a String. Because String is a class, each string value is an object with ready-made methods for length, searching, taking parts, changing case, replacing characters and comparing values. The 2028 syllabus lists the methods that are examined, together with String arrays, alphabetical ordering and linear search for a string.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 4: String handling" },
+      { "label": "Index rule", "value": "String positions start at 0; the last index is length() - 1" },
+      { "label": "Length", "value": "s.length() is a method with parentheses; arrays use a.length as a field" },
+      { "label": "Equality", "value": "Use equals() or equalsIgnoreCase() to compare String contents, not ==" },
+      { "label": "Immutability", "value": "A String object cannot be changed; methods like toUpperCase() return a new string" },
+      { "label": "substring", "value": "substring(a, b) includes index a and excludes index b" }
+    ]
+  },
+  "learningOutcomes": [
+    "Use the prescribed String methods on given text and predict their results.",
+    "Compare two strings correctly with equals and compareTo.",
+    "Extract and replace parts of a string with substring and replace.",
+    "Sort a String array alphabetically and search for a string in it."
+  ],
+  "learn": [
+    {
+      "id": "string-methods",
+      "title": "Working with String methods",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A String value can be created directly, such as String s = \"Computer\";. Strings are immutable: once created, the text inside the object does not change. Methods such as toUpperCase(), trim() and replace() return a new String and leave the original alone unless the result is stored back into a variable. The length() method returns the count of characters starting from 1, while positions start from 0."
+        },
+        {
+          "type": "paragraph",
+          "text": "The comparison methods deserve care. equals(\"abc\") returns true when the text matches exactly, including case, and equalsIgnoreCase ignores the case. The == operator compares only references, so two separately created strings with the same text may fail an == test. compareTo returns 0 for equal strings, a negative value when the first string comes before the second alphabetically and a positive value when it comes after. compareToIgnoreCase does the same without considering case."
+        },
+        {
+          "type": "table",
+          "caption": "Prescribed String methods and results on s = \"  Computer Science  \"",
+          "columns": ["Method call", "Result", "Note"],
+          "rows": [
+            ["s.trim()", "\"Computer Science\"", "Removes leading and trailing spaces"],
+            ["s.trim().length()", "16", "Length after trimming"],
+            ["\"JAVA\".toLowerCase()", "\"java\"", "Returns a new string"],
+            ["\"Mango\".charAt(4)", "'o'", "Index 4 is the fifth character"],
+            ["\"Branch\".indexOf('r')", "2", "First position of 'r'"],
+            ["\"Branch\".lastIndexOf('r')", "2", "Last position of 'r'"],
+            ["\"Java\".concat(\"Lab\")", "\"JavaLab\"", "Joins two strings"],
+            ["\"Hello\".substring(1, 4)", "\"ell\"", "Includes 1, excludes 4"],
+            ["\"Hello\".replace('l', 'p')", "\"Heppo\"", "Replaces every 'l'"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "string-arrays-and-order",
+      "title": "String arrays, alphabetical order and linear search",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A String array stores many names or words, for example String names[] = {\"Ravi\", \"Anu\", \"Meera\"};. Each name is reached by index, so comparing two names uses names[i].compareTo(names[j]). Spanning many names calls for selection sort or bubble sort with compareTo in place of the numeric comparison. If names[j].compareTo(names[min]) is negative, then names[j] comes before names[min] alphabetically, so it should be chosen as the minimum."
+        },
+        {
+          "type": "paragraph",
+          "text": "To search for a name in a sorted String array, binary search can work, but in the Class X syllabus a simple linear search is enough: compare each element with the key using equals or equalsIgnoreCase and stop when it matches. The other prescribed methods, startsWith, endsWith and valueOf, help in checks and conversion. startsWith(\"Comp\") checks the beginning of a string, endsWith(\"er\") checks the end, and String.valueOf(125) converts a number into text."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "if (names[i].equals(key))", "note": "Correct content comparison; == may fail for two different String objects." },
+            { "text": "boolean b = \"Computer\".startsWith(\"Comp\") && \"Computer\".endsWith(\"er\");", "note": "Both tests are true, so b is true." },
+            { "text": "String t = String.valueOf(450);", "note": "t holds the String \"450\"." }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Strings are objects and are immutable; methods return new strings.",
+    "length() returns the number of characters; indexing starts at 0.",
+    "charAt(i) returns the character at index i as char.",
+    "indexOf and lastIndexOf return the first and last positions of a character or substring, or -1 if absent.",
+    "substring(a, b) starts at a and ends just before b.",
+    "Use equals and equalsIgnoreCase, not ==, to compare contents.",
+    "compareTo returns 0, a negative value or a positive value for alphabetical order."
+  ],
+  "examFocus": [
+    "Output of chained String method calls.",
+    "Difference between == and equals.",
+    "Using substring, replace, indexOf and charAt correctly.",
+    "Alphabetical bubble/selection sort with compareTo.",
+    "Linear search for a name in a String array."
+  ],
+  "vocabulary": [
+    { "word": "String", "meaning": "A sequence of characters treated as an object of the String class." },
+    { "word": "Immutable", "meaning": "Cannot be changed after creation; operations return a new value." },
+    { "word": "Method chaining", "meaning": "Calling another method on the value returned by a method, as in s.trim().length()." },
+    { "word": "Index", "meaning": "A character position in a string, starting from 0." },
+    { "word": "Lexicographic order", "meaning": "Alphabetical order based on character codes." },
+    { "word": "Reference", "meaning": "The link to an object in memory; == compares references for strings." },
+    { "word": "Trailing and leading spaces", "meaning": "Extra spaces at the end and start of a string, removed by trim()." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-str-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What does \"Computer\".length() return?", "options": ["7", "8", "9", "0"], "correctIndex": 1, "answer": "8", "explanation": "\"Computer\" has 8 characters: C-o-m-p-u-t-e-r. length() returns the count of characters.", "commonMistake": "Answering 7 because indexing starts at 0; length counts all characters." },
+    { "id": "icse-10-ca-q-str-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What does \"Routine\".charAt(2) return?", "options": ["'u'", "'t'", "'o'", "'R'"], "correctIndex": 0, "answer": "'u'", "explanation": "Index 0 is 'R', index 1 is 'o', and index 2 is 'u'. charAt returns a char value.", "commonMistake": "Counting from 1 and choosing 't'." },
+    { "id": "icse-10-ca-q-str-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What does \"  Exam  \".trim().length() return?", "options": ["8", "4", "6", "2"], "correctIndex": 1, "answer": "4", "explanation": "trim() removes the leading and trailing spaces, leaving \"Exam\", which has 4 characters. length() then returns 4.", "commonMistake": "Forgetting the spaces are removed before length() is called." },
+    { "id": "icse-10-ca-q-str-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What does \"Science\".substring(1, 4) return?", "options": ["\"cie\"", "\"cien\"", "\"ien\"", "\"ci\""], "correctIndex": 1, "answer": "\"cien\"", "explanation": "Index 1 is 'c', 2 is 'i', 3 is 'e' and 4 is 'n'. substring(1, 4) includes index 1 and stops just before index 4, so it returns \"cien\".", "commonMistake": "Excluding the end index only, or including index 4 and stopping before 5." },
+    { "id": "icse-10-ca-q-str-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which comparison correctly tests whether the string s equals \"Delhi\" regardless of letter case?", "options": ["s == \"Delhi\"", "s.equals(\"Delhi\")", "s.equalsIgnoreCase(\"Delhi\")", "s.compareTo(\"Delhi\") == 1"], "correctIndex": 2, "answer": "s.equalsIgnoreCase(\"Delhi\")", "explanation": "equalsIgnoreCase ignores case differences, so \"DELHI\" and \"Delhi\" compare true. == compares references, equals is case-sensitive and compareTo returns an integer.", "commonMistake": "Choosing ==; it compares object references, not text." },
+    { "id": "icse-10-ca-q-str-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "What does \"banana\".indexOf('a') and \"banana\".lastIndexOf('a') return?", "options": ["1 and 5", "1 and 4", "2 and 5", "0 and 5"], "correctIndex": 0, "answer": "1 and 5", "explanation": "In \"banana\" the letter 'a' first appears at index 1 and last appears at index 5, so the two calls return 1 and 5.", "commonMistake": "Counting the first 'a' at index 0; index 0 is 'b'." },
+    { "id": "icse-10-ca-q-str-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the method ________ removes extra spaces from the beginning and end of a string.", "answer": "trim()", "explanation": "trim() returns a copy of the string with leading and trailing spaces removed. Spaces inside the string are not touched.", "commonMistake": "Thinking trim() removes all spaces, including those between words." },
+    { "id": "icse-10-ca-q-str-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the method ________ converts a number value into a String.", "answer": "String.valueOf()", "explanation": "String.valueOf(125) returns the text \"125\". Other forms of valueOf convert different data types to text.", "commonMistake": "Writing toString() without an object; valueOf is the static String method." },
+    { "id": "icse-10-ca-q-str-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Explain the difference between == and equals() for String objects.", "answer": "The == operator compares references, meaning it checks whether both variables point to the same object in memory. The equals() method compares the actual characters stored in the two strings. So if a and b are created separately as new String(\"Hi\") and new String(\"Hi\"), a == b is false while a.equals(b) is true. For comparing text content, always use equals(), or equalsIgnoreCase() when case should be ignored.", "explanation": "State reference comparison versus content comparison and give an example.", "commonMistake": "Saying == compares contents; it only does so for primitive types." },
+    { "id": "icse-10-ca-q-str-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write the output for s = \"Wonderful\": s.substring(2), s.substring(0, 3), s.indexOf('d'), s.replace('o', 'a').", "answer": "s.substring(2) starts at index 2 and goes to the end, giving \"nderful\". s.substring(0, 3) includes indices 0, 1 and 2 and stops before 3, giving \"Won\". s.indexOf('d') finds 'd' at index 3, because W=0, o=1, n=2, d=3. s.replace('o', 'a') replaces every 'o' with 'a', giving \"Wanderful\".", "explanation": "Use 0-based indexing, include the start of substring and exclude the end.", "commonMistake": "Writing \"onderful\" for substring(2) because index 2 is 'n'." },
+    { "id": "icse-10-ca-q-str-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Write a Java program segment to sort a String array names in alphabetical order using bubble sort.", "answer": "String temp; for (int i = 0; i < names.length - 1; i++) { for (int j = 0; j < names.length - 1 - i; j++) { if (names[j].compareTo(names[j + 1]) > 0) { temp = names[j]; names[j] = names[j + 1]; names[j + 1] = temp; } } } The outer loop controls the passes. The inner loop compares each neighbouring pair. If names[j] is alphabetically after names[j + 1], compareTo returns a positive value, so the pair is swapped. After each pass the largest name reaches its final place at the end, which is why the inner loop runs one step shorter each time.", "explanation": "Use compareTo with a positive result as the swap condition, and show the swap through a temporary variable.", "commonMistake": "Using > directly on strings; Java does not allow > between String values." },
+    { "id": "icse-10-ca-q-str-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "Write a linear search on a String array cities for a given key and explain how it should compare names.", "answer": "int pos = -1; for (int i = 0; i < cities.length; i++) { if (cities[i].equalsIgnoreCase(key)) { pos = i; break; } } if (pos == -1) { System.out.println(key + \" not found\"); } else { System.out.println(key + \" found at index \" + pos); } The loop checks each element from index 0. The comparison must use equals() or equalsIgnoreCase() because cities[i] and key are String objects; using == would compare references and may miss a matching name. equalsIgnoreCase is useful for city names because the user may type \"mumbai\" or \"Mumbai\". Once a match is found, break stops further checks, and pos = -1 shows that no element matched.", "explanation": "Show the loop, string comparison with equals/equalsIgnoreCase, the break, and the not-found message.", "commonMistake": "Using cities[i] == key, which compares references instead of text." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 4); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

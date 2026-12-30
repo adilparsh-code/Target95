@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-11-math-complex-numbers-quadratic-equations",
+  "kind": "mathematics",
+  "title": "Complex Numbers and Quadratic Equations",
+  "tagline": "Complex numbers, the Argand plane, modulus, conjugate and roots of quadratic equations",
+  "reviewStatus": "ai-reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep on 27 December 2026 for the CBSE Class XI Mathematics (041) 2026-27 syllabus, Unit II (Algebra), chapter Complex Numbers and Quadratic Equations. The syllabus was read from the official CBSE Senior Secondary Curriculum 2026-27 document. Every explanation, example and question was written for this chapter. No textbook, guidebook or board paper was copied, so every question is original practice. Internal review only; external subject-expert sign-off has not been recorded."
+  },
+  "overview": {
+    "intro": "Some quadratic equations have no real solution, such as x^2 + 1 = 0. Complex numbers extend the real numbers so that these equations have solutions. This chapter covers the imaginary unit i, the algebra of complex numbers, the Argand plane, modulus and conjugate, and the nature of roots of a quadratic equation.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Unit II — Algebra"
+      },
+      {
+        "label": "Imaginary unit",
+        "value": "i^2 = -1, so sqrt(-1) = i"
+      },
+      {
+        "label": "Modulus",
+        "value": "|a + bi| = sqrt(a^2 + b^2)"
+      },
+      {
+        "label": "Session baseline",
+        "value": "CBSE 2026-27 (examination year 2027)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "State the need for complex numbers and the meaning of the imaginary unit i.",
+    "Add, subtract, multiply and divide two complex numbers in the form a + bi.",
+    "Find the conjugate and the modulus of a complex number.",
+    "Plot a complex number in the Argand plane and read its real and imaginary parts.",
+    "Find the square roots of a negative real number.",
+    "Solve a quadratic equation with real coefficients and complex roots.",
+    "State the nature of the roots from the sign of the discriminant."
+  ],
+  "learn": [
+    {
+      "id": "complex-number-basics",
+      "title": "Complex numbers and the imaginary unit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The equation x^2 = -1 has no solution among the real numbers because the square of a real number is never negative. We introduce the imaginary unit i with the property i^2 = -1. Then sqrt(-1) = i. A complex number has the form z = a + bi, where a and b are real numbers. The number a is the real part and b is the imaginary part. Every real number a is the complex number a + 0i, so the real numbers sit inside the complex numbers."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "i^2 = -1, i^3 = -i and i^4 = 1.",
+            "sqrt(-a) = i sqrt(a) for any positive real number a.",
+            "a + bi = c + di if and only if a = c and b = d.",
+            "The real part of z = a + bi is Re(z) = a, and the imaginary part is Im(z) = b.",
+            "The number a + bi is purely imaginary when a = 0 and purely real when b = 0."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Write sqrt(-25) in the form a + bi.",
+              "note": "sqrt(-25) = sqrt(25) * sqrt(-1) = 5i."
+            },
+            {
+              "text": "Find Re(z) and Im(z) for z = 7 - 4i.",
+              "note": "Re(z) = 7 and Im(z) = -4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algebra-of-complex-numbers",
+      "title": "Algebra of complex numbers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To add or subtract complex numbers, combine the real parts and the imaginary parts separately. To multiply, expand the brackets as usual and replace i^2 by -1. To divide, multiply the numerator and denominator by the conjugate of the denominator, so the denominator becomes a real number."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "(a + bi) + (c + di) = (a + c) + (b + d)i.",
+            "(a + bi) - (c + di) = (a - c) + (b - d)i.",
+            "(a + bi)(c + di) = (ac - bd) + (ad + bc)i.",
+            "The conjugate of z = a + bi is z̄ = a - bi.",
+            "z * z̄ = a^2 + b^2, which is always real and non-negative.",
+            "a + bi is the multiplicative inverse of c + di when we write 1/(c + di) = (c - di)/(c^2 + d^2)."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Simplify (3 + 4i) + (2 - 7i).",
+              "note": "Add real and imaginary parts: (3 + 2) + (4 - 7)i = 5 - 3i."
+            },
+            {
+              "text": "Simplify (2 + i)(3 - 4i).",
+              "note": "Expand: 6 - 8i + 3i - 4i^2 = 6 - 5i + 4 = 10 - 5i."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "argand-plane",
+      "title": "The Argand plane, modulus and conjugate",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A complex number z = a + bi is shown as the point (a, b) in the Argand plane. The x-axis is the real axis and the y-axis is the imaginary axis. The distance of the point from the origin is the modulus |z| = sqrt(a^2 + b^2). The conjugate z̄ = a - bi is the mirror image of z in the real axis. The angle that the line from the origin to z makes with the positive real axis is called the argument of z."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "|a + bi| = sqrt(a^2 + b^2).",
+            "|z| = |z̄| and z * z̄ = |z|^2.",
+            "Conjugate of a sum equals the sum of the conjugates, and likewise for a product.",
+            "The point (a, b) lies in the first quadrant when a > 0 and b > 0.",
+            "The conjugate of z = a + bi is the reflection of z across the real axis."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find the modulus and conjugate of z = 6 - 8i.",
+              "note": "|z| = sqrt(6^2 + (-8)^2) = sqrt(100) = 10. The conjugate is z̄ = 6 + 8i."
+            },
+            {
+              "text": "Plot z = 2 + 3i and its conjugate on the Argand plane.",
+              "note": "z is the point (2, 3), in the first quadrant. Its conjugate 2 - 3i is the point (2, -3), in the fourth quadrant, as a mirror image in the real axis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quadratic-equations",
+      "title": "Quadratic equations with complex roots",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For the quadratic equation ax^2 + bx + c = 0 with real coefficients and a not equal to 0, the discriminant is D = b^2 - 4ac. If D > 0 the roots are real and different. If D = 0 the roots are real and equal. If D < 0 the roots are a pair of complex conjugates, given by x = (-b + i sqrt(-D)) / (2a) and x = (-b - i sqrt(-D)) / (2a). The sum of the roots is -b/a and the product is c/a."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "D = b^2 - 4ac decides the nature of the roots.",
+            "D > 0: two distinct real roots.",
+            "D = 0: two equal real roots, x = -b/(2a).",
+            "D < 0: a pair of complex conjugate roots.",
+            "If one root is p + qi with p and q real and q not 0, the other root is p - qi when the coefficients are real.",
+            "From the roots, the equation is x^2 - (sum of roots) x + (product of roots) = 0."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Solve x^2 + 9 = 0.",
+              "note": "x^2 = -9, so x = ± sqrt(-9) = ± 3i."
+            },
+            {
+              "text": "Find the roots of x^2 - 4x + 5 = 0.",
+              "note": "Here D = 16 - 20 = -4, so the roots are x = (4 ± sqrt(-4)) / 2 = (4 ± 2i) / 2 = 2 ± i."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: A complex number in the Argand plane",
+      "description": "The Argand plane shows the real axis and the imaginary axis crossing at the origin. The point z = 3 + 2i lies in the first quadrant at (3, 2). A line from the origin to z is labelled with the modulus r. A dashed vertical line drops to 3 on the real axis and a horizontal dashed line goes to 2 on the imaginary axis. The angle theta is marked between the positive real axis and the line to z. The conjugate 3 - 2i is shown below the real axis as a mirror image.",
+      "labels": [
+        "real axis",
+        "imaginary axis",
+        "origin O",
+        "z = 3 + 2i",
+        "conjugate z̄ = 3 - 2i",
+        "modulus r = |z|",
+        "argument theta",
+        "3 on real axis",
+        "2 on imaginary axis"
+      ],
+      "src": "/visuals/cbse-xi/complex-plane-argand.svg",
+      "title": "A complex number in the Argand plane",
+      "alt": "A complex number in the Argand plane"
+    }
+  ],
+  "keyPoints": [
+    "i^2 = -1 and sqrt(-a) = i sqrt(a) for a > 0.",
+    "A complex number is written z = a + bi, with real part a and imaginary part b.",
+    "Add and subtract real and imaginary parts separately.",
+    "For multiplication, replace i^2 by -1; for division, multiply by the conjugate.",
+    "|a + bi| = sqrt(a^2 + b^2) and z̄ = a - bi.",
+    "In the Argand plane, z = a + bi is the point (a, b).",
+    "The discriminant D = b^2 - 4ac decides the nature of the roots.",
+    "When D < 0, the roots are a pair of complex conjugates."
+  ],
+  "examFocus": [
+    "Simplifying powers of i such as i^3 and i^4.",
+    "Adding, multiplying and dividing complex numbers.",
+    "Finding the modulus and conjugate of a complex number.",
+    "Solving a quadratic equation with D < 0 and writing the roots in a ± bi form.",
+    "Using the conjugate root property to build a quadratic equation from one complex root."
+  ],
+  "vocabulary": [
+    {
+      "word": "Imaginary unit",
+      "meaning": "The number i with the property i^2 = -1."
+    },
+    {
+      "word": "Complex number",
+      "meaning": "A number of the form a + bi, where a and b are real and i^2 = -1."
+    },
+    {
+      "word": "Real part",
+      "meaning": "The number a in the complex number a + bi."
+    },
+    {
+      "word": "Imaginary part",
+      "meaning": "The number b in the complex number a + bi."
+    },
+    {
+      "word": "Conjugate",
+      "meaning": "For z = a + bi, the conjugate is z̄ = a - bi."
+    },
+    {
+      "word": "Modulus",
+      "meaning": "The distance of a + bi from the origin, equal to sqrt(a^2 + b^2)."
+    },
+    {
+      "word": "Argand plane",
+      "meaning": "The coordinate plane in which a + bi is plotted as the point (a, b)."
+    },
+    {
+      "word": "Discriminant",
+      "meaning": "The value b^2 - 4ac that decides the nature of the roots of a quadratic equation."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-11-math-cn-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of sqrt(-16) is",
+      "options": [
+        "4i",
+        "-4i",
+        "16i",
+        "4"
+      ],
+      "correctIndex": 0,
+      "answer": "4i",
+      "explanation": "Write -16 as 16 * (-1). Then sqrt(-16) = sqrt(16) * sqrt(-1) = 4i.",
+      "commonMistake": "Writing -4i or taking the negative root; the principal square root of -16 is 4i."
+    },
+    {
+      "id": "cbse-11-math-cn-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The value of i^3 is",
+      "options": [
+        "i",
+        "-i",
+        "1",
+        "-1"
+      ],
+      "correctIndex": 1,
+      "answer": "-i",
+      "explanation": "i^3 = i^2 * i = (-1) * i = -i.",
+      "commonMistake": "Answering -1 by confusing i^3 with i^2."
+    },
+    {
+      "id": "cbse-11-math-cn-q03",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The conjugate of 5 - 3i is ______.",
+      "answer": "5 + 3i",
+      "explanation": "The conjugate changes the sign of the imaginary part only, so 5 - 3i becomes 5 + 3i.",
+      "commonMistake": "Changing the sign of the real part as well and writing -5 + 3i."
+    },
+    {
+      "id": "cbse-11-math-cn-q04",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find the modulus of z = 3 + 4i.",
+      "answer": "5",
+      "explanation": "|3 + 4i| = sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25) = 5.",
+      "commonMistake": "Adding 3 + 4 instead of taking the square root of the sum of squares."
+    },
+    {
+      "id": "cbse-11-math-cn-q05",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Simplify (2 + 3i) + (4 - 5i).",
+      "answer": "6 - 2i",
+      "explanation": "Add the real parts 2 + 4 = 6 and the imaginary parts 3i - 5i = -2i, so the sum is 6 - 2i.",
+      "commonMistake": "Writing 6 + 8i by changing the sign of the second imaginary part."
+    },
+    {
+      "id": "cbse-11-math-cn-q06",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Multiply (1 + 2i)(3 - i).",
+      "answer": "5 + 5i",
+      "explanation": "Expand: 3 - i + 6i - 2i^2 = 3 + 5i - 2(-1) = 3 + 5i + 2 = 5 + 5i.",
+      "commonMistake": "Leaving the term -2i^2 as -2 instead of +2."
+    },
+    {
+      "id": "cbse-11-math-cn-q07",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Express (4 + 2i)/(1 - i) in the form a + bi.",
+      "answer": "1 + 3i",
+      "explanation": "Multiply the numerator and denominator by the conjugate 1 + i. The denominator becomes 1^2 + 1^2 = 2. The numerator becomes (4 + 2i)(1 + i) = 4 + 4i + 2i + 2i^2 = 2 + 6i. Dividing by 2 gives 1 + 3i.",
+      "commonMistake": "Multiplying by 1 - i, which leaves the denominator complex instead of making it real."
+    },
+    {
+      "id": "cbse-11-math-cn-q08",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If z = 1 - i, then |z| equals",
+      "options": [
+        "1",
+        "sqrt2",
+        "2",
+        "0"
+      ],
+      "correctIndex": 1,
+      "answer": "sqrt2",
+      "explanation": "|1 - i| = sqrt(1^2 + (-1)^2) = sqrt(2).",
+      "commonMistake": "Writing 2 by forgetting the square root."
+    },
+    {
+      "id": "cbse-11-math-cn-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Solve x^2 + 4 = 0 over the set of complex numbers.",
+      "answer": "x = 2i or x = -2i",
+      "explanation": "Rearrange to x^2 = -4. Taking square roots gives x = ± sqrt(-4) = ± 2i.",
+      "commonMistake": "Stopping at x^2 = -4 and saying there is no solution in the complex number system."
+    },
+    {
+      "id": "cbse-11-math-cn-q10",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Solve the equation x^2 - 6x + 13 = 0 and write both roots in the form a + bi.",
+      "answer": "x = 3 + 2i and x = 3 - 2i",
+      "explanation": "Here D = (-6)^2 - 4(1)(13) = 36 - 52 = -16. Since D < 0, the roots are complex conjugates. Use the quadratic formula: x = (6 ± sqrt(-16)) / 2 = (6 ± 4i) / 2 = 3 ± 2i. So the two roots are 3 + 2i and 3 - 2i.",
+      "commonMistake": "Writing sqrt(-16) as -4 or stopping when the discriminant is negative."
+    },
+    {
+      "id": "cbse-11-math-cn-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "One root of a quadratic equation with real coefficients is 2 + 3i. Find the other root and write the equation in the form x^2 + bx + c = 0.",
+      "answer": "Other root: 2 - 3i. Equation: x^2 - 4x + 13 = 0.",
+      "explanation": "When the coefficients are real, a complex root comes with its conjugate, so the other root is 2 - 3i. The sum of the roots is (2 + 3i) + (2 - 3i) = 4. The product is (2 + 3i)(2 - 3i) = 2^2 + 3^2 = 13. A quadratic with these roots is x^2 - (sum) x + (product) = 0, so x^2 - 4x + 13 = 0.",
+      "commonMistake": "Computing the product as 4 - 9 = -5 by forgetting that i^2 = -1 gives +9 in the product of conjugates."
+    },
+    {
+      "id": "cbse-11-math-cn-q12",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A quadratic equation with real coefficients has discriminant b^2 - 4ac < 0. Its roots are",
+      "options": [
+        "two equal real roots",
+        "two distinct real roots",
+        "a pair of complex conjugate roots",
+        "no roots at all"
+      ],
+      "correctIndex": 2,
+      "answer": "a pair of complex conjugate roots",
+      "explanation": "A negative discriminant makes sqrt(D) imaginary, so the roots are (-b ± i sqrt(-D)) / (2a). These two roots are complex conjugates of each other.",
+      "commonMistake": "Saying there are no roots; in the complex number system the equation always has two roots."
+    }
+  ],
+  "reviewNote": "Internal review only; external subject-expert sign-off has not been recorded."
+}

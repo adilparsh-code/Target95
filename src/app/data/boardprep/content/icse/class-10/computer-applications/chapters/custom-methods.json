@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-custom-methods",
+  "slug": "custom-methods",
+  "title": "Custom Methods",
+  "kind": "computer-applications",
+  "tagline": "Writing your own methods: parameters, overloading, call by value and call by reference",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 7: Custom Methods, renamed from 'User-defined Methods' for 2028)."
+  },
+  "overview": {
+    "intro": "A custom method is a method written by the programmer to do one job, so the same logic can be used repeatedly without rewriting it. In 2028 the unit is named Custom Methods. Questions ask about the method's syntax, its return type, its parameters, overloading, the difference between call by value and call by reference, and the difference between pure and impure methods.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 7: Custom Methods" },
+      { "label": "Method syntax", "value": "returnType methodName(parameterList) { statements; return value; }" },
+      { "label": "Actual and formal parameters", "value": "Arguments sent in the call are actual; parameters in the method header are formal" },
+      { "label": "Overloading", "value": "Same method name, different parameter lists" },
+      { "label": "Call by value", "value": "Primitive arguments are copied; changes inside the method do not affect the caller" },
+      { "label": "Call by reference", "value": "An object reference is copied; changes to the object's fields are visible to the caller" },
+      { "label": "Prototype", "value": "Return type, method name and parameter types together form the method signature/prototype" }
+    ]
+  },
+  "learningOutcomes": [
+    "Write a method with the correct return type, parameters and return statement.",
+    "Explain the difference between actual and formal parameters.",
+    "Overload a method with different parameter lists.",
+    "Distinguish pure and impure, static and non-static, call by value and call by reference with examples."
+  ],
+  "learn": [
+    {
+      "id": "method-syntax-and-overloading",
+      "title": "Method syntax, parameters and overloading",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A method has a header and a body. The header states the return type, the method name and the parameter list inside parentheses; the body contains the statements in braces. If the method gives a value back, the return statement sends a value of the declared return type. If it gives nothing back, the return type is void. A method's prototype or signature consists of its name and parameter types, for example int findMax(int a, int b)."
+        },
+        {
+          "type": "paragraph",
+          "text": "When a method is called, the values sent are the actual parameters (arguments) and the variables that receive them in the header are the formal parameters. Method overloading means two or more methods in a class have the same name but different parameter lists, such as area(int r) for a square, area(int l, int b) for a rectangle and area(double r) for a circle. Java chooses the method by matching the number and types of arguments."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "static int square(int n) { return n * n; }", "note": "Takes one int and returns an int; called as square(6) which returns 36." },
+            { "text": "static void greet(String name) { System.out.println(\"Hello \" + name); }", "note": "void method: performs the action and returns nothing." },
+            { "text": "int sum(int a, int b) and double sum(double a, double b)", "note": "Overloaded methods; the compiler picks the matching version." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calling-and-kinds",
+      "title": "Call by value, call by reference, pure and impure, static and non-static methods",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "In Java all arguments are passed by value: the method receives a copy of each argument. For a primitive argument, such as int, the method works on a copy, so changing its parameter does not change the caller's variable. For a reference type such as an array or an object, the copied value is the reference to the same object. Changes made to the object's fields or array elements are seen by the caller; this is what is usually meant by call by reference. Reassigning the parameter to a new object inside the method, however, does not change the caller's reference."
+        },
+        {
+          "type": "paragraph",
+          "text": "A pure method returns a value and does not change any member variable or parameter, like square(5). An impure method changes the state of the object or array, or prints output, like a method that increases a counter. A method marked static belongs to the class and is called with the class name, for example Math.sqrt(9); a non-static method belongs to an object and is called with an object reference, such as sc.nextInt()."
+        },
+        {
+          "type": "table",
+          "caption": "Call by value versus call by reference",
+          "columns": ["Point", "Primitive argument", "Object or array argument"],
+          "rows": [
+            ["What is copied", "The value itself", "The reference to the object"],
+            ["Change inside method", "Not seen by caller", "Change to fields/elements is seen by caller"],
+            ["Reassigning parameter", "No effect on caller", "No effect on caller's reference"],
+            ["Example", "void change(int x)", "void change(int a[])"]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A custom method is written to reuse a task and make code clearer.",
+    "The return type is the type of value sent back; void returns nothing.",
+    "Actual parameters are passed in the call; formal parameters receive them in the header.",
+    "Overloading means the same name with different parameter lists.",
+    "Java passes primitive arguments by value, so the caller's variable stays unchanged.",
+    "For arrays and objects, the reference is copied, so changes to elements or fields are visible to the caller.",
+    "Pure methods do not change state; impure methods do.",
+    "static methods are called with the class name; non-static methods with an object."
+  ],
+  "examFocus": [
+    "Finding the output of short methods, including overloading.",
+    "Actual versus formal parameters.",
+    "Call by value and call by reference distinctions.",
+    "Pure and impure methods with examples.",
+    "Writing a method with a given prototype and return type."
+  ],
+  "vocabulary": [
+    { "word": "Method", "meaning": "A named block of statements that performs a task and may return a value." },
+    { "word": "Return type", "meaning": "The data type of the value a method sends back, or void if none." },
+    { "word": "Formal parameter", "meaning": "The variable declared in the method header to receive an argument." },
+    { "word": "Actual parameter", "meaning": "The value or variable passed in the method call." },
+    { "word": "Method overloading", "meaning": "Two or more methods in a class with the same name but different parameter lists." },
+    { "word": "Pure method", "meaning": "A method that returns a value without changing the state of variables or objects." },
+    { "word": "Impure method", "meaning": "A method that changes state or produces side effects such as printing." },
+    { "word": "Prototype", "meaning": "The return type, name and parameter types of a method." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-meth-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What is the return type of a method that prints a message and returns nothing?", "options": ["int", "void", "null", "String"], "correctIndex": 1, "answer": "void", "explanation": "A method that returns no value uses the keyword void as its return type.", "commonMistake": "Writing null as a return type; null is a value, not a type." },
+    { "id": "icse-10-ca-q-meth-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "In the call total(5, 8), what are 5 and 8 called?", "options": ["Formal parameters", "Actual parameters", "Return values", "Member variables"], "correctIndex": 1, "answer": "Actual parameters", "explanation": "The values sent in the method call are the actual parameters. The variables in the method header are the formal parameters.", "commonMistake": "Mixing actual and formal; formal parameters live in the method definition." },
+    { "id": "icse-10-ca-q-meth-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is printed by this code? static void change(int x) { x = x + 10; } int a = 5; change(a); System.out.println(a);", "options": ["15", "5", "10", "0"], "correctIndex": 1, "answer": "5", "explanation": "For a primitive argument Java passes a copy. The method changes its own parameter x to 15, but the caller's variable a stays 5.", "commonMistake": "Answering 15; changes to a primitive parameter do not reach the caller." },
+    { "id": "icse-10-ca-q-meth-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is printed? static void change(int a[]) { a[0] = 99; } int arr[] = {1, 2}; change(arr); System.out.println(arr[0]);", "options": ["1", "99", "2", "An error occurs"], "correctIndex": 1, "answer": "99", "explanation": "The array parameter receives a copy of the reference to the same array, so changing a[0] changes the caller's array element. This shows call by reference behaviour for objects.", "commonMistake": "Applying the primitive rule to the array; array elements can be changed by the method." },
+    { "id": "icse-10-ca-q-meth-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which pair shows method overloading?", "options": ["int add(int a, int b) and int add(int a, int b)", "int add(int a, int b) and double add(double a, double b)", "int add(int a, int b) and int add(int x, int y)", "int add(int a, int b) and void add(int a, int b)"], "correctIndex": 1, "answer": "int add(int a, int b) and double add(double a, double b)", "explanation": "Overloading requires the same method name with different parameter types or count. The second pair has int and double versions, while same parameter types are duplicates even if return type or names differ.", "commonMistake": "Choosing the pair that differs only in return type or parameter names." },
+    { "id": "icse-10-ca-q-meth-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "Which method is impure?", "options": ["int square(int n) { return n * n; }", "int add(int a, int b) { return a + b; }", "void show(int n) { System.out.println(n); }", "int abs(int n) { return n < 0 ? -n : n; }"], "correctIndex": 2, "answer": "void show(int n) { System.out.println(n); }", "explanation": "An impure method changes state or has a side effect. Printing is a side effect, so show is impure, while the others only compute and return a value.", "commonMistake": "Thinking any method that returns a value is impure; pure methods return values without changing state." },
+    { "id": "icse-10-ca-q-meth-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the variables listed in a method's header are called ________ parameters.", "answer": "formal", "explanation": "Formal parameters receive the values sent by actual parameters when the method is called.", "commonMistake": "Writing 'actual'; actual parameters appear in the call." },
+    { "id": "icse-10-ca-q-meth-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a method that belongs to the class and is called with the class name is marked ________.", "answer": "static", "explanation": "A static method is called through the class name, such as Math.sqrt(25), and does not need an object.", "commonMistake": "Writing 'void', which tells about return value, not about how the method is called." },
+    { "id": "icse-10-ca-q-meth-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Differentiate between actual and formal parameters with an example.", "answer": "Formal parameters are the variables declared in the method's definition to receive values, while actual parameters are the values or variables passed when the method is called. For example, in static int max(int a, int b) { return a > b ? a : b; } the variables a and b are formal parameters. In the call int r = max(12, 7); the values 12 and 7 are actual parameters. They are matched by position and type when the method runs.", "explanation": "Say where each appears and give a short method header with a matching call.", "commonMistake": "Thinking the names must match; only position and type matter." },
+    { "id": "icse-10-ca-q-meth-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Differentiate between pure and impure methods with one example each.", "answer": "A pure method only uses its parameters and returns a result; it does not change any variable outside the method and has no side effects. For example, static int cube(int n) { return n * n * n; } returns the cube and changes nothing else. An impure method changes the state of an object or array or produces output. For example, static void addOne(int a[]) { a[0] = a[0] + 1; } changes the caller's array, and a printing method changes the screen.", "explanation": "Define pure as no side effects and impure as changing state or producing output; give examples.", "commonMistake": "Saying a pure method must take no parameters; it can take parameters." },
+    { "id": "icse-10-ca-q-meth-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain call by value and call by reference in Java with suitable examples.", "answer": "Java always passes arguments by value, which means it copies the argument into the formal parameter. For primitive types, the copy is a number or character, so changing the parameter inside the method does not change the caller's variable. In static void change(int x) { x = 50; } calling change(a) for a = 10 leaves a equal to 10. For arrays and objects, the value copied is the reference to the object. The method and the caller then refer to the same object, so changes to its elements or fields are visible outside. In static void change(int a[]) { a[0] = 50; } the array element does become 50. Reassigning the parameter to a new array inside the method still does not change the caller's reference.", "explanation": "Explain value copying for primitives, reference copying for objects, and show both outputs.", "commonMistake": "Saying Java passes primitives by reference or that reassigning an object parameter affects the caller." },
+    { "id": "icse-10-ca-q-meth-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "Write a prototype for a method that takes an int and returns whether it is prime, then write the method body.", "answer": "The prototype is boolean isPrime(int n), because the method takes one int and returns a boolean. One implementation is: static boolean isPrime(int n) { if (n < 2) return false; for (int i = 2; i <= n / 2; i++) { if (n % i == 0) return false; } return true; } The method first rejects numbers below 2. The loop checks divisors from 2 up to n / 2. If any divisor divides n exactly (n % i == 0), the method returns false at once. If the loop ends without finding a divisor, it returns true. The method is pure because it uses only its parameter and does not change any state.", "explanation": "Give the correct return type, name and parameter, then a loop with a divisor check and return statements.", "commonMistake": "Declaring the return type as int instead of boolean, or returning false only after the loop without checking all divisors." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 7, Custom Methods); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

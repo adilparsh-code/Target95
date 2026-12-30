@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-arrays-and-sorting",
+  "slug": "arrays-and-sorting",
+  "title": "One-Dimensional Arrays and Sorting",
+  "kind": "computer-applications",
+  "tagline": "Storing many values under one name, and arranging them with selection sort and bubble sort",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 3: one-dimensional arrays only, declaration, initialisation, accepting data and accessing elements, length, selection sort and bubble sort)."
+  },
+  "overview": {
+    "intro": "A single variable holds one value at a time. An array holds many values of the same type under one name, and each value is reached by its position number, called an index. The 2028 syllabus uses only one-dimensional arrays, so two-dimensional arrays and matrices are not part of this chapter. Sorting places the array values in order, and selection sort and bubble sort are the two methods in scope.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 3: Arrays (single dimensional only)" },
+      { "label": "Declaration", "value": "int marks[] = new int[5]; or int marks[] = {78, 92, 65};" },
+      { "label": "Index range", "value": "0 to length - 1; the first element is at index 0" },
+      { "label": "Length", "value": "arr.length is a field, not a method; no parentheses" },
+      { "label": "Sorting in scope", "value": "Selection sort and bubble sort on 1-D arrays" },
+      { "label": "Out of bounds", "value": "Accessing an index below 0 or at least length throws ArrayIndexOutOfBoundsException" }
+    ]
+  },
+  "learningOutcomes": [
+    "Declare, initialise and fill a one-dimensional array in Java.",
+    "Traverse an array with a loop and use the length field correctly.",
+    "Explain and dry-run selection sort and bubble sort.",
+    "Avoid common array errors such as fixed-size loops and index out of bounds."
+  ],
+  "learn": [
+    {
+      "id": "array-basics",
+      "title": "Declaring, initialising and traversing arrays",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An array is a fixed-size collection of values of one type. Declare it with the type, the name and square brackets, then create it with new and a size, for example int marks[] = new int[5];. All five elements start with the default value 0. You can also give values at creation with an initialiser list, int marks[] = {78, 92, 65}; and the size is counted for you. The size cannot change after the array is created."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each element is reached with its index inside brackets. In an array of size 5 the valid indices are 0, 1, 2, 3 and 4. The field length gives the number of elements, so the last index is length - 1. To read all values, loop from 0 while the counter is less than arr.length. Because the array is an object, length is a field and is written without parentheses; only String uses a method length()."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "int a[] = new int[4];", "note": "Creates four int elements at indices 0 to 3, all set to 0." },
+            { "text": "int a[] = {5, 2, 9}; System.out.println(a[1]);", "note": "Prints 2, because index 1 is the second element." },
+            { "text": "System.out.println(a[3]);", "note": "For that array, index 3 is out of bounds and throws ArrayIndexOutOfBoundsException." },
+            { "text": "for (int i = 0; i < a.length; i++) System.out.println(a[i]);", "note": "Prints every element once; using i < a.length is safer than a fixed number." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sorting",
+      "title": "Selection sort and bubble sort",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sorting means putting the elements in ascending or descending order. Selection sort works by selecting the smallest value in the unsorted part and swapping it into the current position. In ascending selection sort, the outer loop runs from i = 0 to length - 2. For each i, the inner loop scans j = i + 1 to length - 1, finds the index of the smallest value, and swaps it with position i. After each outer turn, one more position at the front is fixed."
+        },
+        {
+          "type": "paragraph",
+          "text": "Bubble sort compares each pair of neighbouring values and swaps them if they are in the wrong order. After one full pass the largest value has 'bubbled' to the end. The next pass can stop one position earlier, so the inner loop runs from j = 0 to length - 2 - i for outer counter i. Selection sort does fewer swaps, while bubble sort is simpler to trace. The 2028 syllabus permits only single-dimensional arrays, so no matrix programs are included."
+        },
+        {
+          "type": "table",
+          "caption": "Pass-by-pass example: array {5, 1, 4} in ascending order",
+          "columns": ["Method", "After pass 1", "After pass 2"],
+          "rows": [
+            ["Selection sort", "{1, 5, 4}", "{1, 4, 5}"],
+            ["Bubble sort", "{1, 4, 5}", "sorted early"]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "An array stores many values of the same type under one name with a fixed size.",
+    "Indices start at 0 and end at length - 1.",
+    "new int[5] creates five elements with default value 0.",
+    "arr.length is a field; String length() is a method.",
+    "Selection sort selects the smallest and swaps it into place.",
+    "Bubble sort swaps adjacent pairs; the largest reaches the end after each pass.",
+    "Only one-dimensional arrays are in the 2028 ICSE Class X syllabus."
+  ],
+  "examFocus": [
+    "Finding the output of an array loop or a sort pass.",
+    "Filling and printing a 1-D array.",
+    "Difference between selection sort and bubble sort.",
+    "Correcting an index or length error.",
+    "Declaring arrays with initialiser lists."
+  ],
+  "vocabulary": [
+    { "word": "Array", "meaning": "A fixed-size collection of elements of the same type stored under one name." },
+    { "word": "Element", "meaning": "One value stored in an array." },
+    { "word": "Index", "meaning": "The position number of an element, starting from 0." },
+    { "word": "Traversal", "meaning": "Visiting every element of an array, usually with a loop." },
+    { "word": "Swapping", "meaning": "Exchanging the values of two variables using a temporary variable." },
+    { "word": "Selection sort", "meaning": "Repeatedly finding the smallest remaining element and putting it in place." },
+    { "word": "Bubble sort", "meaning": "Repeatedly swapping adjacent elements that are out of order." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-arr-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What is the index of the last element of an array declared as int a[] = new int[8];?", "options": ["8", "7", "9", "0"], "correctIndex": 1, "answer": "7", "explanation": "An array of size 8 has elements at indices 0 to 7, so the last index is 8 - 1 = 7.", "commonMistake": "Answering 8; that index is out of bounds." },
+    { "id": "icse-10-ca-q-arr-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What is stored in every element of int a[] = new int[5]; before values are assigned?", "options": ["1", "null", "0", "Garbage values"], "correctIndex": 2, "answer": "0", "explanation": "Java fills a new numeric array with the default value 0 for int elements.", "commonMistake": "Thinking the elements are empty; primitive arrays start with default values." },
+    { "id": "icse-10-ca-q-arr-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the value of a.length for int a[] = {4, 8, 2, 6};?", "options": ["3", "4", "5", "0"], "correctIndex": 1, "answer": "4", "explanation": "The initialiser list contains four values, so the array size and length are 4.", "commonMistake": "Answering 3, the last index; length is the count of elements." },
+    { "id": "icse-10-ca-q-arr-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which statement correctly accesses the third element of an array a?", "options": ["a[3]", "a[2]", "a(2)", "a.third"], "correctIndex": 1, "answer": "a[2]", "explanation": "Indexing starts at 0, so the first element is a[0], the second is a[1] and the third is a[2].", "commonMistake": "Using a[3], which is the fourth element." },
+    { "id": "icse-10-ca-q-arr-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "In ascending selection sort, what does the inner loop do for each outer position i?", "options": ["Swaps every pair of neighbours", "Finds the index of the smallest value from i onward", "Reverses the array", "Searches for a given key"], "correctIndex": 1, "answer": "Finds the index of the smallest value from i onward", "explanation": "Selection sort scans the unsorted part to find the minimum value's index, then swaps it into position i.", "commonMistake": "Confusing it with bubble sort, which swaps adjacent pairs." },
+    { "id": "icse-10-ca-q-arr-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "What is the array {6, 2, 8, 4} after one complete pass of ascending bubble sort?", "options": ["{2, 4, 6, 8}", "{2, 6, 4, 8}", "{2, 6, 8, 4}", "{6, 2, 4, 8}"], "correctIndex": 1, "answer": "{2, 6, 4, 8}", "explanation": "Compare 6 and 2: swap to get {2, 6, 8, 4}. Compare 6 and 8: no swap. Compare 8 and 4: swap to get {2, 6, 4, 8}. The largest value 8 has reached the end.", "commonMistake": "Stopping after the first swap; one pass compares all adjacent pairs." },
+    { "id": "icse-10-ca-q-arr-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the number of elements in an array a is stored in the field ________.", "answer": "a.length", "explanation": "a.length gives the size of the array. It is a field, so no parentheses are used.", "commonMistake": "Writing a.length(); length is a method for String but a field for arrays." },
+    { "id": "icse-10-ca-q-arr-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: in bubble sort, each pass moves the ________ remaining value to its final position at the end.", "answer": "largest", "explanation": "In ascending bubble sort, each pass compares neighbours and pushes the largest remaining value to the end of the unsorted part.", "commonMistake": "Writing 'smallest'; selection sort moves the smallest to the front." },
+    { "id": "icse-10-ca-q-arr-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write a Java code segment to input five integers into an array and print their sum.", "answer": "int a[] = new int[5]; Scanner sc = new Scanner(System.in); int sum = 0; for (int i = 0; i < a.length; i++) { a[i] = sc.nextInt(); sum = sum + a[i]; } System.out.println(\"Sum = \" + sum); The loop runs from index 0 to 4, reads one value into each element and adds it to sum. sum starts at 0 so the total is correct.", "explanation": "Declare the array and sum, loop with i < a.length, read and add each value, then print.", "commonMistake": "Looping to i <= a.length, which goes out of bounds, or never initialising sum." },
+    { "id": "icse-10-ca-q-arr-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "What is the difference between selection sort and bubble sort?", "answer": "Selection sort finds the smallest value in the unsorted part by scanning it, then swaps that one value into the correct front position. Bubble sort compares each pair of adjacent values and swaps them if they are in the wrong order, so large values move to the end one pass at a time. Selection sort usually makes fewer swaps and needs about n(n-1)/2 comparisons. Bubble sort is simpler to trace and can stop early if a pass makes no swaps, but it may make more swaps.", "explanation": "Explain what each method selects or swaps, and compare the number of swaps.", "commonMistake": "Saying both methods work in exactly the same way." },
+    { "id": "icse-10-ca-q-arr-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Write the Java code for ascending selection sort on an array a and explain the loops.", "answer": "for (int i = 0; i < a.length - 1; i++) { int min = i; for (int j = i + 1; j < a.length; j++) { if (a[j] < a[min]) { min = j; } } int temp = a[i]; a[i] = a[min]; a[min] = temp; } The outer loop fixes position i from 0 up to length - 2; the last position is already in place. For each i, min starts at i. The inner loop scans the rest of the array from i + 1 and stores the index of the smallest value in min. After the scan, the value at min is swapped with a[i] using temp. In this way the smallest remaining value moves to the front at every outer turn.", "explanation": "Show both loops, the min index, the comparison, and the three-step swap.", "commonMistake": "Setting min to 0 inside every outer pass, which breaks the sorted front part." },
+    { "id": "icse-10-ca-q-arr-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "A student runs for (int i = 0; i <= a.length; i++) System.out.println(a[i]); and gets an error. Explain the cause and give the correction.", "answer": "The loop condition uses i <= a.length, so when i reaches a.length the loop still runs. Valid indices are 0 to a.length - 1, so accessing a[a.length] goes outside the array. Java then throws ArrayIndexOutOfBoundsException. The corrected loop condition is i < a.length, which stops at the last valid index. The same mistake often appears when reading input into an array or when compared with String, where length() is a method rather than a field.", "explanation": "Identify the off-by-one error, name ArrayIndexOutOfBoundsException, and give i < a.length.", "commonMistake": "Blaming the array declaration; the loop condition is wrong." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 3, one-dimensional arrays only); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

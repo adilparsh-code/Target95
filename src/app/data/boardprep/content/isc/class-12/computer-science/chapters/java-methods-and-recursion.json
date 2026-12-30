@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-cs-java-methods-and-recursion",
+  "title": "Methods, Objects and Recursion",
+  "kind": "computer-science",
+  "tagline": "Objects as parameters and return types, overloading, and methods that call themselves",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, BlueJ and related names are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material.",
+    "boardprep": "Original Target95 study material for ISC Class XII Computer Science (868), 2028 syllabus Section B: Methods (objects as parameters and return type) and Recursion."
+  },
+  "overview": {
+    "intro": "In Class XII, Java programming moves from simple methods to methods that accept objects and return objects, and to recursion. A method can receive an object, work on its fields and give back a new object. A recursive method calls itself with a smaller problem until a base case is reached. This chapter covers both ideas with complete, short examples.",
+    "facts": [
+      { "label": "Syllabus", "value": "Section B: Methods — object as parameter and return type; Recursion" },
+      { "label": "Object parameter", "value": "The method receives a copy of the reference, so it can read and change the object's fields" },
+      { "label": "Object return type", "value": "A method can create and return a new object of a class" },
+      { "label": "Recursion", "value": "A method that calls itself; must have a base case and make progress toward it" },
+      { "label": "Common recursion examples", "value": "Factorial, Fibonacci, sum of digits, power, binary search and Tower of Hanoi" },
+      { "label": "Stack", "value": "Each recursive call uses a stack frame; too many calls cause StackOverflowError" }
+    ]
+  },
+  "learningOutcomes": [
+    "Write methods that take objects as parameters and modify or use their fields.",
+    "Write methods that return a newly created object.",
+    "Explain the base case and recursive case of a recursive method.",
+    "Write and dry-run recursive methods for factorial, Fibonacci and sum of digits."
+  ],
+  "learn": [
+    {
+      "id": "objects-and-methods",
+      "title": "Objects as parameters and return values",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When an object is passed to a method, Java copies the reference to the object, not the object's fields. The method can therefore read and change the object's fields and the changes are visible to the caller. For example, static void raiseSalary(Employee e, double pct) { e.salary = e.salary + e.salary * pct / 100; } changes the salary of the original Employee object. A method can also return a new object: static Point midpoint(Point a, Point b) { return new Point((a.x + b.x) / 2, (a.y + b.y) / 2); } receives two Point objects and gives back a new Point object."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "class Item { String name; int qty; Item(String n, int q) { name = n; qty = q; } }", "note": "A simple class with a constructor used in the examples." },
+            { "text": "static Item combine(Item a, Item b) { return new Item(a.name, a.qty + b.qty); }", "note": "Takes two objects and returns a new object with the combined quantity." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion: methods that call themselves",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Recursion solves a problem by breaking it into a smaller problem of the same kind. Every recursive method needs a base case that stops the calls, and a recursive case that calls the method with a smaller input. Factorial of n is defined as 1 when n is 0 or 1 (base case), and n × factorial(n - 1) otherwise. For factorial(4), the calls go 4, 3, 2, 1 and then return 1, 2, 6, 24. Without a correct base case or with input that does not move toward it, the method calls itself forever and causes StackOverflowError."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "static int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }", "note": "fact(5) = 5 × 4 × 3 × 2 × 1 = 120." },
+            { "text": "static int fib(int n) { if (n <= 1) return n; return fib(n - 1) + fib(n - 2); }", "note": "fib(0)=0, fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5." },
+            { "text": "static int sumDigits(int n) { if (n == 0) return 0; return n % 10 + sumDigits(n / 10); }", "note": "sumDigits(472) = 2 + sumDigits(47) = 2 + 7 + 4 = 13." }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Recursion can make some programs short and clear, such as tree traversals and binary search. Its costs are extra method calls and stack memory. Iterative solutions using loops are often faster for simple tasks like factorial, but recursion is natural when the problem itself is recursive."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Passing an object gives the method a copy of the reference, so field changes affect the original object.",
+    "A method can create and return a new object of a class.",
+    "A recursive method must have a base case and a recursive case that moves toward it.",
+    "Factorial: fact(n) = n × fact(n-1), with fact(0) = fact(1) = 1.",
+    "Fibonacci: fib(n) = fib(n-1) + fib(n-2), with fib(0) = 0 and fib(1) = 1.",
+    "Sum of digits: n % 10 + sumDigits(n / 10), with sumDigits(0) = 0.",
+    "Missing base case or no progress causes StackOverflowError.",
+    "Recursion uses stack frames and may be slower than a loop for simple tasks."
+  ],
+  "examFocus": [
+    "Output or return value of recursive methods.",
+    "Finding errors such as missing base case or wrong recursive call.",
+    "Writing recursive factorial, Fibonacci, sum of digits and power methods.",
+    "Methods with object parameters returning objects.",
+    "Tracing the call stack."
+  ],
+  "vocabulary": [
+    { "word": "Object parameter", "meaning": "A method parameter that receives a reference to an object." },
+    { "word": "Return type", "meaning": "The type of value a method gives back, which may be a class name." },
+    { "word": "Recursion", "meaning": "A technique in which a method calls itself to solve a smaller part of the problem." },
+    { "word": "Base case", "meaning": "The condition in a recursive method that stops further recursive calls." },
+    { "word": "Recursive case", "meaning": "The part of a recursive method that calls itself with a simpler input." },
+    { "word": "Call stack", "meaning": "The structure that keeps track of active method calls and their local variables." },
+    { "word": "StackOverflowError", "meaning": "The error caused when too many recursive calls fill the call stack." }
+  ],
+  "questions": [
+    { "id": "isc-12-cs-q-meth-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What is recursion?", "options": ["A loop that never ends", "A method calling itself", "A method with two parameters", "Calling two methods at once"], "correctIndex": 1, "answer": "A method calling itself", "explanation": "Recursion is a technique where a method calls itself with a smaller input until a base case is reached.", "commonMistake": "Confusing recursion with an infinite loop; proper recursion has a base case." },
+    { "id": "isc-12-cs-q-meth-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What is the base case for recursive factorial of n?", "options": ["n = 0 or n = 1", "n = 2", "n = 10", "There is no base case"], "correctIndex": 0, "answer": "n = 0 or n = 1", "explanation": "fact(0) and fact(1) are both 1, so the method returns 1 without further calls.", "commonMistake": "Starting the base case at n = 2, which would still need fact(1)." },
+    { "id": "isc-12-cs-q-meth-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What does fact(4) return for static int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }?", "options": ["12", "16", "24", "120"], "correctIndex": 2, "answer": "24", "explanation": "fact(4) = 4 × fact(3) = 4 × 3 × 2 × 1 = 24.", "commonMistake": "Answering 120, which is fact(5)." },
+    { "id": "isc-12-cs-q-meth-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the output of sumDigits(305) for static int sumDigits(int n) { if (n == 0) return 0; return n % 10 + sumDigits(n / 10); }?", "options": ["8", "35", "3", "0"], "correctIndex": 0, "answer": "8", "explanation": "305 % 10 = 5, then 30 % 10 = 0, then 3 % 10 = 3, so 5 + 0 + 3 = 8.", "commonMistake": "Answering 35 by adding digits without recursion returning them correctly." },
+    { "id": "isc-12-cs-q-meth-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "When an object is passed to a method in Java, what is copied?", "options": ["All its fields", "The reference to the object", "Nothing", "A new object with default values"], "correctIndex": 1, "answer": "The reference to the object", "explanation": "Java passes the reference by value, so the method can change the same object's fields and the caller sees the change.", "commonMistake": "Thinking a separate copy of the whole object is made; fields are shared through the reference." },
+    { "id": "isc-12-cs-q-meth-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "Which mistake causes StackOverflowError in a recursive method?", "options": ["Using an int parameter", "Missing base case or not moving toward it", "Returning a value", "Using a static method"], "correctIndex": 1, "answer": "Missing base case or not moving toward it", "explanation": "If there is no base case or the input does not become smaller, calls continue without end until the call stack is full and StackOverflowError occurs.", "commonMistake": "Blaming static or int; those are allowed in recursion." },
+    { "id": "isc-12-cs-q-meth-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the condition that stops a recursive method from calling itself again is called the ________ case.", "answer": "base", "explanation": "The base case gives a direct answer without calling the method again, ending the recursion.", "commonMistake": "Writing 'recursive'; the recursive case is the one that calls the method again." },
+    { "id": "isc-12-cs-q-meth-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a method that returns a Point object must have ________ as its return type.", "answer": "Point", "explanation": "When a method returns an object, its return type is the class name, here Point; the return statement returns a Point object.", "commonMistake": "Writing 'void'; a void method cannot return a Point object." },
+    { "id": "isc-12-cs-q-meth-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write a recursive method to find the nth Fibonacci number and explain its base cases.", "answer": "static int fib(int n) { if (n <= 1) return n; return fib(n - 1) + fib(n - 2); } The base case is n <= 1: fib(0) returns 0 and fib(1) returns 1. For n = 2, it calls fib(1) and fib(0), giving 1 + 0 = 1; for n = 3 it calls fib(2) and fib(1), giving 1 + 1 = 2. Each recursive call uses a smaller value, so the method reaches the base case.", "explanation": "Give the method, state base cases fib(0)=0 and fib(1)=1, and show one small example.", "commonMistake": "Using a single base case n == 0 only, which makes fib(1) call fib(-1)." },
+    { "id": "isc-12-cs-q-meth-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write a method that takes an object of class Item with fields name and qty and returns a new Item with double quantity.", "answer": "static Item doubled(Item a) { return new Item(a.name, a.qty * 2); } The method receives the reference to the original Item, reads its fields a.name and a.qty, creates a new Item with twice the quantity and returns it. The original object is not changed because a new object is returned. For Item p = new Item(\"Pen\", 5); Item q = doubled(p); q has name \"Pen\" and qty 10.", "explanation": "Show the class fields assumed, object parameter, creation of new object and return.", "commonMistake": "Returning the same object after changing it, when the question asks for a new object." },
+    { "id": "isc-12-cs-q-meth-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Write recursive methods for factorial and sum of digits, and dry-run sumDigits(46).", "answer": "Factorial: static int fact(int n) { if (n <= 1) return 1; return n * fact(n - 1); }. Sum of digits: static int sumDigits(int n) { if (n == 0) return 0; return n % 10 + sumDigits(n / 10); }. Dry run for sumDigits(46): 46 == 0 is false; 46 % 10 is 6, and sumDigits(46 / 10) = sumDigits(4). For sumDigits(4), 4 == 0 is false; 4 % 10 is 4, and sumDigits(4 / 10) = sumDigits(0). sumDigits(0) returns 0. So sumDigits(4) returns 4 + 0 = 4, and sumDigits(46) returns 6 + 4 = 10. Both methods have base cases and reduce n toward zero.", "explanation": "Give both methods and write each recursive step of the dry run until base case.", "commonMistake": "Using n / 10 without base case n == 0, or writing n % 10 step wrongly." },
+    { "id": "isc-12-cs-q-meth-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "Explain the advantages and disadvantages of recursion compared with loops using factorial as an example.", "answer": "Recursion makes code short and closely matches the mathematical definition: fact(n) = n × fact(n - 1) is easy to read as a recursive method. It is very useful for naturally recursive problems such as tree traversals, binary search and Tower of Hanoi, where breaking the problem into smaller copies is simpler than managing loops and extra variables. Its disadvantages are extra time and memory: every call creates a stack frame, so factorial recursion takes O(n) stack space. If the base case is missing or wrong, StackOverflowError occurs. A loop version of factorial uses one variable and O(1) extra space, and is often faster because there is no method-call overhead. Deep recursion also risks stack limits. Therefore recursion is preferred for clarity and recursive structures, while loops are better for simple repetitive calculations with large n.", "explanation": "Give clarity and natural fit as advantages, stack and call overhead as disadvantages, and compare with the loop version.", "commonMistake": "Claiming recursion is always faster; loops usually avoid call overhead." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ISC Class XII Computer Science syllabus (Section B: Methods and Recursion); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

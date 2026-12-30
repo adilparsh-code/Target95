@@ -5,14 +5,87 @@
   "classSlug": "class-12",
   "subjectSlug": "computer-science",
   "title": "Computer Science",
-  "description": "ISC Class XII Computer Science.",
+  "description": "ISC Class XII Computer Science (868): original 2028 study material for Sections A (Boolean algebra and computer hardware), B (Java methods, recursion, arrays, strings, inheritance and interfaces) and C (Python, binary trees and Big O), plus practical work.",
   "syllabusBaselines": [
     {
-      "examYear": 2027,
-      "status": "pending",
-      "source": "To be verified against the official board syllabus document.",
-      "note": "Syllabus structure not yet verified against an official source. No chapter titles are listed, so no unverified content is presented to students."
+      "examYear": 2028,
+      "status": "official-verified",
+      "source": "CISCE, ISC Examination Year 2028 Computer Science (868) syllabus, January 2026. Paper I Theory: 3 hours, 70 marks — Section A Hardware 25, Section B Java 30, Section C Python and conceptual aspects 15. Paper II Practical: 3 hours, 30 marks — assignments internal 10, visiting examiner 5, program on computer 15; minimum 25 assignments (20 Java and 5 Python).",
+      "note": "Changes for 2028: Python is added to Class XII; Java version 6.0 or later and Python 3.13 or later; file handling moved to Class XI with text files only; stacks, queues and linked lists are removed and only conceptual binary trees remain; interfaces are conceptual only; half and full subtractors are added to Boolean algebra; disruptive technologies at Class XI add digital arrest and open-source licences. Original Target95 material; internal QA only, external subject-expert sign-off has not been recorded."
     }
   ],
-  "sections": []
+  "sections": [
+    {
+      "id": "isc-12-cs-section-a",
+      "slug": "hardware",
+      "title": "Section A: Hardware",
+      "paperLabel": "25 marks",
+      "kind": "computer-science",
+      "description": "Boolean algebra, logic gates, adders, subtractors and computer hardware.",
+      "groups": [
+        {
+          "id": "isc-12-cs-hardware-group",
+          "title": "Boolean algebra and computer hardware",
+          "chapters": [
+            { "id": "isc-12-cs-boolean-algebra-and-logic-gates", "slug": "boolean-algebra-and-logic-gates", "title": "Boolean Algebra and Logic Gates", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "Boolean laws, De Morgan's theorems, SOP and POS, K-maps up to 4 variables, logic gates, half and full adders and subtractors, encoders, decoders and multiplexers.", "file": "chapters/boolean-algebra-and-logic-gates.json" },
+            { "id": "isc-12-cs-computer-hardware", "slug": "computer-hardware", "title": "Computer Hardware", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "CPU, memory, input/output devices, motherboard, buses and number-system support for hardware.", "file": "chapters/computer-hardware.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc-12-cs-section-b",
+      "slug": "java",
+      "title": "Section B: Java",
+      "paperLabel": "30 marks",
+      "kind": "computer-science",
+      "description": "Classes and methods, recursion, arrays, String and StringBuffer, inheritance and interfaces.",
+      "groups": [
+        {
+          "id": "isc-12-cs-java-group",
+          "title": "Java programming",
+          "chapters": [
+            { "id": "isc-12-cs-java-methods-and-recursion", "slug": "java-methods-and-recursion", "title": "Methods, Objects and Recursion", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "Objects as parameters and return types, method overloading, call by value/reference, and recursive methods.", "file": "chapters/java-methods-and-recursion.json" },
+            { "id": "isc-12-cs-java-arrays-and-strings", "slug": "java-arrays-and-strings", "title": "Arrays, String Handling and StringBuffer", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "Single and double dimensional arrays, row and column major address calculation, sorting, insertion sort, String methods and StringBuffer.", "file": "chapters/java-arrays-and-strings.json" },
+            { "id": "isc-12-cs-inheritance-and-interfaces", "slug": "inheritance-and-interfaces", "title": "Inheritance, Abstract Classes and Interfaces", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "Inheritance types, method overriding, dynamic binding, abstract classes and conceptual interfaces.", "file": "chapters/inheritance-and-interfaces.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc-12-cs-section-c",
+      "slug": "python-and-concepts",
+      "title": "Section C: Python and Conceptual Aspects",
+      "paperLabel": "15 marks",
+      "kind": "computer-science",
+      "description": "Python programming, binary trees and Big O complexity.",
+      "groups": [
+        {
+          "id": "isc-12-cs-python-group",
+          "title": "Python and data structures",
+          "chapters": [
+            { "id": "isc-12-cs-python-programming", "slug": "python-programming", "title": "Programming in Python", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "Python recapitulation, string methods, lists and tuples with programs and outputs.", "file": "chapters/python-programming.json" },
+            { "id": "isc-12-cs-data-structures-and-complexity", "slug": "data-structures-and-complexity", "title": "Binary Trees, Complexity and Big O", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "Conceptual binary trees with traversals, and the meaning of time complexity and Big O notation.", "file": "chapters/data-structures-and-complexity.json" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc-12-cs-practical",
+      "slug": "practical-work",
+      "title": "Practical Work",
+      "paperLabel": "Paper II",
+      "kind": "computer-science",
+      "description": "Practical assignments in Java and Python and the 30-mark practical examination.",
+      "groups": [
+        {
+          "id": "isc-12-cs-practical-group",
+          "title": "Assignments and practical exam",
+          "chapters": [
+            { "id": "isc-12-cs-practical-work", "slug": "practical-work", "title": "Practical Work and Assignments", "kind": "computer-science", "status": "published", "syllabusStatus": "listed", "examYears": [2028], "blurb": "The 25 required assignments (20 Java and 5 Python), practical exam structure, planning session, marking and software requirements.", "file": "chapters/practical-work.json" }
+          ]
+        }
+      ]
+    }
+  ]
 }

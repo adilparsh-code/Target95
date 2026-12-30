@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-cs-java-arrays-and-strings",
+  "title": "Arrays, String Handling and StringBuffer",
+  "kind": "computer-science",
+  "tagline": "One- and two-dimensional arrays, address calculation, sorting, and String versus StringBuffer",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, BlueJ and related names are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material.",
+    "boardprep": "Original Target95 study material for ISC Class XII Computer Science (868), 2028 syllabus Section B: Arrays (single and double dimensional), String handling and StringBuffer."
+  },
+  "overview": {
+    "intro": "Arrays store many values of one type under a single name, and two-dimensional arrays arrange values in rows and columns. Java also provides the String class for fixed text and the StringBuffer class for text that changes often. This chapter covers declaration and traversal, row-major and column-major address calculation, bubble, selection and insertion sort, String methods and StringBuffer methods.",
+    "facts": [
+      { "label": "Syllabus", "value": "Section B: Arrays (single and double dimensional) and String handling; insertion sort is included for 2028" },
+      { "label": "1-D array", "value": "int a[] = new int[5]; indices 0 to a.length - 1" },
+      { "label": "2-D array", "value": "int m[][] = new int[3][4]; 3 rows, 4 columns; m.length = 3, m[0].length = 4" },
+      { "label": "Row-major", "value": "Base + (row × columns + column) × size of element" },
+      { "label": "Column-major", "value": "Base + (column × rows + row) × size of element" },
+      { "label": "String nature", "value": "Immutable: methods return a new string; StringBuffer is mutable and has append, insert, delete, reverse, setCharAt" }
+    ]
+  },
+  "learningOutcomes": [
+    "Declare, initialise and traverse 1-D and 2-D arrays.",
+    "Calculate the address of an array element in row-major and column-major order.",
+    "Write bubble, selection and insertion sort on arrays.",
+    "Use String methods and StringBuffer methods correctly and explain their difference."
+  ],
+  "learn": [
+    {
+      "id": "arrays-addressing-sorting",
+      "title": "Arrays, address calculation and sorting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A one-dimensional array is declared as int a[] = new int[5]; and its elements are accessed with a[0] to a[4]. A two-dimensional array is declared with two sizes, for example int m[][] = new int[3][4]; which has 3 rows and 4 columns. Traversal needs nested loops: the outer loop moves through rows and the inner loop through columns. An initialiser list can fill a 2-D array directly, such as int m[][] = {{1, 2}, {3, 4}};."
+        },
+        {
+          "type": "paragraph",
+          "text": "The computer stores a 2-D array as a long sequence of memory cells. In row-major order it stores all elements of row 0, then row 1 and so on. In column-major order it stores all elements of column 0, then column 1 and so on. For an array with base address B, R rows, C columns and element size S, the address of element at row i, column j is B + ((i * C) + j) * S in row-major and B + ((j * R) + i) * S in column-major. These are zero-based index formulas."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sorting arranges elements in order. Bubble sort compares adjacent pairs and swaps them if wrong, pushing the largest to the end in each pass. Selection sort finds the smallest remaining element and swaps it into the front. Insertion sort is new in the 2028 syllabus: it builds a sorted part one element at a time, taking the next element as key and shifting larger elements to the right until the key's correct position is found. For an array a, the outer loop runs from i = 1 to the end, key = a[i], j = i - 1, and while j >= 0 and a[j] > key, move a[j] to a[j + 1]; then place key at a[j + 1]."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "int m[][] = new int[2][3];", "note": "m.length is 2, m[0].length is 3, total 6 elements; last valid index is m[1][2]." },
+            { "text": "Address of m[1][2] with base 1000, 3 rows, 3 columns, S = 4 in row-major: 1000 + ((1*3)+2)*4 = 1020.", "note": "Row 1 starts after 3 elements of row 0; m[1][2] is the third element of row 1." },
+            { "text": "Insertion sort on {5, 2, 4}: key 2 shifts 5 right and goes at index 0; key 4 shifts 5 right and goes at index 1; result {2, 4, 5}.", "note": "The left part stays sorted after each outer pass." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strings-and-stringbuffer",
+      "title": "String and StringBuffer",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A String object is immutable: once created, its characters cannot change. Methods such as toUpperCase(), trim(), replace(), substring() and concat() return a new String. Important methods include length(), charAt(i), indexOf(s), lastIndexOf(s), equals(s), equalsIgnoreCase(s), compareTo(s), startsWith(s), endsWith(s), substring(a) and substring(a, b), where a is included and b is excluded. Comparison of contents should use equals(); == compares references."
+        },
+        {
+          "type": "paragraph",
+          "text": "StringBuffer is mutable, so it is used when text changes many times. StringBuffer sb = new StringBuffer(\"Hello\"); can be changed in place. Its methods include append(x) to add at the end, insert(pos, x) to insert at a position, delete(start, end), deleteCharAt(pos), reverse(), setCharAt(pos, ch), charAt(pos), length() and substring(). For example, sb.append(\" World\") turns \"Hello\" into \"Hello World\"; sb.reverse() reverses the characters. StringBuffer is preferred over repeated String concatenation inside loops because String concatenation creates many new objects."
+        },
+        {
+          "type": "table",
+          "caption": "String versus StringBuffer",
+          "columns": ["Point", "String", "StringBuffer"],
+          "rows": [
+            ["Mutability", "Immutable", "Mutable"],
+            ["Change method", "Returns a new String", "Changes the same object"],
+            ["Common methods", "concat, substring, replace, trim", "append, insert, delete, reverse, setCharAt"],
+            ["Use when", "Text is fixed or changed rarely", "Text changes often or in loops"]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A 2-D array is an array of arrays; m.length gives row count and m[0].length gives column count.",
+    "Row-major formula: Base + (i × C + j) × S; column-major: Base + (j × R + i) × S.",
+    "Bubble sort swaps adjacent pairs; selection sort swaps the smallest into position; insertion sort shifts and inserts a key.",
+    "Insertion sort builds a sorted part from left to right.",
+    "String is immutable; methods return new strings.",
+    "substring(a, b) includes a and excludes b.",
+    "Use equals() rather than == to compare String contents.",
+    "StringBuffer is mutable and supports append, insert, delete, reverse and setCharAt.",
+    "StringBuffer is better for frequent text changes and loops."
+  ],
+  "examFocus": [
+    "Address calculation in row-major and column-major order.",
+    "Output of array traversal and sorting passes.",
+    "Insertion sort code and trace.",
+    "Output of String method chains.",
+    "Difference between String and StringBuffer and uses of StringBuffer methods."
+  ],
+  "vocabulary": [
+    { "word": "Array", "meaning": "A fixed-size collection of elements of the same type addressed by index." },
+    { "word": "Row-major order", "meaning": "Storing 2-D array elements row by row." },
+    { "word": "Column-major order", "meaning": "Storing 2-D array elements column by column." },
+    { "word": "Insertion sort", "meaning": "Sorting by taking each element as a key and inserting it into the sorted left part." },
+    { "word": "Immutable", "meaning": "Cannot be changed after creation, as with String objects." },
+    { "word": "Mutable", "meaning": "Can be changed in place, as with StringBuffer objects." },
+    { "word": "Concatenation", "meaning": "Joining two strings end to end." },
+    { "word": "StringBuffer", "meaning": "A mutable sequence of characters with methods for changing text." }
+  ],
+  "questions": [
+    { "id": "isc-12-cs-q-arr-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "For int m[][] = new int[4][5]; what is m.length and m[0].length?", "options": ["5 and 4", "4 and 5", "20 and 4", "4 and 20"], "correctIndex": 1, "answer": "4 and 5", "explanation": "m.length is the number of rows, 4, and m[0].length is the number of columns in the first row, 5.", "commonMistake": "Swapping rows and columns." },
+    { "id": "isc-12-cs-q-arr-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which String method returns the character at index 2?", "options": ["charAt(2)", "charAt(3)", "indexOf(2)", "getChar(2)"], "correctIndex": 0, "answer": "charAt(2)", "explanation": "charAt(i) returns the character at index i, and string indexing starts at 0. indexOf returns a position, not a character.", "commonMistake": "Using indexOf to get the character." },
+    { "id": "isc-12-cs-q-arr-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "An array has base address 2000, 3 rows, 4 columns and each int element is 4 bytes. What is the row-major address of the element at row 1, column 2?", "options": ["2012", "2024", "2036", "2048"], "correctIndex": 1, "answer": "2024", "explanation": "Row-major address = 2000 + ((1 × 4) + 2) × 4 = 2000 + 6 × 4 = 2024.", "commonMistake": "Using (1 + 2) instead of (row × columns + column)." },
+    { "id": "isc-12-cs-q-arr-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which sorting method builds a sorted part by shifting larger elements and inserting a key?", "options": ["Bubble sort", "Selection sort", "Insertion sort", "Linear search"], "correctIndex": 2, "answer": "Insertion sort", "explanation": "Insertion sort takes each next element as key, shifts larger elements of the sorted left part one step right and inserts the key in its place.", "commonMistake": "Choosing selection sort, which finds the smallest and swaps it into place." },
+    { "id": "isc-12-cs-q-arr-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What does \"Computer\".substring(3, 6) return?", "options": ["\"put\"", "\"put\" with index 6 included", "\"mput\"", "\"Com\""], "correctIndex": 0, "answer": "\"put\"", "explanation": "Indices are C=0, o=1, m=2, p=3, u=4, t=5, e=6, r=7. substring(3, 6) includes index 3 ('p') and stops before index 6 ('e'), so it returns \"put\".", "commonMistake": "Including the end index and returning \"pute\"." },
+    { "id": "isc-12-cs-q-arr-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "What is the output of StringBuffer sb = new StringBuffer(\"Skip\"); sb.insert(2, \"in\"); System.out.println(sb);?", "options": ["Skipin", "Skinip", "Skiinp", "Skip"], "correctIndex": 1, "answer": "Skinip", "explanation": "insert(2, \"in\") inserts \"in\" at index 2 of \"Skip\", after characters at indices 0 and 1 ('S','k'), giving \"Skinip\". Appending instead would give \"Skipin\".", "commonMistake": "Appending at the end; append would give \"Skipin\"." },
+    { "id": "isc-12-cs-q-arr-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the sorting method that compares and swaps adjacent pairs in each pass is ________ sort.", "answer": "bubble", "explanation": "Bubble sort compares each pair of adjacent elements and swaps them if they are out of order, moving the largest to the end of each pass.", "commonMistake": "Writing 'selection'; selection sort finds the smallest and swaps it with the position." },
+    { "id": "isc-12-cs-q-arr-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the StringBuffer method ________ adds text at the end of the buffer.", "answer": "append()", "explanation": "append() adds the given text to the end of the StringBuffer and returns the same buffer.", "commonMistake": "Writing concat(), which belongs to String and returns a new String." },
+    { "id": "isc-12-cs-q-arr-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write the code to find the sum of all elements of a 2-D array m.", "answer": "int sum = 0; for (int i = 0; i < m.length; i++) { for (int j = 0; j < m[i].length; j++) { sum += m[i][j]; } } System.out.println(sum); The outer loop runs over rows and the inner loop over columns of each row. m.length gives the number of rows and m[i].length gives the number of columns in row i, which also works for jagged arrays. Every element is added once to sum.", "explanation": "Show nested loops with m.length and m[i].length and an accumulator.", "commonMistake": "Using m[0].length only, which fails for rows of different lengths, or lo/floating indices." },
+    { "id": "isc-12-cs-q-arr-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write the code for insertion sort on an array a.", "answer": "for (int i = 1; i < a.length; i++) { int key = a[i]; int j = i - 1; while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; j--; } a[j + 1] = key; } The outer loop takes each element from index 1 onward as key. The while loop shifts every element larger than key one place to the right. When the correct position is found, key is placed at j + 1. The left part remains sorted after every pass.", "explanation": "Show key, j, the while shift and the final placement.", "commonMistake": "Forgetting j >= 0 in the while condition, which causes an out-of-bounds error." },
+    { "id": "isc-12-cs-q-arr-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain row-major and column-major storage with an address calculation example.", "answer": "A 2-D array is stored in memory as a single sequence of elements. In row-major order, elements are stored row by row: all columns of row 0, then all columns of row 1, and so on. In column-major order, elements are stored column by column. For base address B, R rows, C columns and element size S, the address of the element at row i and column j is B + ((i × C) + j) × S in row-major and B + ((j × R) + i) × S in column-major. For example, take base 1000, 3 rows, 4 columns and S = 4 bytes. The element at row 1, column 2 has row-major address 1000 + ((1 × 4) + 2) × 4 = 1000 + 24 = 1024. Its column-major address is 1000 + ((2 × 3) + 1) × 4 = 1000 + 28 = 1028. The formulas use zero-based indexing and differ because the order of rows and columns is exchanged.", "explanation": "Define both orders and show both formulas with the same numeric example.", "commonMistake": "Using columns in place of rows in the column-major formula." },
+    { "id": "isc-12-cs-q-arr-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "Explain the difference between String and StringBuffer with a short example of building a long text in a loop.", "answer": "String objects are immutable: once created, their characters cannot change. Methods like concat, replace and toUpperCase create a new String, leaving the original alone. StringBuffer objects are mutable: methods like append, insert and reverse change the same object. If a loop builds text by repeated String concatenation, each step creates a new String and leaves the old one for garbage collection, which wastes time and memory. With StringBuffer, the same loop calls append repeatedly on one object, so there is much less copying. For example: StringBuffer sb = new StringBuffer(); for (int i = 1; i <= 3; i++) sb.append(i).append(\" \"); gives \"1 2 3 \". A String s = \"\"; s += i; would create several intermediate strings. StringBuffer is therefore preferred for frequent changes, while String is fine for fixed text.", "explanation": "Explain immutability versus mutability, give a loop example for each and state when each is preferred.", "commonMistake": "Saying StringBuffer methods return new strings; they modify the same buffer." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ISC Class XII Computer Science syllabus (Section B: Arrays and String handling); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

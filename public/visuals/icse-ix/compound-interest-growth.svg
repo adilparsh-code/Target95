@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" font-family="Arial, sans-serif" fill="#0f172a">
+  <rect width="480" height="310" fill="#fff"/>
+  <text x="240" y="18" font-size="13" font-weight="bold" text-anchor="middle">Same principal, 10% a year: simple and compound interest</text>
+
+  <line x1="80" y1="260" x2="445" y2="260" stroke="#475569" stroke-width="1.5"/>
+  <line x1="80" y1="275" x2="80" y2="55" stroke="#475569" stroke-width="1.5"/>
+  <text x="88" y="48" font-size="10.5" fill="#475569">Amount in rupees</text>
+  <text x="330" y="298" font-size="11">Years</text>
+
+  <!-- year ticks -->
+  <g font-size="10" text-anchor="middle">
+    <text x="80" y="275">0</text><text x="160" y="275">1</text><text x="240" y="275">2</text>
+    <text x="320" y="275">3</text><text x="400" y="275">4</text>
+  </g>
+  <g stroke="#475569" stroke-width="1">
+    <line x1="160" y1="260" x2="160" y2="254"/><line x1="240" y1="260" x2="240" y2="254"/>
+    <line x1="320" y1="260" x2="320" y2="254"/><line x1="400" y1="260" x2="400" y2="254"/>
+  </g>
+  <!-- amount ticks -->
+  <g font-size="10" text-anchor="end">
+    <text x="74" y="264">10000</text><text x="74" y="224">11000</text><text x="74" y="184">12000</text>
+    <text x="74" y="144">13000</text><text x="74" y="104">14000</text><text x="74" y="64">15000</text>
+  </g>
+  <g stroke="#475569" stroke-width="1">
+    <line x1="80" y1="220" x2="86" y2="220"/><line x1="80" y1="180" x2="86" y2="180"/>
+    <line x1="80" y1="140" x2="86" y2="140"/><line x1="80" y1="100" x2="86" y2="100"/>
+    <line x1="80" y1="60" x2="86" y2="60"/>
+  </g>
+
+  <!-- simple interest line -->
+  <line x1="80" y1="260" x2="400" y2="100" stroke="#047857" stroke-width="2.2"/>
+  <g fill="#047857">
+    <circle cx="160" cy="220" r="3"/><circle cx="240" cy="180" r="3"/>
+    <circle cx="320" cy="140" r="3"/><circle cx="400" cy="100" r="3"/>
+  </g>
+  <text x="262" y="200" font-size="11" fill="#047857">simple interest</text>
+
+  <!-- compound interest curve -->
+  <path d="M80,260 C120,246 160,220 240,176 C280,154 320,131 400,74" fill="none" stroke="#b91c1c" stroke-width="2.4"/>
+  <g fill="#b91c1c">
+    <circle cx="80" cy="260" r="3"/><circle cx="160" cy="220" r="3"/><circle cx="240" cy="176" r="3"/>
+    <circle cx="320" cy="128" r="3"/><circle cx="400" cy="74" r="3"/>
+  </g>
+  <text x="288" y="98" font-size="11" fill="#b91c1c">compound interest</text>
+
+  <line x1="320" y1="128" x2="320" y2="140" stroke="#475569" stroke-width="1"/>
+  <text x="330" y="160" font-size="10" fill="#475569">gap grows each year</text>
+</svg>

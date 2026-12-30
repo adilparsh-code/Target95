@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-cs-variables-statements-and-scope",
+  "title": "Variables, Expressions, Statements and Scope",
+  "kind": "computer-science",
+  "tagline": "Variables, constants, operators, control statements and the scope of variables in Java",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the ISC Class XI Computer Science (868) 2028 syllabus, Units 7 and 8. All explanations, examples, questions and answers were written for this chapter. No textbook, guide or examination paper was copied."
+  },
+  "overview": {
+    "intro": "A program stores data in variables, combines them with operators and controls the order of execution with statements. This chapter explains these building blocks of Java and the rules that decide where a variable can be used.",
+    "facts": [
+      {
+        "label": "Section marks",
+        "value": "Part of Section B Java (30 marks) in the 70-mark Paper I."
+      },
+      {
+        "label": "Constants",
+        "value": "A final variable cannot be changed after it is assigned."
+      },
+      {
+        "label": "Loops",
+        "value": "for, while and do-while repeat statements; break exits and continue skips to the next round."
+      },
+      {
+        "label": "Scope",
+        "value": "A variable declared inside a block exists only from its declaration to the end of that block."
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Declare variables and final constants and follow naming rules.",
+    "Evaluate expressions using operator precedence and associativity.",
+    "Write if, switch, for, while and do-while statements correctly.",
+    "Explain blocks, variable scope and the main method."
+  ],
+  "learn": [
+    {
+      "id": "variables-expressions-and-operators",
+      "title": "Variables, constants and expressions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A variable is a named memory location that holds a value of a fixed data type, such as int marks = 75;. A variable name must start with a letter, underscore or dollar sign, cannot start with a digit, cannot contain spaces or special symbols, and cannot be a Java keyword. Java is case-sensitive, so marks and Marks are different names. A final variable is a constant: final double PI = 3.14; cannot be changed later."
+        },
+        {
+          "type": "table",
+          "caption": "Common operators in Java",
+          "columns": ["Type", "Operators", "Example"],
+          "rows": [
+            ["Arithmetic", "+ - * / % (integer division)", "7 / 2 gives 3; 7 % 2 gives 1; 7.0 / 2 gives 3.5"],
+            ["Relational", "== != > < >= <=", "result is true or false"],
+            ["Logical", "&& (and), || (or), ! (not)", "short-circuit: the second part is skipped if not needed"],
+            ["Assignment", "= += -= *= /= %=", "x += 5 means x = x + 5"],
+            ["Increment/decrement", "++ --", "x++ uses then increments; ++x increments then uses"],
+            ["Ternary", "condition ? value1 : value2", "max = a > b ? a : b"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Precedence order (high to low): unary (++ -- !), then multiplicative (* / %), then additive (+ -), then relational, then equality, then logical AND, then logical OR, then assignment.",
+            "In x = a + b * c, b * c is calculated first, then a is added.",
+            "Left side of = is the variable that receives the value (l-value); right side is the expression that gives the value (r-value).",
+            "Integer division drops the fraction: 9 / 2 = 4. Use a double such as 9.0 / 2 to get 4.5. Modulus % gives the remainder."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "control-statements-and-scope",
+      "title": "Control statements and scope",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Decision statements choose between paths. if (marks >= 40) checks a condition; if-else gives two paths; an if-else-if ladder checks many conditions in order; switch compares an int or char (and in newer Java, String) with case labels. Every case should end with break unless several labels share the same action. The ternary operator gives a short form of if-else."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "for loop: for (int i = 1; i <= 5; i++) { System.out.print(i); } prints 12345. Use it when the number of repetitions is known.",
+            "while loop: checks the condition first; the body may run zero times. Use it when repetition depends on a condition changing inside the loop.",
+            "do-while loop: runs the body once before checking the condition, so it runs at least once.",
+            "break exits the nearest loop or switch; continue skips the rest of the current round and goes to the next iteration. An infinite loop such as while(true) needs a break to end.",
+            "Nested loops: an inner loop runs fully for each round of the outer loop; used in patterns and tables."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A block is a pair of curly braces { }. A variable declared inside a block is local: it can be used only after its declaration and only up to the end of that block. A variable declared in the class but outside methods is a member variable and can be used in all methods of the class. A variable declared in a method cannot be seen outside it. The main method has the form public static void main(String args[]). The JVM calls it first, and it is the entry point of a Java program."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Example: int sum = 0; for (int i = 1; i <= 4; i++) { sum += i; } System.out.println(sum); prints 10. The variable i exists only inside the for loop; using i after the loop is a compile-time error.",
+              "note": "Scope limits a loop variable to the loop block."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Variable names start with a letter, underscore or $, not a digit; Java is case-sensitive.",
+    "final variables are constants and cannot be reassigned.",
+    "Integer division keeps only the whole part; modulus gives the remainder.",
+    "Precedence: unary, * / %, + -, relational, equality, &&, ||, assignment.",
+    "&& and || short-circuit: the second operand is evaluated only if needed.",
+    "if, if-else, switch and ternary select paths; for, while and do-while repeat.",
+    "do-while always runs at least once; while may run zero times.",
+    "break exits a loop or switch; continue skips to the next iteration.",
+    "A local variable is visible only within its block; main is the entry point."
+  ],
+  "examFocus": [
+    "Find output questions on integer division, ++/--, && and ||.",
+    "Precedence and expression evaluation.",
+    "Switch-case with break and the default case.",
+    "Loop output and dry-run tables.",
+    "Predicting compile errors from variable scope.",
+    "Difference between while and do-while."
+  ],
+  "vocabulary": [
+    { "word": "Variable", "meaning": "A named memory location that holds a value of a particular data type." },
+    { "word": "final", "meaning": "A keyword that makes a variable a constant whose value cannot change." },
+    { "word": "Operator precedence", "meaning": "The order in which operators are evaluated in an expression." },
+    { "word": "Short-circuit", "meaning": "Stopping the evaluation of a logical expression when the result is already known." },
+    { "word": "Loop", "meaning": "A statement that repeats a block of code while a condition holds." },
+    { "word": "Scope", "meaning": "The part of a program where a variable can be used." },
+    { "word": "main method", "meaning": "The entry point of a Java program, called first by the JVM." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-cs-vars-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which of these is a valid Java variable name?",
+      "options": ["2marks", "total marks", "total_marks", "class"],
+      "correctIndex": 2,
+      "answer": "total_marks",
+      "explanation": "A name cannot start with a digit, cannot contain a space and cannot be a keyword. total_marks follows the rules.",
+      "commonMistake": "Choosing a name with an underscore as invalid; underscores are allowed inside identifiers."
+    },
+    {
+      "id": "isc-11-cs-vars-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What is the value of 17 % 5 in Java?",
+      "options": ["2", "3", "3.4", "5"],
+      "correctIndex": 0,
+      "answer": "2",
+      "explanation": "The modulus operator gives the remainder after division: 17 divided by 5 leaves 2.",
+      "commonMistake": "Giving the quotient 3 instead of the remainder."
+    },
+    {
+      "id": "isc-11-cs-vars-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What does int x = 7 / 2; store in x?",
+      "options": ["3", "3.5", "4", "7"],
+      "correctIndex": 0,
+      "answer": "3",
+      "explanation": "Both operands are integers, so Java does integer division and drops the decimal part: 7 / 2 = 3.",
+      "commonMistake": "Answering 3.5 by using normal decimal division."
+    },
+    {
+      "id": "isc-11-cs-vars-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "How many times does the body of do { ... } while (false); run?",
+      "options": ["0", "1", "Infinite", "It is a compile error"],
+      "correctIndex": 1,
+      "answer": "1",
+      "explanation": "A do-while loop runs the body first and checks the condition after, so it runs at least once even when the condition is false.",
+      "commonMistake": "Answering 0, which is true for a while loop with a false condition."
+    },
+    {
+      "id": "isc-11-cs-vars-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What is printed by: int i = 5; System.out.println(i++ + ++i);?",
+      "options": ["10", "11", "12", "13"],
+      "correctIndex": 2,
+      "answer": "12",
+      "explanation": "i++ uses 5 and then i becomes 6. ++i makes i 7 and uses 7. The sum is 5 + 7 = 12.",
+      "commonMistake": "Adding 6 + 7 or 5 + 6 without applying post-increment and pre-increment correctly."
+    },
+    {
+      "id": "isc-11-cs-vars-q06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Given int x = 3, int y = 0, what is the value of (y != 0 && x / y > 1)?",
+      "options": ["true", "false", "An ArithmeticException occurs", "Compile error"],
+      "correctIndex": 1,
+      "answer": "false",
+      "explanation": "The first part y != 0 is false, so the && operator short-circuits and does not evaluate x / y. The whole expression is false and no division by zero occurs.",
+      "commonMistake": "Expecting an exception; short-circuit evaluation prevents the division."
+    },
+    {
+      "id": "isc-11-cs-vars-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: a variable declared with the ________ keyword cannot be changed after it is assigned.",
+      "answer": "final",
+      "explanation": "final makes a variable a constant, such as final int MAX = 100;",
+      "commonMistake": "Writing 'static', which makes a member belong to the class, not unchangeable."
+    },
+    {
+      "id": "isc-11-cs-vars-q08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the statement used to skip the remaining code of a loop and go to the next iteration is ________.",
+      "answer": "continue",
+      "explanation": "continue jumps to the next round of the loop, while break exits the loop completely.",
+      "commonMistake": "Writing 'break', which ends the loop."
+    },
+    {
+      "id": "isc-11-cs-vars-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "State any three differences between a while loop and a do-while loop.",
+      "answer": "1. Order: while checks the condition before running the body; do-while runs the body first and checks the condition after. 2. Minimum runs: while may run zero times if the condition is false at the start; do-while runs at least once. 3. Syntax: while ends with no semicolon after the condition and has only the loop block; do-while has do { } while(condition); with a semicolon after while().",
+      "explanation": "Compare the order of testing, the minimum number of runs and the syntax.",
+      "commonMistake": "Writing that do-while is only faster or slower; the key difference is when the condition is tested."
+    },
+    {
+      "id": "isc-11-cs-vars-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain the scope of a variable declared inside a for loop and a variable declared in the class.",
+      "answer": "A variable declared inside a for loop, such as for (int i = 1; i <= 5; i++), is local to the loop block. It can be used only inside the loop and up to the end of the loop body; using it after the loop gives a compile-time error. A variable declared in the class but outside all methods is a member variable. It can be used in every method of the class, and each object has its own copy unless it is declared static.",
+      "explanation": "State the block in which each variable is visible and give an example of the boundary.",
+      "commonMistake": "Saying the loop variable can be used anywhere in main."
+    },
+    {
+      "id": "isc-11-cs-vars-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Write a Java program using a for loop to print the sum of all even numbers from 2 to 20 and the count of these numbers.",
+      "answer": "Program: int sum = 0; int count = 0; for (int i = 2; i <= 20; i += 2) { sum += i; count++; } System.out.println(\"Sum = \" + sum); System.out.println(\"Count = \" + count); Output: Sum = 110, Count = 10. Working: the loop starts at 2 and adds 2 each time, so it visits 2, 4, 6, 8, 10, 12, 14, 16, 18 and 20. There are 10 even numbers. Pairing them (2 + 20, 4 + 18 and so on) gives 5 pairs of 22, so the sum is 5 x 22 = 110.",
+      "explanation": "Use a counter and a running sum inside the loop; check with the pairing formula.",
+      "commonMistake": "Using i++ and adding odd numbers too, or printing the sum inside the loop."
+    },
+    {
+      "id": "isc-11-cs-vars-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Find the errors in this code and rewrite it correctly: int n = 5; if (n = 5) { System.out.println(\"Equal\"); } else { System.out.println(\"Not equal\"); } int k = 2.5;",
+      "answer": "Error 1: if (n = 5) uses the assignment operator = instead of the comparison operator ==. In Java, the condition must be a boolean, so assigning 5 to int n causes a compile-time error. It should be if (n == 5). Error 2: int k = 2.5; assigns a double literal to an int without a cast, which is a compile-time error because it can lose data. It should be double k = 2.5; or int k = (int) 2.5; if truncation is intended. Corrected code: int n = 5; if (n == 5) { System.out.println(\"Equal\"); } else { System.out.println(\"Not equal\"); } double k = 2.5; Output: Equal.",
+      "explanation": "Identify the operator and type errors and give a correct statement for each.",
+      "commonMistake": "Writing that if (n = 5) prints 'Equal'; Java's compiler rejects an int as a condition."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 23 December 2026: chapter written for the ISC 2028 Computer Science (868) syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-11-math-relations-functions",
+  "kind": "mathematics",
+  "title": "Relations and Functions",
+  "tagline": "Cartesian products, relations, domain and range, and types of functions",
+  "reviewStatus": "ai-reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep on 27 December 2026 for the CBSE Class XI Mathematics (041) 2026-27 syllabus, Unit I (Sets and Functions), chapter Relations and Functions. The syllabus was read from the official CBSE Senior Secondary Curriculum 2026-27 document. Every explanation, example and question was written for this chapter. No textbook, guidebook or board paper was copied, so every question is original practice. Internal review only; external subject-expert sign-off has not been recorded."
+  },
+  "overview": {
+    "intro": "A relation connects elements of one set to elements of another; a function is a special relation in which every input has exactly one output. This chapter covers Cartesian products, relations, domain and range, and the different types of functions.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Unit I \u2014 Sets and Functions"
+      },
+      {
+        "label": "Cartesian product",
+        "value": "A x B = {(a, b) : a in A, b in B}"
+      },
+      {
+        "label": "Function",
+        "value": "A relation in which each element of the domain has a unique image in the codomain"
+      },
+      {
+        "label": "Session baseline",
+        "value": "CBSE 2026-27 (examination year 2027)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Form the Cartesian product of two sets and find its cardinality.",
+    "Define a relation as a subset of a Cartesian product and identify its domain and range.",
+    "Classify a relation as reflexive, symmetric, transitive or equivalence.",
+    "Define a function and distinguish it from a general relation.",
+    "Find the domain and range of a real-valued function.",
+    "Identify injective, surjective and bijective functions.",
+    "Compose two functions and find the inverse of a bijective function."
+  ],
+  "learn": [
+    {
+      "id": "cartesian-products",
+      "title": "Cartesian products",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Cartesian product A x B is the set of all ordered pairs (a, b) with a in A and b in B. If A has m elements and B has n elements, then A x B has mn elements. The Cartesian product is not commutative in general, so A x B is not equal to B x A unless A and B are equal or one is empty."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "A x B = {(a, b) : a belongs to A, b belongs to B}.",
+            "n(A x B) = n(A) * n(B).",
+            "If A and B are non-empty and different, A x B and B x A are different sets.",
+            "A x B = empty set if A or B is empty.",
+            "A x (B union C) = (A x B) union (A x C).",
+            "A x (B intersection C) = (A x B) intersection (A x C)."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Let A = {1, 2} and B = {a, b}. Find A x B.",
+              "note": "A x B = {(1, a), (1, b), (2, a), (2, b)} and n(A x B) = 4."
+            },
+            {
+              "text": "If n(A) = 3 and n(A x B) = 12, find n(B).",
+              "note": "n(A x B) = n(A) * n(B), so 12 = 3 * n(B), giving n(B) = 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relations",
+      "title": "Relations",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A relation R from set A to set B is a subset of A x B. The set A is called the domain and the set B is called the codomain. The set of all first components of the pairs in R is the domain of R, and the set of all second components is the range of R. A relation on a single set A is a subset of A x A."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Domain of R = {a : there exists b with (a, b) in R}.",
+            "Range of R = {b : there exists a with (a, b) in R}.",
+            "A relation on A is reflexive if (a, a) is in R for every a in A.",
+            "A relation is symmetric if (a, b) in R implies (b, a) in R.",
+            "A relation is transitive if (a, b) and (b, c) in R implies (a, c) in R.",
+            "An equivalence relation is reflexive, symmetric and transitive."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Let A = {1, 2, 3}. Define R = {(1, 1), (2, 2), (3, 3)}. Is R reflexive?",
+              "note": "Yes, because (a, a) is in R for every a in A. It is also symmetric and transitive, so R is an equivalence relation."
+            },
+            {
+              "text": "Let A = {1, 2, 3}. Define R = {(1, 2), (2, 3)}. Find the domain and range.",
+              "note": "Domain = {1, 2}, range = {2, 3}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Functions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A function f from A to B is a relation in which every element of A has exactly one image in B. We write f : A -> B. The set A is the domain, B is the codomain, and the set of all images f(a) is the range. A function is injective (one-one) if different inputs give different outputs, surjective (onto) if every element of the codomain is an image, and bijective if it is both injective and surjective."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "f : A -> B means f assigns exactly one element of B to each element of A.",
+            "Domain = A, codomain = B, range = {f(a) : a in A}.",
+            "Injective: f(a1) = f(a2) implies a1 = a2.",
+            "Surjective: for every b in B there exists a in A with f(a) = b.",
+            "Bijective: injective and surjective.",
+            "Composition (g o f)(x) = g(f(x)), defined when the range of f lies in the domain of g."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Check whether f : R -> R, f(x) = 2x + 3 is bijective.",
+              "note": "It is injective because 2x1 + 3 = 2x2 + 3 implies x1 = x2, and surjective because for any y in R we can solve y = 2x + 3 for x. Hence bijective."
+            },
+            {
+              "text": "Let f(x) = x^2 and g(x) = x + 1. Find (g o f)(x).",
+              "note": "(g o f)(x) = g(f(x)) = g(x^2) = x^2 + 1."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A x B has n(A) * n(B) ordered pairs.",
+    "A relation is a subset of a Cartesian product.",
+    "Domain and range are the sets of first and second components.",
+    "A function gives exactly one output for each input.",
+    "Injective means one-one, surjective means onto, bijective means both.",
+    "Composition applies the inner function first."
+  ],
+  "examFocus": [
+    "Find n(A x B) from n(A) and n(B).",
+    "Decide whether a given relation is reflexive, symmetric or transitive.",
+    "Check injectivity and surjectivity of a function.",
+    "Find domain and range of simple real functions.",
+    "Compute composition of two functions."
+  ],
+  "vocabulary": [
+    {
+      "word": "Cartesian product",
+      "meaning": "The set of all ordered pairs from two sets."
+    },
+    {
+      "word": "Relation",
+      "meaning": "A subset of a Cartesian product."
+    },
+    {
+      "word": "Function",
+      "meaning": "A relation with exactly one output per input."
+    },
+    {
+      "word": "Domain",
+      "meaning": "The set of inputs of a relation or function."
+    },
+    {
+      "word": "Range",
+      "meaning": "The set of outputs that actually occur."
+    },
+    {
+      "word": "Injective",
+      "meaning": "One-one: different inputs give different outputs."
+    },
+    {
+      "word": "Surjective",
+      "meaning": "Onto: every codomain element is an image."
+    },
+    {
+      "word": "Bijective",
+      "meaning": "Both injective and surjective."
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: A function as a mapping from domain to codomain",
+      "description": "Arrows connect each element of the domain set on the left to exactly one element of the codomain set on the right, with one element of the codomain left unmapped, showing an injective but not surjective function.",
+      "labels": [
+        "domain",
+        "codomain",
+        "range",
+        "injective mapping",
+        "unmapped element"
+      ],
+      "src": "/visuals/cbse-xi/math-relations-functions.svg",
+      "title": "A function as a mapping from domain to codomain",
+      "alt": "A function as a mapping from domain to codomain"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-11-math-rf-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "Let A = {1, 2} and B = {a, b}. Write A x B.",
+      "answer": "{(1, a), (1, b), (2, a), (2, b)}.",
+      "explanation": "A x B contains all ordered pairs with first element from A and second from B.",
+      "commonMistake": "Writing (a, 1) instead of (1, a).",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "If n(A) = 4 and n(B) = 5, find n(A x B).",
+      "answer": "20.",
+      "explanation": "n(A x B) = n(A) * n(B) = 4 * 5 = 20.",
+      "commonMistake": "Adding 4 + 5 instead of multiplying.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "prompt": "Which of the following is not a property of Cartesian product?",
+      "options": [
+        "A x B may differ from B x A",
+        "A x (B union C) = (A x B) union (A x C)",
+        "A x B = B x A always",
+        "A x empty set = empty set"
+      ],
+      "answer": "A x B = B x A always",
+      "explanation": "The Cartesian product is commutative only when A and B are equal or one is empty.",
+      "commonMistake": "Treating ordered pairs as unordered.",
+      "correctIndex": 2,
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q04",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Let A = {1, 2, 3}. Define R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)}. Is R symmetric?",
+      "answer": "Yes, R is symmetric.",
+      "explanation": "For every (a,b) in R, (b,a) is also in R: (1,2) and (2,1) are both present, and all diagonal pairs are present.",
+      "commonMistake": "Forgetting to check diagonal pairs.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q05",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Let A = {1, 2, 3}. Define R = {(1, 1), (2, 2), (3, 3)}. Find the domain and range of R.",
+      "answer": "Domain = {1, 2, 3}, range = {1, 2, 3}.",
+      "explanation": "Domain is the set of first components and range is the set of second components.",
+      "commonMistake": "Confusing codomain with range.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q06",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Check whether f : R -> R, f(x) = 3x - 2 is injective.",
+      "answer": "Yes, it is injective.",
+      "explanation": "If f(x1) = f(x2) then 3x1 - 2 = 3x2 - 2, so x1 = x2.",
+      "commonMistake": "Not simplifying the equation fully.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q07",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Find the range of f(x) = x^2 with domain R.",
+      "answer": "Range = [0, infinity).",
+      "explanation": "Squares are never negative, and every non-negative real is a square.",
+      "commonMistake": "Writing R as the range.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q08",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Let f(x) = 2x + 1 and g(x) = x - 3. Find (f o g)(2) and (g o f)(2).",
+      "answer": "(f o g)(2) = f(g(2)) = f(-1) = -1; (g o f)(2) = g(f(2)) = g(5) = 2.",
+      "explanation": "Apply the inner function first, then the outer function.",
+      "commonMistake": "Applying functions in the wrong order.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "prompt": "Find the inverse of f(x) = 2x + 3.",
+      "answer": "f^{-1}(x) = (x - 3)/2.",
+      "explanation": "Solve y = 2x + 3 for x: x = (y - 3)/2, so f^{-1}(x) = (x - 3)/2.",
+      "commonMistake": "Forgetting to swap x and y.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q10",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "prompt": "A function f : A -> B is bijective if it is",
+      "options": [
+        "injective only",
+        "surjective only",
+        "both injective and surjective",
+        "neither"
+      ],
+      "answer": "both injective and surjective",
+      "explanation": "Bijective means one-one and onto.",
+      "commonMistake": "Confusing bijective with injective.",
+      "correctIndex": 2,
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q11",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "prompt": "Prove that the relation R on Z defined by a R b iff a - b is divisible by 5 is an equivalence relation.",
+      "answer": "Reflexive: a - a = 0 is divisible by 5. Symmetric: if 5 divides a - b then 5 divides b - a. Transitive: if 5 divides a - b and b - c then 5 divides a - c. Hence equivalence.",
+      "explanation": "Check all three properties using divisibility.",
+      "commonMistake": "Skipping the transitive check.",
+      "origin": "practice"
+    },
+    {
+      "id": "cbse-11-math-rf-q12",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "prompt": "State the domain of f(x) = 1/(x - 2).",
+      "answer": "All real numbers except 2.",
+      "explanation": "The denominator cannot be zero, so x != 2.",
+      "commonMistake": "Including 2 in the domain.",
+      "origin": "practice"
+    }
+  ],
+  "reviewNote": "Internal review only; external subject-expert sign-off has not been recorded."
+}

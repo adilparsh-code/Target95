@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-searching-in-arrays",
+  "slug": "searching-in-arrays",
+  "title": "Searching in One-Dimensional Arrays",
+  "kind": "computer-applications",
+  "tagline": "Linear search on any array and binary search on a sorted array, with dry runs",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 3: linear and binary search on one-dimensional arrays only)."
+  },
+  "overview": {
+    "intro": "Searching means finding whether a value is present in an array and, if it is, at which index. The 2028 syllabus includes two methods on one-dimensional arrays: linear search, which checks elements one by one, and binary search, which repeatedly halves the search range. Binary search works only when the array is already sorted.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 3: Searching in one-dimensional arrays (linear search and binary search only)" },
+      { "label": "Linear search", "value": "Checks each element from index 0 onward until a match is found or the array ends" },
+      { "label": "Binary search rule", "value": "The array must be sorted before binary search is used" },
+      { "label": "Binary search steps", "value": "Compare with the middle element and discard the half that cannot contain the key" },
+      { "label": "Key index", "value": "mid = (low + high) / 2, which uses integer division" }
+    ]
+  },
+  "learningOutcomes": [
+    "Write a linear search that reports the index of a key or a not-found message.",
+    "Explain why binary search needs a sorted array.",
+    "Trace binary search with low, high and mid values on a small array.",
+    "Compare the number of comparisons made by the two methods."
+  ],
+  "learn": [
+    {
+      "id": "linear-search",
+      "title": "Linear search",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Linear search starts at the first element and compares each element with the key. If a match is found, its index is recorded and the loop stops. If the loop ends without a match, the key is not present. The array may be in any order. For an array of n elements, linear search makes up to n comparisons, so it is simple but slow for large arrays."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "int key = 8, pos = -1; for (int i = 0; i < a.length; i++) { if (a[i] == key) { pos = i; break; } }", "note": "pos stays -1 when the key is absent; otherwise it holds the first matching index." },
+            { "text": "Array {4, 9, 1, 8}, key 8: compare 4 (no), 9 (no), 1 (no), 8 (yes at index 3).", "note": "Four comparisons are made before the match." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary search on a sorted array",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Binary search is like looking for a word in a dictionary: open near the middle, decide which half can still contain the word, and repeat on that half. Set low to the first index and high to the last index. While low is less than or equal to high, calculate mid = (low + high) / 2. If a[mid] equals the key, the search succeeds. If a[mid] is smaller than the key, set low = mid + 1. If a[mid] is larger, set high = mid - 1. If the loop ends, the key is not present."
+        },
+        {
+          "type": "paragraph",
+          "text": "Binary search fails on an unsorted array because setting low or high assumes that every element on one side is smaller or larger than the middle. For example, in {12, 5, 20, 3} the middle comparison cannot tell which half holds a value. Binary search therefore begins only after sorting, such as with selection sort or bubble sort. For n elements it makes at most about log2(n) comparisons, which is far fewer than linear search for large arrays."
+        },
+        {
+          "type": "table",
+          "caption": "Binary search trace: array {3, 7, 12, 18, 25, 31}, key 25",
+          "columns": ["Step", "low", "high", "mid = (low + high)/2", "a[mid] and decision"],
+          "rows": [
+            ["1", "0", "5", "2", "a[2] = 12, smaller than 25; low = 3"],
+            ["2", "3", "5", "4", "a[4] = 25, match; index 4"],
+            ["Result", "-", "-", "-", "Found at index 4 in two comparisons"]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Linear search checks elements one by one and works on any order.",
+    "Linear search takes up to n comparisons.",
+    "A sentinel variable pos = -1 shows that the key was not found.",
+    "Binary search needs a sorted array.",
+    "Binary search compares the key with the middle and discards half the range.",
+    "mid = (low + high) / 2 uses integer division.",
+    "Binary search makes about log2(n) comparisons for n elements."
+  ],
+  "examFocus": [
+    "Tracing linear search and binary search on given arrays.",
+    "Writing the binary search loop with low, high and mid.",
+    "Explaining why an unsorted array cannot be used for binary search.",
+    "Counting comparisons to find a key.",
+    "Handling the not-found case correctly."
+  ],
+  "vocabulary": [
+    { "word": "Search", "meaning": "Finding whether a key exists in an array and where it is stored." },
+    { "word": "Key", "meaning": "The value being searched for." },
+    { "word": "Linear search", "meaning": "Checking elements one by one in order." },
+    { "word": "Binary search", "meaning": "Repeatedly halving a sorted search range around the middle element." },
+    { "word": "low and high", "meaning": "Indices that mark the current range still being searched." },
+    { "word": "mid", "meaning": "The middle index of the current range, (low + high) / 2." },
+    { "word": "Sentinel value", "meaning": "A value such as -1 used to mean 'not found'." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-srch-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which search method works on an array that is not sorted?", "options": ["Binary search only", "Linear search only", "Both linear and binary search", "Neither"], "correctIndex": 1, "answer": "Linear search only", "explanation": "Linear search compares one element at a time and needs no order. Binary search depends on sorted order to decide which half can be discarded.", "commonMistake": "Choosing both; binary search fails on unsorted arrays." },
+    { "id": "icse-10-ca-q-srch-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What condition must be true before binary search is used?", "options": ["The array must be empty", "The array must be sorted", "The array must contain only positive values", "The array must have an even length"], "correctIndex": 1, "answer": "The array must be sorted", "explanation": "Binary search decides which half to keep by comparing with the middle, which is valid only if the array is in sorted order.", "commonMistake": "Thinking any array of numbers can be searched with binary search." },
+    { "id": "icse-10-ca-q-srch-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "For sorted array {2, 4, 6, 8, 10, 12} with key 10, which index is checked first in binary search?", "options": ["Index 0", "Index 2", "Index 3", "Index 5"], "correctIndex": 1, "answer": "Index 2", "explanation": "low = 0 and high = 5, so mid = (0 + 5) / 2 = 2 using integer division. Index 2 is checked first and holds 6. Since 10 is larger than 6, low becomes 3 and the next mid is 4, which holds 10.", "commonMistake": "Rounding (0 + 5) / 2 up to 3; integer division cuts the decimal part." },
+    { "id": "icse-10-ca-q-srch-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "In binary search, when a[mid] is smaller than the key, what should happen?", "options": ["high = mid - 1", "low = mid + 1", "low = mid", "The search ends"], "correctIndex": 1, "answer": "low = mid + 1", "explanation": "If the middle value is smaller than the key, the key can only be in the right half, so the search range starts after mid and low becomes mid + 1.", "commonMistake": "Moving high instead of low; high moves when the middle is larger than the key." },
+    { "id": "icse-10-ca-q-srch-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "How many comparisons does linear search make in the worst case for an array of 10 elements?", "options": ["3", "5", "10", "11"], "correctIndex": 2, "answer": "10", "explanation": "In the worst case the key is the last element or absent, so every one of the 10 elements must be compared.", "commonMistake": "Answering 11; an array of 10 elements has 10 comparisons, not 11." },
+    { "id": "icse-10-ca-q-srch-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "Using binary search on {1, 3, 5, 7, 9, 11, 13} for key 7, which sequence of middle indices is checked?", "options": ["3", "0, 3", "3 only", "2, 4"], "correctIndex": 0, "answer": "3", "explanation": "low = 0, high = 6, mid = 3. a[3] = 7 equals the key, so the search ends at the first check with index 3.", "commonMistake": "Thinking more steps are needed; the key is exactly at the first middle." },
+    { "id": "icse-10-ca-q-srch-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: in binary search, the middle index is calculated as mid = (low + high) / ________.", "answer": "2", "explanation": "mid = (low + high) / 2 gives the middle index. Integer division discards any fraction.", "commonMistake": "Writing '2.0'; array indices must be whole numbers." },
+    { "id": "icse-10-ca-q-srch-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: in linear search, a variable pos is often set to ________ to show that the key was not found.", "answer": "-1", "explanation": "Valid indices start at 0, so -1 is never a real index and clearly marks a failed search.", "commonMistake": "Writing 0; index 0 is a valid position and cannot mean not found." },
+    { "id": "icse-10-ca-q-srch-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write the binary search loop for an ascending array a and a key value.", "answer": "int low = 0, high = a.length - 1, pos = -1; while (low <= high) { int mid = (low + high) / 2; if (a[mid] == key) { pos = mid; break; } else if (a[mid] < key) { low = mid + 1; } else { high = mid - 1; } } The loop runs while the range is valid. The condition low <= high must include equality so that a one-element range is still checked.", "explanation": "Show low, high, the while condition, mid calculation and the three branches.", "commonMistake": "Using while (low < high), which skips a one-element range and misses some keys." },
+    { "id": "icse-10-ca-q-srch-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Why can binary search not be used on an unsorted array? Explain with a small example.", "answer": "Binary search assumes that all elements to the left of the middle are smaller and all elements to the right are larger. In an unsorted array like {12, 5, 20, 3}, the middle element 5 says nothing about where 20 or 12 lies. If the key is 20, the usual rule would compare 20 with 5 and move to the right half, but 12 is on the left side and the search could miss it. Since the decision to discard half the array becomes unsafe, binary search must start from a sorted array.", "explanation": "State the assumption of sorted order and show how an unsorted array breaks the half-discard decision.", "commonMistake": "Giving only the definition without showing why the decision fails." },
+    { "id": "icse-10-ca-q-srch-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain linear search and binary search with their advantages and limitations.", "answer": "Linear search checks each element from the first to the last and stops on a match. It works on any array, sorted or not, and is simple to write. Its limitation is speed: for n elements it may need up to n comparisons, which is slow for large arrays. Binary search is used only on a sorted array. It checks the middle element, then keeps only the half that can contain the key, setting low = mid + 1 or high = mid - 1. It needs about log2(n) comparisons, so for 1000 elements about 10 checks are enough. Its limitations are that the array must first be sorted, and the code is slightly harder to write correctly, especially the low <= high condition and boundary updates.", "explanation": "Describe both algorithms and give one advantage and one limitation of each.", "commonMistake": "Saying binary search is always better; sorting has a cost and the array must be sorted." },
+    { "id": "icse-10-ca-q-srch-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "An array {10, 4, 18, 2, 14} is used for binary search with key 18. Show why the method may give a wrong answer, then explain the correct process.", "answer": "The array is unsorted. With low = 0 and high = 4, mid = 2 and a[2] = 18, so in this particular case the key is found at the first check by luck. But choose key 14 instead: mid = 2 gives 18, which is larger than 14, so high becomes 1. The range becomes indices 0 to 1, holding {10, 4}, and 14 is never checked, so the method wrongly reports not found. This shows that a match by chance does not make binary search valid. The correct process is to sort the array first, using selection sort or bubble sort to get {2, 4, 10, 14, 18}, and then apply binary search on the sorted array.", "explanation": "Show the unsorted array and how the half-discard step skips a value; then require sorting first.", "commonMistake": "Using only a lucky key like 18 and concluding that binary search works on unsorted arrays." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 3, searching); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

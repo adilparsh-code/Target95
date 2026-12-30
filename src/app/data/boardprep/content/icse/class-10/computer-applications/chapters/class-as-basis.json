@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-class-as-basis",
+  "slug": "class-as-basis",
+  "title": "Class as the Basis of All Computation",
+  "kind": "computer-applications",
+  "tagline": "How a class describes state and behaviour, and how objects are created from it",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 5: Class as the Basis of all Computation)."
+  },
+  "overview": {
+    "intro": "Java programs are built from classes. A class groups related data and the methods that work on that data, and each object created from the class has its own copy of the data. This chapter explains how a class acts as an abstraction and as an object factory, and how primitive types differ from class types.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 5: Class as the Basis of all Computation" },
+      { "label": "Two parts of a class", "value": "Member variables (data) and member methods (behaviour)" },
+      { "label": "Object creation", "value": "ClassName obj = new ClassName();" },
+      { "label": "Access", "value": "obj.variableName for data and obj.methodName() for behaviour" },
+      { "label": "Object factory", "value": "One class can create any number of objects, each with its own state" },
+      { "label": "Primitive versus composite", "value": "Primitive variables hold a value; class variables refer to an object" }
+    ]
+  },
+  "learningOutcomes": [
+    "Identify member variables and member methods in a class.",
+    "Explain how a class works as an abstraction and as an object factory.",
+    "Create objects and access their members.",
+    "Distinguish primitive variables from class (reference) variables."
+  ],
+  "learn": [
+    {
+      "id": "class-parts",
+      "title": "Members of a class and creating objects",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A class has two kinds of members. Member variables store the state of an object, such as name and price of an item. Member methods define what the object can do, such as calculating a discount or displaying details. Keeping these together is the basis of encapsulation: data is not left loose outside the class but is used through the class's own methods."
+        },
+        {
+          "type": "paragraph",
+          "text": "A class is an abstraction because it picks out only what matters for the program. A student record for a library may keep name and class, but no need for height or favourite colour. A class is also an object factory: from one class Student you can create s1, s2 and s3, and each object holds its own values in its own member variables. Changing s1.name does not change s2.name."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "class Book { String title; double price; void show() { System.out.println(title + \" costs \" + price); } }", "note": "Declares member variables title and price and a member method show()." },
+            { "text": "Book b1 = new Book(); b1.title = \"Malgudi Days\"; b1.price = 250.0; b1.show();", "note": "new creates one object; the dot reaches its data and method." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "primitive-vs-composite",
+      "title": "Primitive types and class (composite) types",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A primitive variable such as int n = 5; stores the value 5 directly in the variable. A class variable such as Book b1; stores a reference to an object. The object itself is created only by new. If you copy b1 into b2 with Book b2 = b1; then both variables refer to the same object, so a change made through b2 is also seen through b1. This is why class types are called reference or composite types."
+        },
+        {
+          "type": "table",
+          "caption": "Primitive versus class type",
+          "columns": ["Point", "Primitive type", "Class (composite) type"],
+          "rows": [
+            ["What it stores", "A single value", "A reference to an object"],
+            ["Example", "int, double, char, boolean", "String, Scanner, Book, arrays"],
+            ["Creation", "int x = 10;", "Book b = new Book();"],
+            ["Methods", "No methods", "Methods called with a dot"],
+            ["Copy behaviour", "Value is copied", "Reference is copied; both point to one object"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Objects created with new have separate storage. If two Book objects are created independently, each has its own title and price. A class can also declare a variable shared by all objects with the static keyword, but this chapter focuses on instance variables, which belong to each object separately."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A class contains member variables and member methods.",
+    "Member variables hold the state of an object; methods describe its behaviour.",
+    "A class is an abstraction: it keeps only what is needed for the program.",
+    "A class is an object factory: many objects can be created from one class.",
+    "Objects are created with new and members are reached with a dot.",
+    "Each object has its own copy of instance variables.",
+    "Primitive variables hold values directly; class variables hold references to objects."
+  ],
+  "examFocus": [
+    "Identifying the data members and methods of a given class.",
+    "Predicting output of small class-and-object programs.",
+    "Difference between primitive and composite types.",
+    "Why two variables pointing to the same object affect each other.",
+    "Meaning of abstraction and object factory."
+  ],
+  "vocabulary": [
+    { "word": "Class", "meaning": "A user-defined blueprint that groups data and methods." },
+    { "word": "Object", "meaning": "An instance of a class created in memory." },
+    { "word": "Member variable", "meaning": "A variable declared inside a class that stores object state." },
+    { "word": "Member method", "meaning": "A method declared inside a class that defines object behaviour." },
+    { "word": "Reference", "meaning": "A variable that stores the address of an object, not its values directly." },
+    { "word": "Object factory", "meaning": "A class considered as a source from which many objects can be created." },
+    { "word": "Instance variable", "meaning": "A member variable that each object has separately." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-cls-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "What are the two main parts of a class?", "options": ["Headers and footers", "Member variables and member methods", "Imports and comments", "Braces and semicolons"], "correctIndex": 1, "answer": "Member variables and member methods", "explanation": "A class groups data in member variables and behaviour in member methods.", "commonMistake": "Confusing syntax symbols such as braces with class parts." },
+    { "id": "icse-10-ca-q-cls-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which line creates an object of class Pen?", "options": ["Pen p;", "Pen p = new Pen();", "class Pen p;", "new p = Pen();"], "correctIndex": 1, "answer": "Pen p = new Pen();", "explanation": "new Pen() creates the object and assigns its reference to the variable p.", "commonMistake": "Choosing Pen p; which only declares a reference and does not create the object." },
+    { "id": "icse-10-ca-q-cls-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Given class Item { int price; } and Item a = new Item(); Item b = new Item(); a.price = 50; what is b.price?", "options": ["50", "0", "null", "An error occurs"], "correctIndex": 1, "answer": "0", "explanation": "a and b are two different objects, each with its own price. Setting a.price to 50 does not change b.price, which keeps the default int value 0.", "commonMistake": "Thinking a and b share one price variable." },
+    { "id": "icse-10-ca-q-cls-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "After Item a = new Item(); a.price = 50; Item b = a; what is b.price?", "options": ["0", "50", "An error occurs", "null"], "correctIndex": 1, "answer": "50", "explanation": "Item b = a copies the reference, so both a and b point to the same object. Setting the price through a means b sees the same value 50.", "commonMistake": "Treating b as a separate copy of the object." },
+    { "id": "icse-10-ca-q-cls-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which of these is a class (composite) type?", "options": ["int", "char", "double", "String"], "correctIndex": 3, "answer": "String", "explanation": "String is a class and its values are objects. int, char and double are primitive types.", "commonMistake": "Thinking String is primitive because it stores text." },
+    { "id": "icse-10-ca-q-cls-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "Why is a class called an object factory?", "options": ["It repairs objects", "It can create many objects, each with its own data", "It stops objects from being created", "It turns primitives into classes automatically"], "correctIndex": 1, "answer": "It can create many objects, each with its own data", "explanation": "One class definition can be used with new many times, producing separate objects with separate instance variables.", "commonMistake": "Thinking all objects from a class share one copy of data; only static members are shared." },
+    { "id": "icse-10-ca-q-cls-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: variables declared inside a class are called ________ variables.", "answer": "member", "explanation": "Member variables store the data of the class's objects; member methods store its behaviour.", "commonMistake": "Writing 'local'; local variables are declared inside a method." },
+    { "id": "icse-10-ca-q-cls-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a class variable that holds the address of an object is called a ________.", "answer": "reference", "explanation": "Class variables store references to objects, while primitive variables store values directly.", "commonMistake": "Writing 'pointer'; Java uses references, not pointers." },
+    { "id": "icse-10-ca-q-cls-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Explain how a class works as an abstraction with an example.", "answer": "A class is an abstraction because the programmer chooses only the details that the program needs and ignores the rest. For example, a class Student for a marks report may keep name, roll number and total marks, but not the student's address, height or hobbies. The class describes every student through these selected properties and leaves out unnecessary details. This makes the program simpler and easier to manage.", "explanation": "State that the class keeps only relevant details and give an example of what it leaves out.", "commonMistake": "Confusing abstraction with hiding the whole class; it means selecting relevant features." },
+    { "id": "icse-10-ca-q-cls-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write differences between primitive data types and composite (class) types.", "answer": "Primitive types like int, double, char and boolean store a single value directly in the variable and have no methods. Composite types like String, Scanner, arrays and user-defined classes store a reference to an object and can call methods with a dot. A primitive copy gets an independent value, while copying a class variable copies the reference, so two variables may point to the same object. Class types are created with new, whereas primitive variables need no new.", "explanation": "Cover what is stored, methods, copying behaviour and creation.", "commonMistake": "Saying class variables hold the object's data directly; they hold a reference." },
+    { "id": "icse-10-ca-q-cls-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Define a class Student with member variables name and marks and a method display(). Create two objects, assign different values and show how they are independent.", "answer": "class Student { String name; int marks; void display() { System.out.println(name + \" scored \" + marks); } } In the main method: Student s1 = new Student(); Student s2 = new Student(); s1.name = \"Asha\"; s1.marks = 82; s2.name = \"Rohan\"; s2.marks = 74; s1.display(); s2.display(); The output is Asha scored 82 and Rohan scored 74. The class declares the member variables and the display method. new creates two separate objects, so s1 and s2 each store their own name and marks. Writing the data through s1 does not affect s2, which shows that a class acts as an object factory.", "explanation": "Show the class with data and method, two objects, assignments and the printed output.", "commonMistake": "Forgetting to create the objects with new before assigning values." },
+    { "id": "icse-10-ca-q-cls-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "A program has: Book b1 = new Book(); b1.price = 120; Book b2 = b1; b2.price = 200; System.out.println(b1.price); What is printed and why?", "answer": "The program prints 200. The first line creates an object and b1 refers to it. Assigning Book b2 = b1 does not create a new object; it copies the reference, so both b1 and b2 point to the same Book object in memory. When b2.price is set to 200, the single object's price changes to 200. Printing b1.price therefore reads the same object and prints 200. To keep the two values separate, a second object must be created with another new Book(), or the data should be copied member by member.", "explanation": "Explain reference copying, shared object and why the second assignment changes the same price.", "commonMistake": "Answering 120 because b1 was set first; b1 and b2 point to the same object." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 5); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

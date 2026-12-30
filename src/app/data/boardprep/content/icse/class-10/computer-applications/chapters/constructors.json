@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "icse-10-ca-constructors",
+  "slug": "constructors",
+  "title": "Constructors",
+  "kind": "computer-applications",
+  "tagline": "The special method that gives every new object its starting state",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, JRE, JVM and BlueJ are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material written for the ICSE syllabus.",
+    "boardprep": "Original Target95 study material for ICSE Class X Computer Applications, written against the CISCE 2028 syllabus (Unit 6: Constructors, types, use, overloading and constructor versus method)."
+  },
+  "overview": {
+    "intro": "When an object is created with new, Java calls a special method called a constructor. Its task is to set up the object's initial values. Every class has a constructor: if you do not write one, Java supplies a default constructor. Constructors can be parameterised, and a class can have more than one constructor with different parameter lists.",
+    "facts": [
+      { "label": "Syllabus unit", "value": "Unit 6: Constructors" },
+      { "label": "Name rule", "value": "A constructor has the same name as its class and no return type" },
+      { "label": "When it runs", "value": "A constructor runs once automatically when an object is created with new" },
+      { "label": "Default constructor", "value": "Takes no arguments and is added by Java when no constructor is written" },
+      { "label": "Parameterised constructor", "value": "Takes arguments and assigns them to member variables" },
+      { "label": "Overloading", "value": "Two or more constructors in one class with different parameter lists" }
+    ]
+  },
+  "learningOutcomes": [
+    "State the rules for writing a constructor and how it differs from a method.",
+    "Write a default constructor and a parameterised constructor for a class.",
+    "Explain constructor overloading with an example.",
+    "Trace what happens when an object is created with arguments."
+  ],
+  "learn": [
+    {
+      "id": "constructor-basics",
+      "title": "Writing and using constructors",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A constructor is a member of a class with the exact same name as the class and no return type, not even void. It is called automatically only once, at the moment the object is created with new. A default constructor takes no parameters: class Point { int x; Point() { x = 0; } }. If the programmer writes no constructor at all, Java provides a hidden default constructor that leaves numeric fields at 0 and reference fields at null."
+        },
+        {
+          "type": "paragraph",
+          "text": "A parameterised constructor receives values and stores them in member variables, so an object starts in a useful state. For example, Point(double a, double b) { x = a; y = b; } is called as Point p = new Point(3.5, 7.0);. A constructor cannot be called like an ordinary method after creation, and it does not return a value. If any constructor is written, Java does not add its own default constructor, so a no-argument object creation needs a written no-argument constructor."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "class Circle { double r; Circle() { r = 1.0; } Circle(double rad) { r = rad; } }", "note": "Two constructors with different parameter lists: this is constructor overloading." },
+            { "text": "Circle c1 = new Circle(); Circle c2 = new Circle(5.0);", "note": "c1 gets radius 1.0 from the no-argument constructor; c2 gets radius 5.0." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "overloading-and-differences",
+      "title": "Constructor overloading and constructor versus method",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Constructor overloading means writing more than one constructor in the same class with different numbers or types of parameters. Java chooses the matching constructor by looking at the arguments passed with new. For example, a Box class can have Box() for a unit box, Box(double side) for a cube and Box(double l, double w, double h) for a box with three dimensions. The constructors differ in their parameter lists, not just in their body."
+        },
+        {
+          "type": "table",
+          "caption": "Constructor versus method",
+          "columns": ["Point", "Constructor", "Method"],
+          "rows": [
+            ["Name", "Same as the class name", "Any valid identifier"],
+            ["Return type", "None, not even void", "Must have a return type or void"],
+            ["When it runs", "Automatically with new", "When called by name"],
+            ["How many times", "Once per object creation", "As many times as called"],
+            ["Purpose", "Initialise a new object", "Perform an action or calculation"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A common mistake is giving the constructor a return type such as void. The compiler then treats it as an ordinary method, and the class may behave unexpectedly when new is used. Another mistake is making two constructors with the same parameter types, for example Circle(int) and Circle(int) with different parameter names, which is a duplicate and causes a compile error."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A constructor has the same name as its class.",
+    "A constructor has no return type, not even void.",
+    "It runs automatically once when an object is created with new.",
+    "If no constructor is written, Java supplies a default no-argument constructor.",
+    "A parameterised constructor stores the passed values in member variables.",
+    "Constructor overloading is written with different parameter lists.",
+    "Writing any constructor removes Java's automatic default constructor."
+  ],
+  "examFocus": [
+    "Finding errors in constructor declarations.",
+    "Output of a program with overloaded constructors.",
+    "Differences between a constructor and a method.",
+    "Writing a parameterised constructor for a class.",
+    "Effect of writing a constructor on no-argument object creation."
+  ],
+  "vocabulary": [
+    { "word": "Constructor", "meaning": "A special class member with the class's name that initialises a new object." },
+    { "word": "Default constructor", "meaning": "A constructor with no parameters; Java supplies one if none is written." },
+    { "word": "Parameterised constructor", "meaning": "A constructor that takes arguments to set initial values." },
+    { "word": "Constructor overloading", "meaning": "Having more than one constructor with different parameter lists." },
+    { "word": "Initialise", "meaning": "Give a starting value." },
+    { "word": "Duplicate signature", "meaning": "Two constructors or methods with the same name and parameter types, which is not allowed." }
+  ],
+  "questions": [
+    { "id": "icse-10-ca-q-cons-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which statement about a constructor is correct?", "options": ["It must have return type void", "It has the same name as its class", "It can be called like a method after object creation", "It must take at least one parameter"], "correctIndex": 1, "answer": "It has the same name as its class", "explanation": "A constructor's name must match the class name exactly and it has no return type. It runs automatically when an object is created.", "commonMistake": "Writing void for a constructor; that turns it into a method." },
+    { "id": "icse-10-ca-q-cons-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "When does a constructor run?", "options": ["Every time a method is called", "When the object is created with new", "Only when the program ends", "When a variable is declared without new"], "correctIndex": 1, "answer": "When the object is created with new", "explanation": "The new keyword creates the object and immediately calls the matching constructor once.", "commonMistake": "Thinking a constructor runs again each time a method is called." },
+    { "id": "icse-10-ca-q-cons-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which of these is NOT a valid constructor for class Lamp?", "options": ["Lamp() { }", "Lamp(int watts) { }", "public Lamp(double price) { }", "void Lamp() { }"], "correctIndex": 3, "answer": "void Lamp() { }", "explanation": "A constructor cannot have a return type. Adding void makes Lamp() an ordinary method with the same name as the class, which is not a constructor.", "commonMistake": "Thinking void is allowed because methods use it; constructors have no return type." },
+    { "id": "icse-10-ca-q-cons-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Class Note has only this constructor: Note(int p) { pages = p; }. What happens for Note n = new Note();?", "options": ["n.pages is set to 0", "The program compiles normally", "A compile error occurs because no no-argument constructor exists", "n.pages is null"], "correctIndex": 2, "answer": "A compile error occurs because no no-argument constructor exists", "explanation": "Once any constructor is written, Java does not add the hidden default constructor. Calling new Note() then cannot find a matching no-argument constructor.", "commonMistake": "Assuming Java always adds a default constructor, even after another constructor is written." },
+    { "id": "icse-10-ca-q-cons-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which class shows constructor overloading?", "options": ["One constructor Box(double a) and a method Box(double a)", "Constructor Box() and constructor Box(double side)", "Two constructors Box(double x) and Box(double y)", "A method Box(double a) and a method Box(int b)"], "correctIndex": 1, "answer": "Constructor Box() and constructor Box(double side)", "explanation": "Overloading needs two constructors in one class with different parameter lists. Box() and Box(double side) differ in parameter count and type.", "commonMistake": "Choosing two constructors with the same double parameter; changing only the parameter name is a duplicate." },
+    { "id": "icse-10-ca-q-cons-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "class Pair { int a, b; Pair() { a = 1; b = 2; } Pair(int x) { a = x; b = x; } } What does new Pair(7).a and new Pair(7).b give?", "options": ["a = 1, b = 2", "a = 7, b = 7", "a = 7, b = 2", "Compile error"], "correctIndex": 1, "answer": "a = 7, b = 7", "explanation": "new Pair(7) matches Pair(int x), which sets both a and b to x, so both are 7. The no-argument constructor is not called.", "commonMistake": "Mixing the two constructors and keeping b = 2." },
+    { "id": "icse-10-ca-q-cons-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a constructor with no parameters is called a ________ constructor.", "answer": "default", "explanation": "A default or no-argument constructor takes no parameters and sets initial values or relies on Java's supplied defaults.", "commonMistake": "Writing 'parameterised'; that constructor takes arguments." },
+    { "id": "icse-10-ca-q-cons-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: having two constructors with different parameter lists in one class is called constructor ________.", "answer": "overloading", "explanation": "Constructor overloading lets one class offer several ways to create an object, each matching a different argument list.", "commonMistake": "Writing 'overriding', which belongs to inheritance." },
+    { "id": "icse-10-ca-q-cons-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Explain any three differences between a constructor and a method.", "answer": "A constructor has the same name as the class, while a method can have any valid name. A constructor has no return type, not even void; a method must declare a return type or void. A constructor runs automatically once when an object is created with new, while a method runs only when it is called and may be called many times. The purpose of a constructor is to initialise an object, whereas a method performs an action or calculation.", "explanation": "Give three clear points from name, return type, calling, purpose.", "commonMistake": "Saying a constructor returns an object; it returns nothing." },
+    { "id": "icse-10-ca-q-cons-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "What is a parameterised constructor? Write an example of a class with one.", "answer": "A parameterised constructor takes one or more arguments and uses them to set the initial values of the object's member variables. For example: class Rectangle { int length, breadth; Rectangle(int l, int b) { length = l; breadth = b; } }. An object is created as Rectangle r = new Rectangle(8, 5); which sets length to 8 and breadth to 5. This avoids creating an object with empty values and then assigning each field separately.", "explanation": "Define it, show the constructor with parameters and an object created with arguments.", "commonMistake": "Forgetting to pass arguments when calling new, or using void in the constructor." },
+    { "id": "icse-10-ca-q-cons-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Write a class Student with a default constructor and a parameterised constructor, then show two ways to create objects.", "answer": "class Student { String name; int marks; Student() { name = \"Unknown\"; marks = 0; } Student(String n, int m) { name = n; marks = m; } void show() { System.out.println(name + \" - \" + marks); } } In main: Student s1 = new Student(); s1.show(); Student s2 = new Student(\"Neha\", 88); s2.show(); The first constructor sets default values and runs for new Student(), printing Unknown - 0. The second constructor takes the name and marks and runs for new Student(\"Neha\", 88), printing Neha - 88. The two constructors have different parameter lists, so this is constructor overloading.", "explanation": "Show both constructors, the matching new calls and the outputs.", "commonMistake": "Calling new Student with no arguments when only the parameterised constructor is written." },
+    { "id": "icse-10-ca-q-cons-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "A class BankAccount is written with only BankAccount(int no, double bal). A user then writes BankAccount b = new BankAccount(); and gets an error. Explain the reason and give two ways to fix it.", "answer": "Writing BankAccount(int no, double bal) stops Java from adding its hidden no-argument default constructor. When the code writes new BankAccount() with no arguments, there is no constructor that matches zero arguments, so the compiler reports an error. First fix: add an explicit no-argument constructor, such as BankAccount() { this(0, 0.0); } or one that sets no = 0 and bal = 0.0. Second fix: change the object creation to pass the required arguments, such as BankAccount b = new BankAccount(101, 5000.0);. The first fix is useful when many accounts need empty starting values; the second is better when the values are already known.", "explanation": "Explain that no default constructor is supplied after any constructor is written, then give both fixes.", "commonMistake": "Saying Java always provides a default constructor; that is true only when the class has no constructors." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ICSE Class X Computer Applications syllabus (Unit 6); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

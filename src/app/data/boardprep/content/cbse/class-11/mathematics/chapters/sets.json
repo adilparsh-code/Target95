@@ -1,0 +1,538 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-11-math-sets",
+  "kind": "mathematics",
+  "title": "Sets",
+  "tagline": "Set notation, subsets, operations and the counting rule for surveys",
+  "reviewStatus": "ai-reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep on 27 December 2026 for the CBSE Class XI Mathematics (041) 2026-27 syllabus, Unit I (Sets and Functions), chapter Sets. The syllabus was read from the official CBSE Senior Secondary Curriculum 2026-27 document. Every explanation, example and question was written for this chapter. No textbook, guidebook or board paper was copied, so every question is original practice. Internal review only; external subject-expert sign-off has not been recorded."
+  },
+  "overview": {
+    "intro": "A set is a well-defined collection of distinct objects. Sets let us group numbers or objects and work with them as one unit. This chapter covers the two ways to write a set, subsets and intervals, the four main operations, and the counting rule used in survey problems.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Unit I — Sets and Functions"
+      },
+      {
+        "label": "Counting rule",
+        "value": "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)"
+      },
+      {
+        "label": "Number of subsets",
+        "value": "A set with n elements has 2ⁿ subsets"
+      },
+      {
+        "label": "Session baseline",
+        "value": "CBSE 2026-27 (examination year 2027)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Write a set in roster form and in set-builder form, and change one form into the other.",
+    "Decide whether one set is a subset of another and count the subsets of a finite set.",
+    "Write subsets of the real line as intervals and read interval notation.",
+    "Find the union, intersection, difference and complement of two sets.",
+    "Use the union counting rule to solve survey problems with two sets.",
+    "Apply De Morgan's laws to rewrite complements of unions and intersections."
+  ],
+  "learn": [
+    {
+      "id": "sets-and-notation",
+      "title": "Sets, roster form and set-builder form",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A set is a well-defined collection of distinct objects. The objects in the set are called its elements. We write a set in roster form by listing all its elements inside curly brackets, such as A = {1, 2, 3}. We write the same set in set-builder form by stating the rule that its elements obey, such as A = {x : x is a natural number less than 4}. Both forms name the same set."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Roster form lists each element once, separated by commas.",
+            "Set-builder form puts a rule after a colon; read {x : ...} as 'the set of all x such that ...'.",
+            "The order of elements does not matter, and an element is never written twice.",
+            "A set with no elements is the empty set, written ∅.",
+            "A set is finite when its elements can be counted; otherwise it is infinite.",
+            "Two sets are equal when they have exactly the same elements."
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Set",
+              "meaning": "A well-defined collection of distinct objects."
+            },
+            {
+              "term": "Roster form",
+              "meaning": "A set written by listing its elements inside curly brackets."
+            },
+            {
+              "term": "Set-builder form",
+              "meaning": "A set written by stating the rule its elements satisfy."
+            },
+            {
+              "term": "Empty set",
+              "meaning": "The set with no elements, written ∅."
+            },
+            {
+              "term": "Universal set",
+              "meaning": "The set U that contains every set under discussion."
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Standard sets and their symbols",
+          "columns": [
+            "Symbol",
+            "Name",
+            "Elements"
+          ],
+          "rows": [
+            [
+              "N",
+              "Natural numbers",
+              "1, 2, 3, ..."
+            ],
+            [
+              "Z",
+              "Integers",
+              "..., −2, −1, 0, 1, 2, ..."
+            ],
+            [
+              "Q",
+              "Rational numbers",
+              "Numbers of the form p/q with q ≠ 0"
+            ],
+            [
+              "R",
+              "Real numbers",
+              "All rational and irrational numbers"
+            ],
+            [
+              "∅",
+              "Empty set",
+              "No elements"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Write B = {x : x is a vowel in the word APPLE} in roster form.",
+              "note": "The vowels are A and E. The letter P is a consonant, and a repeated letter is written once, so B = {A, E}."
+            },
+            {
+              "text": "Write C = {2, 4, 6, 8} in set-builder form.",
+              "note": "All four numbers are even and lie between 1 and 9, so C = {x : x is an even natural number less than 10}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subsets-and-intervals",
+      "title": "Subsets, the power set and intervals",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A is called a subset of B if every element of A is also an element of B. We write A ⊆ B. If A ⊆ B and A is not equal to B, then A is a proper subset of B and we write A ⊂ B. Every set is a subset of itself, and the empty set is a subset of every set. A set with n elements has 2ⁿ subsets, counting the empty set and the set itself."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "A ⊆ B means every element of A lies in B.",
+            "A ⊂ B means A ⊆ B and A ≠ B.",
+            "The power set P(A) is the set of all subsets of A. If n(A) = n, then n(P(A)) = 2ⁿ.",
+            "The number chains N ⊂ Z ⊂ Q ⊂ R hold for the standard sets.",
+            "An interval is a subset of R written with brackets: (a, b) excludes both ends, [a, b] includes both ends, and (a, b] includes only b."
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Types of intervals on the real line",
+          "columns": [
+            "Interval",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "(a, b)",
+              "a < x < b"
+            ],
+            [
+              "[a, b]",
+              "a ≤ x ≤ b"
+            ],
+            [
+              "[a, b)",
+              "a ≤ x < b"
+            ],
+            [
+              "(a, b]",
+              "a < x ≤ b"
+            ],
+            [
+              "(a, ∞)",
+              "x > a"
+            ],
+            [
+              "(−∞, b]",
+              "x ≤ b"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "If A = {1, 2}, list the power set P(A) and count its elements.",
+              "note": "The subsets are ∅, {1}, {2} and {1, 2}. So P(A) = {∅, {1}, {2}, {1, 2}} and n(P(A)) = 2² = 4."
+            },
+            {
+              "text": "Write {x ∈ R : −3 ≤ x < 2} as an interval and give two members.",
+              "note": "The interval is [−3, 2). The number −3 is included, while 2 is not. For example, −1 and 1.5 are members."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set-operations",
+      "title": "Union, intersection, difference and complement",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The union A ∪ B contains every element that lies in A, in B, or in both. The intersection A ∩ B contains only the elements that lie in both A and B. The difference A − B contains the elements of A that do not lie in B. The complement A′ contains the elements of the universal set U that do not lie in A."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "A ∪ B = {x : x ∈ A or x ∈ B}",
+            "A ∩ B = {x : x ∈ A and x ∈ B}",
+            "A − B = {x : x ∈ A and x ∉ B}",
+            "A′ = {x : x ∈ U and x ∉ A}",
+            "A ∪ B = B ∪ A and A ∩ B = B ∩ A",
+            "A ∪ A′ = U, A ∩ A′ = ∅, and (A′)′ = A",
+            "De Morgan's laws: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′"
+          ]
+        },
+        {
+          "type": "terms",
+          "items": [
+            {
+              "term": "Disjoint sets",
+              "meaning": "Two sets with no common element, so A ∩ B = ∅."
+            },
+            {
+              "term": "Venn diagram",
+              "meaning": "A diagram in which circles inside a rectangle show sets and their overlaps."
+            },
+            {
+              "term": "Complement",
+              "meaning": "The set of elements of U that lie outside A."
+            }
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Let U = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}, A = {2, 4, 6, 8} and B = {4, 6, 8, 10}. Find A ∪ B, A ∩ B, A − B and A′.",
+              "note": "A ∪ B = {2, 4, 6, 8, 10}; A ∩ B = {4, 6, 8}; A − B = {2}; A′ = {1, 3, 5, 7, 9, 10}."
+            },
+            {
+              "text": "If A = {a, b, c} and B = {d, e}, are A and B disjoint? Find A ∪ B.",
+              "note": "The sets share no element, so A ∩ B = ∅ and the sets are disjoint. Their union is {a, b, c, d, e}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "counting-with-sets",
+      "title": "Counting with sets and survey problems",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For two finite sets A and B, the union rule counts the elements that lie in at least one set: n(A ∪ B) = n(A) + n(B) − n(A ∩ B). The overlap is subtracted because n(A) + n(B) counts it twice. For three sets, n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(B ∩ C) − n(A ∩ C) + n(A ∩ B ∩ C)."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "In a survey problem, draw two circles and fill the overlap first.",
+            "The number in neither set = total − n(A ∪ B).",
+            "The number in A only = n(A) − n(A ∩ B).",
+            "The number in exactly one set = n(A only) + n(B only).",
+            "If A and B are disjoint, then n(A ∪ B) = n(A) + n(B)."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "If n(A) = 20, n(B) = 15 and n(A ∩ B) = 6, find n(A ∪ B).",
+              "note": "n(A ∪ B) = 20 + 15 − 6 = 29."
+            },
+            {
+              "text": "In a group of 50 people, 30 drink tea, 25 drink coffee and 10 drink both. How many drink neither?",
+              "note": "n(T ∪ C) = 30 + 25 − 10 = 45. Then 50 − 45 = 5 people drink neither."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Union and intersection of two sets",
+      "src": "/visuals/cbse-xi/sets-venn.svg",
+      "description": "Two overlapping circles A and B sit inside a rectangle that represents the universal set U. The left crescent is labelled 'A only', the overlap is labelled 'A ∩ B', and the right crescent is labelled 'B only'. The area outside both circles is labelled as the complement of A ∪ B.",
+      "labels": [
+        "rectangle for U",
+        "circle A",
+        "circle B",
+        "A only region",
+        "overlap A ∩ B",
+        "B only region",
+        "outside both circles"
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A set is a well-defined collection of distinct objects.",
+    "Roster form lists the elements; set-builder form states the rule.",
+    "A set with n elements has 2ⁿ subsets, including ∅ and the set itself.",
+    "A ⊆ B means every element of A lies in B.",
+    "A ∪ B contains the elements in A or B; A ∩ B contains those in both.",
+    "A − B keeps the elements of A that are not in B.",
+    "n(A ∪ B) = n(A) + n(B) − n(A ∩ B).",
+    "De Morgan's laws: (A ∪ B)′ = A′ ∩ B′ and (A ∩ B)′ = A′ ∪ B′."
+  ],
+  "examFocus": [
+    "Changing a set from roster form to set-builder form, and back.",
+    "Counting subsets and the elements of a power set with 2ⁿ.",
+    "Finding union, intersection, difference and complement of small sets.",
+    "Solving survey problems with the union rule and a Venn diagram.",
+    "Writing subsets of R as intervals with the correct brackets."
+  ],
+  "vocabulary": [
+    {
+      "word": "Set",
+      "meaning": "A well-defined collection of distinct objects."
+    },
+    {
+      "word": "Element",
+      "meaning": "An object that belongs to a set."
+    },
+    {
+      "word": "Subset",
+      "meaning": "A set A whose elements all lie in B, written A ⊆ B."
+    },
+    {
+      "word": "Power set",
+      "meaning": "The set of all subsets of a given set."
+    },
+    {
+      "word": "Union",
+      "meaning": "The set of elements that lie in A or in B, written A ∪ B."
+    },
+    {
+      "word": "Intersection",
+      "meaning": "The set of elements that lie in both A and B, written A ∩ B."
+    },
+    {
+      "word": "Complement",
+      "meaning": "The elements of the universal set that do not lie in A, written A′."
+    },
+    {
+      "word": "Disjoint sets",
+      "meaning": "Sets whose intersection is the empty set."
+    },
+    {
+      "word": "Interval",
+      "meaning": "A set of real numbers written with brackets, such as [a, b) or (a, ∞)."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-11-math-q-sets-01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "How many subsets does the set A = {1, 2, 3} have?",
+      "options": [
+        "3",
+        "6",
+        "8",
+        "9"
+      ],
+      "correctIndex": 2,
+      "answer": "8",
+      "explanation": "A set with n elements has 2ⁿ subsets. Here n = 3, so there are 2³ = 8 subsets: ∅, the three single elements, the three pairs and the whole set.",
+      "commonMistake": "Answering 3, which counts only the single elements and leaves out ∅, the pairs and the whole set."
+    },
+    {
+      "id": "cbse-11-math-q-sets-02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If A = {a, b, c} and B = {b, c, d}, then A ∩ B is:",
+      "options": [
+        "{b, c}",
+        "{a, d}",
+        "{a, b, c, d}",
+        "∅"
+      ],
+      "correctIndex": 0,
+      "answer": "{b, c}",
+      "explanation": "The intersection keeps only the elements that lie in both sets. The letters b and c appear in A and in B, so A ∩ B = {b, c}.",
+      "commonMistake": "Choosing {a, b, c, d}, which is the union, not the intersection."
+    },
+    {
+      "id": "cbse-11-math-q-sets-03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which of the following is the empty set?",
+      "options": [
+        "{x : x is a natural number and x < 5}",
+        "{x : x is a real number and x² = −4}",
+        "{0}",
+        "{x : x is an even prime number}"
+      ],
+      "correctIndex": 1,
+      "answer": "{x : x is a real number and x² = −4}",
+      "explanation": "The square of a real number is never negative, so no real number satisfies x² = −4. The other options contain 1 to 4, the number 0, and the even prime 2, so none of them is empty.",
+      "commonMistake": "Treating {0} as empty. It contains the single element 0, so it is not the empty set."
+    },
+    {
+      "id": "cbse-11-math-q-sets-04",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If A ⊂ B, then A ∪ B equals:",
+      "options": [
+        "A",
+        "B",
+        "A ∩ B",
+        "∅"
+      ],
+      "correctIndex": 1,
+      "answer": "B",
+      "explanation": "Every element of A already lies in B. So adding the elements of A to B adds nothing new, and A ∪ B = B.",
+      "commonMistake": "Choosing A. The union keeps the larger set when one set is inside the other."
+    },
+    {
+      "id": "cbse-11-math-q-sets-05",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "For any set A inside the universal set U, A ∪ A′ equals:",
+      "options": [
+        "A",
+        "A′",
+        "U",
+        "∅"
+      ],
+      "correctIndex": 2,
+      "answer": "U",
+      "explanation": "Every element of U is either in A or outside A. So the union of A and its complement covers the whole universal set U.",
+      "commonMistake": "Choosing ∅, which is A ∩ A′, not A ∪ A′."
+    },
+    {
+      "id": "cbse-11-math-q-sets-06",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If A = {1, 2, 3} and B = {2, 3, 4}, then A − B equals:",
+      "options": [
+        "{1}",
+        "{4}",
+        "{1, 4}",
+        "{2, 3}"
+      ],
+      "correctIndex": 0,
+      "answer": "{1}",
+      "explanation": "A − B keeps the elements of A that do not lie in B. The numbers 2 and 3 lie in B, so they are removed and only 1 remains. The number 4 is not in A, so it never enters the answer.",
+      "commonMistake": "Including 4 because it appears in B. The difference A − B starts from A only."
+    },
+    {
+      "id": "cbse-11-math-q-sets-07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The set {x : x is a positive integer and x² < 10} in roster form is ______.",
+      "answer": "{1, 2, 3}",
+      "explanation": "Check the squares: 1² = 1, 2² = 4 and 3² = 9 are less than 10, while 4² = 16 is not. So the set is {1, 2, 3}.",
+      "commonMistake": "Writing {1, 2, 3, 4} by checking x < 10 instead of x² < 10."
+    },
+    {
+      "id": "cbse-11-math-q-sets-08",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "If n(A) = 15, n(B) = 12 and n(A ∩ B) = 5, then n(A ∪ B) = ______.",
+      "answer": "22",
+      "explanation": "Use n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 15 + 12 − 5 = 22. The five common elements were counted twice in 15 + 12, so one count is removed.",
+      "commonMistake": "Adding 15 + 12 = 27 and forgetting to subtract the overlap."
+    },
+    {
+      "id": "cbse-11-math-q-sets-09",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Write the set {x ∈ R : −2 < x ≤ 5} as an interval. Does the interval contain 5? Give a reason.",
+      "answer": "(−2, 5]. Yes, it contains 5, because the right end has a square bracket that includes 5. The left end −2 is excluded by the round bracket.",
+      "explanation": "The strict inequality −2 < x gives a round bracket at −2. The inequality x ≤ 5 gives a square bracket at 5. So the interval is (−2, 5] and 5 is a member.",
+      "commonMistake": "Writing [−2, 5], which wrongly includes −2."
+    },
+    {
+      "id": "cbse-11-math-q-sets-10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "In a class of 40 students, 25 play cricket, 20 play football and 10 play both games. Find the number of students who play neither game.",
+      "answer": "5 students",
+      "explanation": "n(C ∪ F) = 25 + 20 − 10 = 35 students play at least one game. The number who play neither is 40 − 35 = 5.",
+      "commonMistake": "Using 25 + 20 = 45 without subtracting the 10 students who play both."
+    },
+    {
+      "id": "cbse-11-math-q-sets-11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "In a survey of 120 students, 60 read Hindi, 50 read English and 30 read both languages. Find (i) the number who read at least one language, (ii) the number who read neither, and (iii) the number who read Hindi only.",
+      "answer": "(i) 80 students, (ii) 40 students, (iii) 30 students",
+      "explanation": "Let H be the set who read Hindi and E the set who read English. (i) n(H ∪ E) = 60 + 50 − 30 = 80. (ii) The number who read neither is 120 − 80 = 40. (iii) The number who read Hindi only is n(H) − n(H ∩ E) = 60 − 30 = 30.",
+      "commonMistake": "Finding 90 instead of 30 for Hindi only by forgetting to subtract the 30 students who read both languages."
+    },
+    {
+      "id": "cbse-11-math-q-sets-12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "For A = {1, 2, 3, 4, 5, 6}, B = {2, 4, 6, 8} and C = {1, 2, 3, 4}, verify that (A ∩ B) ∪ (A ∩ C) = A ∩ (B ∪ C).",
+      "answer": "A ∩ B = {2, 4, 6} and A ∩ C = {1, 2, 3, 4}, so (A ∩ B) ∪ (A ∩ C) = {1, 2, 3, 4, 6}. Also B ∪ C = {1, 2, 3, 4, 6, 8}, so A ∩ (B ∪ C) = {1, 2, 3, 4, 6}. Both sides are equal.",
+      "explanation": "Compute each side step by step. On the left, take the elements common to A and B, then the elements common to A and C, then their union. On the right, first form B ∪ C and then keep only the elements that also lie in A. The two results match, so the identity holds.",
+      "commonMistake": "Forming B ∪ C as {2, 4, 6} or leaving 8 inside A ∩ (B ∪ C). The number 8 lies in B but not in A, so it must be dropped."
+    }
+  ],
+  "reviewNote": "Internal BoardPrep QA on 27 December 2026: schema, notation, answer keys and explanations were checked by automated checks and internal review. External subject-expert sign-off has not been recorded."
+}

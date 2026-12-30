@@ -446,3 +446,23 @@ This authoring run completed the following steps:
 
 Mathematics is now complete with all 18 chapters verified and validated. This does not imply that the full BoardPrep library is complete; other subjects (Biology, Physics, Geography are verified complete; Chemistry is protected; History-Civics and Hindi have no baseline; CBSE and ISC are not addressed). No new subjects were started or completed in this run beyond the 7 missing Mathematics chapters.
 
+
+---
+
+## 2026-12-27 — Board-wide audit (ICSE, ISC, CBSE)
+
+### Audit summary (from `scripts/audit-cisce-boardprep.mjs`)
+
+- Subjects: 75 | Published chapters: 503 | Planned: 28 | Questions: 6996
+- Figures: 652 (linked 202, unlinked 450) | Chapters without figures: 238
+- Question mix: short 1714, mcq 2769, long 684, analytical 818, hots 51, extract 10, fill-blank 931, transformation 19
+- Review states: reviewed 327, ai-reviewed 56, published 5, draft 115
+- Baselines: 2028/official-verified 13, 2028/official-reported 33, 2028/verified 1, 2027/pending 27, 2027/official-verified 1
+- SVG files: 248, referenced 202, unreferenced 46
+- Registered chapter files outside registries: 8
+- Pending baselines: 27 (all CBSE class-11 subjects pending)
+- Chapters below 12 questions: run `node scripts/audit-cisce-boardprep.mjs` for full list.
+
+### Scope change
+
+Audit script now includes CBSE alongside ICSE and ISC. BOARDS array updated to `['icse', 'isc', 'cbse']`.

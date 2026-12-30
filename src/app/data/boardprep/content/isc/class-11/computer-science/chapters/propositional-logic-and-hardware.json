@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-cs-propositional-logic-and-hardware",
+  "title": "Propositional Logic, Logic Gates and Adders",
+  "kind": "computer-science",
+  "tagline": "Propositions and connectives, truth tables, logic gates, universal gates and half and full adders",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the ISC Class XI Computer Science (868) 2028 syllabus, Unit 3. All explanations, examples, questions and answers were written for this chapter. No textbook, guide or examination paper was copied."
+  },
+  "overview": {
+    "intro": "Logic is the basis of every digital circuit. Propositional logic tells us whether statements are true or false, and logic gates carry out logical operations on binary signals. With gates we build adders, which are the core of a computer's arithmetic unit.",
+    "facts": [
+      {
+        "label": "Section marks",
+        "value": "Part of Section A Hardware (25 marks) in the 70-mark Paper I."
+      },
+      {
+        "label": "Connectives",
+        "value": "NOT (~), AND (^), OR (v), implication (=>), biconditional (<=>)."
+      },
+      {
+        "label": "Universal gates",
+        "value": "NAND and NOR can each build any other gate."
+      },
+      {
+        "label": "Adder",
+        "value": "Half adder: sum = A XOR B, carry = A AND B. Full adder also takes a carry in."
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Identify propositions and write well-formed formulae using connectives.",
+    "Build truth tables and classify formulae as tautology, contradiction or contingency.",
+    "Draw symbols, truth tables and expressions for AND, OR, NOT, NAND, NOR, XOR and XNOR.",
+    "Show that NAND and NOR are universal gates.",
+    "Explain half adder and full adder circuits with truth tables."
+  ],
+  "learn": [
+    {
+      "id": "propositional-logic",
+      "title": "Propositions, connectives and truth tables",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A proposition is a statement that is either true or false but not both, such as 'It is raining' or '2 + 3 = 5'. Questions, commands and open sentences like 'x > 5' are not propositions until x is fixed. A propositional variable (p, q, r) stands for a proposition, and a well-formed formula (wff) is built from variables, connectives and brackets."
+        },
+        {
+          "type": "table",
+          "caption": "Logical connectives",
+          "columns": ["Connective", "Symbol", "Meaning", "True when"],
+          "rows": [
+            ["Negation", "~p", "Not p", "p is false"],
+            ["Conjunction", "p ^ q", "p and q", "Both p and q are true"],
+            ["Disjunction", "p v q", "p or q", "At least one of p and q is true"],
+            ["Implication", "p => q", "If p then q", "p is false or q is true"],
+            ["Biconditional", "p <=> q", "p if and only if q", "p and q have the same truth value"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "A truth table lists all 2^n rows for n variables. For 3 variables there are 8 rows.",
+            "Tautology: a formula that is true for every assignment, such as p v ~p.",
+            "Contradiction: a formula that is false for every assignment, such as p ^ ~p.",
+            "Contingency or satisfiable formula: true for at least one assignment but not all.",
+            "Two formulae are logically equivalent if they have the same truth values in every row. Example: ~(p ^ q) is equivalent to ~p v ~q (De Morgan).",
+            "Implication p => q is false only when p is true and q is false; this row is the key to many exam questions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "logic-gates-and-adders",
+      "title": "Logic gates and adders",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Logic gates with truth tables",
+          "columns": ["Gate", "Expression", "Truth table summary"],
+          "rows": [
+            ["NOT", "Y = ~A", "0 -> 1, 1 -> 0"],
+            ["AND", "Y = A.B", "1 only when both inputs are 1"],
+            ["OR", "Y = A + B", "0 only when both inputs are 0"],
+            ["NAND", "Y = ~(A.B)", "0 only when both inputs are 1"],
+            ["NOR", "Y = ~(A + B)", "1 only when both inputs are 0"],
+            ["XOR", "Y = A XOR B = A.~B + ~A.B", "1 when inputs are different"],
+            ["XNOR", "Y = ~(A XOR B)", "1 when inputs are the same"]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "NAND and NOR are called universal gates because any logic circuit can be built using only NAND gates or only NOR gates. For example, NOT from NAND: connect both inputs of a NAND gate to A, giving ~(A.A) = ~A. AND from NAND: take NAND of A and B, then invert the output with a second NAND used as NOT, giving A.B. OR from NAND: invert A and B with two NAND gates, then feed them into a third NAND, giving ~(~A.~B) = A + B by De Morgan."
+        },
+        {
+          "type": "paragraph",
+          "text": "A half adder adds two single bits. It has two outputs: Sum = A XOR B and Carry = A AND B. A full adder adds three bits: A, B and a carry-in (Cin). Its sum = A XOR B XOR Cin, and its carry-out = (A AND B) OR (Cin AND (A XOR B)). Two half adders and an OR gate build a full adder. Adders are used in the arithmetic logic unit of a processor to add binary numbers."
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Using a full adder with A=1, B=1 and Cin=1: Sum = 1 XOR 1 XOR 1 = 1 and Carry-out = 1, giving binary 11 (which is 3).",
+              "note": "A full adder correctly produces the sum and carry for three one-bit inputs."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "A proposition is a statement that is true or false, not both.",
+    "Connectives: ~ (not), ^ (and), v (or), => (if-then), <=> (if and only if).",
+    "Implication is false only when the antecedent is true and the consequent is false.",
+    "Tautology is always true; contradiction is always false; contingency is true in some rows.",
+    "XOR gives 1 for different inputs; XNOR gives 1 for equal inputs.",
+    "NAND and NOR are universal gates: each can build NOT, AND and OR.",
+    "Half adder: Sum = A XOR B, Carry = A AND B.",
+    "Full adder: Sum = A XOR B XOR Cin, Carry = AB + Cin(A XOR B)."
+  ],
+  "examFocus": [
+    "Truth tables for 2 or 3 variables and classification of formulae.",
+    "Symbols, expressions and truth tables of all seven gates.",
+    "Proof that NAND or NOR is universal with gate diagrams.",
+    "Half adder and full adder truth tables and Boolean expressions.",
+    "De Morgan's laws and equivalence of expressions."
+  ],
+  "vocabulary": [
+    { "word": "Proposition", "meaning": "A statement that is either true or false." },
+    { "word": "Well-formed formula", "meaning": "A valid expression built from propositional variables and connectives using brackets correctly." },
+    { "word": "Tautology", "meaning": "A formula that is true for every truth assignment." },
+    { "word": "Contradiction", "meaning": "A formula that is false for every truth assignment." },
+    { "word": "Universal gate", "meaning": "A gate such as NAND or NOR from which any other logic gate can be built." },
+    { "word": "Half adder", "meaning": "A circuit that adds two bits and gives sum and carry outputs." },
+    { "word": "Full adder", "meaning": "A circuit that adds three bits: two inputs and a carry-in." },
+    { "word": "XOR", "meaning": "Exclusive OR; output is 1 when the two inputs are different." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-cs-logic-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which of the following is NOT a proposition?",
+      "options": ["Delhi is the capital of India", "7 + 5 = 13", "Please close the door", "The sun rises in the east"],
+      "correctIndex": 2,
+      "answer": "Please close the door",
+      "explanation": "A request or command cannot be true or false, so it is not a proposition. The others are statements with a truth value.",
+      "commonMistake": "Rejecting '7 + 5 = 13' because it is false; a false statement is still a proposition."
+    },
+    {
+      "id": "isc-11-cs-logic-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The output of an AND gate is 1 when:",
+      "options": ["At least one input is 1", "Both inputs are 1", "Both inputs are 0", "The inputs are different"],
+      "correctIndex": 1,
+      "answer": "Both inputs are 1",
+      "explanation": "An AND gate produces 1 only when all its inputs are 1. OR gives 1 when at least one input is 1, and XOR when inputs are different.",
+      "commonMistake": "Confusing AND with OR, which gives 1 when at least one input is 1."
+    },
+    {
+      "id": "isc-11-cs-logic-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The implication p => q is false only when:",
+      "options": ["p is true and q is true", "p is true and q is false", "p is false and q is true", "p is false and q is false"],
+      "correctIndex": 1,
+      "answer": "p is true and q is false",
+      "explanation": "An implication promises that if p is true then q must be true. It breaks only when p is true and q is false.",
+      "commonMistake": "Calling it false when p is false; in logic, a false premise makes the implication true."
+    },
+    {
+      "id": "isc-11-cs-logic-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which gate gives 1 when both inputs are 0 and also when both inputs are 1?",
+      "options": ["NAND", "NOR", "XOR", "XNOR"],
+      "correctIndex": 3,
+      "answer": "XNOR",
+      "explanation": "XNOR is the complement of XOR. It gives 1 when inputs are equal (00 or 11) and 0 when they are different.",
+      "commonMistake": "Selecting XOR, which gives 0 for equal inputs and 1 for different inputs."
+    },
+    {
+      "id": "isc-11-cs-logic-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "In a half adder, the carry output is obtained by:",
+      "options": ["A XOR B", "A AND B", "A OR B", "NOT A"],
+      "correctIndex": 1,
+      "answer": "A AND B",
+      "explanation": "The sum of two bits is A XOR B and the carry is A AND B, since a carry appears only when both bits are 1.",
+      "commonMistake": "Using OR for carry, which would give a carry even when only one input is 1."
+    },
+    {
+      "id": "isc-11-cs-logic-q06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which formula is a tautology?",
+      "options": ["p ^ ~p", "p v ~p", "p => ~p", "p ^ q"],
+      "correctIndex": 1,
+      "answer": "p v ~p",
+      "explanation": "For either value of p, one of p and ~p is true, so p v ~p is always true. p ^ ~p is always false, a contradiction.",
+      "commonMistake": "Selecting p ^ ~p; it can never be true because p cannot be both true and false."
+    },
+    {
+      "id": "isc-11-cs-logic-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the two universal gates are NAND and ________.",
+      "answer": "NOR",
+      "explanation": "NAND and NOR are universal because any other gate can be built using only one type of them.",
+      "commonMistake": "Writing XOR; XOR cannot build NOT, AND and OR by itself."
+    },
+    {
+      "id": "isc-11-cs-logic-q08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: in a full adder, Sum = A XOR B XOR ________.",
+      "answer": "Cin",
+      "explanation": "A full adder adds A, B and the carry-in, so the sum is the XOR of all three inputs.",
+      "commonMistake": "Writing 'carry' only; the input is the carry-in, and the circuit also produces a carry-out."
+    },
+    {
+      "id": "isc-11-cs-logic-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Show how a NOT gate and an AND gate can be built using only NAND gates.",
+      "answer": "NOT from NAND: join both inputs of a NAND gate to A. Output = ~(A.A) = ~A. AND from NAND: feed A and B into a first NAND gate, giving ~(A.B). Feed that output into both inputs of a second NAND gate used as a NOT: ~(~(A.B)) = A.B. Thus two NAND gates make an AND gate.",
+      "explanation": "Use the idempotent law A.A = A and double negation ~(~X) = X.",
+      "commonMistake": "Drawing the NOT with only one input or forgetting to invert the NAND output."
+    },
+    {
+      "id": "isc-11-cs-logic-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "State the truth table of an XOR gate and explain one practical use.",
+      "answer": "For inputs A and B: 00 gives 0; 01 gives 1; 10 gives 1; 11 gives 0. Expression: A XOR B = A.~B + ~A.B. Use: XOR is used to build the sum output of a half adder and full adder, and in parity check circuits to detect a single bit error.",
+      "explanation": "XOR is 1 when inputs differ. Its main uses are addition and error detection.",
+      "commonMistake": "Giving 1 for 11; XOR gives 0 when both inputs are 1."
+    },
+    {
+      "id": "isc-11-cs-logic-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Construct the truth table for the full adder and write the Boolean expressions for Sum and Carry-out.",
+      "answer": "Inputs A, B, Cin (three bits). Rows: A B Cin | Sum Carry. 0 0 0 | 0 0; 0 0 1 | 1 0; 0 1 0 | 1 0; 0 1 1 | 0 1; 1 0 0 | 1 0; 1 0 1 | 0 1; 1 1 0 | 0 1; 1 1 1 | 1 1. Sum = A XOR B XOR Cin. Carry-out = (A AND B) OR (Cin AND (A XOR B)), which can also be written AB + BCin + ACin. The circuit can be made from two half adders and an OR gate: the first add A and B, then add Cin to that sum, and OR the two carries.",
+      "explanation": "Check each row by adding the three bits in decimal; 1+1 = 10, 1+1+1 = 11 in binary.",
+      "commonMistake": "Forgetting the carry-in in the Sum expression or using XOR for the final carry."
+    },
+    {
+      "id": "isc-11-cs-logic-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A formula has variables p, q and r and is written as (p ^ q) => r. List the rows where it is false and explain how you would simplify ~((p ^ q) => r).",
+      "answer": "The implication (p ^ q) => r is false only when (p ^ q) is true and r is false. That needs p = 1, q = 1 and r = 0, so exactly one row out of 8 makes it false: (1, 1, 0). Its negation ~((p ^ q) => r) is true in that row only. By the definition of implication, X => r = ~X v r, so ~(X => r) = X ^ ~r. Thus ~((p ^ q) => r) = (p ^ q) ^ ~r. This is a conjunction of p, q and ~r, true only when p and q are true and r is false.",
+      "explanation": "Use the fact that an implication is false only with a true premise and false conclusion, then apply De Morgan and the implication identity.",
+      "commonMistake": "Writing ~p v ~q v r, which is the negation of a conjunction, not of the implication."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 23 December 2026: chapter written for the ISC 2028 Computer Science (868) syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

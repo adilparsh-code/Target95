@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-cs-inheritance-and-interfaces",
+  "title": "Inheritance, Abstract Classes and Interfaces",
+  "kind": "computer-science",
+  "tagline": "Reusing and extending classes, method overriding, dynamic binding and conceptual interfaces",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Java, JDK, BlueJ and related names are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material.",
+    "boardprep": "Original Target95 study material for ISC Class XII Computer Science (868), 2028 syllabus Section B: Inheritance and Interfaces (interfaces conceptual only)."
+  },
+  "overview": {
+    "intro": "Inheritance lets a new class reuse the fields and methods of an existing class and add or change behaviour. It saves work and shows an is-a relationship, such as a Car is a Vehicle. This chapter covers types of inheritance, overriding, abstract classes, polymorphism and dynamic binding, and interfaces in concept only, as prescribed for 2028.",
+    "facts": [
+      { "label": "Syllabus", "value": "Section B: Inheritance and Interfaces (interfaces only conceptual for 2028)" },
+      { "label": "Keywords", "value": "extends for class inheritance, super for parent class members, final to stop inheritance or overriding, abstract for incomplete classes/methods" },
+      { "label": "Types supported", "value": "Single, multilevel and hierarchical inheritance are supported; multiple inheritance of classes is not supported in Java" },
+      { "label": "Method overriding", "value": "A child class defines a method with the same name and parameters as the parent method" },
+      { "label": "Dynamic binding", "value": "The version of an overridden method to run is chosen at run time from the actual object" },
+      { "label": "Interface", "value": "A contract of abstract methods; a class that implements it must define them" }
+    ]
+  },
+  "learningOutcomes": [
+    "Write classes that extend a parent class and use super and this.",
+    "Explain method overriding and run-time polymorphism with dynamic binding.",
+    "Describe abstract classes and final methods or classes.",
+    "Explain the concept of interfaces and how they allow a class to follow a contract."
+  ],
+  "learn": [
+    {
+      "id": "inheritance-override",
+      "title": "Inheritance and overriding",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inheritance is written with extends: class Car extends Vehicle { ... }. Car is the subclass or derived class, and Vehicle is the superclass or base class. The subclass gets the non-private fields and methods of the superclass, can add its own members and can override inherited methods. The keyword super refers to the superclass: super(arguments) calls the parent constructor, and super.method() calls the parent version of a method. The keyword this refers to the current object. When a subclass constructor runs, the parent constructor runs first."
+        },
+        {
+          "type": "paragraph",
+          "text": "Single inheritance has one parent and one child. Multilevel inheritance has a chain, such as Vehicle ← Car ← ElectricCar. Hierarchical inheritance has several children share one parent. Java supports these forms but not multiple inheritance of classes, to avoid ambiguity when two parents have methods with the same signature. Method overriding happens when a subclass gives its own version of an inherited method with the same name, return type and parameters. The parent's version is then hidden for calls through the child object. The annotation @Override helps the compiler check this."
+        },
+        {
+          "type": "examples",
+          "items": [
+            { "text": "class Vehicle { void start() { System.out.println(\"Vehicle starts\"); } } class Car extends Vehicle { void start() { System.out.println(\"Car starts with key\"); } }", "note": "Car overrides start(). A Vehicle variable holding a Car object calls the Car version at run time." },
+            { "text": "Vehicle v = new Car(); v.start();", "note": "Dynamic binding: the actual object is a Car, so the output is \"Car starts with key\"." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abstract-and-interfaces",
+      "title": "Abstract classes, polymorphism and interfaces",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An abstract class is declared with the abstract keyword and cannot be instantiated. It may contain abstract methods without a body, which subclasses must implement, along with ordinary methods and fields. For example, abstract class Shape { abstract double area(); } is completed by classes Circle and Rectangle, each giving its own area(). This is polymorphism: the same method call area() behaves differently for different objects. A final method cannot be overridden, and a final class cannot be extended. Static methods are hidden, not overridden, and the parent version is chosen at compile time based on the reference type."
+        },
+        {
+          "type": "paragraph",
+          "text": "An interface is like a contract: it declares methods that a class agrees to provide. In this syllabus, interfaces are conceptual only. A class 'implements' an interface and must define all its methods. An interface contains abstract method declarations and constants, and a class can implement more than one interface, which gives a limited form of multiple inheritance. For example, an interface Printable may declare void print(); both Report and Label can implement Printable and give their own print method. A variable of the interface type can refer to any implementing object, and the correct method runs by dynamic binding. Interfaces thus separate what a class must do from how it does it, and make programs easier to extend without changing existing code."
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Inheritance uses extends; the child gets accessible members of the parent and can add or override methods.",
+    "super calls the parent constructor or parent method; this refers to the current object.",
+    "Java supports single, multilevel and hierarchical inheritance, but not multiple inheritance of classes.",
+    "Overriding requires the same method name, parameters and return type in the subclass.",
+    "Dynamic binding selects the overriding method at run time using the actual object.",
+    "Abstract classes cannot be instantiated and may contain abstract methods.",
+    "final methods cannot be overridden; final classes cannot be extended.",
+    "An interface declares a contract; implementing classes must define its methods.",
+    "A class can implement multiple interfaces; interfaces are conceptual only for 2028."
+  ],
+  "examFocus": [
+    "Output of programs using inheritance and overriding.",
+    "Difference between method overloading and overriding.",
+    "Use of super and constructor order.",
+    "Abstract class and final keyword.",
+    "Interface concept with an example."
+  ],
+  "vocabulary": [
+    { "word": "Inheritance", "meaning": "The mechanism by which a class reuses and extends another class." },
+    { "word": "Superclass", "meaning": "The parent class from which another class inherits." },
+    { "word": "Subclass", "meaning": "The child class that inherits from a superclass." },
+    { "word": "Method overriding", "meaning": "A subclass method with the same signature as a superclass method, replacing its version for subclass objects." },
+    { "word": "Dynamic binding", "meaning": "Choosing the method version at run time based on the actual object." },
+    { "word": "Abstract class", "meaning": "A class that cannot be instantiated and may have abstract methods." },
+    { "word": "Abstract method", "meaning": "A method declared without a body that subclasses must implement." },
+    { "word": "Interface", "meaning": "A contract of methods that implementing classes must define." }
+  ],
+  "questions": [
+    { "id": "isc-12-cs-q-inh-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which keyword is used by a subclass to inherit a class in Java?", "options": ["implements", "extends", "inherits", "super"], "correctIndex": 1, "answer": "extends", "explanation": "A class uses extends to inherit another class, as in class Car extends Vehicle. implements is used for interfaces.", "commonMistake": "Choosing implements; that keyword is for interfaces." },
+    { "id": "isc-12-cs-q-inh-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which inheritance is NOT directly supported for classes in Java?", "options": ["Single", "Multilevel", "Hierarchical", "Multiple"], "correctIndex": 3, "answer": "Multiple", "explanation": "Java does not allow a class to extend two classes, to avoid ambiguity. Single, multilevel and hierarchical inheritance are supported.", "commonMistake": "Confusing multiple inheritance with multilevel inheritance; multilevel is a chain and is allowed." },
+    { "id": "isc-12-cs-q-inh-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the output? class A { void show() { System.out.println(\"A\"); } } class B extends A { void show() { System.out.println(\"B\"); } } A obj = new B(); obj.show();", "options": ["A", "B", "AB", "Compile error"], "correctIndex": 1, "answer": "B", "explanation": "Method show() is overridden in B. The actual object is B, so dynamic binding calls B's show() and prints B.", "commonMistake": "Answering A because the reference type is A; dynamic binding uses the actual object." },
+    { "id": "isc-12-cs-q-inh-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Why can an abstract class not be instantiated?", "options": ["It has no constructor", "It may contain methods without a body", "It is always final", "It has only static methods"], "correctIndex": 1, "answer": "It may contain methods without a body", "explanation": "An abstract class may have abstract methods with no body, so creating a direct object of it would leave those methods undefined. Concrete subclasses must implement them.", "commonMistake": "Saying abstract classes have no constructors; they can have constructors used by subclasses." },
+    { "id": "isc-12-cs-q-inh-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What does the keyword super refer to?", "options": ["The current object", "The superclass", "A static method", "An interface"], "correctIndex": 1, "answer": "The superclass", "explanation": "super refers to the parent class, as in super(x) to call the parent constructor or super.method() to call the parent method.", "commonMistake": "Confusing super with this, which refers to the current object." },
+    { "id": "isc-12-cs-q-inh-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "Which statement about interfaces is correct for the 2028 syllabus?", "options": ["A class can implement more than one interface", "An interface can be instantiated with new", "A class can extend more than one interface with extends", "Interfaces are needed to call static methods"], "correctIndex": 0, "answer": "A class can implement more than one interface", "explanation": "A class may implement several interfaces, giving a form of multiple inheritance of type. Interfaces are conceptual only here and cannot be instantiated directly.", "commonMistake": "Thinking a class extends an interface; it implements an interface." },
+    { "id": "isc-12-cs-q-inh-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: a method that cannot be overridden is declared with the ________ keyword.", "answer": "final", "explanation": "A final method cannot be overridden by subclasses, and a final class cannot be extended.", "commonMistake": "Writing static; static methods are hidden, not overridden through dynamic binding." },
+    { "id": "isc-12-cs-q-inh-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: choosing the overridden method at run time based on the actual object is called ________ binding.", "answer": "dynamic", "explanation": "Dynamic binding, also called late binding, decides at run time which overridden method runs.", "commonMistake": "Writing 'early' or 'compile-time'; those apply to static methods and overloaded methods." },
+    { "id": "isc-12-cs-q-inh-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Differentiate between method overloading and method overriding.", "answer": "Overloading happens in the same class with two or more methods of the same name but different parameter lists; the compiler chooses the method at compile time based on the arguments. Overriding happens between a superclass and a subclass, where the subclass defines a method with the same name and parameters as the parent method; the version chosen at run time depends on the actual object. Overloading is a form of static polymorphism, while overriding gives dynamic polymorphism. Return types must match for overriding, but can differ for overloaded methods.", "explanation": "Compare where each happens, signature requirement and when the method is selected.", "commonMistake": "Saying overloading needs different return types; only parameter lists must differ." },
+    { "id": "isc-12-cs-q-inh-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Write a Java example of single inheritance and explain what the child class can access.", "answer": "class Animal { String name; Animal(String n) { name = n; } void speak() { System.out.println(name + \" makes a sound\"); } } class Dog extends Animal { Dog(String n) { super(n); } void speak() { System.out.println(name + \" barks\"); } } The Dog class extends Animal and calls the parent constructor with super(n). It inherits the field name and can override speak(). Through a Dog object, the inherited field name is accessible and the overridden speak() prints \"barks\". Private members of the parent would not be directly accessible.", "explanation": "Show extends, constructor call with super and an overridden method.", "commonMistake": "Forgetting super(n) when the parent has no no-argument constructor." },
+    { "id": "isc-12-cs-q-inh-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain abstract classes and polymorphism with an example of Shape, Circle and Rectangle.", "answer": "An abstract class is declared with the abstract keyword and cannot be instantiated directly. It can contain abstract methods without a body and ordinary methods or fields. In the example, abstract class Shape declares abstract double area(); and perhaps a method display() that prints the area. Circle extends Shape with a radius and defines area() as 3.14 × r × r; Rectangle extends Shape with length and breadth and defines area() as l × b. Both subclasses must implement area(), otherwise they too become abstract. Shape s = new Circle(5); s.area() calls the Circle version, while Shape s = new Rectangle(4, 6); calls the Rectangle version. This is run-time polymorphism through dynamic binding: one reference type and one method name give different behaviour according to the actual object. Abstract classes are useful because the parent defines a common pattern while each subclass supplies its own details.", "explanation": "Define abstract class, show Shape with abstract area(), two subclasses and dynamic binding.", "commonMistake": "Trying to create new Shape(); an abstract class cannot be instantiated." },
+    { "id": "isc-12-cs-q-inh-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "Explain the concept of an interface in Java and why it is useful, using an example of two different classes that can both be printed.", "answer": "An interface declares a set of method signatures that a class promises to provide, without fixing how they work. In the syllabus it is conceptual only. For example, interface Printable { void print(); } declares that any Printable object has a print() method. Class Report implements Printable and defines print() to output report lines; class Label implements Printable and defines print() to output a shipping address. A variable of type Printable can hold either a Report or a Label, and calling p.print() runs the correct class's version through dynamic binding. Interfaces are useful because they separate what a class must do from how it does it, allow different classes to be used in the same way, make code easier to extend, and let one class implement several interfaces. They are not a class and cannot be used with new. Abstract classes differ because they can have fields and constructors and a class extends only one of them.", "explanation": "Define interface, show the Printable contract with two classes, and explain usefulness and difference from abstract classes.", "commonMistake": "Saying an interface has a constructor or an object can be created from it." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ISC Class XII Computer Science syllabus (Section B: Inheritance and Interfaces); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

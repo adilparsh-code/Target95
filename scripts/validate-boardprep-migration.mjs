@@ -6,19 +6,19 @@ import {
   getAllChapterMetadata,
   getChapterRecord,
   getBoardPrepCounts,
+  getPublishedChapters,
 } from '../src/lib/boardprepCurriculum.mjs';
 import { validateChapterRecord } from '../src/lib/boardprepContentSchema.mjs';
 
-// Counts cover published chapters only. The 56 official CISCE Mathematics chapters
-// were published on 10 December 2026 after internal QA; the supplementary ISC XI
-// induction chapter stays planned. That is the 80 -> 136 and 1008 -> 2168 rise.
-// The 12 ICSE X Chemistry chapters (273 questions) followed on 13 December 2026.
-// The 10 ICSE X Physics chapters (220 questions) are added by PR #142.
-// The ICSE X History, Civics and Geography chapters plus Chemistry practice questions
-// add 35 chapters and 370 questions.
-// ISC Class XII Physics adds nine official theory units in ten learner-facing chapters
-// (220 practice questions); Optics is split into Ray and Wave Optics.
-const expected = { boards: 3, classes: 6, subjects: 75, chapters: 203, questions: 3263 };
+// Counts cover published chapters only. The counts cover the reconciled 2028
+// content: English, Biology and Accountancy; the legacy BoardPrep subjects
+// ported for reconciliation; ICSE X Computer Applications (86) and English;
+// ISC XI Computer Science and Hindi; and ISC XII Chemistry, English, Hindi,
+// Computer Science, Economics, History, Political Science, Business Studies,
+// Psychology, Sociology and the other published ISC XII subjects. The first
+// CBSE chapter (Class XI Mathematics, Sets) adds one chapter and twelve
+// questions to the library totals.
+const expected = { boards: 3, classes: 6, subjects: 75, chapters: 506, questions: 7032 };
 const counts = getBoardPrepCounts();
 const errors = [];
 for (const [key, value] of Object.entries(expected)) if (counts[key] !== value) errors.push(`${key}: expected ${value}, found ${counts[key]}`);
@@ -63,8 +63,18 @@ function checkChapter(chapter, where, promptScope) {
   }
 }
 
-for (const board of getBoards()) for (const classInfo of board.classes || []) for (const subject of getSubjects(board.slug, classInfo.slug)) {
+for (const board of getBoards()) for (const classInfo of board.classes || []) {
+  const classSubjects = getSubjects(board.slug, classInfo.slug);
+  for (const subject of classSubjects) {
   const subjectKey = `${board.slug}/${classInfo.slug}/${subject.slug}`;
+  // A renamed subject keeps its old registry entry with redirectTo and no
+  // chapters. The target must exist in the same class and must not redirect.
+  if (subject.redirectTo) {
+    const target = classSubjects.find((item) => item.slug === subject.redirectTo);
+    if (!target) errors.push(`Redirect target ${subject.redirectTo} not found for ${subjectKey}`);
+    else if (target.redirectTo) errors.push(`Redirect chain at ${subjectKey} -> ${subject.redirectTo}`);
+    else if (getPublishedChapters(board.slug, classInfo.slug, subject.slug).length) errors.push(`Redirected subject ${subjectKey} must not list published chapters`);
+  }
   for (const meta of getAllChapterMetadata(board.slug, classInfo.slug, subject.slug)) {
     // Registry entries without a file are served from the separate chapter-content
     // store, not from BoardPrep JSON, so there is nothing to validate here.
@@ -78,6 +88,7 @@ for (const board of getBoards()) for (const classInfo of board.classes || []) fo
     if (['mathematics', 'physics'].includes(subject.slug)) {
       for (const question of chapter.questions || []) if (question.origin !== 'practice') errors.push(`Non-practice origin for ${question.id} (${subjectKey}/${meta.slug})`);
     }
+  }
   }
 }
 

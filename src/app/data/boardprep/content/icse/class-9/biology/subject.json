@@ -5,13 +5,13 @@
   "classSlug": "class-9",
   "subjectSlug": "biology",
   "title": "Biology",
-  "description": "ICSE Class IX Biology: one theory paper of 2 hours carrying 80 marks plus 20 marks internal assessment of practical work.",
+  "description": "ICSE Class IX Biology (Science Paper 3, code 52) for the 2028 syllabus: one theory paper of 2 hours for 80 marks plus Internal Assessment of practical work for 20 marks. Notes cover all seven units and the practical list. These notes were prepared with AI help and have not been checked by a biology teacher, so confirm any doubtful point with your textbook or teacher.",
   "syllabusBaselines": [
     {
-      "examYear": 2027,
+      "examYear": 2028,
       "status": "official-verified",
-      "source": "CISCE, ICSE Examination Year 2027 Regulations and Syllabuses - Biology (www.cisce.org), corroborated by Oswal Publishers' 2026-27 reproduction.",
-      "note": "Verified October 2026. Units: Basic Biology; Flowering Plants; Plant Physiology; Diversity in Animal Kingdom; Economic Importance of Bacteria and Fungi; Human Anatomy and Physiology."
+      "source": "CISCE, ICSE Examination Year 2028, Science Paper 3: Biology (52), January 2026 (official CISCE document; full text read on 21 December 2026 from a mirror copy of https://cisce.org/wp-content/uploads/2026/01/12.-Biology.pdf). Class IX: one theory paper of 2 hours for 80 marks and Internal Assessment of practical work for 20 marks.",
+      "note": "Units and scope verified against the full 2028 document: 1 Basic Biology (The cell, unit of life; Tissues), 2 Flowering Plants (Flower; Pollination; Fertilisation), 3 Plant Physiology (Structure of dicot and monocot seeds, germination; Respiration in plants), 4 Diversity in Animal Kingdom, 5 Economic importance of Bacteria and Fungi, 6 Human Anatomy and Physiology (Nutrition; Skeleton - Movement and Locomotion; Structure and functions of skin), 7 Health and Hygiene. Internal standard check only; external subject-expert sign-off has not been recorded."
     }
   ],
   "sections": [
@@ -19,43 +19,209 @@
       "id": "icse-9-bio-paper",
       "slug": "paper",
       "title": "Biology",
-      "paperLabel": "ICSE Class IX · Theory + Practical",
+      "paperLabel": "ICSE Class IX · Theory Paper (80 marks)",
       "kind": "biology",
-      "description": "Six units from cell biology to human physiology.",
+      "description": "All seven units of the ICSE 2028 Biology syllabus, from cell biology and flowering plants to human physiology and health.",
       "groups": [
         {
           "id": "icse-9-bio-basic",
-          "title": "Basic Biology & Flowering Plants",
+          "title": "1. Basic Biology",
           "chapters": [
-            { "id": "icse-9-bio-cell", "slug": "the-cell", "title": "The Cell: A Unit of Life", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Cell theory, organelles, prokaryote vs eukaryote, plant vs animal cell." },
-            { "id": "icse-9-bio-tissues", "slug": "tissues", "title": "Tissues", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Types, location, structure and functions of plant and animal tissues." },
-            { "id": "icse-9-bio-flower", "slug": "flower", "title": "The Flower", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Bisexual flower structure, whorls, inflorescence and placentation." },
-            { "id": "icse-9-bio-pollination-fertilisation", "slug": "pollination-and-fertilisation", "title": "Pollination and Fertilisation", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Self vs cross pollination, agents, double fertilisation, fruit and seed." }
+            {
+              "id": "icse-9-bio-cell",
+              "slug": "the-cell",
+              "title": "The Cell: A Unit of Life",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Cell theory, protoplasm, organelles, prokaryotic vs eukaryotic cells and plant vs animal cells.",
+              "file": "chapters/the-cell.json"
+            },
+            {
+              "id": "icse-9-bio-tissues",
+              "slug": "tissues",
+              "title": "Tissues",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Types, location, structure and functions of plant and animal tissues.",
+              "file": "chapters/tissues.json"
+            }
+          ]
+        },
+        {
+          "id": "icse-9-bio-flowering-plants",
+          "title": "2. Flowering Plants",
+          "chapters": [
+            {
+              "id": "icse-9-bio-flower",
+              "slug": "flower",
+              "title": "The Flower",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Bisexual flower structure, essential and non-essential whorls, inflorescence and placentation.",
+              "file": "chapters/flower.json"
+            },
+            {
+              "id": "icse-9-bio-pollination-fertilisation",
+              "slug": "pollination-and-fertilisation",
+              "title": "Pollination and Fertilisation",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Self and cross-pollination, agents, pollen tube, double fertilisation, triple fusion, fruit and seed.",
+              "file": "chapters/pollination-and-fertilisation.json"
+            }
           ]
         },
         {
           "id": "icse-9-bio-plant-physiology",
-          "title": "Plant Physiology",
+          "title": "3. Plant Physiology",
           "chapters": [
-            { "id": "icse-9-bio-seeds-germination", "slug": "seeds-and-germination", "title": "Seeds and Germination", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Bean seed and maize grain, monocot vs dicot, hypogeal vs epigeal germination." },
-            { "id": "icse-9-bio-respiration-plants", "slug": "respiration-in-plants", "title": "Respiration in Plants", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Outline of glycolysis and Krebs cycle, aerobic vs anaerobic respiration, experiments." },
-            { "id": "icse-9-bio-absorption-roots", "slug": "absorption-by-roots", "title": "Absorption by Roots", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Diffusion, osmosis, turgid and flaccid cells, plasmolysis, imbibition, root pressure." },
-            { "id": "icse-9-bio-transpiration", "slug": "transpiration", "title": "Transpiration", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Stomata, types of transpiration, factors, ganong potometer, significance and adaptations." }
+            {
+              "id": "icse-9-bio-seeds-germination",
+              "slug": "seeds-and-germination",
+              "title": "Seeds and Germination",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Bean seed and maize grain, monocot vs dicot, hypogeal vs epigeal germination and conditions needed.",
+              "file": "chapters/seeds-and-germination.json"
+            },
+            {
+              "id": "icse-9-bio-respiration-plants",
+              "slug": "respiration-in-plants",
+              "title": "Respiration in Plants",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Glycolysis, Krebs cycle, aerobic and anaerobic respiration, gaseous exchange and heat production.",
+              "file": "chapters/respiration-in-plants.json"
+            }
           ]
         },
         {
-          "id": "icse-9-bio-diversity-microbes",
-          "title": "Diversity & Microorganisms",
+          "id": "icse-9-bio-diversity",
+          "title": "4. Diversity in Animal Kingdom",
           "chapters": [
-            { "id": "icse-9-bio-animal-kingdom", "slug": "diversity-in-animal-kingdom", "title": "Diversity in Animal Kingdom", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Non-chordates from Porifera to Echinodermata and the five classes of chordates." },
-            { "id": "icse-9-bio-bacteria-fungi", "slug": "economic-importance-of-bacteria-and-fungi", "title": "Economic Importance of Bacteria and Fungi", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Useful and harmful roles of bacteria; useful role of fungi." }
+            {
+              "id": "icse-9-bio-animal-kingdom",
+              "slug": "diversity-in-animal-kingdom",
+              "title": "Diversity in Animal Kingdom",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Non-chordates from Porifera to Echinodermata and chordates with the five vertebrate classes.",
+              "file": "chapters/diversity-in-animal-kingdom.json"
+            }
+          ]
+        },
+        {
+          "id": "icse-9-bio-microbes",
+          "title": "5. Economic Importance of Bacteria and Fungi",
+          "chapters": [
+            {
+              "id": "icse-9-bio-bacteria-fungi",
+              "slug": "economic-importance-of-bacteria-and-fungi",
+              "title": "Economic Importance of Bacteria and Fungi",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Useful and harmful roles of bacteria, the nitrogen cycle and useful roles of fungi.",
+              "file": "chapters/economic-importance-of-bacteria-and-fungi.json"
+            }
           ]
         },
         {
           "id": "icse-9-bio-human-physiology",
-          "title": "Human Anatomy & Physiology",
+          "title": "6. Human Anatomy and Physiology",
           "chapters": [
-            { "id": "icse-9-bio-nutrition", "slug": "nutrition", "title": "Nutrition", "kind": "biology", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Classes of food, balanced diet, deficiency diseases, tooth structure, digestive system." }
+            {
+              "id": "icse-9-bio-nutrition",
+              "slug": "nutrition",
+              "title": "Nutrition",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Classes of food, balanced diet, deficiency diseases, tooth structure and the digestive system.",
+              "file": "chapters/nutrition.json"
+            },
+            {
+              "id": "icse-9-bio-skeleton",
+              "slug": "skeleton-and-locomotion",
+              "title": "Skeleton: Movement and Locomotion",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Functions of the skeleton, axial and appendicular skeleton, and types of joints.",
+              "file": "chapters/skeleton-and-locomotion.json"
+            },
+            {
+              "id": "icse-9-bio-skin",
+              "slug": "skin",
+              "title": "Skin: Structure and Functions",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Parts and functions of the skin, skin derivatives and heat regulation by vasodilation and vasoconstriction.",
+              "file": "chapters/skin.json"
+            }
+          ]
+        },
+        {
+          "id": "icse-9-bio-health",
+          "title": "7. Health and Hygiene",
+          "chapters": [
+            {
+              "id": "icse-9-bio-health",
+              "slug": "health-and-hygiene",
+              "title": "Health and Hygiene",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Types of disease, transmission, common bacterial, viral, protozoan and helminthic diseases, aids to health, Red Cross and WHO.",
+              "file": "chapters/health-and-hygiene.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icse-9-bio-practical-section",
+      "slug": "internal-assessment",
+      "title": "Internal Assessment of Practical Work",
+      "paperLabel": "ICSE Class IX · Practical Work (20 marks)",
+      "kind": "biology",
+      "description": "Plant and animal practicals, food tests, specimen identification and field visits, with how the 20 marks are awarded.",
+      "groups": [
+        {
+          "id": "icse-9-bio-practical-group",
+          "title": "Practical Work",
+          "chapters": [
+            {
+              "id": "icse-9-bio-practical",
+              "slug": "practical-work-and-internal-assessment",
+              "title": "Practical Work and Internal Assessment",
+              "kind": "biology",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Onion peel, flower and seed specimens, cheek cells, food tests, spotting, bell jar and local field visits.",
+              "file": "chapters/practical-work-and-internal-assessment.json"
+            }
           ]
         }
       ]

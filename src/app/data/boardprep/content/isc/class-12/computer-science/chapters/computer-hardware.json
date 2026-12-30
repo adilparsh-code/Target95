@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-12-cs-computer-hardware",
+  "title": "Computer Hardware",
+  "kind": "computer-science",
+  "tagline": "CPU, memory, input/output, motherboard, buses and how the parts work together",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "Product names mentioned are trademarks of their respective owners. This chapter reproduces no third-party text: every explanation, example, question and answer is original Target95 material.",
+    "boardprep": "Original Target95 study material for ISC Class XII Computer Science (868), 2028 syllabus Section A: Computer Hardware."
+  },
+  "overview": {
+    "intro": "Computer hardware is the physical part of a computer that you can see and touch. Hardware includes the processor, memory, storage devices, input and output devices and the circuits that connect them. Software gives the instructions, but hardware carries them out. This chapter revises the main components and explains how they work together.",
+    "facts": [
+      { "label": "Syllabus", "value": "Section A, Unit 2: Computer Hardware" },
+      { "label": "CPU parts", "value": "Arithmetic Logic Unit (ALU), Control Unit (CU) and registers (including the program counter)" },
+      { "label": "Memory types", "value": "Primary memory (RAM, ROM) and secondary memory (hard disk, SSD, pen drive, optical disc)" },
+      { "label": "RAM and ROM", "value": "RAM is volatile and read-write; ROM is non-volatile and stores startup instructions" },
+      { "label": "Buses", "value": "Data bus, address bus and control bus carry signals inside the system unit" },
+      { "label": "I/O", "value": "Input devices send data in; output devices send results out; some devices do both" }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain the roles of the ALU, control unit and registers.",
+    "Distinguish primary, secondary and cache memory.",
+    "Compare RAM and ROM and describe units of memory.",
+    "Explain input, output and storage devices and the role of buses and the motherboard."
+  ],
+  "learn": [
+    {
+      "id": "cpu-and-memory",
+      "title": "Central processing unit and memory",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The CPU is the brain of the computer. The Arithmetic Logic Unit performs arithmetic (addition, subtraction, multiplication, division) and logical operations (comparison, AND, OR). The Control Unit fetches instructions from memory, decodes them and sends signals to other units to carry them out. It does not perform calculations itself; it directs. Registers are very fast storage inside the CPU. The program counter holds the address of the next instruction, the instruction register holds the current instruction, and the accumulator holds intermediate results. The fetch-decode-execute cycle repeats for every instruction."
+        },
+        {
+          "type": "paragraph",
+          "text": "Memory is arranged in a hierarchy. Registers are fastest, followed by cache memory, then RAM (main memory) and then secondary storage. Primary memory is directly accessible by the CPU. RAM (Random Access Memory) is volatile: its contents are lost when power goes off, and it is read-write. ROM (Read Only Memory) is non-volatile and permanently stores startup instructions such as the BIOS. ROM types include PROM (programmable once), EPROM (erasable with ultraviolet light) and EEPROM (electrically erasable). Cache memory is a small, fast memory between the CPU and RAM that stores frequently used data. Memory is measured in bits and bytes: 8 bits = 1 byte, 1024 bytes = 1 KB, 1024 KB = 1 MB, 1024 MB = 1 GB, 1024 GB = 1 TB."
+        },
+        {
+          "type": "table",
+          "caption": "Primary memory compared",
+          "columns": ["Point", "RAM", "ROM"],
+          "rows": [
+            ["Nature", "Volatile; data lost on power off", "Non-volatile; keeps data without power"],
+            ["Use", "Stores running programs and data", "Stores BIOS and startup instructions"],
+            ["Read/write", "Read and write", "Mainly read; special types can be reprogrammed"],
+            ["Speed", "Faster than secondary storage", "Slower than RAM"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage-io-buses",
+      "title": "Secondary storage, input/output and buses",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Secondary storage keeps data permanently. A hard disk drive uses magnetic platters and is cheap for large capacity, while a solid state drive (SSD) uses flash memory and is faster and more shock-resistant. Pen drives and memory cards use flash memory and connect through USB. Optical discs include CD, DVD and Blu-ray, read by laser. Secondary storage is slower than RAM but much larger and cheaper per byte."
+        },
+        {
+          "type": "paragraph",
+          "text": "Input devices bring data into a computer: keyboard, mouse, scanner, microphone, webcam, touchscreen, joystick, barcode reader and light pen. Output devices present results: monitor (soft copy), printer (hard copy), speaker and plotter. A touchscreen and a modem are examples of devices that do both input and output. Hardware parts communicate through buses on the motherboard. The data bus carries data between CPU, memory and I/O; the address bus carries the memory address to be read or written; the control bus carries control signals such as read and write. The motherboard is the main circuit board that holds the CPU socket, RAM slots, expansion slots and ports, and connects everything through buses."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "CPU = ALU + control unit + registers; performs fetch-decode-execute.",
+            "Memory order from fastest to slowest: registers, cache, RAM, secondary storage.",
+            "RAM volatile read-write; ROM non-volatile and holds BIOS.",
+            "Secondary storage: HDD, SSD, pen drive, optical disc.",
+            "Buses: data, address and control; motherboard connects all components."
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "The ALU performs arithmetic and logical operations; the control unit directs execution.",
+    "Registers are very fast storage inside the CPU; the program counter stores the next instruction's address.",
+    "The CPU repeatedly fetches, decodes and executes instructions.",
+    "RAM is volatile and read-write; ROM is non-volatile and holds startup instructions.",
+    "Cache memory is small and fast and sits between CPU and RAM.",
+    "8 bits = 1 byte; 1024 bytes = 1 KB and so on up to TB.",
+    "Secondary storage keeps data permanently and includes HDD, SSD, pen drives and optical discs.",
+    "Input devices send data in; output devices show results; some devices do both.",
+    "Data, address and control buses carry signals; the motherboard holds and connects components."
+  ],
+  "examFocus": [
+    "Functions of ALU, control unit and registers.",
+    "Difference between RAM and ROM and among ROM types.",
+    "Memory hierarchy and units.",
+    "Input, output and storage devices with classification.",
+    "Functions of data, address and control buses."
+  ],
+  "vocabulary": [
+    { "word": "CPU", "meaning": "Central processing unit, which carries out instructions." },
+    { "word": "ALU", "meaning": "Arithmetic Logic Unit; performs arithmetic and logical operations." },
+    { "word": "Control unit", "meaning": "The CPU part that fetches, decodes and directs instructions." },
+    { "word": "Register", "meaning": "A small, very fast storage location inside the CPU." },
+    { "word": "Volatile memory", "meaning": "Memory that loses its contents when power is switched off, such as RAM." },
+    { "word": "Cache memory", "meaning": "Small fast memory between the CPU and RAM that stores frequently used data." },
+    { "word": "Secondary storage", "meaning": "Permanent storage devices such as hard disks, SSDs and pen drives." },
+    { "word": "Bus", "meaning": "A set of conductors that carries data, addresses or control signals." }
+  ],
+  "questions": [
+    { "id": "isc-12-cs-q-hw-01", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which part of the CPU performs arithmetic and logical operations?", "options": ["Control Unit", "ALU", "Program counter", "RAM"], "correctIndex": 1, "answer": "ALU", "explanation": "The Arithmetic Logic Unit performs calculations and logical comparisons. The control unit directs operations and RAM is memory.", "commonMistake": "Choosing the control unit; it directs but does not calculate." },
+    { "id": "isc-12-cs-q-hw-02", "type": "mcq", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Which memory loses its contents when the computer is switched off?", "options": ["ROM", "RAM", "Hard disk", "SSD"], "correctIndex": 1, "answer": "RAM", "explanation": "RAM is volatile, so it loses its stored data on power off. ROM and storage devices are non-volatile.", "commonMistake": "Choosing ROM; ROM keeps its contents without power." },
+    { "id": "isc-12-cs-q-hw-03", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "What is the function of the address bus?", "options": ["Carry data values", "Carry the memory address to be accessed", "Supply power", "Print output"], "correctIndex": 1, "answer": "Carry the memory address to be accessed", "explanation": "The address bus carries the address of the memory location or device the CPU wants to read or write. The data bus carries the actual data.", "commonMistake": "Confusing address bus with data bus." },
+    { "id": "isc-12-cs-q-hw-04", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "1 GB is equal to how many MB?", "options": ["1000", "1024", "512", "2048"], "correctIndex": 1, "answer": "1024", "explanation": "In binary measurement, 1 GB = 1024 MB, 1 MB = 1024 KB and 1 KB = 1024 bytes.", "commonMistake": "Answering 1000; computer memory uses powers of 1024." },
+    { "id": "isc-12-cs-q-hw-05", "type": "mcq", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Which of these is an example of a device that does both input and output?", "options": ["Keyboard", "Printer", "Touchscreen", "Scanner"], "correctIndex": 2, "answer": "Touchscreen", "explanation": "A touchscreen displays output and also accepts touch input, so it works as both. Keyboard and scanner are input-only and printer is output-only.", "commonMistake": "Choosing scanner; it only brings data in." },
+    { "id": "isc-12-cs-q-hw-06", "type": "mcq", "difficulty": "hard", "marks": 1, "origin": "practice", "prompt": "Which memory is fastest and located inside the CPU?", "options": ["Registers", "RAM", "Cache", "SSD"], "correctIndex": 0, "answer": "Registers", "explanation": "Registers are inside the CPU and are the fastest storage. Cache is next, then RAM, then secondary storage such as SSD.", "commonMistake": "Choosing cache; cache is fast but sits between the CPU and RAM." },
+    { "id": "isc-12-cs-q-hw-07", "type": "fill-blank", "difficulty": "easy", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: the CPU registers that holds the address of the next instruction is the program ________.", "answer": "counter", "explanation": "The program counter keeps the address of the next instruction to be fetched.", "commonMistake": "Writing 'register'; every CPU storage is a register, but the specific one is the program counter." },
+    { "id": "isc-12-cs-q-hw-08", "type": "fill-blank", "difficulty": "medium", "marks": 1, "origin": "practice", "prompt": "Fill in the blank: memory that stores startup instructions such as the BIOS and is non-volatile is called ________.", "answer": "ROM", "explanation": "ROM (Read Only Memory) keeps its contents without power and holds the startup program (BIOS).", "commonMistake": "Writing RAM; RAM is volatile and is used for running programs." },
+    { "id": "isc-12-cs-q-hw-09", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Explain the functions of the three main parts of the CPU.", "answer": "The Arithmetic Logic Unit (ALU) performs arithmetic operations such as addition and multiplication and logical operations such as comparison and AND/OR. The Control Unit fetches instructions from memory, decodes them and sends control signals to the ALU, memory and I/O devices to carry them out. Registers are very fast storage inside the CPU that hold the current instruction, the address of the next instruction and intermediate results. Together they perform the fetch-decode-execute cycle.", "explanation": "Describe ALU, control unit and registers with their functions.", "commonMistake": "Saying the control unit does calculations; it only directs." },
+    { "id": "isc-12-cs-q-hw-10", "type": "short", "difficulty": "medium", "marks": 3, "origin": "practice", "prompt": "Differentiate between primary memory and secondary memory.", "answer": "Primary memory is directly accessed by the CPU and includes RAM and ROM. RAM is volatile, read-write and holds running programs and data; ROM is non-volatile and holds startup instructions. Secondary memory is not directly accessed by the CPU for execution; it stores data permanently and includes hard disks, SSDs, pen drives and optical discs. Primary memory is faster but smaller and costlier per byte, while secondary memory is slower but much larger and cheaper.", "explanation": "Compare direct access, volatility, speed and typical devices.", "commonMistake": "Calling the hard disk primary memory just because it is inside the computer case." },
+    { "id": "isc-12-cs-q-hw-11", "type": "long", "difficulty": "medium", "marks": 4, "origin": "practice", "prompt": "Explain the memory hierarchy and compare RAM, ROM and cache memory.", "answer": "The memory hierarchy arranges storage from fastest and smallest to slowest and largest: CPU registers, cache memory, RAM, and secondary storage such as SSDs and hard disks. Registers are inside the CPU and hold immediate operands and results. Cache is a small, fast memory between the CPU and RAM that stores frequently used instructions and data to reduce waiting time. RAM is the main memory: it is volatile, read-write, larger than cache, and holds the programs and data currently in use. ROM is non-volatile, mainly read-only memory that stores the BIOS and startup instructions. As we move down the hierarchy, speed and cost per byte fall while capacity rises. This design keeps the fast memory small and affordable while still giving large permanent storage.", "explanation": "Name the order, then compare volatility, speed, size and use of RAM, ROM and cache.", "commonMistake": "Putting cache after RAM or calling ROM volatile." },
+    { "id": "isc-12-cs-q-hw-12", "type": "analytical", "difficulty": "hard", "marks": 4, "origin": "practice", "prompt": "A school wants to buy computers for a computer lab. Explain how the CPU, RAM, storage and buses matter for smooth working.", "answer": "For smooth working, the CPU should have a modern multi-core processor so that several tasks can run at once; the clock speed and number of cores affect how quickly instructions execute. RAM should be sufficient, for example 8 GB or more for programming software like BlueJ and Python IDEs, because less RAM forces the system to use slow disk space and programs lag. An SSD as secondary storage makes loading the operating system and saving programs much faster than an older hard disk, and enough capacity is needed for projects, files and software. The motherboard and its buses must support the CPU and RAM speed; the data, address and control buses carry instructions and data between components, so a slow or outdated bus limits performance. Good input/output devices, a reliable power supply and proper cooling also help prevent data loss and overheating. Thus all parts must match rather than only buying a fast CPU.", "explanation": "Link CPU cores, RAM size, SSD storage and bus/motherboard matching to smooth lab performance.", "commonMistake": "Considering only the CPU and ignoring RAM and storage." }
+  ],
+  "reviewNote": "Target95 internal quality check, 24 December 2026: chapter written to the CISCE 2028 ISC Class XII Computer Science syllabus (Section A, Computer Hardware); schema and answer key verified automatically. External subject-expert sign-off is not recorded."
+}

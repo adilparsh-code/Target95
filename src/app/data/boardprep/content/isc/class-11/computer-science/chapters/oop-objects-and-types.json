@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "isc-11-cs-oop-objects-and-types",
+  "title": "OOP, Objects, Primitive Values and Casting",
+  "kind": "computer-science",
+  "tagline": "Classes and objects, JVM and errors, primitive types, wrapper classes and type casting in Java",
+  "reviewStatus": "reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by Target95 for the ISC Class XI Computer Science (868) 2028 syllabus, Units 4 to 6. All explanations, examples, questions and answers were written for this chapter. No textbook, guide or examination paper was copied."
+  },
+  "overview": {
+    "intro": "Java is an object-oriented language. A class is a blueprint, and an object is a real thing built from that blueprint. Java also has fixed primitive data types and wrapper classes that help convert and use them as objects. This chapter covers these basics.",
+    "facts": [
+      {
+        "label": "Section marks",
+        "value": "Part of Section B Java (30 marks) in the 70-mark Paper I."
+      },
+      {
+        "label": "Java version",
+        "value": "Java 6.0 or later is required for ISC 2028."
+      },
+      {
+        "label": "Eight primitive types",
+        "value": "byte, short, int, long, float, double, char, boolean."
+      },
+      {
+        "label": "Sizes",
+        "value": "int is 4 bytes, long 8, float 4, double 8, char 2, boolean 1 bit (JVM dependent), byte 1, short 2."
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Explain classes, objects, data members and methods with examples.",
+    "Describe how Java code is compiled and run on the JVM and distinguish error types.",
+    "Use try-catch and throws for exception handling.",
+    "State the primitive data types and explain wrapper classes and type casting."
+  ],
+  "learn": [
+    {
+      "id": "oop-and-jvm",
+      "title": "Classes, objects, JVM and exceptions",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Object-oriented programming (OOP) organises a program around objects. A class is a user-defined blueprint that contains data members (variables) and methods (functions). An object is an instance of a class created with the new keyword. For example, a class Student can have data members name and marks and a method showResult(). Each object student1 = new Student() has its own copy of the data members. OOP supports encapsulation (wrapping data and methods together), inheritance, polymorphism and abstraction."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Compilation and running: javac Student.java compiles source code into bytecode (Student.class). The java Student command runs it on the Java Virtual Machine (JVM). Bytecode can run on any computer that has a JVM.",
+            "Compile-time errors: syntax errors such as a missing semicolon or wrong variable type, found by the compiler.",
+            "Run-time errors: errors that occur while the program runs, such as dividing by zero (ArithmeticException) or using an array index out of bounds.",
+            "Logical errors: the program runs but gives a wrong answer because of a mistake in the logic.",
+            "Exception handling: try contains code that may fail; catch handles the exception; finally always runs (for example to close a file); throw raises an exception; throws declares that a method may throw an exception."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Example: try { int a = 10; int b = 0; System.out.println(a / b); } catch (ArithmeticException e) { System.out.println(\"Cannot divide by zero\"); } finally { System.out.println(\"Done\"); }. The program prints the error message and then Done instead of crashing."
+        }
+      ]
+    },
+    {
+      "id": "primitives-wrappers-casting",
+      "title": "Primitive values, wrapper classes and casting",
+      "blocks": [
+        {
+          "type": "table",
+          "caption": "Primitive data types and wrapper classes",
+          "columns": ["Primitive type", "Size", "Wrapper class", "Example value"],
+          "rows": [
+            ["byte", "1 byte", "Byte", "100"],
+            ["short", "2 bytes", "Short", "20000"],
+            ["int", "4 bytes", "Integer", "500000"],
+            ["long", "8 bytes", "Long", "5000000000L"],
+            ["float", "4 bytes", "Float", "3.14f"],
+            ["double", "8 bytes", "Double", "3.14159"],
+            ["char", "2 bytes (Unicode)", "Character", "'A'"],
+            ["boolean", "about 1 bit", "Boolean", "true"]
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Primitive types hold simple values directly and are faster. Wrapper classes (Integer, Double, Character, etc.) turn primitive values into objects and provide useful methods.",
+            "Useful wrapper methods: Integer.parseInt(\"25\") gives 25; Integer.toString(25) gives \"25\"; Double.parseDouble(\"2.5\") gives 2.5; Character.isDigit('7') gives true; Integer.MAX_VALUE gives the largest int.",
+            "Autoboxing converts a primitive to its wrapper automatically (Integer x = 5); unboxing converts a wrapper back to a primitive (int y = x).",
+            "Widening (implicit) conversion: a smaller type goes into a larger type automatically, such as int to double. No cast is needed.",
+            "Narrowing (explicit) conversion needs a cast because data can be lost: int n = (int) 9.75 gives 9. Casting double to int cuts off the decimal part, it does not round."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "int a = 300; byte b = (byte) a; The value 300 is outside the byte range (-128 to 127), so the byte value wraps around and does not equal 300. Always check range before narrowing.",
+              "note": "Narrowing can lose data, so teachers ask you to check the range of the target type."
+            },
+            {
+              "text": "int marks = Integer.parseInt(\"78\"); This converts the text \"78\" from a user into the integer 78 for arithmetic.",
+              "note": "parseInt is common in Scanner and String problems."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "Class is a blueprint; object is an instance created with new.",
+    "Encapsulation, inheritance, polymorphism and abstraction are OOP features.",
+    "javac compiles .java to .class bytecode; java runs it on the JVM.",
+    "Errors: compile-time (syntax), run-time (exceptions) and logical.",
+    "try-catch-finally handles exceptions; throw raises one; throws declares one.",
+    "Eight primitives: byte, short, int, long, float, double, char, boolean.",
+    "Wrapper classes provide methods such as parseInt, toString, isDigit and constants such as MAX_VALUE.",
+    "Widening conversion is implicit; narrowing needs a cast and may lose data."
+  ],
+  "examFocus": [
+    "Class vs object with a program example.",
+    "Compile-time, run-time and logical errors.",
+    "Exception handling with try-catch-finally and throws.",
+    "Primitive types, their sizes and ranges.",
+    "Wrapper class methods and autoboxing/unboxing.",
+    "Implicit and explicit type conversion with examples."
+  ],
+  "vocabulary": [
+    { "word": "Class", "meaning": "A user-defined blueprint that contains data members and methods." },
+    { "word": "Object", "meaning": "An instance of a class created with the new keyword." },
+    { "word": "Encapsulation", "meaning": "Wrapping data and methods together in one unit, usually a class." },
+    { "word": "JVM", "meaning": "Java Virtual Machine, which runs compiled Java bytecode." },
+    { "word": "Exception", "meaning": "An abnormal event during program execution, such as division by zero." },
+    { "word": "Wrapper class", "meaning": "A class such as Integer or Double that turns a primitive value into an object." },
+    { "word": "Autoboxing", "meaning": "Automatic conversion of a primitive value to its wrapper class." },
+    { "word": "Casting", "meaning": "Explicit conversion of a value from one data type to another." }
+  ],
+  "questions": [
+    {
+      "id": "isc-11-cs-oop-q01",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "An object in Java is created using which keyword?",
+      "options": ["class", "new", "this", "static"],
+      "correctIndex": 1,
+      "answer": "new",
+      "explanation": "The new keyword creates an object and allocates memory for it, for example Student s = new Student();",
+      "commonMistake": "Choosing class, which is used to declare a blue print, not to create an object."
+    },
+    {
+      "id": "isc-11-cs-oop-q02",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which of these is a primitive data type in Java?",
+      "options": ["String", "Integer", "char", "Array"],
+      "correctIndex": 2,
+      "answer": "char",
+      "explanation": "char is one of the eight primitive types. String, Integer and arrays are reference types that hold objects.",
+      "commonMistake": "Selecting Integer because it looks like int; Integer is the wrapper class."
+    },
+    {
+      "id": "isc-11-cs-oop-q03",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "A missing semicolon in a Java program is an example of:",
+      "options": ["A logical error", "A run-time error", "A compile-time error", "An exception"],
+      "correctIndex": 2,
+      "answer": "A compile-time error",
+      "explanation": "The compiler checks syntax and reports a missing semicolon before the program can run.",
+      "commonMistake": "Calling it a run-time error; the program never starts because compilation fails."
+    },
+    {
+      "id": "isc-11-cs-oop-q04",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which block always executes, whether or not an exception occurs?",
+      "options": ["try", "catch", "finally", "throw"],
+      "correctIndex": 2,
+      "answer": "finally",
+      "explanation": "The finally block always executes and is used for clean-up, such as closing files.",
+      "commonMistake": "Choosing catch; catch runs only when a matching exception is thrown."
+    },
+    {
+      "id": "isc-11-cs-oop-q05",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "What is the value of n after int n = (int) 9.99;?",
+      "options": ["9", "10", "9.99", "Error"],
+      "correctIndex": 0,
+      "answer": "9",
+      "explanation": "Casting double to int removes the fractional part; it does not round the value.",
+      "commonMistake": "Selecting 10 because 9.99 rounds to 10; explicit casting truncates."
+    },
+    {
+      "id": "isc-11-cs-oop-q06",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Which statement is true about widening and narrowing conversion?",
+      "options": ["Widening needs a cast; narrowing is automatic", "Widening is automatic; narrowing needs a cast and may lose data", "Both are automatic", "Both always need a cast"],
+      "correctIndex": 1,
+      "answer": "Widening is automatic; narrowing needs a cast and may lose data",
+      "explanation": "Converting a smaller type to a larger type (int to double) is safe and automatic. Converting double to int or long to int needs a cast and can lose data.",
+      "commonMistake": "Reversing the two; widening is safe and implicit."
+    },
+    {
+      "id": "isc-11-cs-oop-q07",
+      "type": "fill-blank",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the wrapper class for the primitive type int is ________.",
+      "answer": "Integer",
+      "explanation": "Integer wraps an int value as an object and provides methods such as parseInt and toString.",
+      "commonMistake": "Writing 'int' or 'Int' with a capital I in the wrong form; the class name is Integer."
+    },
+    {
+      "id": "isc-11-cs-oop-q08",
+      "type": "fill-blank",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "Fill in the blank: the Java tool that compiles source code is called ________.",
+      "answer": "javac",
+      "explanation": "javac compiles a .java file into bytecode in a .class file, which the java tool runs on the JVM.",
+      "commonMistake": "Writing 'java', which runs the program, not compiles it."
+    },
+    {
+      "id": "isc-11-cs-oop-q09",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain any three features of object-oriented programming with one example each.",
+      "answer": "1. Encapsulation: data and the methods that use it are kept together in a class, such as a BankAccount class with balance and deposit() methods. 2. Inheritance: a new class gets the properties of an existing class, such as a SavingsAccount class inheriting from Account. 3. Polymorphism: the same method name can act differently in different classes, as show() in Student and Teacher classes. 4. Abstraction: only the necessary details are shown, such as a car's brake() method hiding the internal mechanism.",
+      "explanation": "Name the feature, define it in one line and give a small example.",
+      "commonMistake": "Listing OOP features without examples or explanations."
+    },
+    {
+      "id": "isc-11-cs-oop-q10",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Explain the difference between compile-time errors, run-time errors and logical errors.",
+      "answer": "Compile-time errors are syntax and type errors caught by the compiler before running, such as a missing semicolon. Run-time errors happen while the program runs, such as division by zero or an array index out of bounds, and they produce exceptions. Logical errors are mistakes in the logic: the program runs without crashing but gives a wrong result, such as using + instead of - in a formula. Compile-time errors are easiest to find; logical errors need careful testing.",
+      "explanation": "Give what causes each error, when it appears and one example.",
+      "commonMistake": "Calling a wrong answer a run-time error; a wrong answer without a crash is a logical error."
+    },
+    {
+      "id": "isc-11-cs-oop-q11",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Explain exception handling in Java with try, catch, finally, throw and throws.",
+      "answer": "An exception is an abnormal event during execution, such as dividing by zero. The try block contains code that may cause an exception. If an exception occurs, the normal flow stops and Java looks for a matching catch block that handles it, for example catch(ArithmeticException e). The finally block always runs, whether an exception occurs or not, and is used to close files or release resources. A program can raise an exception itself with throw, for example throw new ArithmeticException(\"bad value\"). A method that may pass an exception to the caller declares it with throws, for example void read() throws IOException. Example: try { System.out.println(10 / 0); } catch (ArithmeticException e) { System.out.println(\"Division by zero\"); } finally { System.out.println(\"End\"); }",
+      "explanation": "Define each keyword and show how they work together in a small example.",
+      "commonMistake": "Confusing throw and throws: throw actually raises an exception; throws declares that a method may throw one."
+    },
+    {
+      "id": "isc-11-cs-oop-q12",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "A student writes: int total = Integer.parseInt(\"12.5\"); and gets an exception. Explain the error and give two ways to fix it correctly.",
+      "answer": "Integer.parseInt expects a whole-number string such as \"12\". The string \"12.5\" has a decimal point, so parseInt throws a NumberFormatException. Fix 1: if the value is a whole number, use a clean integer string: int total = Integer.parseInt(\"12\");. Fix 2: if the decimal matters, parse it as a double using Double.parseDouble(\"12.5\") and store it in a double variable, or cast to int only if truncation is intended: int total = (int) Double.parseDouble(\"12.5\");. A third safe method is to catch NumberFormatException and show a message to the user so the program does not crash.",
+      "explanation": "Name the exception, explain why parseInt rejects decimals, and give fixes that match the data.",
+      "commonMistake": "Saying parseInt rounds 12.5 to 13; it rejects the string instead."
+    }
+  ],
+  "reviewNote": "Internal Target95 QA on 23 December 2026: chapter written for the ISC 2028 Computer Science (868) syllabus; schema, coverage and answer keys checked by automated validators. External subject-expert sign-off has not been recorded."
+}

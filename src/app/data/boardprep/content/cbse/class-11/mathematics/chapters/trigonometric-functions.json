@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "id": "cbse-11-math-trigonometric-functions",
+  "kind": "mathematics",
+  "title": "Trigonometric Functions",
+  "tagline": "Radian measure, identities and graphs of trigonometric functions",
+  "reviewStatus": "ai-reviewed",
+  "sourceNote": {
+    "thirdParty": "",
+    "boardprep": "Original study material written by BoardPrep on 27 December 2026 for the CBSE Class XI Mathematics (041) 2026-27 syllabus, Unit I (Sets and Functions), chapter Trigonometric Functions. The syllabus was read from the official CBSE Senior Secondary Curriculum 2026-27 document. Every explanation, example and question was written for this chapter. No textbook, guidebook or board paper was copied, so every question is original practice. Internal review only; external subject-expert sign-off has not been recorded."
+  },
+  "overview": {
+    "intro": "Trigonometry connects angles to side ratios in right triangles and extends to all real angles through the unit circle. This chapter covers radian measure, the six trigonometric ratios, their identities and the graphs of sine and cosine.",
+    "facts": [
+      {
+        "label": "Syllabus unit",
+        "value": "Unit I \u2014 Sets and Functions"
+      },
+      {
+        "label": "Radian measure",
+        "value": "1 radian = 180/pi degrees"
+      },
+      {
+        "label": "Pythagorean identity",
+        "value": "sin^2 x + cos^2 x = 1"
+      },
+      {
+        "label": "Session baseline",
+        "value": "CBSE 2026-27 (examination year 2027)"
+      }
+    ]
+  },
+  "learningOutcomes": [
+    "Convert an angle from degrees to radians and from radians to degrees.",
+    "Define the six trigonometric ratios using the unit circle.",
+    "Use the fundamental identities sin^2 x + cos^2 x = 1 and 1 + tan^2 x = sec^2 x.",
+    "Find the values of trigonometric functions at standard angles.",
+    "Prove simple trigonometric identities.",
+    "Read the graphs of sine and cosine and state their period and range."
+  ],
+  "learn": [
+    {
+      "id": "radian-measure",
+      "title": "Radian measure",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An angle is measured in radians when the arc length on the unit circle equals the angle. One full turn is 2 pi radians, which equals 360 degrees. Hence 1 radian = 180/pi degrees and 1 degree = pi/180 radians. To convert degrees to radians, multiply by pi/180; to convert radians to degrees, multiply by 180/pi."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "30 degrees = pi/6, 45 degrees = pi/4, 60 degrees = pi/3, 90 degrees = pi/2.",
+            "pi radians = 180 degrees.",
+            "Negative angles are measured clockwise.",
+            "Coterminal angles differ by a multiple of 2 pi."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Convert 135 degrees to radians.",
+              "note": "135 * pi/180 = 3 pi/4 radians."
+            },
+            {
+              "text": "Convert 5 pi/6 to degrees.",
+              "note": "5 pi/6 * 180/pi = 150 degrees."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trig-ratios",
+      "title": "Trigonometric ratios",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a point (cos theta, sin theta) on the unit circle, the six ratios are sin theta = y/r, cos theta = x/r, tan theta = y/x, cosec theta = r/y, sec theta = r/x and cot theta = x/y, where r = sqrt(x^2 + y^2). At standard angles these take simple values: sin 30 = 1/2, cos 30 = sqrt3/2, tan 30 = 1/sqrt3, and sin 90 = 1, cos 90 = 0."
+        },
+        {
+          "type": "table",
+          "caption": "Values at standard angles",
+          "columns": [
+            "Angle",
+            "sin",
+            "cos",
+            "tan"
+          ],
+          "rows": [
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "pi/6",
+              "1/2",
+              "sqrt3/2",
+              "1/sqrt3"
+            ],
+            [
+              "pi/4",
+              "1/sqrt2",
+              "1/sqrt2",
+              "1"
+            ],
+            [
+              "pi/3",
+              "sqrt3/2",
+              "1/2",
+              "sqrt3"
+            ],
+            [
+              "pi/2",
+              "1",
+              "0",
+              "undefined"
+            ]
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Find sin 150 degrees.",
+              "note": "sin 150 = sin(180 - 30) = sin 30 = 1/2."
+            },
+            {
+              "text": "Find cos 210 degrees.",
+              "note": "cos 210 = cos(180 + 30) = -cos 30 = -sqrt3/2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identities",
+      "title": "Trigonometric identities",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The fundamental identity is sin^2 x + cos^2 x = 1. Dividing by cos^2 x gives 1 + tan^2 x = sec^2 x, and dividing by sin^2 x gives 1 + cot^2 x = cosec^2 x. These identities hold for all angles where the functions are defined."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "sin^2 x + cos^2 x = 1.",
+            "1 + tan^2 x = sec^2 x.",
+            "1 + cot^2 x = cosec^2 x.",
+            "sin(90 - x) = cos x and cos(90 - x) = sin x.",
+            "sin(-x) = -sin x (odd) and cos(-x) = cos x (even)."
+          ]
+        },
+        {
+          "type": "examples",
+          "items": [
+            {
+              "text": "Simplify (1 - cos^2 x)/sin^2 x.",
+              "note": "Using sin^2 x + cos^2 x = 1, the numerator is sin^2 x, so the ratio is 1."
+            },
+            {
+              "text": "Prove that (sec x + tan x)(sec x - tan x) = 1.",
+              "note": "Left side = sec^2 x - tan^2 x = 1 by the identity 1 + tan^2 x = sec^2 x."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs of sine and cosine",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The graph of y = sin x oscillates between -1 and 1 with period 2 pi. The graph of y = cos x also oscillates between -1 and 1 with period 2 pi, but starts at its maximum when x = 0. Both functions are bounded and periodic."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "sin x has period 2 pi and range [-1, 1].",
+            "cos x has period 2 pi and range [-1, 1].",
+            "sin 0 = 0, sin pi/2 = 1, sin pi = 0, sin 3pi/2 = -1.",
+            "cos 0 = 1, cos pi/2 = 0, cos pi = -1, cos 3pi/2 = 0."
+          ]
+        }
+      ]
+    }
+  ],
+  "keyPoints": [
+    "1 radian = 180/pi degrees.",
+    "sin^2 x + cos^2 x = 1.",
+    "1 + tan^2 x = sec^2 x.",
+    "sin and cos have period 2 pi.",
+    "sin is odd, cos is even."
+  ],
+  "examFocus": [
+    "Convert between degrees and radians.",
+    "Find trig values at standard angles.",
+    "Prove simple identities.",
+    "State period and range of sin and cos."
+  ],
+  "vocabulary": [
+    {
+      "word": "Radian",
+      "meaning": "Angle whose arc length on the unit circle equals the radius."
+    },
+    {
+      "word": "Period",
+      "meaning": "The smallest positive value after which a function repeats."
+    },
+    {
+      "word": "Identity",
+      "meaning": "An equation true for all values where both sides are defined."
+    },
+    {
+      "word": "Amplitude",
+      "meaning": "Half the distance between maximum and minimum of a wave."
+    }
+  ],
+  "figures": [
+    {
+      "caption": "Figure: Unit circle showing sine and cosine",
+      "description": "A unit circle centred at the origin with a point at angle theta, showing the x-coordinate as cos theta and the y-coordinate as sin theta, with the angle marked from the positive x-axis.",
+      "labels": [
+        "unit circle",
+        "angle theta",
+        "cos theta",
+        "sin theta",
+        "x-axis",
+        "y-axis"
+      ],
+      "src": "/visuals/cbse-xi/math-trig-functions.svg",
+      "title": "Unit circle showing sine and cosine",
+      "alt": "Unit circle showing sine and cosine"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cbse-11-math-tf-q01",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Convert 60 degrees to radians.",
+      "answer": "pi/3.",
+      "explanation": "Multiply 60 by pi/180 to convert degrees to radians, giving pi/3.",
+      "commonMistake": "Multiplying by 180/pi instead."
+    },
+    {
+      "id": "cbse-11-math-tf-q02",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Convert 5 pi/4 to degrees.",
+      "answer": "225 degrees.",
+      "explanation": "5 pi/4 * 180/pi = 225.",
+      "commonMistake": "Forgetting to multiply by 180/pi."
+    },
+    {
+      "id": "cbse-11-math-tf-q03",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "The period of sin x is",
+      "options": [
+        "pi",
+        "2 pi",
+        "pi/2",
+        "4 pi"
+      ],
+      "correctIndex": 1,
+      "answer": "2 pi",
+      "explanation": "sin(x + 2 pi) = sin x for all x.",
+      "commonMistake": "Confusing with tan x which has period pi."
+    },
+    {
+      "id": "cbse-11-math-tf-q04",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "Find sin 30 degrees.",
+      "answer": "1/2.",
+      "explanation": "sin 30 = 1/2 from the standard values.",
+      "commonMistake": "Confusing with cos 30."
+    },
+    {
+      "id": "cbse-11-math-tf-q05",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find tan 45 degrees.",
+      "answer": "1.",
+      "explanation": "tan 45 = sin 45 / cos 45 = 1.",
+      "commonMistake": "Leaving as sin/cos."
+    },
+    {
+      "id": "cbse-11-math-tf-q06",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Prove that (1 - sin^2 x) sec^2 x = 1.",
+      "answer": "1 - sin^2 x = cos^2 x, so left side = cos^2 x * (1/cos^2 x) = 1.",
+      "explanation": "Use sin^2 x + cos^2 x = 1 and sec x = 1/cos x.",
+      "commonMistake": "Not converting sec to 1/cos."
+    },
+    {
+      "id": "cbse-11-math-tf-q07",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the value of cos 120 degrees.",
+      "answer": "-1/2.",
+      "explanation": "cos 120 = cos(180 - 60) = -cos 60 = -1/2.",
+      "commonMistake": "Taking cos 60 = 1/2 without the negative sign."
+    },
+    {
+      "id": "cbse-11-math-tf-q08",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Simplify sin^2 45 + cos^2 45.",
+      "answer": "1.",
+      "explanation": "By the identity sin^2 x + cos^2 x = 1.",
+      "commonMistake": "Computing 1/2 + 1/2 = 1 but writing 1/4."
+    },
+    {
+      "id": "cbse-11-math-tf-q09",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "origin": "practice",
+      "prompt": "cos(-x) equals",
+      "options": [
+        "-cos x",
+        "cos x",
+        "sin x",
+        "-sin x"
+      ],
+      "correctIndex": 1,
+      "answer": "cos x",
+      "explanation": "Cosine is an even function.",
+      "commonMistake": "Treating cos as odd."
+    },
+    {
+      "id": "cbse-11-math-tf-q10",
+      "type": "analytical",
+      "difficulty": "hard",
+      "marks": 4,
+      "origin": "practice",
+      "prompt": "Prove that (sec x - tan x)(sec x + tan x) = 1.",
+      "answer": "Left side = sec^2 x - tan^2 x = 1 by 1 + tan^2 x = sec^2 x.",
+      "explanation": "Use the identity sec^2 x - tan^2 x = 1.",
+      "commonMistake": "Expanding incorrectly."
+    },
+    {
+      "id": "cbse-11-math-tf-q11",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "origin": "practice",
+      "prompt": "Find the range of sin x.",
+      "answer": "[-1, 1].",
+      "explanation": "Sine oscillates between -1 and 1.",
+      "commonMistake": "Writing (0, 1)."
+    },
+    {
+      "id": "cbse-11-math-tf-q12",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 2,
+      "origin": "practice",
+      "prompt": "State the period of cos x.",
+      "answer": "2 pi.",
+      "explanation": "cos(x + 2 pi) = cos x.",
+      "commonMistake": "Writing pi."
+    }
+  ],
+  "reviewNote": "Internal review only; external subject-expert sign-off has not been recorded."
+}

@@ -241,7 +241,7 @@ export default memo(function Navbar() {
           )}
 
           <div className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
-            <div className="hidden items-center rounded-xl border border-slate-200/80 bg-slate-50/90 p-1 shadow-sm xl:flex 2xl:hidden">
+            <div className="flex min-w-0 items-center rounded-xl border border-slate-200/80 bg-slate-50/90 p-1 shadow-sm 2xl:hidden">
               {compactLinks.map((link) => renderNavLink(link, true))}
             </div>
             <div className="hidden items-center rounded-xl border border-slate-200/80 bg-slate-50/90 p-1 shadow-sm 2xl:flex">

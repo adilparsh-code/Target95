@@ -4,7 +4,7 @@
   "title": "Propagation of Sound Waves",
   "kind": "physics",
   "tagline": "Production and propagation, wavelength, echo, reverberation and the audible range",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question."
@@ -152,12 +152,24 @@
     {
       "caption": "Figure: Longitudinal wave — compressions and rarefactions",
       "description": "Particles oscillate parallel to the direction of travel: compressions are regions of maximum pressure where particles crowd together, rarefactions of minimum pressure where they spread apart; one wavelength spans consecutive compressions.",
-      "labels": ["compression", "rarefaction", "wavelength λ", "direction of travel", "particle oscillation (parallel)"]
+      "labels": [
+        "compression",
+        "rarefaction",
+        "wavelength λ",
+        "direction of travel",
+        "particle oscillation (parallel)"
+      ]
     },
     {
       "caption": "Figure: Speed of sound and the echo",
       "description": "Sound travels fastest in solids, slower in gases, slowest in air (~330 m/s at 0 °C, rising ~0.6 m/s per °C). An echo is heard when the reflected sound returns after more than about 0.1 s, setting a minimum reflector distance of roughly 17 m in air.",
-      "labels": ["source emits sound", "reflector distance d", "round trip 2d", "echo delay > 0.1 s", "v ≈ 330 + 0.6·T"]
+      "labels": [
+        "source emits sound",
+        "reflector distance d",
+        "round trip 2d",
+        "echo delay > 0.1 s",
+        "v ≈ 330 + 0.6·T"
+      ]
     }
   ],
   "keyPoints": [
@@ -218,7 +230,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Sound cannot travel through:",
-      "options": ["a vacuum", "a liquid", "a solid", "a gas"],
+      "options": [
+        "a vacuum",
+        "a liquid",
+        "a solid",
+        "a gas"
+      ],
       "correctIndex": 0,
       "answer": "a vacuum",
       "explanation": "Sound is a mechanical wave and needs particles to carry the vibration, so without any medium there is nothing to transmit it. Light, being an electromagnetic wave, does travel through a vacuum.",
@@ -231,7 +248,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "A sound wave is an example of a:",
-      "options": ["longitudinal wave", "transverse wave", "electromagnetic wave", "matter wave"],
+      "options": [
+        "longitudinal wave",
+        "transverse wave",
+        "electromagnetic wave",
+        "matter wave"
+      ],
       "correctIndex": 0,
       "answer": "longitudinal wave",
       "explanation": "In sound the particles of the medium vibrate along the direction in which the wave travels, alternately compressing and rarefying the medium, which defines a longitudinal wave.",
@@ -244,7 +266,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "Sound travels fastest through:",
-      "options": ["a solid", "a liquid", "a gas", "a vacuum"],
+      "options": [
+        "a solid",
+        "a liquid",
+        "a gas",
+        "a vacuum"
+      ],
       "correctIndex": 0,
       "answer": "a solid",
       "explanation": "The speed depends on how closely the particles are packed and on how quickly the disturbance is passed between them. In a solid the particles are closest and most rigidly linked, so sound travels fastest there, then in a liquid, and slowest in a gas.",
@@ -257,7 +284,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The loudness of a sound depends on its:",
-      "options": ["amplitude", "wavelength", "frequency", "speed of sound"],
+      "options": [
+        "amplitude",
+        "wavelength",
+        "frequency",
+        "speed of sound"
+      ],
       "correctIndex": 0,
       "answer": "amplitude",
       "explanation": "A larger amplitude means the particles move further and transfer more energy, so the sound is louder. Wavelength and frequency together determine the pitch, not the loudness.",
@@ -270,7 +302,12 @@
       "marks": 1,
       "origin": "practice",
       "prompt": "The minimum distance from a wall for an echo to be heard, taking the speed of sound as 344 metres per second, is:",
-      "options": ["17.2 m", "34.4 m", "8.6 m", "344 m"],
+      "options": [
+        "17.2 m",
+        "34.4 m",
+        "8.6 m",
+        "344 m"
+      ],
       "correctIndex": 0,
       "answer": "17.2 m",
       "explanation": "The time gap must be at least 0.1 second, so the sound travels 344 x 0.1 = 34.4 m in that time. This is the round trip, so the wall distance is half of it, 17.2 m.",
@@ -359,7 +396,7 @@
       "difficulty": "hard",
       "marks": 4,
       "origin": "practice",
-      "prompt": "The frequency of a sound wave is 50 Hz and its speed in air is 350 metres per second. Find its wavelength, and find the frequency of a wave travelling at the same frequency through steel of speed 5000 metres per second.",
+      "prompt": "The frequency of a sound wave is 50 Hz and its speed in air is 350 metres per second. Find its wavelength in air, and find its wavelength in steel of speed 5000 metres per second.",
       "answer": "In air, lambda = v/f = 350/50 = 7 m. In steel the frequency is set by the source and is unchanged at 50 Hz, but the speed is 5000 metres per second, so the wavelength becomes lambda = v/f = 5000/50 = 100 m. The question asks for the frequency in steel, which remains 50 Hz, and the important consequence is the very large change in wavelength from 7 m to 100 m.",
       "explanation": "A wave entering a denser medium becomes much longer, because the speed rises while the frequency is held fixed by the source.",
       "commonMistake": "Assuming the frequency rises in proportion to the speed, which would wrongly increase the pitch of the sound on entering steel."
@@ -507,5 +544,6 @@
       "explanation": "The condition for an echo is a time gap of at least 0.1 second. The round trip in a 16 m hall takes 32/340 = 0.094 seconds, which falls short of that gap, so the reflection is heard as part of the same sound rather than as a separate echo. The walls do reflect the sound; the hall is simply too small for the ear to separate the two.",
       "commonMistake": "Stating that sound is not reflected because the hall is small, or forgetting that the distance to be halved is the round trip and not the one-way distance."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 29 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

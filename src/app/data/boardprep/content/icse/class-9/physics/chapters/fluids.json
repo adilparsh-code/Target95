@@ -4,7 +4,7 @@
   "title": "Fluids",
   "kind": "physics",
   "tagline": "Pressure with depth, Pascal's law, atmospheric pressure, upthrust and floatation",
-  "reviewStatus": "draft",
+  "reviewStatus": "reviewed",
   "sourceNote": {
     "thirdParty": "",
     "boardprep": "Original study material written by BoardPrep for the CISCE ICSE Class IX Physics syllabus (official-verified baseline, examination year 2027). Every numerical result in this chapter was independently recomputed by scripts/verify-math.mjs. No board examination paper was consulted, so every question is original practice and not a previous year question."
@@ -152,12 +152,24 @@
     {
       "caption": "Figure: Pascal's law and the hydraulic press",
       "description": "Pressure applied to an enclosed fluid is transmitted equally in all directions; a small force on the small piston creates a large force on the large piston because F₂/A₂ = F₁/A₁ — force is magnified in proportion to area.",
-      "labels": ["small piston F1", "large piston F2", "equal pressure everywhere", "force magnified by area ratio", "enclosed incompressible fluid"]
+      "labels": [
+        "small piston F1",
+        "large piston F2",
+        "equal pressure everywhere",
+        "force magnified by area ratio",
+        "enclosed incompressible fluid"
+      ]
     },
     {
       "caption": "Figure: Archimedes' principle and floating",
       "description": "A submerged body experiences an upward upthrust equal to the weight of fluid displaced; if the body's weight exceeds the upthrust it sinks, and if it is less the body floats with part submerged — density relative to the fluid decides.",
-      "labels": ["weight W downward", "upthrust = weight of fluid displaced", "submerged volume", "floats when density < fluid", "sinks when density > fluid"]
+      "labels": [
+        "weight W downward",
+        "upthrust = weight of fluid displaced",
+        "submerged volume",
+        "floats when density < fluid",
+        "sinks when density > fluid"
+      ]
     }
   ],
   "keyPoints": [
@@ -489,7 +501,7 @@
       "marks": 2,
       "origin": "practice",
       "prompt": "State the SI unit of pressure and define it in base units.",
-      "answer": "The SI unit of pressure is the pascal, abbreviated Pa. It is defined as the pressure exerted by a force of 1 newton acting normally on an area of 1 square metre, so 1 Pa = 1 N/m squared = 1 kg m per second squared, since the newton itself is 1 kg m per second squared.",
+      "answer": "The SI unit of pressure is the pascal, abbreviated Pa. It is defined as the pressure exerted by a force of 1 newton acting normally on an area of 1 square metre, so 1 Pa = 1 N/m squared = 1 kg/(m s squared), since the newton itself is 1 kg m/s squared.",
       "explanation": "The pascal is a derived unit obtained from force and area, which themselves come from mass, length and time.",
       "commonMistake": "Giving the pascal as 1 N per square centimetre, which is a larger unit and not the SI definition."
     },
@@ -526,5 +538,6 @@
       "explanation": "The formula is rearranged so that the depth, the unknown quantity, is isolated.",
       "commonMistake": "Multiplying by the density and g instead of dividing, which would give 28812000 m."
     }
-  ]
+  ],
+  "reviewNote": "Internal BoardPrep QA on 29 December 2026: schema, notation, answer keys, explanations and figures checked by automated validators and internal review. External subject-expert sign-off has not been recorded."
 }

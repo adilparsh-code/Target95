@@ -1,48 +1,73 @@
 {
+  "schemaVersion": 1,
   "id": "isc-class-12-english",
   "board": "isc",
   "classSlug": "class-12",
   "subjectSlug": "english",
   "title": "English",
-  "description": "ISC Class XII English: English Language and Literature in English.",
+  "description": "ISC Class XII English: Paper 1 (English Language, 3 hours, 80 marks) and Paper 2 (Literature in English, 3 hours, 80 marks), plus internal assessment in speaking/listening.",
   "syllabusBaselines": [
     {
       "examYear": 2027,
       "status": "official-verified",
       "source": "CISCE, ISC Examination Year 2027 Regulations and Syllabuses - English (www.cisce.org).",
-      "note": "Verified October 2026. Paper 1: English Language (essay, letter, report, notice, directed writing, comprehension, grammar); Paper 2: Literature in English (prescribed prose, poetry, drama texts as per CISCE book list 2026-27)."
+      "note": "Verified October 2026. Paper 1: English Language (essay, letter, report, notice, directed writing, comprehension, grammar); Paper 2: Literature in English (prescribed prose, poetry and drama texts as per CISCE book list 2026-27)."
     }
   ],
   "sections": [
     {
-      "title": "Language",
+      "id": "isc-12-eng-language",
+      "slug": "language",
+      "title": "English Language (Paper 1)",
+      "paperLabel": "ISC Class XII \u00b7 Paper 1",
+      "kind": "language",
+      "description": "Composition, directed writing, comprehension and grammar skills.",
       "groups": [
         {
-          "title": "Language",
+          "id": "isc-12-eng-lang-skills",
+          "title": "Language Skills",
           "chapters": [
             {
               "id": "isc-12-eng-language",
               "slug": "english-language",
               "title": "English Language",
               "kind": "english",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
               ],
-              "blurb": "Paper 1: Essay writing (200-300 words); letter, report, notice drafting; comprehension of unseen passage; grammar: parts of speech, tenses, transformation, synthesis, error detection."
-            },
+              "blurb": "Paper 1: Essay writing; letter, report and notice drafting; directed writing; comprehension of an unseen passage; grammar, transformation and error detection.",
+              "file": "chapters/english-language.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc-12-eng-literature",
+      "slug": "literature",
+      "title": "Literature in English (Paper 2)",
+      "paperLabel": "ISC Class XII \u00b7 Paper 2",
+      "kind": "literature",
+      "description": "Prescribed prose, poetry and drama texts.",
+      "groups": [
+        {
+          "id": "isc-12-eng-lit",
+          "title": "Prescribed Texts",
+          "chapters": [
             {
               "id": "isc-12-eng-literature",
               "slug": "literature-in-english",
               "title": "Literature in English",
               "kind": "english",
-              "status": "planned",
+              "status": "published",
               "syllabusStatus": "listed",
               "examYears": [
                 2027
               ],
-              "blurb": "Paper 2: Prescribed prose, poetry and drama texts as per CISCE book list 2026-27."
+              "blurb": "Paper 2: Prescribed prose, poetry and drama texts as per CISCE book list 2026-27, with skills for close reading and literature answers.",
+              "file": "chapters/literature-in-english.json"
             }
           ]
         }

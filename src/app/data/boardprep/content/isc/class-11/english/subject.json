@@ -8,10 +8,10 @@
   "description": "ISC Class XI English: Paper 1 (English Language, 3 hours, 80 marks) and Paper 2 (Literature in English, 3 hours, 80 marks), plus internal assessment in speaking/listening.",
   "syllabusBaselines": [
     {
-      "examYear": 2027,
-      "status": "official-verified",
-      "source": "CISCE, ISC Examination Year 2027 Regulations and Syllabuses - English (www.cisce.org).",
-      "note": "Verified October 2026. Paper 1: language skills, comprehension, composition. Paper 2: drama, prose and poetry from prescribed texts."
+      "examYear": 2028,
+      "status": "unverified",
+      "source": "CISCE, ISC Examination Year 2028 English syllabus (801), January 2026, and Appendix I List of Prescribed Textbooks. Class XI part: Paper 1 English Language (composition, directed writing, grammar, comprehension) and Paper 2 Literature in English (Macbeth Acts I and II; five prose stories and five poems from Prism and Rhapsody).",
+      "note": "Prescribed texts for ISC 2028 Class XI: Drama - Macbeth by William Shakespeare (Acts I and II); Prose - A Living God (Lafcadio Hearn), Advice to Youth (Mark Twain), The Paper Menagerie (Ken Liu), The Great Automatic Grammatizator (Roald Dahl), Thank You, Ma'am (Langston Hughes); Poetry - Abhisara: The Tryst (Rabindranath Tagore), Why I Like the Hospital (Tony Hoagland), Sonnet 116 (William Shakespeare), Death of a Naturalist (Seamus Heaney), Strange Meeting (Wilfred Owen). All chapters to be written for the 2028 syllabus. Internal QA only; external subject-expert sign-off has not been recorded."
     }
   ],
   "sections": [
@@ -27,10 +27,50 @@
           "id": "isc-11-eng-lang-skills",
           "title": "Language Skills",
           "chapters": [
-            { "id": "isc-11-eng-composition", "slug": "composition", "title": "Composition", "kind": "composition", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Descriptive, narrative, argumentative and reflective essays; planning and drafting." },
-            { "id": "isc-11-eng-directed-writing", "slug": "directed-writing", "title": "Directed Writing", "kind": "composition", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Proposals, reports, speeches, articles and formal/informal letters to a given brief." },
-            { "id": "isc-11-eng-grammar", "slug": "grammar-and-usage", "title": "Grammar and Usage", "kind": "grammar", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Transformation, tense consistency, phrasal verbs, precision and error correction." },
-            { "id": "isc-11-eng-comprehension", "slug": "comprehension", "title": "Comprehension", "kind": "comprehension", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Unseen passages with inference, vocabulary in context and summary writing." }
+            {
+              "id": "isc-11-eng-composition",
+              "slug": "composition",
+              "title": "Composition",
+              "kind": "composition",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Descriptive, narrative, argumentative and reflective essays of 400-450 words; planning and drafting.",
+              "file": "language/composition/composition.json"
+            },
+            {
+              "id": "isc-11-eng-directed-writing",
+              "slug": "directed-writing",
+              "title": "Directed Writing",
+              "kind": "composition",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Proposals, reports, speeches, articles and formal/informal letters to a given brief.",
+              "file": "language/composition/directed-writing.json"
+            },
+            {
+              "id": "isc-11-eng-grammar",
+              "slug": "grammar-and-usage",
+              "title": "Grammar and Usage",
+              "kind": "grammar",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Transformation, tense consistency, phrasal verbs, precision and error correction.",
+              "file": "language/grammar/grammar-and-usage.json"
+            },
+            {
+              "id": "isc-11-eng-comprehension",
+              "slug": "comprehension",
+              "title": "Comprehension",
+              "kind": "comprehension",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Unseen passages with inference, vocabulary in context and summary writing.",
+              "file": "language/comprehension/comprehension.json"
+            }
           ]
         }
       ]
@@ -41,13 +81,156 @@
       "title": "Literature in English (Paper 2)",
       "paperLabel": "ISC Class XI · Paper 2",
       "kind": "literature",
-      "description": "Prescribed drama, prose and poetry.",
+      "description": "Prescribed drama, prose and poetry for ISC 2028 Class XI.",
       "groups": [
         {
-          "id": "isc-11-eng-lit",
-          "title": "Prescribed Texts",
+          "id": "isc-11-eng-drama",
+          "title": "Drama",
           "chapters": [
-            { "id": "isc-11-eng-literary-devices", "slug": "literary-devices", "title": "Literary Devices and Close Reading", "kind": "prose", "status": "planned", "syllabusStatus": "listed", "examYears": [2027], "blurb": "Imagery, symbolism, irony, tone and figurative language applied to unseen and set texts. Prescribed drama, prose and poetry titles are pending verification against the official ISC list." }
+            {
+              "id": "isc-11-eng-lit-macbeth-1-2",
+              "slug": "macbeth-acts-1-2",
+              "title": "Macbeth (Acts I and II)",
+              "kind": "drama",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Shakespeare's tragedy: ambition, prophecy and the murder of Duncan in Acts I and II.",
+              "file": "literature/drama/macbeth-acts-1-2.json",
+              "author": "William Shakespeare"
+            }
+          ]
+        },
+        {
+          "id": "isc-11-eng-prose",
+          "title": "Prose (Short Stories)",
+          "chapters": [
+            {
+              "id": "isc-11-eng-lit-a-living-god",
+              "slug": "a-living-god",
+              "title": "A Living God",
+              "kind": "prose",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Lafcadio Hearn's account of a village headman who burns his rice to save his people from a tsunami.",
+              "file": "literature/prose/a-living-god.json",
+              "author": "Lafcadio Hearn"
+            },
+            {
+              "id": "isc-11-eng-lit-advice-to-youth",
+              "slug": "advice-to-youth",
+              "title": "Advice to Youth",
+              "kind": "prose",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Mark Twain's humorous lecture that parodies moral advice to young people.",
+              "file": "literature/prose/advice-to-youth.json",
+              "author": "Mark Twain"
+            },
+            {
+              "id": "isc-11-eng-lit-the-paper-menagerie",
+              "slug": "the-paper-menagerie",
+              "title": "The Paper Menagerie",
+              "kind": "prose",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Ken Liu's story of a mother's love, paper animals and a son's late understanding.",
+              "file": "literature/prose/the-paper-menagerie.json",
+              "author": "Ken Liu"
+            },
+            {
+              "id": "isc-11-eng-lit-the-great-automatic-grammatizator",
+              "slug": "the-great-automatic-grammatizator",
+              "title": "The Great Automatic Grammatizator",
+              "kind": "prose",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Roald Dahl's satirical story about an engineer and a machine that writes stories.",
+              "file": "literature/prose/the-great-automatic-grammatizator.json",
+              "author": "Roald Dahl"
+            },
+            {
+              "id": "isc-11-eng-lit-thank-you-maam",
+              "slug": "thank-you-maam",
+              "title": "Thank You, Ma'am",
+              "kind": "prose",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Langston Hughes's story about a woman who chooses kindness over punishment.",
+              "file": "literature/prose/thank-you-maam.json",
+              "author": "Langston Hughes"
+            }
+          ]
+        },
+        {
+          "id": "isc-11-eng-poetry",
+          "title": "Poetry",
+          "chapters": [
+            {
+              "id": "isc-11-eng-lit-abhisara",
+              "slug": "abhisara-the-tryst",
+              "title": "Abhisara: The Tryst",
+              "kind": "poetry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Tagore's narrative poem about a monk, a dancer and a meeting of compassion.",
+              "file": "literature/poetry/abhisara-the-tryst.json",
+              "author": "Rabindranath Tagore"
+            },
+            {
+              "id": "isc-11-eng-lit-why-i-like-the-hospital",
+              "slug": "why-i-like-the-hospital",
+              "title": "Why I Like the Hospital",
+              "kind": "poetry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Tony Hoagland's poem about the honesty and vulnerability a hospital allows.",
+              "file": "literature/poetry/why-i-like-the-hospital.json",
+              "author": "Tony Hoagland"
+            },
+            {
+              "id": "isc-11-eng-lit-sonnet-116",
+              "slug": "sonnet-116",
+              "title": "Sonnet 116",
+              "kind": "poetry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Shakespeare's sonnet defending true love as constant and eternal.",
+              "file": "literature/poetry/sonnet-116.json",
+              "author": "William Shakespeare"
+            },
+            {
+              "id": "isc-11-eng-lit-death-of-a-naturalist",
+              "slug": "death-of-a-naturalist",
+              "title": "Death of a Naturalist",
+              "kind": "poetry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Seamus Heaney's poem about a boy who loses his innocent wonder in nature.",
+              "file": "literature/poetry/death-of-a-naturalist.json",
+              "author": "Seamus Heaney"
+            },
+            {
+              "id": "isc-11-eng-lit-strange-meeting",
+              "slug": "strange-meeting",
+              "title": "Strange Meeting",
+              "kind": "poetry",
+              "status": "published",
+              "syllabusStatus": "listed",
+              "examYears": [2028],
+              "blurb": "Wilfred Owen's poem about a soldier who meets the enemy he killed.",
+              "file": "literature/poetry/strange-meeting.json",
+              "author": "Wilfred Owen"
+            }
           ]
         }
       ]

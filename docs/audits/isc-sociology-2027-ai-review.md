@@ -1,6 +1,6 @@
 # ISC Class XII Sociology 2027 — AI-assisted academic review
 
-**Review status:** IN PROGRESS  
+**Review status:** AI-ASSISTED COVERAGE PASS EXPANDED; HUMAN SIGN-OFF AND FINAL VERIFICATION PENDING  
 **Review date:** 1 January 2027  
 **Branch:** `content/isc-class-12-sociology-2027`  
 **Human subject-teacher sign-off:** UNAVAILABLE — no independent Sociology teacher has been identified.  
@@ -39,14 +39,22 @@ Primary references:
 
 The 59-question bank is a chapter-practice bank, not a complete 70-mark mock examination. The official specimen format located for comparison is 14 × 1 mark, 7 × 4 marks and 4 × 7 marks (70 marks total). A separate specimen-style mock paper and complete marking scheme remain future work.
 
+## Coverage expansion added in the latest pass
+
+- Added direct definitions and glossary coverage for the syllabus terms in every chapter, including the three functional approaches to religion, kinship usages and marriage rules, gender and stratification terminology, Panchayati Raj institutions, and tribal safeguards/programmes.
+- Added explicit learning outcomes for distinguishing Gram Sabha from Gram Panchayat; the separate roles of Malinowski, Radcliffe-Brown and Durkheim; RTE versus RTI; marriage rules versus forms; and the wider backward-class mandate of the Kaka Kalelkar and Mandal Commissions.
+- Normalised all seven chapter `sourceNote` values to non-empty strings. Replaced the malformed Economic Organisation source note (`[object Object]`) with a direct PIB FAQ reference and legal-status note.
+- Manual exact-head checks after the changes: all seven JSON files parse; all source notes are strings; all question schemas pass; IDs and prompts are unique within each chapter; all chapter review statuses remain `draft`; all seven registry entries remain `planned`.
+- Current exact-head CI run: Target95 Validation #1816 is running; do not call CI passed until it reaches a successful terminal conclusion.
+
 ## Findings still requiring further work
 
-- Complete a topic-by-topic coverage matrix for every sub-point in the seven units, especially the full Social Institutions list (kinship usages, degrees, descent, marriage rules/forms, MacIver's features, family types and small-family norm).
-- Expand and verify the detailed gender issues named by CISCE; maintain sensitive, non-graphic and sociological treatment.
-- Verify examples and historical details for tribal industrial labour, named commissions, constitutional safeguards and older programmes against authoritative primary sources.
+- Complete a formal, item-by-item coverage matrix against every sub-point in the seven official units, including the detailed gender issues list and all tribal industrial labour/commission examples.
+- Verify all named gender issue examples in the full CISCE syllabus against the current chapter text; maintain sensitive, non-graphic and sociological treatment.
+- Independently verify tribal industrial labour examples, named commissions, constitutional safeguards and historical programmes against authoritative primary sources.
 - Review answer depth and marking points for every 4- and 7-mark question; add acceptable alternatives and explicit marking points where appropriate.
 - Check that every question is unambiguous, its mark value matches the demand, and no answer overstates a regional or community-specific practice.
-- Re-run duplicate-ID/prompt checks, JSON validation, academic-data validation and exact-head CI after all corrections.
+- Re-run JSON validation, academic-data validation, migration checks, chapter/link audits, build and unit tests after all changes.
 - Conduct a final editorial pass for language, consistency, references and student usability.
 
 ## Publication gate

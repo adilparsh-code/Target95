@@ -39,6 +39,13 @@ Primary references:
 
 The 59-question bank is a chapter-practice bank, not a complete 70-mark mock examination. The official specimen format located for comparison is 14 × 1 mark, 7 × 4 marks and 4 × 7 marks (70 marks total). A separate specimen-style mock paper and complete marking scheme remain future work.
 
+## CI schema correction and coverage expansion (2 January 2027)
+
+- Exact-head CI #1817 failed at `Validate BoardPrep migration counts and chapter records`: all seven Sociology records reported `Chapter ... has no sourceNote`.
+- Root cause confirmed in `src/lib/boardprepContentSchema.mjs`: `sourceNote` must be an object with a string `thirdParty` field and a non-empty `boardprep` field. The previous change incorrectly converted the object to a plain string.
+- Corrected all seven chapter files to the existing schema (`thirdParty: ""`, `boardprep: ...`). This preserves the intended provenance text and keeps the PIB legal-status reference on Economic Organisation.
+- Re-run CI on the new exact head; prior run #1817 is not evidence of a pass.
+
 ## Coverage expansion added in the latest pass
 
 - Added direct definitions and glossary coverage for the syllabus terms in every chapter, including the three functional approaches to religion, kinship usages and marriage rules, gender and stratification terminology, Panchayati Raj institutions, and tribal safeguards/programmes.

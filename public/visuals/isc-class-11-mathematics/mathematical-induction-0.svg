@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" width="540" height="360" role="img" font-family="Arial, sans-serif">
+<title>Dominoes and induction</title>
+<desc>Row of evenly spaced upright tiles numbered 1, 2, 3, ..., k, k+1. Tile 1 is tilted and falling after a starting push. Curved arrows show each falling tile striking the next, and a bracket under tiles k and k+1 marks the induction step.</desc>
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L11,4.5 L0,9 z" fill="#475569"/></marker><marker id="arb" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L11,4.5 L0,9 z" fill="#1d4ed8"/></marker><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L11,4.5 L0,9 z" fill="#b91c1c"/></marker><marker id="arg" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto-start-reverse"><path d="M0,0 L11,4.5 L0,9 z" fill="#15803d"/></marker></defs>
+<rect x="0" y="0" width="540" height="360" fill="#ffffff"/>
+<text x="270.0" y="24.0" font-size="15" fill="#0f172a" text-anchor="middle" font-weight="bold">Domino chain as a picture of induction</text>
+<rect x="91.0" y="160" width="18" height="70" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="2" transform="rotate(20 109.0 230)"/>
+<rect x="166.0" y="160" width="18" height="70" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<rect x="241.0" y="160" width="18" height="70" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<circle cx="311.0" cy="222.0" r="2.5" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+<circle cx="325.0" cy="222.0" r="2.5" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+<circle cx="339.0" cy="222.0" r="2.5" fill="#475569" stroke="#475569" stroke-width="1.5"/>
+<rect x="391.0" y="160" width="18" height="70" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<rect x="466.0" y="160" width="18" height="70" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="40.0" y1="230.0" x2="500.0" y2="230.0" stroke="#475569" stroke-width="2"/>
+<text x="100.0" y="250.0" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">1</text>
+<text x="175.0" y="250.0" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">2</text>
+<text x="250.0" y="250.0" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">3</text>
+<text x="325.0" y="250.0" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="bold">…</text>
+<text x="400.0" y="250.0" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="bold">k</text>
+<text x="475.0" y="250.0" font-size="14" fill="#1d4ed8" text-anchor="middle" font-weight="bold">k + 1</text>
+<path d="M128.5,156.1 Q147.7,110.0 167.0,152.0" stroke="#15803d" stroke-width="2" fill="none" marker-end="url(#arg)" />
+<path d="M181.0,155.0 Q211.5,110.0 242.0,152.0" stroke="#15803d" stroke-width="2" fill="none" marker-end="url(#arg)" />
+<path d="M406.0,155.0 Q436.5,110.0 467.0,152.0" stroke="#1d4ed8" stroke-width="2" fill="none" marker-end="url(#arb)" />
+<text x="325.0" y="135.0" font-size="12" fill="#475569" text-anchor="middle" font-style="italic">and so on</text>
+<text x="20.0" y="168.0" font-size="12" fill="#b91c1c" text-anchor="start" font-weight="bold">Starting</text>
+<text x="20.0" y="182.0" font-size="12" fill="#b91c1c" text-anchor="start" font-weight="bold">push</text>
+<line x1="20.0" y1="196.0" x2="92.0" y2="196.0" stroke="#b91c1c" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M388,270 L388,280 L487,280 L487,270" stroke="#1d4ed8" stroke-width="2" fill="none" />
+<text x="437.5" y="302.0" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="bold">Induction step:</text>
+<text x="437.5" y="318.0" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="bold">if tile k falls, then tile k + 1 falls</text>
+<text x="20.0" y="345.0" font-size="12" fill="#475569" text-anchor="start">Base case: tile 1 falls.  Induction step: k falls ⇒ k + 1 falls.  Conclusion: every tile falls.</text>
+</svg>

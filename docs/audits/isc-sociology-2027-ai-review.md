@@ -74,3 +74,44 @@ Do not mark any chapter reviewed or published on the basis of this AI pass. Do n
 - Added an RTE practice question in `social-change-development.json`.
 - Added one targeted practice question each in `economic-organisation.json`, `political-organization.json`, `religion-and-society.json`, `social-institutions.json`, `social-stratification.json` and `tribal-india.json`.
 - Added Brahminisation and Westernisation definitions plus explanatory learning text in `social-stratification.json`.
+
+
+## AI subject-teacher audit and correction pass (2 January 2027)
+
+**Scope:** All seven ISC Class XII Sociology theory chapters, checked against the official CISCE Examination Year 2027 syllabus (Class XII pages 6–8 of the official PDF). This is an AI-led subject-teacher-style review, not a claim of human examiner approval.
+
+### Corrections and teaching-content expansions committed
+
+- **Social Institutions:** Added primary/secondary/tertiary kinship degree explanations; avunculocal residence; cross- and parallel-cousin definitions; gotra/pravara/sapinda and caste/sub-caste/varna/tribe marriage-rule context; polygamy umbrella distinction; matripotestal, patripotestal and avuncupotestal authority; structural versus functional family change; small-family norm and balanced merits/context.
+- **Religion and Society:** Added definitions of religion, science, belief, ritual, superstition and taboo; a comparison table for religion and science; clearer Tylor, Max Müller, totemism, Malinowski, Radcliffe-Brown and Durkheim explanations.
+- **Political Organization:** Added the village/block/district three-tier Panchayati Raj structure; clarified Gram Sabha versus Gram Panchayat; added the constitutional architecture and core provisions of the 73rd Amendment, including reservations, State Election/Finance Commissions and the Eleventh Schedule; distinguished Bal Panchayats from statutory Panchayat tiers.
+- **Economic Organisation:** Added descriptions of the prescribed tribal livelihood types and the exact historical industrial-labour examples named by CISCE; clarified TRIFED's role; strengthened agrarian relations and Jajmani context.
+- **Tribal India:** Added the full syllabus feature-list as historical/analytical descriptors with an explicit warning against treating them as universal; expanded dormitory origin/functions and culture contact; distinguished regionalism from separatism; clarified that Kaka Kalelkar and Mandal were Backward Classes Commissions, not commissions exclusively for Scheduled Tribes.
+- **Social Stratification:** Added structured definitions of stratification and its elements; Divine Origin and Traditional caste-origin accounts with a caveat that these are traditional explanations, not scientific proof; lower/middle/upper class discussion; expanded the syllabus-listed gender issues in respectful, non-graphic language.
+- **Social Change and Development:** Clarified definition-only scope for industrialisation, urbanisation, modernisation, globalisation and sustainable development; distinguished RTE from RTI and reinforced the relationship between development, environment and quality of life.
+
+### Marking-scheme improvements
+
+- Added an indicative mark allocation to the explanation shown with every existing practice question (1-, 2-, 4- and 7-mark items).
+- Four-mark guidance rewards four distinct relevant points or two developed points; seven-mark guidance rewards concept/context, explained arguments, application/example and balanced analysis/conclusion.
+- Added chapter-level exam guidance on answer structure and mark discipline.
+- Kept the practice bank at 59 questions; no claim is made that it is a complete 70-mark mock paper.
+
+### Audit findings and boundaries
+
+- All seven chapters remain reviewStatus: draft; registry entries remain planned.
+- The official syllabus is the controlling scope. Communalism, fundamentalism and secularism are not Class XII Religion and Society subtopics in the 2027 syllabus version checked; they must not be imported from older syllabus versions as required content.
+- Tribal feature lists and marriage/kinship customs are taught as syllabus concepts with contextual caveats; students should not generalise them to every community.
+- Historical policy/programme references are identified as historical where appropriate. Current-law statements require the cited official government source to remain attached and date-qualified.
+- Remaining quality gate: inspect the updated files on the exact latest commit, run all CI jobs, then review any failures. Automated success does not certify academic perfection or substitute for a human teacher's professional sign-off.
+- No merge, deployment, publication or status promotion was performed.
+
+### Files updated in this pass
+
+- chapters/social-institutions.json
+- chapters/religion-and-society.json
+- chapters/political-organization.json
+- chapters/economic-organisation.json
+- chapters/tribal-india.json
+- chapters/social-stratification.json
+- chapters/social-change-development.json
